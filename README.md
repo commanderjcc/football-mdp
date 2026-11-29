@@ -11,6 +11,9 @@ source. Live preparation writes a separately registered corrected dataset.
 See also [the separate timing-feasibility study](docs/timing-v4.md): it validates
 conditional clock-stop observations, not full live duration or controller runoff.
 
+The [exact-yard completion study](docs/exact-yards-v5.md) evaluates the actual
+sampler distribution and documents support holes and bounded smoothing results.
+
 ## Goal
 
 Learn the physical transition distribution for an NFL game MDP: ball movement,

@@ -62,3 +62,46 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.ex
 
 Binary data, fitted models and forecasts live in the existing local tracker;
 reproduction requires their exact manifest bytes, not only Git or a source URL.
+
+The [completed results](../reports/exact-yards-v5/results.md) retain the donor
+baseline under the declared material-improvement guard. The hierarchy improves
+CRPS by approximately 0.000075 yards, with a game-bootstrap interval excluding
+zero, but below the declared 0.005-yard promotion threshold. Both completions
+resolve 196 zero-probability event/exact-yard outcomes; the unsmoothed baseline
+therefore has infinite joint log loss. These are different findings: retaining
+the CRPS benchmark does not certify its discrete support as adequate. The field
+extension adds no benefit. No existing sampler is automatically replaced.
+
+```python
+import json
+from pathlib import Path
+import joblib
+
+metadata = json.loads(Path('reports/exact-yards-v5/candidate.json').read_text())
+portfolio = joblib.load(metadata['path'])  # trusted local artifact only
+forecast = portfolio.predict({'action': 'run', 'yardline_100': 50})
+sample = portfolio.sample({'action': 'dropback', 'yardline_100': 50}, seed=42)[0]
+```
+
+This interface always conditions on a clean mechanism. It is an endpoint-only
+research artifact, not a complete intended-action transition. Samples cite the
+trained distribution artifact and have no historical donor identity. Timing and
+out-of-bounds stay unknown; turnover recovery/possession chains need rules and
+are explicitly unresolved. Non-run/dropback actions, noninteger field spots,
+outcome labels and tactical inputs are rejected. All three trained laws and their
+exact assessment forecasts are retained in the separately versioned bundle.
+
+After completing the declared study, the report, reference-sampler checks,
+fresh-process artifact verification and bundle are produced with:
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_report
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_validate
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_package
+```
+
+Reporting and packaging refuse to overwrite their saved outputs. The six actual
+sampler comparisons use 5,000 draws per context with a simultaneous 99% DKW
+envelope; all scoring uses the analytic distribution. The package also records
+which zero-mass observations were absent from donor support and which were
+removed by the sampler's timing preferences.

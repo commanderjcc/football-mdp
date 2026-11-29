@@ -1,0 +1,8 @@
+{
+  "causes": {
+    "timing_preferences_remove_preexisting_exact_yard": 89,
+    "unseen_exact_yard_in_action_event_bin_pool": 107
+  },
+  "note": "Deterministic decomposition of baseline zero mass, not a causal claim about timestamp validity or missing data.",
+  "observations": 196
+}

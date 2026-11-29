@@ -1,0 +1,477 @@
+{
+  "bin_event_probabilities_fixed": true,
+  "evidence": "Retrospective pre2025 development; conditional clean observed endpoint cohort.",
+  "field_vs_hierarchy_passes": false,
+  "folds": {
+    "assess_2023": {
+      "donor_exact": {
+        "exact_yard_crps": 4.016471644944373,
+        "joint_event_exact_yard_nll": null,
+        "joint_nll_infinite": true,
+        "mean_interpolation_mass": 0.0025268006155171456,
+        "mean_pool_backoff_mass": 0.0025144243762834466,
+        "rows": 34169,
+        "thresholds": {
+          "-10": {
+            "brier": 0.007971571906173505,
+            "forecast_count": 33884.33236950759,
+            "observed": 33893
+          },
+          "0": {
+            "brier": 0.08525361410967228,
+            "forecast_count": 31269.744645465176,
+            "observed": 30947
+          },
+          "10": {
+            "brier": 0.1496008409719612,
+            "forecast_count": 6990.055891258995,
+            "observed": 6723
+          },
+          "20": {
+            "brier": 0.05389749341388756,
+            "forecast_count": 2031.0726698491694,
+            "observed": 2015
+          },
+          "40": {
+            "brier": 0.009271479786157047,
+            "forecast_count": 357.3843151169442,
+            "observed": 322
+          },
+          "5": {
+            "brier": 0.23319028245352633,
+            "forecast_count": 14870.022681081353,
+            "observed": 14572
+          }
+        },
+        "zero_observed_joint_mass": 71
+      },
+      "field_shrunk": {
+        "exact_yard_crps": 4.016430804883241,
+        "joint_event_exact_yard_nll": 3.163046359213258,
+        "joint_nll_infinite": false,
+        "mean_interpolation_mass": 0.0,
+        "mean_pool_backoff_mass": 0.0,
+        "rows": 34169,
+        "thresholds": {
+          "-10": {
+            "brier": 0.007972612312504318,
+            "forecast_count": 33890.77553895979,
+            "observed": 33893
+          },
+          "0": {
+            "brier": 0.08525361410967228,
+            "forecast_count": 31269.744645465176,
+            "observed": 30947
+          },
+          "10": {
+            "brier": 0.1496008409719612,
+            "forecast_count": 6990.055891258996,
+            "observed": 6723
+          },
+          "20": {
+            "brier": 0.05389749341388756,
+            "forecast_count": 2031.0726698491694,
+            "observed": 2015
+          },
+          "40": {
+            "brier": 0.009271314627977582,
+            "forecast_count": 354.6187823716871,
+            "observed": 322
+          },
+          "5": {
+            "brier": 0.23319028245352633,
+            "forecast_count": 14870.022681081355,
+            "observed": 14572
+          }
+        },
+        "zero_observed_joint_mass": 0
+      },
+      "hierarchical": {
+        "exact_yard_crps": 4.016364298108443,
+        "joint_event_exact_yard_nll": 3.160211582586243,
+        "joint_nll_infinite": false,
+        "mean_interpolation_mass": 0.0,
+        "mean_pool_backoff_mass": 0.0,
+        "rows": 34169,
+        "thresholds": {
+          "-10": {
+            "brier": 0.007973754485702096,
+            "forecast_count": 33890.18110362873,
+            "observed": 33893
+          },
+          "0": {
+            "brier": 0.08525361410967228,
+            "forecast_count": 31269.744645465176,
+            "observed": 30947
+          },
+          "10": {
+            "brier": 0.1496008409719612,
+            "forecast_count": 6990.055891258996,
+            "observed": 6723
+          },
+          "20": {
+            "brier": 0.05389749341388756,
+            "forecast_count": 2031.0726698491694,
+            "observed": 2015
+          },
+          "40": {
+            "brier": 0.009270676777430958,
+            "forecast_count": 349.6381514541248,
+            "observed": 322
+          },
+          "5": {
+            "brier": 0.23319028245352633,
+            "forecast_count": 14870.022681081355,
+            "observed": 14572
+          }
+        },
+        "zero_observed_joint_mass": 0
+      }
+    },
+    "assess_2024": {
+      "donor_exact": {
+        "exact_yard_crps": 4.0268917724944355,
+        "joint_event_exact_yard_nll": null,
+        "joint_nll_infinite": true,
+        "mean_interpolation_mass": 0.0012875195813111164,
+        "mean_pool_backoff_mass": 0.0012676868867373655,
+        "rows": 33538,
+        "thresholds": {
+          "-10": {
+            "brier": 0.007736054805506403,
+            "forecast_count": 33266.43644116738,
+            "observed": 33275
+          },
+          "0": {
+            "brier": 0.08169125029750755,
+            "forecast_count": 30606.62257108558,
+            "observed": 30520
+          },
+          "10": {
+            "brier": 0.15376970867680073,
+            "forecast_count": 6800.624962955921,
+            "observed": 6903
+          },
+          "20": {
+            "brier": 0.05394118279165518,
+            "forecast_count": 1950.7584338436122,
+            "observed": 1981
+          },
+          "40": {
+            "brier": 0.009391430886541038,
+            "forecast_count": 340.629659857634,
+            "observed": 320
+          },
+          "5": {
+            "brier": 0.23401815698168713,
+            "forecast_count": 14500.933294128941,
+            "observed": 14719
+          }
+        },
+        "zero_observed_joint_mass": 125
+      },
+      "field_shrunk": {
+        "exact_yard_crps": 4.02686813551954,
+        "joint_event_exact_yard_nll": 3.162443787802775,
+        "joint_nll_infinite": false,
+        "mean_interpolation_mass": 0.0,
+        "mean_pool_backoff_mass": 0.0,
+        "rows": 33538,
+        "thresholds": {
+          "-10": {
+            "brier": 0.007736835275857257,
+            "forecast_count": 33266.95220846797,
+            "observed": 33275
+          },
+          "0": {
+            "brier": 0.08169125029750755,
+            "forecast_count": 30606.622571085583,
+            "observed": 30520
+          },
+          "10": {
+            "brier": 0.15376970867680073,
+            "forecast_count": 6800.624962955922,
+            "observed": 6903
+          },
+          "20": {
+            "brier": 0.05394118279165518,
+            "forecast_count": 1950.7584338436122,
+            "observed": 1981
+          },
+          "40": {
+            "brier": 0.009392598886386019,
+            "forecast_count": 344.2170655359747,
+            "observed": 320
+          },
+          "5": {
+            "brier": 0.23401815698168713,
+            "forecast_count": 14500.933294128943,
+            "observed": 14719
+          }
+        },
+        "zero_observed_joint_mass": 0
+      },
+      "hierarchical": {
+        "exact_yard_crps": 4.026850001188479,
+        "joint_event_exact_yard_nll": 3.15961797969217,
+        "joint_nll_infinite": false,
+        "mean_interpolation_mass": 0.0,
+        "mean_pool_backoff_mass": 0.0,
+        "rows": 33538,
+        "thresholds": {
+          "-10": {
+            "brier": 0.00773973403799335,
+            "forecast_count": 33267.13084641361,
+            "observed": 33275
+          },
+          "0": {
+            "brier": 0.08169125029750757,
+            "forecast_count": 30606.62257108558,
+            "observed": 30520
+          },
+          "10": {
+            "brier": 0.15376970867680073,
+            "forecast_count": 6800.624962955922,
+            "observed": 6903
+          },
+          "20": {
+            "brier": 0.05394118279165518,
+            "forecast_count": 1950.7584338436122,
+            "observed": 1981
+          },
+          "40": {
+            "brier": 0.009391691795222867,
+            "forecast_count": 339.6820037315288,
+            "observed": 320
+          },
+          "5": {
+            "brier": 0.23401815698168713,
+            "forecast_count": 14500.933294128943,
+            "observed": 14719
+          }
+        },
+        "zero_observed_joint_mass": 0
+      }
+    }
+  },
+  "matched_rows": 67707,
+  "metrics": {
+    "donor_exact": {
+      "exact_yard_crps": 4.021633153175044,
+      "joint_event_exact_yard_nll": null,
+      "joint_nll_infinite": true,
+      "mean_interpolation_mass": 0.0019129348804350743,
+      "mean_pool_backoff_mass": 0.0018968651590031583,
+      "rows": 67707,
+      "thresholds": {
+        "-10": {
+          "brier": 0.00785491081467376,
+          "forecast_count": 67150.76881067497,
+          "observed": 67168
+        },
+        "0": {
+          "brier": 0.08348903204973195,
+          "forecast_count": 61876.36721655076,
+          "observed": 61467
+        },
+        "10": {
+          "brier": 0.1516658488010617,
+          "forecast_count": 13790.680854214917,
+          "observed": 13626
+        },
+        "20": {
+          "brier": 0.05391913451970484,
+          "forecast_count": 3981.8311036927817,
+          "observed": 3996
+        },
+        "40": {
+          "brier": 0.009330896390122342,
+          "forecast_count": 698.0139749745782,
+          "observed": 642
+        },
+        "5": {
+          "brier": 0.2336003620010688,
+          "forecast_count": 29370.95597521029,
+          "observed": 29291
+        }
+      },
+      "zero_observed_joint_mass": 196
+    },
+    "field_shrunk": {
+      "exact_yard_crps": 4.021600834494362,
+      "joint_event_exact_yard_nll": 3.1627478813606755,
+      "joint_nll_infinite": false,
+      "mean_interpolation_mass": 0.0,
+      "mean_pool_backoff_mass": 0.0,
+      "rows": 67707,
+      "thresholds": {
+        "-10": {
+          "brier": 0.00785582246426013,
+          "forecast_count": 67157.72774742777,
+          "observed": 67168
+        },
+        "0": {
+          "brier": 0.08348903204973195,
+          "forecast_count": 61876.36721655076,
+          "observed": 61467
+        },
+        "10": {
+          "brier": 0.1516658488010617,
+          "forecast_count": 13790.680854214917,
+          "observed": 13626
+        },
+        "20": {
+          "brier": 0.05391913451970484,
+          "forecast_count": 3981.8311036927817,
+          "observed": 3996
+        },
+        "40": {
+          "brier": 0.009331391598726578,
+          "forecast_count": 698.8358479076618,
+          "observed": 642
+        },
+        "5": {
+          "brier": 0.2336003620010688,
+          "forecast_count": 29370.955975210298,
+          "observed": 29291
+        }
+      },
+      "zero_observed_joint_mass": 0
+    },
+    "hierarchical": {
+      "exact_yard_crps": 4.021558288536291,
+      "joint_event_exact_yard_nll": 3.1599175472005157,
+      "joint_nll_infinite": false,
+      "mean_interpolation_mass": 0.0,
+      "mean_pool_backoff_mass": 0.0,
+      "rows": 67707,
+      "thresholds": {
+        "-10": {
+          "brier": 0.007857834746601915,
+          "forecast_count": 67157.31195004233,
+          "observed": 67168
+        },
+        "0": {
+          "brier": 0.08348903204973195,
+          "forecast_count": 61876.36721655076,
+          "observed": 61467
+        },
+        "10": {
+          "brier": 0.1516658488010617,
+          "forecast_count": 13790.680854214917,
+          "observed": 13626
+        },
+        "20": {
+          "brier": 0.05391913451970484,
+          "forecast_count": 3981.8311036927817,
+          "observed": 3996
+        },
+        "40": {
+          "brier": 0.009330620382474827,
+          "forecast_count": 689.3201551856537,
+          "observed": 642
+        },
+        "5": {
+          "brier": 0.2336003620010688,
+          "forecast_count": 29370.955975210298,
+          "observed": 29291
+        }
+      },
+      "zero_observed_joint_mass": 0
+    }
+  },
+  "paired": {
+    "donor_exact": {
+      "crps": {
+        "game_bootstrap_95_ci": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "joint_nll": null,
+      "joint_nll_unavailable_reason": "At least one full-cohort NLL is infinite; no finite-subset replacement or clipping.",
+      "new_zero_mass": 0
+    },
+    "field_shrunk": {
+      "crps": {
+        "game_bootstrap_95_ci": [
+          -8.37792791145474e-05,
+          1.972932180030486e-05
+        ],
+        "mean": -3.231868068093256e-05,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "joint_nll": null,
+      "joint_nll_unavailable_reason": "At least one full-cohort NLL is infinite; no finite-subset replacement or clipping.",
+      "new_zero_mass": 0
+    },
+    "field_versus_hierarchy": {
+      "crps": {
+        "game_bootstrap_95_ci": [
+          -2.2160214280643425e-05,
+          0.00010629794168935859
+        ],
+        "mean": 4.254595807211096e-05,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "joint_nll": {
+        "game_bootstrap_95_ci": [
+          0.0022905101284914496,
+          0.00339228931417964
+        ],
+        "mean": 0.0028303341601597907,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "joint_nll_unavailable_reason": null,
+      "new_zero_mass": 0
+    },
+    "hierarchical": {
+      "crps": {
+        "game_bootstrap_95_ci": [
+          -0.00013531068936303072,
+          -1.694597057040046e-05
+        ],
+        "mean": -7.486463875304353e-05,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "joint_nll": null,
+      "joint_nll_unavailable_reason": "At least one full-cohort NLL is infinite; no finite-subset replacement or clipping.",
+      "new_zero_mass": 0
+    }
+  },
+  "preserved_files": 347,
+  "promotion": "donor_exact",
+  "run_id": "20261129T094303-82968015b7",
+  "score_approximation": "Analytic finite-support yard law; no Monte Carlo score approximation. Integer donor/field assumptions checked; floating arithmetic only.",
+  "selection_checks": {
+    "field_shrunk": {
+      "fold_crps_deltas": [
+        -4.0840061132030314e-05,
+        -2.3636974895602236e-05
+      ],
+      "passes": false,
+      "tail_guard_failures": {
+        "assess_2023": [],
+        "assess_2024": []
+      }
+    },
+    "hierarchical": {
+      "fold_crps_deltas": [
+        -0.00010734683592961147,
+        -4.177130595639511e-05
+      ],
+      "passes": false,
+      "tail_guard_failures": {
+        "assess_2023": [],
+        "assess_2024": []
+      }
+    }
+  }
+}
