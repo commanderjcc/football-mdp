@@ -69,3 +69,18 @@ def test_tail_calibration_handles_scoring_geometry():
     assert report['gain_at_least_20']['brier'] == 0
     assert report['gain_negative']['observed_count'] == 1
     assert report['gain_negative']['brier'] == 0
+
+
+def test_preservation_guard_rejects_mutated_v1_artifact(tmp_path):
+    from football_transition.tracking import digest
+    from football_transition.v2_models import DEFINITIONS
+    from football_transition.v2_research import CANDIDATES, dependencies, validate_protocol
+    artifact = tmp_path / 'v1.txt'
+    artifact.write_text('frozen-v1')
+    protocol = {'folds': FOLDS, 'candidates': CANDIDATES, 'feature_definitions': DEFINITIONS,
+                'dataset_id': 'test', 'dependencies': dependencies(),
+                'v1_preserved': {'v1.txt': digest(artifact)}}
+    validate_protocol(tmp_path, protocol, {'dataset_id': 'test'})
+    artifact.write_text('changed')
+    with pytest.raises(ValueError, match='V1 preservation'):
+        validate_protocol(tmp_path, protocol, {'dataset_id': 'test'})
