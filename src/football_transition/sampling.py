@@ -129,6 +129,10 @@ class Kernel:
                         same_era = pool.kickoff_touchback_spot.eq(x.kickoff_touchback_spot)
                         if same_era.any():
                             pool = pool.loc[same_era]
+                    timed = pool.measured_game_clock_seconds.notna() | (
+                        pool.live_seconds.notna() & (x.action != 'kickoff'))
+                    if timed.sum() >= 5:
+                        pool = pool.loc[timed]
                     measured = pool.live_seconds.notna()
                     if measured.sum() >= 5:
                         pool = pool.loc[measured]

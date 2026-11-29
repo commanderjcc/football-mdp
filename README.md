@@ -43,7 +43,9 @@ with Run(root, name="baseline", dataset=dataset, config={"seed": 42},
 
 Each `experiments/<run-id>/run.json` records exact dataset hashes, source provenance,
 configuration, features, split protocol, package versions, timestamps, metrics,
-status, and registered artifact hashes. `source.zip` preserves the actual source
+status, and registered artifact hashes. Dataset bytes are retained under
+`data/objects/<sha256>` so overwriting a working file preserves earlier versions.
+`source.zip` preserves the actual source
 bytes, including dirty and untracked files; the Git commit alone is insufficient.
 Secrets in `.env*`, data, experiments, symlinks, and ignored files are excluded from
 snapshots. Follow normal secret hygiene for source and configuration.

@@ -108,13 +108,13 @@ combinations remain limitations. See [the complete contract](../docs/model.md).
     (directory / 'results.md').write_text(text)
     singles = [r for r in selection['candidates'] if 'config' in r]
     values = [(r['name'], r['nll']) for r in singles]
-    values.append(('selected blend', selected['nll']))
+    values.append(('selected model', selected['nll']))
     bars = []
     lo = min(v for _, v in values) - .01
     hi = max(v for _, v in values)
     for i, (name, value) in enumerate(sorted(values, key=lambda x: x[1])):
         width = 40 + 220 * (value - lo) / (hi - lo)
-        color = 'var(--chart-1)' if name == 'selected blend' else 'var(--chart-2)'
+        color = 'var(--chart-1)' if name == 'selected model' else 'var(--chart-2)'
         bars.append(f'<div class="row"><span>{html.escape(name)}</span><div class="track">'
                     f'<div class="bar" style="width:{width:.0f}px;background:{color}"></div></div>'
                     f'<strong>{value:.4f}</strong></div>')

@@ -1,15 +1,20 @@
 """Autoregressive outcome distributions: P(event|x) P(yard bin|event,x)."""
 from __future__ import annotations
 
+import hashlib
+import importlib.metadata
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier
 from lightgbm import LGBMClassifier, early_stopping
 
 from .data import ACTIONS, ALLOWED, BINS, CATEGORICAL, EVENTS, FIXED_ZERO
+from .tracking import canonical, digest, write_json
 
 N_BINS = len(BINS) - 1
 ZERO_BIN = int(np.searchsorted(BINS[1:-1], 0, side='right'))
@@ -149,11 +154,56 @@ class Heads:
                                    random_state=self.seed, deterministic=True, force_col_wise=True,
                                    **params)
         return CatBoostClassifier(loss_function='MultiClass', thread_count=3,
-                                  random_seed=self.seed, verbose=False, allow_writing_files=False,
+                                  random_seed=self.seed, verbose=False,
+                                  allow_writing_files=getattr(self, 'checkpoint_dir', None) is not None,
                                   cat_features=[c for c in x if c in CATEGORICAL or c == 'sampled_event'],
                                   **params)
 
-    def fit(self, train: pd.DataFrame, validation: pd.DataFrame | None = None) -> Heads:
+    def _fit_head(self, learner, x, y, kwargs: dict, name: str):
+        directory = getattr(self, 'checkpoint_dir', None)
+        if directory is not None:
+            path = directory / f'{name}.joblib'
+            metadata = directory / f'{name}.json'
+            if path.exists() and metadata.exists():
+                import json
+                if digest(path) != json.loads(metadata.read_text())['sha256']:
+                    raise ValueError(f'Corrupted completed-head checkpoint: {path}')
+                print('Restored completed', name, 'head', flush=True)
+                return joblib.load(path)
+            if self.kind == 'catboost':
+                learner.set_params(train_dir=str(directory / name))
+                kwargs.update(save_snapshot=True, snapshot_file=str(directory / f'{name}.cbsnapshot'),
+                              snapshot_interval=10)
+        learner.fit(x, y, **kwargs)
+        if directory is not None:
+            temporary = path.with_suffix('.tmp')
+            joblib.dump(learner, temporary, compress=3)
+            temporary.replace(path)
+            write_json(metadata, {'sha256': digest(path)})
+            print('Saved completed', name, 'head checkpoint', flush=True)
+        return learner
+
+    def fit(self, train: pd.DataFrame, validation: pd.DataFrame | None = None,
+            checkpoint_root: Path | None = None) -> Heads:
+        self.checkpoint_dir = None
+        if checkpoint_root is not None:
+            def frame_id(frame):
+                if frame is None:
+                    return None
+                return {'columns': list(frame.columns), 'rows': len(frame),
+                        'sha256': hashlib.sha256(pd.util.hash_pandas_object(frame, index=False).to_numpy().tobytes()).hexdigest()}
+            identity = {'implementation': digest(Path(__file__)), 'features': self.features,
+                        'params': self.params, 'seed': self.seed, 'kind': self.kind,
+                        'normalize_personnel': getattr(self, 'normalize_personnel', False),
+                        'refit_iterations': self.refit_iterations,
+                        'train': frame_id(train), 'validation': frame_id(validation),
+                        'packages': {p: importlib.metadata.version(p)
+                                     for p in ['numpy', 'pandas', 'scikit-learn', 'lightgbm', 'catboost']}}
+            self.checkpoint_key = hashlib.sha256(canonical(identity)).hexdigest()
+            self.checkpoint_dir = checkpoint_root.resolve() / self.checkpoint_key
+            self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+            write_json(self.checkpoint_dir / 'identity.json', identity)
+
         physical = self.physical(train)
         self.categories = {c: sorted(physical[c].fillna('unknown').astype(str).unique())
                            for c in self.features if c in CATEGORICAL}
@@ -166,7 +216,8 @@ class Heads:
             kwargs['eval_set'] = [(self.encode(validation), validation.event.map(EVENTS.index).to_numpy())]
             kwargs.update({'callbacks': [early_stopping(30, verbose=False)]} if self.kind == 'lightgbm'
                           else {'early_stopping_rounds': 30})
-        self.event_model.fit(x, train.event.map(EVENTS.index).to_numpy(), **kwargs)
+        self.event_model = self._fit_head(self.event_model, x, train.event.map(EVENTS.index).to_numpy(),
+                                          kwargs, 'event')
         valid_yard = train.ball_displacement.notna() | train.event.isin(FIXED_ZERO)
         z = self.encode(train.loc[valid_yard])
         if self.kind == 'lightgbm':
@@ -185,7 +236,8 @@ class Heads:
             kwargs['eval_set'] = [(val_x, validation.loc[valid_val, 'yard_bin'].to_numpy())]
             kwargs.update({'callbacks': [early_stopping(30, verbose=False)]} if self.kind == 'lightgbm'
                           else {'early_stopping_rounds': 30})
-        self.yard_model.fit(z, train.loc[valid_yard, 'yard_bin'].to_numpy(), **kwargs)
+        self.yard_model = self._fit_head(self.yard_model, z, train.loc[valid_yard, 'yard_bin'].to_numpy(),
+                                         kwargs, 'yard')
         self.training_iterations = {}
         for name, learner in [('event', self.event_model), ('yard', self.yard_model)]:
             if self.kind == 'catboost':

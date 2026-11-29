@@ -43,8 +43,8 @@ cross-action events and gains crossing a goal line without a scoring event.
 
 Sampling draws a joint cell and then a whole historical outcome from its
 conditional donor pool, favoring similar field positions with an eight-yard
-exponential kernel. Measured-duration donors are preferred when at least five
-are available. This keeps event, returns, clock-stop observations, and duration
+exponential kernel. Donors with usable timing are preferred when at least five
+are available; measured wall-duration donors are preferred within that pool. This keeps event, returns, clock-stop observations, and duration
 associated. Every donor carries its source game/play and dataset hash. An empty
 cell backs off to the same event and interpolates within the chosen yard bin;
 `support.warning` identifies interpolation or extrapolation. Sparse field support
@@ -119,3 +119,12 @@ combinations; constrain optimization to supported regions or validate those
 choices with richer data. Kickoff rule changes in 2024 and 2025 are a documented
 distribution shift. This kernel is useful for building and testing the MDP, but
 the public data does not provide a complete, context-independent rules engine.
+
+## Restartable training
+
+Completed event/yard heads are checkpointed separately under `data/checkpoints/`.
+Checkpoint identity includes exact training/validation frame hashes, model source,
+parameters, package versions and seed. Completed heads have integrity hashes;
+CatBoost also writes periodic native training snapshots so interrupted heads can
+resume. A restarted command creates a fresh tracked run while reusing only a
+matching checkpoint. Checkpoints are local artifacts, not source-controlled files.

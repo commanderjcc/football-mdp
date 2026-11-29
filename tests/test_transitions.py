@@ -234,3 +234,25 @@ def test_game_clock_targets_exclude_huddle_time_and_period_censoring():
     assert result.measured_game_clock_seconds.iloc[2] == 5
     assert pd.isna(result.measured_game_clock_seconds.iloc[3])
     assert result.measured_game_clock_seconds.iloc[5] == 0
+
+
+def test_completed_head_checkpoints_resume_and_change_identity_with_data(tmp_path, monkeypatch):
+    from lightgbm import LGBMClassifier
+    train = prepared()
+    params = {'n_estimators': 2, 'num_leaves': 4, 'min_child_samples': 2}
+    model = Heads(['action', 'yardline_100'], 'lightgbm', params).fit(train, checkpoint_root=tmp_path)
+    expected = model.predict_joint(train.iloc[:6])
+    original_fit = LGBMClassifier.fit
+
+    def unexpected_fit(*args, **kwargs):
+        raise AssertionError('Completed head should be loaded, not fitted')
+
+    monkeypatch.setattr(LGBMClassifier, 'fit', unexpected_fit)
+    restored = Heads(['action', 'yardline_100'], 'lightgbm', params).fit(train, checkpoint_root=tmp_path)
+    assert restored.checkpoint_key == model.checkpoint_key
+    np.testing.assert_allclose(expected, restored.predict_joint(train.iloc[:6]))
+    monkeypatch.setattr(LGBMClassifier, 'fit', original_fit)
+    changed = train.copy()
+    changed.loc[changed.index[0], 'yardline_100'] = 49
+    fresh = Heads(['action', 'yardline_100'], 'lightgbm', params).fit(changed, checkpoint_root=tmp_path)
+    assert fresh.checkpoint_key != model.checkpoint_key

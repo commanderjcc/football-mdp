@@ -39,9 +39,9 @@ CANDIDATES += [
      'early_stopping': True,
      'params': {'n_estimators': 260, 'num_leaves': 10, 'learning_rate': .025,
                 'min_child_samples': 500, 'reg_lambda': 100, 'colsample_bytree': .9}},
-    {'name': 'catboost_normalized_onehot', 'kind': 'catboost', 'features': FEATURES, 'normalize_personnel': True,
+    {'name': 'catboost_normalized_onehot128', 'kind': 'catboost', 'features': FEATURES, 'normalize_personnel': True,
      'early_stopping': True,
-     'params': {'iterations': 260, 'depth': 5, 'learning_rate': .07, 'l2_leaf_reg': 40, 'one_hot_max_size': 64}},
+     'params': {'iterations': 260, 'depth': 5, 'learning_rate': .07, 'l2_leaf_reg': 40, 'one_hot_max_size': 128}},
 ]
 
 
@@ -135,8 +135,9 @@ def search(root: Path, frame: pd.DataFrame, dataset: dict, names: list[str] | No
         with Run(root, name=config['name'], dataset=dataset, config={**config, 'seed': SEED},
                  splits=SPLITS, features=config['features']) as run:
             model = make(config)
-            if config.get('early_stopping'):
-                model.fit(train, val)
+            if isinstance(model, Heads):
+                model.fit(train, val if config.get('early_stopping') else None,
+                          checkpoint_root=root / 'data/checkpoints')
             else:
                 model.fit(train)
             effective_config = {**config, 'refit_iterations': model.training_iterations} if config.get('early_stopping') else config
@@ -144,7 +145,8 @@ def search(root: Path, frame: pd.DataFrame, dataset: dict, names: list[str] | No
             metrics = score(joint, val)
             run.log_metrics({'validation_nll': metrics['nll'], 'validation': metrics,
                              'wall_seconds': time.monotonic() - start,
-                             'refit_iterations': getattr(model, 'training_iterations', None)})
+                             'refit_iterations': getattr(model, 'training_iterations', None),
+                             'checkpoint_key': getattr(model, 'checkpoint_key', None)})
             model_path = run.path / 'model.joblib'
             joblib.dump(model, model_path, compress=3)
             run.artifact(model_path)
@@ -207,7 +209,12 @@ def final_test(root: Path, frame: pd.DataFrame, dataset: dict, deploy: bool = Fa
         models = []
         for component in selected['selection']['components']:
             print('Refitting', component['name'], train_years, flush=True)
-            models.append(make(component['config']).fit(train))
+            fitted = make(component['config'])
+            if isinstance(fitted, Heads):
+                fitted.fit(train, checkpoint_root=root / 'data/checkpoints')
+            else:
+                fitted.fit(train)
+            models.append(fitted)
         model = Ensemble(models, selected['selection']['weights'])
         from .sampling import Kernel
         kernel = Kernel(model, train, dataset['dataset_id'], raw_root=root / 'data/raw')
