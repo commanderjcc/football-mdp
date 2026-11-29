@@ -65,3 +65,16 @@ def test_identity_and_comparison(project):
                        {"dataset": again, "splits": {"val": 2024}}])
     assert not comparable([{"dataset": dataset, "splits": {"val": 2024}},
                            {"dataset": again, "splits": {"val": 2025}}])
+
+
+def test_dataset_snapshot_survives_source_overwrite(project):
+    root, dataset = project
+    source = root / dataset['files'][0]['path']
+    preserved = root / dataset['files'][0]['snapshot']
+    original = source.read_bytes()
+    source.write_bytes(b'new dataset version')
+    assert preserved.read_bytes() == original
+    new = register_dataset(root, [source], sources=[], recipe={'version': 1},
+                           destination=root / 'data/manifest-new.json')
+    assert new['dataset_id'] != dataset['dataset_id']
+    assert preserved.read_bytes() == original
