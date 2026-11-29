@@ -43,3 +43,8 @@ silently combining corrected source with the old transition labels.
 
 No correction is a complete validation of complex penalties, recovery chains or
 all endpoint assumptions. Those limitations remain explicit in the model contract.
+
+Replaying the declared preservation checks requires the original local datasets
+and experiment artifacts enumerated in `protocol.json`; a fresh Git clone alone
+does not contain those ignored binary artifacts. Restore the recorded bytes from
+the preserved workspace/store before reproducing the old/new comparison.

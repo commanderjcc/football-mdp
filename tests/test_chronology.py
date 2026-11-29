@@ -84,3 +84,17 @@ def test_new_legacy_training_requires_historical_source(tmp_path, monkeypatch):
     monkeypatch.setattr('sys.argv', ['football-train', 'search'])
     with pytest.raises(ValueError, match='superseded'):
         main()
+
+
+def test_kernel_timing_reader_supports_absent_sequence_column(tmp_path):
+    from football_transition.data import MINIMAL
+    from football_transition.models import Empirical
+    from football_transition.sampling import Kernel
+    raw, participation = raw_fixture()
+    raw['extra_point_attempt'] = 0
+    raw['qtr'] = 1
+    raw['quarter_seconds_remaining'] = [900, 895, 860, 850, 840]
+    raw.to_parquet(tmp_path / 'play_by_play_2024.parquet', index=False)
+    train, _ = prepare_season(raw, participation)
+    kernel = Kernel(Empirical(MINIMAL).fit(train), train, 'test', raw_root=tmp_path)
+    assert kernel.donors.loc[kernel.donors.play_id.eq(1), 'measured_game_clock_seconds'].item() == 5

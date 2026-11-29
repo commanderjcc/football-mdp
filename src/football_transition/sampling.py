@@ -21,10 +21,19 @@ class Kernel:
         cols = list(dict.fromkeys(['game_id', 'play_id', 'season', 'event', 'yard_bin'] + FEATURES + MARKS))
         self.donors = train[cols].reset_index(drop=True).copy()
         if raw_root is not None:
+            from pyarrow import parquet
+
             from .timing import COLUMNS, clock_marks
-            labels = pd.concat([clock_marks(pd.read_parquet(raw_root / f'play_by_play_{int(year)}.parquet',
-                                                           columns=COLUMNS))
-                                for year in sorted(train.season.unique())], ignore_index=True)
+            frames = []
+            for year in sorted(train.season.unique()):
+                path = raw_root / f'play_by_play_{int(year)}.parquet'
+                available = set(parquet.read_schema(path).names)
+                missing_required = set(COLUMNS) - {'order_sequence'} - available
+                if missing_required:
+                    raise ValueError(f'Missing required timing columns: {sorted(missing_required)}')
+                # The chronology policy also supports files with the entire optional sequence column absent.
+                frames.append(clock_marks(pd.read_parquet(path, columns=[c for c in COLUMNS if c in available])))
+            labels = pd.concat(frames, ignore_index=True)
             self.donors = self.donors.merge(labels, on=['game_id', 'play_id'], how='left',
                                            validate='one_to_one', sort=False)
         else:

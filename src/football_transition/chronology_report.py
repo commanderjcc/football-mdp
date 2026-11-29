@@ -268,10 +268,10 @@ chronology. The corrected candidate is packaged separately when available.
 *{{box-sizing:border-box}}h3{{font-size:16px}}p{{font-size:13px;line-height:1.5;color:var(--muted-foreground)}}
 .row{{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:12px}}.row span{{width:190px;flex-shrink:0}}
 .bar{{height:18px;max-width:40vw;background:var(--chart-1);border-radius:3px}}b{{font-variant-numeric:tabular-nums}}
-</style></head><body><h3>Chronology-corrected retrospective development ·2023–2024</h3>
+</style></head><body><h3>Chronology-corrected retrospective development · 2023–2024</h3>
 <p>{leader_text.replace('**','')} Original v1/v2 reports and artifacts remain unchanged and are marked superseded.</p>
-{''.join(bars)}<p>Corrected pooled joint NLL; lower is better. Bars use a truncated scale. Earlier calibration only; no2025 evaluation.</p>
-<p>Pre2025 correction impact:15 yard-bin labels,25 physical displacements,190 recorded next coordinates and2,032 clock labels. Retained keys, actions and predictor values unchanged.</p>
+{''.join(bars)}<p>Corrected pooled joint NLL; lower is better. Bars use a truncated scale. Earlier calibration only; no 2025 evaluation.</p>
+<p>Pre-2025 correction: 15 yard-bin labels, 25 physical displacements, 190 recorded next coordinates and 2,032 clock labels. Retained keys, actions and predictor values unchanged.</p>
 </body></html>'''
     (directory / 'comparison.html').write_text(chart)
     cfg = {'protocol_sha256': digest(directory / 'protocol.json'), 'reporter_sha256': digest(Path(__file__)),
