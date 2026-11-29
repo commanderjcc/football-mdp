@@ -84,3 +84,31 @@ def test_preservation_guard_rejects_mutated_v1_artifact(tmp_path):
     artifact.write_text('changed')
     with pytest.raises(ValueError, match='V1 preservation'):
         validate_protocol(tmp_path, protocol, {'dataset_id': 'test'})
+
+
+def test_frozen_mixture_uses_action_only_and_rejects_invalid_weights():
+    from football_transition.data import ACTIONS
+    from football_transition.v2_candidate import FrozenMixture
+
+    class ConstantModel:
+        def __init__(self, e):
+            self.e = e
+
+        def predict_joint(self, frame):
+            p = np.zeros((len(frame), len(EVENTS), N_BINS))
+            p[:, EVENTS.index(self.e), 5] = 1
+            return p
+
+    models = [ConstantModel('advance'), ConstantModel('incomplete')]
+    weights = {a: [.25, .75] for a in ACTIONS}
+    weights['run'] = [1, 0]
+    model = FrozenMixture(models, weights)
+    frame = pd.DataFrame({'action': ['run', 'dropback'], 'event': ['penalty', 'penalty']})
+    p = model.predict_joint(frame)
+    assert p[0, EVENTS.index('advance')].sum() == 1
+    assert p[1, EVENTS.index('advance')].sum() == .25
+    frame['event'] = 'safety'
+    np.testing.assert_array_equal(p, model.predict_joint(frame))
+    weights['run'] = [-1, 2]
+    with pytest.raises(ValueError, match='weights'):
+        FrozenMixture(models, weights)

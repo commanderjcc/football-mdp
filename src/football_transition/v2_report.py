@@ -92,6 +92,13 @@ def write_report(root: Path):
                   f"**{NAMES[decision]} clears the development guards.** This is a candidate for later "
                   'validation; v1 deployment has not been replaced and no new untouched final test exists.')
     common = sum(f['common_coverage_rows'] for f in folds)
+    candidate_note = (
+        'A forecast-replayed latest-fold kernel is available through '
+        '[candidate metadata](candidate.json). It retains the exact earlier training '
+        'and calibration years; it is a development artifact, not a new deployment or final test.'
+        if (directory / 'candidate.json').exists() else
+        'No new deployment artifact is selected; the v1 kernels remain available.'
+    )
     text = f'''# Bounded second batch: retrospective chronological development
 
 {conclusion}
@@ -150,7 +157,10 @@ pressure, realized pass depth, and observed coverage remain excluded.
 [2023 assessment](assess_2023.json) and [2024 assessment](assess_2024.json) provide
 all comparisons, reliability bins, rare-event scores and the interaction-versus-
 main-effects paired ablation. Rare-event Brier intervals also cluster by game.
-Tail metrics condition on nonpenalty scrimmage outcomes with known displacement;
+The `turnover_event` diagnostic is the canonical label group of interception,
+lost fumble and opponent touchdown (including kick returns); it is not a complete
+rules-level possession-change label. Tail metrics condition on nonpenalty
+scrimmage outcomes with known displacement;
 terminal scoring geometry is accounted for. They do not assess the complete
 donor-return or penalty distribution.
 
@@ -168,6 +178,8 @@ screen, not a proof of superiority. Rare actions and rare events remain uncertai
 gain can coexist with a loss for particular actions. No v2 score is reported on
 2025, no v1 artifact is overwritten, and no candidate becomes the deployed model
 automatically.
+
+{candidate_note}
 
 Reproduce from the repository root with
 `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.v2_research run`
