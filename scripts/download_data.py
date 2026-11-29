@@ -2,8 +2,8 @@
 
 import argparse
 import os
-from pathlib import Path
 import tempfile
+from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]

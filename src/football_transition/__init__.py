@@ -1,0 +1,1 @@
+"""Reproducible probabilistic football transitions."""
