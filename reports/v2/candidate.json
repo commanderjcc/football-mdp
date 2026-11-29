@@ -1,0 +1,91 @@
+{
+  "assessment_replay_nll": 2.3130418376230235,
+  "assessment_seasons": [
+    2024
+  ],
+  "calibration_seasons": [
+    2023
+  ],
+  "component_runs": {
+    "context": "20261129T035400-9f7a34d6e2",
+    "field_prior": "20261129T040154-17351f5110",
+    "geometry": "20261129T035533-a7d7fa1b18",
+    "personnel_interactions": "20261129T035933-fa4dd1d964",
+    "personnel_main": "20261129T035728-c92dffdd9e",
+    "physical": "20261129T035220-f5b1bb0763"
+  },
+  "components": [
+    "physical",
+    "context",
+    "field_prior"
+  ],
+  "deployed": false,
+  "kernel_path": "experiments/20261129T040325-4e534b92b0/kernel.joblib",
+  "kernel_sha256": "cd5d1966e16cdec03cbf781b6d9b2d9c2f191b3627f94bc04d72702e315b1b82",
+  "new_untouched_test": null,
+  "protocol_sha256": "e68664c87ead41a45c12ba77874259b172dbc331e87e351a783faeb2f02abae8",
+  "purpose": "retrospective_development_candidate_not_deployed",
+  "run_id": "20261129T040325-4e534b92b0",
+  "sample_bound_checks": 300,
+  "seed": 42,
+  "selected": "action_unshrunk_control",
+  "source_assessment_run": "20261129T040158-d68e53ee5c",
+  "summary_sha256": "55abf1adfcdb9ce448d2573bc216d1fc66b92ce89b14bba83e68989bdee57a0c",
+  "training_seasons": [
+    2021,
+    2022
+  ],
+  "warning": "Retrospective candidate for further validation. Not refitted on2025; does not replace either v1 kernel or reproduce v1 test conditions.",
+  "weights": {
+    "dropback": [
+      0.17663223161382946,
+      0.529229183375522,
+      0.2941385850106485
+    ],
+    "extra_point": [
+      0.9924030970593385,
+      0.007596902940661408,
+      1.8813947759534938e-16
+    ],
+    "field_goal": [
+      0.9802713903008533,
+      0.0057491045377680945,
+      0.013979505161378488
+    ],
+    "kickoff": [
+      0.9999999999999999,
+      0.0,
+      2.220446049250313e-16
+    ],
+    "kneel": [
+      0.0,
+      0.003736882424914094,
+      0.9962631175750859
+    ],
+    "punt": [
+      0.598688687416139,
+      0.007772766551275014,
+      0.393538546032586
+    ],
+    "run": [
+      0.32381768411236406,
+      0.6076078815230408,
+      0.06857443436459516
+    ],
+    "spike": [
+      0.6464468510798362,
+      0.007150877248027227,
+      0.34640227167213655
+    ],
+    "two_point_pass": [
+      0.6464468510798362,
+      0.007150877248027227,
+      0.34640227167213655
+    ],
+    "two_point_run": [
+      0.6464468510798362,
+      0.007150877248027227,
+      0.34640227167213655
+    ]
+  }
+}
