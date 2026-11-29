@@ -64,3 +64,41 @@ Data and run artifacts are deliberately Git-ignored; archive them separately for
 long-term retention. Reproduction requires the recorded input bytes, not just a
 mutable source URL. Retrieve times and attribution are retained as provenance but
 only file content and transformation recipes determine dataset identity.
+
+## Train and use the physical transition model
+
+```sh
+uv sync --locked
+uv run football-data
+uv run football-train search
+uv run football-train test
+uv run football-train deploy
+uv run football-sample --context '{"action":"dropback","yardline_100":65,"shotgun":1}' --n 3
+```
+
+Search trains on 2021–2023, compares candidates and blends on 2024, and freezes a
+selection before the 2025 holdout is evaluated. Completed candidates can be reused
+only when dataset, protocol, configuration, artifact hashes, and prediction keys
+match. `search --extend-validation` archives a previous selection and adds
+candidates **only before** any holdout evaluation. `test` refits the selection on
+2021–2024 and refuses to overwrite a holdout report. `deploy` optionally refits on
+2021–2025 and clearly labels the resulting artifact as lacking an independent test.
+
+```python
+import json
+from pathlib import Path
+import joblib
+import numpy as np
+
+metadata = json.loads(Path('reports/deployment.json').read_text())
+kernel = joblib.load(metadata['kernel_path'])  # trusted local artifacts only
+rng = np.random.default_rng(7)
+outcome = kernel.sample({'action': 'run', 'yardline_100': 55}, rng=rng)[0]
+```
+
+The output is a joint physical event sample with source provenance, support
+information, and explicit unresolved cases. The MDP applies down/clock/penalty and
+scoring-phase rules. Inputs such as `down`, `ydstogo`, or clock/score fields raise an
+error. See [the model contract](docs/model.md) for the action space, output
+semantics, timing limits, rule integration, and observational-data limitations.
+Results are in [the experiment report](reports/results.md).

@@ -18,3 +18,41 @@ uv run --no-project python scripts/download_data.py --seasons 2021 2022 2023 202
 ```
 
 The script downloads both sources for each requested season to `data/raw/`. Existing files are left in place; pass `--force` to replace them with the current upstream versions. Upstream files can change, so rerunning the command does not guarantee byte-identical historical snapshots. A season or source that is unavailable causes the command to fail. Downloaded Parquet files are ignored by Git.
+
+## Versioned model dataset
+
+`uv run python -m football_transition.data` registers existing raw files (or
+atomically downloads missing ones), verifies source hashes on reuse, joins
+participation with one-to-one key checks, and writes a prepared dataset and audit
+under `data/processed/`. Each raw file gets a `.source.json` sidecar. Preexisting
+files are marked with unknown actual download time; registration time is not
+misrepresented as retrieval time. URLs identify release assets, while SHA-256
+identifies the exact bytes. No source records are edited.
+
+Preparation retains 2021–2025 regular season and postseason. It separates tries,
+assigns QB scrambles to dropbacks, flips kickoff actor coordinates, infers called
+families for identifiable nullified pass/run plays, and excludes administrative
+and unidentified rows. The per-season audit reports retained/excluded rows,
+participation matches, missing features, outcome counts, and duration coverage.
+Offsets with missing `penalty` flags are recognized from no-play descriptions.
+
+Physical turnover/kick locations use the first following official spot within the
+same game and half, **including no-play penalty rows**. This prevents absorbing a
+subsequent false start into a kick return. The next team never labels a normal
+fourth-down failure as a learned turnover. Missing turnover locations remain
+missing; they do not train the yard head as zero-yard events.
+
+Participation changed representation around 2023. Normalized candidates map
+legacy and detailed personnel notation to RB+FB/TE/WR counts and defensive
+DB/front counts, preserving unknown values. Ordinary QB/OL counts are not inferred
+from legacy strings. Formation is mapped to common shotgun/under-center/pistol
+alignment. These transformations are part of model configuration and source
+snapshots; the original input columns remain inspectable.
+
+Data attribution: nflverse and its upstream play-by-play/participation providers,
+including NFL Next Gen Stats and FTN where applicable. See the
+[nflverse data terms](https://nflverse.nflverse.com/#data) and
+[participation release](https://github.com/nflverse/nflverse-data/releases/tag/pbp_participation).
+Provider terms can differ; provenance metadata retains those references rather
+than assigning an invented blanket license. Model reports/manifests are committed;
+raw datasets and fitted artifacts remain local and Git-ignored.

@@ -9,3 +9,4 @@ __pycache__/
 data/
 experiments/
 catboost_info/
+artifacts/
