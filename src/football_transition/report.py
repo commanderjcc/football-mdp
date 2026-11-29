@@ -45,7 +45,7 @@ Candidate selection used 2021–2023 training only. All model/ensemble choices w
 fixed before the 2025 holdout. The selected configuration was then refitted on
 2021–2024 for this test. Ensembles use a validation-only 0.25 weight grid among the
 three best single candidates. Personnel-normalized candidates were added after
-observing source notation drift on validation. Two unfinished CatBoost runs were
+observing source notation drift on validation. Unfinished CatBoost runs were
 interrupted by a server restart and replaced by completed one-hot categorical
 comparisons; failed experiments remain in the local registry.
 
