@@ -31,17 +31,17 @@ CANDIDATES = [
     {'name': 'lgbm_flexible', 'kind': 'lightgbm', 'features': FEATURES,
      'params': {'n_estimators': 450, 'num_leaves': 31, 'learning_rate': .025,
                 'min_child_samples': 150, 'reg_lambda': 50, 'colsample_bytree': .9}},
-    {'name': 'catboost_context', 'kind': 'catboost', 'features': FEATURES,
-     'params': {'iterations': 500, 'depth': 6, 'learning_rate': .05, 'l2_leaf_reg': 20}},
+    {'name': 'catboost_context_onehot', 'kind': 'catboost', 'features': FEATURES, 'early_stopping': True,
+     'params': {'iterations': 200, 'depth': 4, 'learning_rate': .07, 'l2_leaf_reg': 30, 'one_hot_max_size': 4096}},
 ]
 CANDIDATES += [
     {'name': 'lgbm_normalized', 'kind': 'lightgbm', 'features': FEATURES, 'normalize_personnel': True,
      'early_stopping': True,
      'params': {'n_estimators': 260, 'num_leaves': 10, 'learning_rate': .025,
                 'min_child_samples': 500, 'reg_lambda': 100, 'colsample_bytree': .9}},
-    {'name': 'catboost_normalized', 'kind': 'catboost', 'features': FEATURES, 'normalize_personnel': True,
+    {'name': 'catboost_normalized_onehot', 'kind': 'catboost', 'features': FEATURES, 'normalize_personnel': True,
      'early_stopping': True,
-     'params': {'iterations': 450, 'depth': 5, 'learning_rate': .04, 'l2_leaf_reg': 40}},
+     'params': {'iterations': 260, 'depth': 5, 'learning_rate': .07, 'l2_leaf_reg': 40, 'one_hot_max_size': 64}},
 ]
 
 
@@ -200,7 +200,8 @@ def final_test(root: Path, frame: pd.DataFrame, dataset: dict, deploy: bool = Fa
     train = frame[frame.season.isin(train_years)].reset_index(drop=True)
     config = {'selected': selected['selection'], 'seed': SEED,
               'training_seasons': train_years, 'selection_sha256': selection_hash,
-              'purpose': 'deployment_refit' if deploy else 'sealed_final_test'}
+              'purpose': 'deployment_refit' if deploy else 'sealed_final_test',
+              'timing_recipe_sha256': digest(Path(__file__).with_name('timing.py'))}
     with Run(root, name=config['purpose'], dataset=dataset, config=config,
              splits=SPLITS, features=FEATURES) as run:
         models = []
@@ -209,7 +210,8 @@ def final_test(root: Path, frame: pd.DataFrame, dataset: dict, deploy: bool = Fa
             models.append(make(component['config']).fit(train))
         model = Ensemble(models, selected['selection']['weights'])
         from .sampling import Kernel
-        kernel = Kernel(model, train, dataset['dataset_id'])
+        kernel = Kernel(model, train, dataset['dataset_id'], raw_root=root / 'data/raw')
+        run.log_metrics({'donor_timing_coverage': kernel.timing_audit()})
         model_path = run.path / 'kernel.joblib'
         joblib.dump(kernel, model_path, compress=3)
         run.artifact(model_path)
@@ -234,6 +236,7 @@ def final_test(root: Path, frame: pd.DataFrame, dataset: dict, deploy: bool = Fa
             report = {'dataset_id': dataset['dataset_id'], 'selection_sha256': selection_hash,
                       'run_id': run.manifest['run_id'], 'training_seasons': train_years,
                       'test_seasons': SPLITS['test'], 'model': metrics, 'baseline': baseline_metrics,
+                      'donor_timing_coverage': kernel.timing_audit(),
                       'paired_nll_delta_vs_action_baseline': paired,
                       'field_baseline': field_metrics, 'paired_nll_delta_vs_field_baseline': paired_field,
                       'baseline_configs': {'action': {'width': 100, 'shrinkage': 100},

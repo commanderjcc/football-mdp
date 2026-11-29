@@ -18,6 +18,7 @@ def main() -> None:
     write_json(directory / 'dataset-manifest.json', manifest)
     write_json(directory / 'data-audit.json', audit)
     selected = selection['selection']
+    write_json(directory / 'timing-audit.json', test['donor_timing_coverage'])
     model, baseline = test['model'], test['baseline']
     field = test['field_baseline']
     field_ci = test['paired_nll_delta_vs_field_baseline']['game_bootstrap_95_ci']
@@ -44,7 +45,9 @@ Candidate selection used 2021–2023 training only. All model/ensemble choices w
 fixed before the 2025 holdout. The selected configuration was then refitted on
 2021–2024 for this test. Ensembles use a validation-only 0.25 weight grid among the
 three best single candidates. Personnel-normalized candidates were added after
-observing source notation drift on validation; the earlier selection is archived.
+observing source notation drift on validation. Two unfinished CatBoost runs were
+interrupted by a server restart and replaced by completed one-hot categorical
+comparisons; failed experiments remain in the local registry.
 
 ## Independent 2025 test
 
@@ -77,6 +80,9 @@ Dataset SHA-256 identity: `{manifest['dataset_id']}`.
 The committed [manifest](dataset-manifest.json) records original URLs, source terms,
 retrieval/registration metadata, and hashes for every source and prepared file.
 The [audit](data-audit.json) records exclusions and missingness.
+The [timing audit](timing-audit.json) separates stopped-clock observations/zero-time
+tries, wall-duration proxy fallbacks, and missing timing by action. Clock values
+are target-only; no clock or tactical state enters the predictors.
 
 ## Artifacts and reproduction
 

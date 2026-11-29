@@ -56,3 +56,10 @@ including NFL Next Gen Stats and FTN where applicable. See the
 Provider terms can differ; provenance metadata retains those references rather
 than assigning an invented blanket license. Model reports/manifests are committed;
 raw datasets and fitted artifacts remain local and Git-ignored.
+
+The final kernel also derives target-only `game_clock_seconds` donor marks from
+these same hashed raw files. Between-row clocks are used only for rule-guaranteed
+stops, with quarter-boundary/censoring checks; ordinary huddle runoff is excluded.
+The run configuration records the timing transformation's SHA-256. Wall-clock
+play duration, measured game-clock runoff, deterministic zero-time tries and
+missing values remain distinct in the output and timing audit.

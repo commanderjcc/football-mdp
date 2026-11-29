@@ -216,3 +216,21 @@ def test_rollout_forecast_cache_reuses_probabilities_without_repeating_random_dr
     assert calls == [1]
     assert [s['event'] for s in first + second] == ['advance'] * 10
     assert [s['source'] for s in first] != [s['source'] for s in second]
+
+
+def test_game_clock_targets_exclude_huddle_time_and_period_censoring():
+    from football_transition.timing import COLUMNS, clock_marks
+    raw = pd.DataFrame(0., index=range(7), columns=COLUMNS)
+    raw['game_id'] = 'g'
+    raw['play_id'] = np.arange(7)
+    raw['qtr'] = 1
+    raw['play_type'] = ['run', 'pass', 'kickoff', 'punt', 'run', 'extra_point', 'run']
+    raw['quarter_seconds_remaining'] = [900, 860, 855, 850, 0, 0, 0]
+    raw['field_goal_result'] = None
+    raw.loc[1, 'incomplete_pass'] = 1
+    result = clock_marks(raw)
+    assert pd.isna(result.measured_game_clock_seconds.iloc[0])
+    assert result.measured_game_clock_seconds.iloc[1] == 5
+    assert result.measured_game_clock_seconds.iloc[2] == 5
+    assert pd.isna(result.measured_game_clock_seconds.iloc[3])
+    assert result.measured_game_clock_seconds.iloc[5] == 0

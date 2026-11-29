@@ -16,10 +16,20 @@ from .models import N_BINS
 
 
 class Kernel:
-    def __init__(self, model: Any, train: pd.DataFrame, dataset_id: str):
+    def __init__(self, model: Any, train: pd.DataFrame, dataset_id: str, raw_root: Path | None = None):
         self.model, self.dataset_id = model, dataset_id
         cols = list(dict.fromkeys(['game_id', 'play_id', 'season', 'event', 'yard_bin'] + FEATURES + MARKS))
         self.donors = train[cols].reset_index(drop=True).copy()
+        if raw_root is not None:
+            from .timing import COLUMNS, clock_marks
+            labels = pd.concat([clock_marks(pd.read_parquet(raw_root / f'play_by_play_{int(year)}.parquet',
+                                                           columns=COLUMNS))
+                                for year in sorted(train.season.unique())], ignore_index=True)
+            self.donors = self.donors.merge(labels, on=['game_id', 'play_id'], how='left',
+                                           validate='one_to_one', sort=False)
+        else:
+            self.donors['measured_game_clock_seconds'] = np.nan
+            self.donors['clock_label_source'] = 'unavailable'
         self.groups = self.donors.groupby(['action', 'event', 'yard_bin'], observed=True).indices
         self.event_groups = self.donors.groupby(['action', 'event'], observed=True).indices
         self.global_event_groups = self.donors.groupby('event', observed=True).indices
@@ -68,6 +78,16 @@ class Kernel:
                 'sparse_field_support': nearby < 100,
                 'unseen_kickoff_rule': bool(x.action == 'kickoff' and
                                            x.kickoff_touchback_spot not in self._eras.get(x.action, set()))}
+
+    def timing_audit(self) -> dict:
+        result = {}
+        for action, group in self.donors.groupby('action'):
+            observed = group.measured_game_clock_seconds.notna()
+            proxy = ~observed & group.live_seconds.notna() & (action != 'kickoff')
+            result[action] = {'donors': len(group), 'clock_observation_or_try_zero': int(observed.sum()),
+                              'wall_proxy_fallback': int(proxy.sum()),
+                              'missing': int((~observed & ~proxy).sum())}
+        return result
 
     def sample(self, context: dict, n: int = 1, *, seed: int | None = None,
                rng: np.random.Generator | None = None) -> list[dict]:
@@ -179,6 +199,15 @@ class Kernel:
                 warning = 'unsupported_field_goal_geometry'
             live_seconds = (None if donor is None or pd.isna(donor.live_seconds)
                             else float(donor.live_seconds))
+            clock_seconds = None
+            clock_kind = 'unavailable'
+            if x.action in ['extra_point', 'two_point_run', 'two_point_pass']:
+                clock_seconds, clock_kind = 0.0, 'try_rule_zero'
+            elif donor is not None and pd.notna(donor.measured_game_clock_seconds):
+                clock_seconds = float(donor.measured_game_clock_seconds)
+                clock_kind = str(donor.clock_label_source)
+            elif x.action != 'kickoff' and live_seconds is not None:
+                clock_seconds, clock_kind = live_seconds, 'wall_proxy'
             penalty = None
             if event == 'penalty':
                 actor_points = opponent_points = None
@@ -194,6 +223,7 @@ class Kernel:
             output.append({'event': event, 'ball_displacement': displacement,
                            'actor_points': actor_points, 'opponent_points': opponent_points,
                            'physical_possession': possession, 'live_seconds': live_seconds,
+                           'game_clock_seconds': clock_seconds, 'game_clock_seconds_kind': clock_kind,
                            'out_of_bounds': None if donor is None or pd.isna(donor.out_of_bounds) else bool(donor.out_of_bounds),
                            'penalty': penalty, 'requires_rule_resolution': requires_rules,
                            'support': {**support, 'warning': warning},

@@ -53,6 +53,7 @@ support, not a calibrated epistemic uncertainty estimate.
 
 Returned fields include event, physical ball displacement in actor coordinates,
 score increments, possession/phase marker, measured `live_seconds` when available,
+`game_clock_seconds` with its label/proxy kind,
 out-of-bounds, penalty details, support, and source provenance. Touchdowns and
 safeties end at their respective goal lines; ordinary sampled gains stay inside
 the field. Standard missed field goals use the kick-spot/minimum-20 rule; extreme
@@ -66,9 +67,18 @@ without sampling.
 
 - Down, line-to-gain, first downs, turnover on downs, possession phases, kick/try
   eligibility, and termination at half/game boundaries.
-- Clock semantics: wall-timestamp play duration is a physical proxy, **not** total
-  game-clock runoff. Add huddle/play-clock policy, timeouts, warnings, end-of-period
-  timing and clock rules externally. Missing measured durations remain `None`.
+- Clock semantics: wall-timestamp play duration is a physical proxy. Target-only
+  between-row clock deltas are used **only** for outcomes whose NFL rules guarantee
+  a stopped clock (incompletions, turnovers, scoring, and qualifying kicks). Labels
+  require the same game/quarter, a nonzero next clock, and a plausible interval;
+  censored period-ending plays are excluded. Punt kick distance must be positive
+  to establish that it crossed the line. Try runoff is zero. Ordinary run,
+  completion and out-of-bounds deltas are never used: they can contain huddle time.
+  Kickoff runoff differs from wall duration because the clock starts on legal
+  touching; missing kickoff labels stay unknown. The sampler labels any ordinary
+  wall-duration fallback explicitly. Add huddle/play-clock policy, timeouts,
+  warnings, end-of-period timing and clock rules externally. Missing timing stays
+  `None`. See [NFL Rule4 §§3–4](https://operations.nfl.com/the-rules/nfl-rulebook/).
 - Penalty resolution. The public record exposes only one penalty type and an
   already-enforced yardage in many complex cases. `observed_enforced_yards` is a
   descriptive donor mark, not a rule instruction. Nullified pre-snap penalties
