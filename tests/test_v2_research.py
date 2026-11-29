@@ -1,0 +1,71 @@
+import numpy as np
+import pandas as pd
+import pytest
+
+from football_transition.data import EVENTS
+from football_transition.models import N_BINS
+from football_transition.v2_models import ActionWeights, covered, derived, diagnostics, fit_weights
+from football_transition.v2_research import FOLDS
+
+
+def test_chronology_is_pre2025_with_disjoint_roles():
+    for fold in FOLDS:
+        assert max(fold['train']) < min(fold['calibration']) < min(fold['assessment']) < 2025
+
+
+def test_features_use_only_declared_presnap_information():
+    frame = pd.DataFrame({'action': ['run', 'dropback', 'field_goal'], 'yardline_100': [2., 75., 40.],
+                          'offense_personnel': ['1 RB, 1 TE, 3 WR', 'unknown', '1 RB, 1 TE, 3 WR'],
+                          'defense_personnel': ['4 DL, 2 LB, 5 DB', 'unknown', '4 DL, 2 LB, 5 DB'],
+                          'defenders_in_box': [7., -999., 6.]})
+    expected = derived(frame)
+    assert expected.v2_nearest_goal.tolist() == [2, 25, 40]
+    assert expected.v2_field_goal_distance.tolist() == [-999, -999, 57]
+    assert expected.v2_box_minus_skill_blockers.iloc[0] == 5
+    assert expected.v2_box_per_available_blocker.iloc[0] == 1
+    assert expected.v2_wr.iloc[1] == -999
+    assert expected.v2_box_times_wr.iloc[1] == -999
+    assert covered(frame).tolist() == [True, False, False]
+    frame['down'], frame['score'], frame['air_yards'] = 4, 17, 50
+    pd.testing.assert_frame_equal(expected, derived(frame))
+
+
+def test_weight_fitting_is_simplex_and_shrinks_with_sparse_data():
+    likelihood = np.tile([.8, .1, .1], (20, 1))
+    prior = np.array([.5, .5, 0.])
+    raw = fit_weights(likelihood, prior, 0)
+    shrunk = fit_weights(likelihood, prior, 500)
+    assert raw[0] > .99
+    assert prior[0] < shrunk[0] < raw[0]
+    assert shrunk.sum() == pytest.approx(1)
+    np.testing.assert_array_equal(fit_weights(np.empty((0, 3)), prior, 500), prior)
+
+
+def test_action_calibration_falls_back_and_preserves_normalization():
+    n = 120
+    frame = pd.DataFrame({'action': ['run'] * 110 + ['spike'] * 10,
+                          'event': ['advance'] * n, 'yard_bin': 5, 'ball_displacement': 0.})
+    forecasts = []
+    for p in [.7, .4, .2]:
+        joint = np.zeros((n, len(EVENTS), N_BINS))
+        joint[:, EVENTS.index('advance'), 5] = p
+        joint[:, EVENTS.index('penalty'), 5] = 1 - p
+        forecasts.append(joint)
+    fitted = ActionWeights().fit(forecasts, frame)
+    np.testing.assert_array_equal(fitted.by_action['spike'], fitted.global_weights)
+    np.testing.assert_allclose(fitted.mix(forecasts, frame).sum(axis=(1, 2)), 1)
+    assert fitted.metadata()['calibration_support']['spike'] == 10
+
+
+def test_tail_calibration_handles_scoring_geometry():
+    frame = pd.DataFrame({'action': ['run', 'dropback'], 'yardline_100': [30., 50.],
+                          'event': ['offense_touchdown', 'defense_touchdown'],
+                          'ball_displacement': [0., 0.]})
+    joint = np.zeros((2, len(EVENTS), N_BINS))
+    joint[0, EVENTS.index('offense_touchdown'), 5] = 1
+    joint[1, EVENTS.index('defense_touchdown'), 5] = 1
+    report = diagnostics(joint, frame)
+    assert report['gain_at_least_20']['observed_count'] == 1
+    assert report['gain_at_least_20']['brier'] == 0
+    assert report['gain_negative']['observed_count'] == 1
+    assert report['gain_negative']['brier'] == 0
