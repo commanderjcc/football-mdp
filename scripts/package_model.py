@@ -23,7 +23,7 @@ def main():
     if not files:
         raise SystemExit('No evaluated or deployment model exists')
     for name in ['selection.json', 'test.json', 'results.md', 'dataset-manifest.json', 'data-audit.json',
-                 'evaluated_model.json', 'deployment.json', 'timing-audit.json']:
+                 'evaluated_model.json', 'deployment.json', 'timing-audit.json', 'sampler-verification.json']:
         path = ROOT / 'reports' / name
         if path.exists():
             files[f'reports/{name}'] = path

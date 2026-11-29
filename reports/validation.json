@@ -1,0 +1,288 @@
+{
+  "candidates": [
+    {
+      "config": {
+        "features": [
+          "yardline_100",
+          "action",
+          "kickoff_touchback_spot"
+        ],
+        "kind": "empirical",
+        "name": "action_empirical",
+        "shrinkage": 100,
+        "width": 100
+      },
+      "event_brier": 0.4464372765134875,
+      "name": "action_empirical",
+      "nll": 2.3740267753601074,
+      "run_id": "20261129T032958-992934bba9",
+      "wall_seconds": 1.236141316825524
+    },
+    {
+      "config": {
+        "features": [
+          "yardline_100",
+          "action",
+          "kickoff_touchback_spot"
+        ],
+        "kind": "empirical",
+        "name": "field_empirical_5",
+        "shrinkage": 100,
+        "width": 5
+      },
+      "event_brier": 0.4306306583298584,
+      "name": "field_empirical_5",
+      "nll": 2.3194305896759033,
+      "run_id": "20261129T032959-c64f2e2b30",
+      "wall_seconds": 1.4047128190286458
+    },
+    {
+      "config": {
+        "features": [
+          "yardline_100",
+          "action",
+          "kickoff_touchback_spot"
+        ],
+        "kind": "empirical",
+        "name": "field_empirical_10",
+        "shrinkage": 200,
+        "width": 10
+      },
+      "event_brier": 0.43224698933842176,
+      "name": "field_empirical_10",
+      "nll": 2.3216731548309326,
+      "run_id": "20261129T033001-6c818a4cf4",
+      "wall_seconds": 1.4593490529805422
+    },
+    {
+      "config": {
+        "features": [
+          "yardline_100",
+          "action",
+          "kickoff_touchback_spot"
+        ],
+        "kind": "lightgbm",
+        "name": "lgbm_physical",
+        "params": {
+          "learning_rate": 0.04,
+          "min_child_samples": 200,
+          "n_estimators": 220,
+          "num_leaves": 12,
+          "reg_lambda": 20
+        }
+      },
+      "event_brier": 0.4297986772837652,
+      "name": "lgbm_physical",
+      "nll": 2.3165066242218018,
+      "run_id": "20261129T033002-efbc1ab6fe",
+      "wall_seconds": 32.65145002887584
+    },
+    {
+      "config": {
+        "features": [
+          "yardline_100",
+          "shotgun",
+          "defenders_in_box",
+          "temp",
+          "wind",
+          "kickoff_touchback_spot",
+          "action",
+          "posteam",
+          "defteam",
+          "roof",
+          "surface",
+          "offense_formation",
+          "offense_personnel",
+          "defense_personnel"
+        ],
+        "kind": "lightgbm",
+        "name": "lgbm_context",
+        "params": {
+          "colsample_bytree": 0.9,
+          "learning_rate": 0.035,
+          "min_child_samples": 200,
+          "n_estimators": 300,
+          "num_leaves": 15,
+          "reg_lambda": 30
+        }
+      },
+      "event_brier": 0.4414381798828608,
+      "name": "lgbm_context",
+      "nll": 2.417245626449585,
+      "run_id": "20261129T022226-d1dfcd1bb0",
+      "wall_seconds": 88.6649205959402
+    },
+    {
+      "config": {
+        "features": [
+          "yardline_100",
+          "shotgun",
+          "defenders_in_box",
+          "temp",
+          "wind",
+          "kickoff_touchback_spot",
+          "action",
+          "posteam",
+          "defteam",
+          "roof",
+          "surface",
+          "offense_formation",
+          "offense_personnel",
+          "defense_personnel"
+        ],
+        "kind": "lightgbm",
+        "name": "lgbm_flexible",
+        "params": {
+          "colsample_bytree": 0.9,
+          "learning_rate": 0.025,
+          "min_child_samples": 150,
+          "n_estimators": 450,
+          "num_leaves": 31,
+          "reg_lambda": 50
+        }
+      },
+      "event_brier": 0.4449833370179206,
+      "name": "lgbm_flexible",
+      "nll": 2.4450299739837646,
+      "run_id": "20261129T022356-b77cee30f5",
+      "wall_seconds": 217.95001547108404
+    },
+    {
+      "config": {
+        "early_stopping": true,
+        "features": [
+          "yardline_100",
+          "shotgun",
+          "defenders_in_box",
+          "temp",
+          "wind",
+          "kickoff_touchback_spot",
+          "action",
+          "posteam",
+          "defteam",
+          "roof",
+          "surface",
+          "offense_formation",
+          "offense_personnel",
+          "defense_personnel"
+        ],
+        "kind": "catboost",
+        "name": "catboost_context_onehot",
+        "params": {
+          "depth": 4,
+          "iterations": 200,
+          "l2_leaf_reg": 30,
+          "learning_rate": 0.07,
+          "one_hot_max_size": 4096
+        },
+        "refit_iterations": {
+          "event": 200,
+          "yard": 200
+        }
+      },
+      "event_brier": 0.4299804360688066,
+      "name": "catboost_context_onehot",
+      "nll": 2.3227484226226807,
+      "run_id": "20261129T030136-a369672980",
+      "wall_seconds": 40.24816451896913
+    },
+    {
+      "config": {
+        "early_stopping": true,
+        "features": [
+          "yardline_100",
+          "shotgun",
+          "defenders_in_box",
+          "temp",
+          "wind",
+          "kickoff_touchback_spot",
+          "action",
+          "posteam",
+          "defteam",
+          "roof",
+          "surface",
+          "offense_formation",
+          "offense_personnel",
+          "defense_personnel"
+        ],
+        "kind": "lightgbm",
+        "name": "lgbm_normalized",
+        "normalize_personnel": true,
+        "params": {
+          "colsample_bytree": 0.9,
+          "learning_rate": 0.025,
+          "min_child_samples": 500,
+          "n_estimators": 260,
+          "num_leaves": 10,
+          "reg_lambda": 100
+        },
+        "refit_iterations": {
+          "event": 260,
+          "yard": 260
+        }
+      },
+      "event_brier": 0.4306066627397906,
+      "name": "lgbm_normalized",
+      "nll": 2.325601100921631,
+      "run_id": "20261129T023416-e53c750ec5",
+      "wall_seconds": 321.5935828748625
+    },
+    {
+      "config": {
+        "early_stopping": true,
+        "features": [
+          "yardline_100",
+          "shotgun",
+          "defenders_in_box",
+          "temp",
+          "wind",
+          "kickoff_touchback_spot",
+          "action",
+          "posteam",
+          "defteam",
+          "roof",
+          "surface",
+          "offense_formation",
+          "offense_personnel",
+          "defense_personnel"
+        ],
+        "kind": "catboost",
+        "name": "catboost_normalized_onehot128",
+        "normalize_personnel": true,
+        "params": {
+          "depth": 5,
+          "iterations": 260,
+          "l2_leaf_reg": 40,
+          "learning_rate": 0.07,
+          "one_hot_max_size": 128
+        },
+        "refit_iterations": {
+          "event": 260,
+          "yard": 260
+        }
+      },
+      "event_brier": 0.4287506867309475,
+      "name": "catboost_normalized_onehot128",
+      "nll": 2.317453384399414,
+      "run_id": "20261129T033036-0e55e5f332",
+      "wall_seconds": 66.14548902981915
+    }
+  ],
+  "dataset_id": "e034f77e4cb444b8b53f329fb1c104ab2b4fe87686004e33ef926122bd612f66",
+  "splits": {
+    "selection_metric": "joint_event_yard_bin_nll_v1",
+    "test": [
+      2025
+    ],
+    "test_policy": "freeze config, refit train+validation, evaluate once",
+    "train": [
+      2021,
+      2022,
+      2023
+    ],
+    "unit": "whole season, grouped by game",
+    "validation": [
+      2024
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "all_actions": 10,
+  "artifact": "evaluated",
+  "artifact_integrity_passed": true,
+  "field_positions": [
+    1,
+    50,
+    99
+  ],
+  "physical_bounds_passed": true,
+  "provenance_train_years_only_passed": true,
+  "run_id": "20261129T033205-ff3412de5f",
+  "sample_count": 600,
+  "seed": 11,
+  "tactical_input_rejection_passed": true,
+  "wall_seconds": 2.846524734981358
+}

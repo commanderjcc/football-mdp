@@ -67,7 +67,7 @@ comparisons; failed experiments remain in the local registry.
 
 ## Validation leaderboard
 
-The holdout was evaluated for the selected model and the predefined baseline,
+The holdout was evaluated for the selected model and the two predefined baselines,
 not used to rank these candidates. Negative log likelihood is lower-is-better.
 
 {chr(10).join(table)}
@@ -97,7 +97,10 @@ are target-only; no clock or tactical state enters the predictors.
 - Reproduce with `uv sync --locked`, `uv run football-data`,
   `uv run football-train search`, `uv run football-train test` and optionally
   `uv run football-train deploy`. An existing selection/test report is protected
-  against overwrite; use a fresh checkout/output directory for reproduction.
+  against overwrite. In a fresh reproduction checkout, first archive the committed
+  reference reports with `mkdir -p experiments` then
+  `mv reports experiments/reference-reports`; rerun the pipeline to create a new
+  report set. Do not treat repeated testing on this season as fresh evidence.
 
 The model has a broad action space, not playbook/defensive-call granularity. It
 requires the MDP to resolve rules, penalties, ambiguous kick recovery chains and

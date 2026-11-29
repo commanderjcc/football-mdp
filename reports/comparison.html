@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{font-family:var(--font-sans)}*{box-sizing:border-box}h3{font-size:16px;margin:12px 0}
+p{color:var(--muted-foreground);font-size:13px;line-height:1.5}.row{display:flex;gap:10px;align-items:center;margin:7px 0;font-size:12px}
+.row span{width:165px;flex-shrink:0;overflow-wrap:anywhere}.track{width:260px;max-width:38vw}.bar{height:16px;max-width:100%;border-radius:3px}
+strong{font-variant-numeric:tabular-nums}.test{display:flex;gap:25px;margin:16px 0}.stat{font-size:26px;font-weight:650}
+.stat small{display:block;font-size:12px;font-weight:400;color:var(--muted-foreground)}
+</style></head><body>
+<h3>2025 holdout · 44,129 plays</h3><div class="test">
+<div class="stat">2.3386<small>Selected model NLL ↓</small></div>
+<div class="stat">2.3995<small>Action baseline NLL ↓</small></div>
+<div class="stat">2.3464<small>Field baseline NLL ↓</small></div></div>
+<p>Paired NLL change: -0.0609; game-bootstrap 95% CI [-0.0643, -0.0578].</p>
+<h3>2024 validation · model selection</h3><div class="row"><span>selected model</span><div class="track"><div class="bar" style="width:55px;background:var(--chart-1)"></div></div><strong>2.3123</strong></div><div class="row"><span>lgbm_physical</span><div class="track"><div class="bar" style="width:62px;background:var(--chart-2)"></div></div><strong>2.3165</strong></div><div class="row"><span>catboost_normalized_onehot128</span><div class="track"><div class="bar" style="width:63px;background:var(--chart-2)"></div></div><strong>2.3175</strong></div><div class="row"><span>field_empirical_5</span><div class="track"><div class="bar" style="width:66px;background:var(--chart-2)"></div></div><strong>2.3194</strong></div><div class="row"><span>field_empirical_10</span><div class="track"><div class="bar" style="width:70px;background:var(--chart-2)"></div></div><strong>2.3217</strong></div><div class="row"><span>catboost_context_onehot</span><div class="track"><div class="bar" style="width:72px;background:var(--chart-2)"></div></div><strong>2.3227</strong></div><div class="row"><span>lgbm_normalized</span><div class="track"><div class="bar" style="width:76px;background:var(--chart-2)"></div></div><strong>2.3256</strong></div><div class="row"><span>action_empirical</span><div class="track"><div class="bar" style="width:151px;background:var(--chart-2)"></div></div><strong>2.3740</strong></div><div class="row"><span>lgbm_context</span><div class="track"><div class="bar" style="width:217px;background:var(--chart-2)"></div></div><strong>2.4172</strong></div><div class="row"><span>lgbm_flexible</span><div class="track"><div class="bar" style="width:260px;background:var(--chart-2)"></div></div><strong>2.4450</strong></div>
+<p>Lower is better. Bars use a truncated scale starting near 2.30. Selection and blend weights were fixed before the 2025 test.</p>
+</body></html>

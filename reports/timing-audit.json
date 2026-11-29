@@ -1,0 +1,62 @@
+{
+  "dropback": {
+    "clock_observation_or_try_zero": 29000,
+    "donors": 90654,
+    "missing": 17248,
+    "wall_proxy_fallback": 44406
+  },
+  "extra_point": {
+    "clock_observation_or_try_zero": 5132,
+    "donors": 5132,
+    "missing": 0,
+    "wall_proxy_fallback": 0
+  },
+  "field_goal": {
+    "clock_observation_or_try_zero": 3716,
+    "donors": 4454,
+    "missing": 367,
+    "wall_proxy_fallback": 371
+  },
+  "kickoff": {
+    "clock_observation_or_try_zero": 11028,
+    "donors": 11548,
+    "missing": 520,
+    "wall_proxy_fallback": 0
+  },
+  "kneel": {
+    "clock_observation_or_try_zero": 0,
+    "donors": 1741,
+    "missing": 689,
+    "wall_proxy_fallback": 1052
+  },
+  "punt": {
+    "clock_observation_or_try_zero": 7875,
+    "donors": 8952,
+    "missing": 521,
+    "wall_proxy_fallback": 556
+  },
+  "run": {
+    "clock_observation_or_try_zero": 2158,
+    "donors": 56754,
+    "missing": 15138,
+    "wall_proxy_fallback": 39458
+  },
+  "spike": {
+    "clock_observation_or_try_zero": 274,
+    "donors": 281,
+    "missing": 4,
+    "wall_proxy_fallback": 3
+  },
+  "two_point_pass": {
+    "clock_observation_or_try_zero": 404,
+    "donors": 404,
+    "missing": 0,
+    "wall_proxy_fallback": 0
+  },
+  "two_point_run": {
+    "clock_observation_or_try_zero": 164,
+    "donors": 164,
+    "missing": 0,
+    "wall_proxy_fallback": 0
+  }
+}

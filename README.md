@@ -4,13 +4,24 @@
 
 ## Goal
 
-Model a football game as a Markov decision process (MDP) and predict the probability distribution of transitions between plays. Given the current game state, offensive and defensive play calls, and context such as team strength, the model should describe the next game state: for example, where the next play starts and how much time runs off the clock.
+Learn the physical transition distribution for an NFL game MDP: ball movement,
+scoring, turnovers, and play timing given the chosen action, field position, and
+available physical context. A separate controller chooses plays, timeouts, kicks,
+and other tactics; a rules layer applies down, line-to-gain and clock policy.
+Down, yards-to-go, score, remaining time and other tactical state are excluded
+from learned predictors.
 
-A play call is a broad category of action, such as an inside run or deep pass on offense and Cover-0 or drop eight on defense. The goal covers every snap, including special teams.
+The long-term action space includes broad offensive concepts and defensive calls.
+The current public-data kernel supports ten action families including special
+teams; it does not infer commanded deep passes or defensive coverage from
+post-snap observations. The model contract documents unsupported and ambiguous
+transitions explicitly.
 
 ## Requirements
 
-- Predict distributions over next-play states and elapsed time, conditioned on the current state, both teams’ play calls, and relevant context.
+- Predict joint physical outcome distributions conditioned on the chosen action
+  and physically relevant pre-snap state; support finer play calls when suitable
+  public labels exist.
 - Account for every kind of snap, including offensive plays, kicks, and other special-teams plays.
 - Use NFL play-by-play and participation data while preserving the source records for inspection.
 - Document data sources, coverage, and limitations, and provide a repeatable way to obtain the data.
@@ -77,6 +88,10 @@ uv run football-train test
 uv run football-train deploy
 uv run football-sample --context '{"action":"dropback","yardline_100":65,"shotgun":1}' --n 3
 ```
+
+The committed reports preserve this completed study. To reproduce in a fresh
+checkout, first archive those reference reports with `mkdir -p experiments` and
+`mv reports experiments/reference-reports`; then run the commands above.
 
 Search trains on 2021–2023, compares candidates and blends on 2024, and freezes a
 selection before the 2025 holdout is evaluated. Completed candidates can be reused
