@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +10,7 @@ import pandas as pd
 
 from .data import EVENTS
 from .models import log_scores
-from .tracking import write_json
+from .tracking import Run, digest, write_json
 from .train import bootstrap
 from .v2_models import covered
 
@@ -63,8 +64,7 @@ def uncertainty(root: Path, summary: dict, folds: list[dict]) -> dict:
     return output
 
 
-def main():
-    root = Path.cwd()
+def write_report(root: Path):
     directory = root / 'reports/v2'
     summary = json.loads((directory / 'summary.json').read_text())
     folds = [json.loads((directory / f"{fold['name']}.json").read_text())
@@ -129,9 +129,10 @@ fixed v1 architecture under the same fold. Intervals use a game-cluster bootstra
 
 ## Calibration and ablations
 
-Global weights minimize earlier calibration log loss with an L2 penalty equivalent
-to 200 pseudo-plays toward [.5,.5,0] over LightGBM/CatBoost/empirical components.
-Action-specific weights use 500 pseudo-plays toward those global weights; actions
+Global weights minimize summed earlier-calibration negative log likelihood plus
+`(200/2) * sum((weights - [.5,.5,0])**2)` over LightGBM/CatBoost/empirical
+components. Action-specific weights use the same objective with L2 strength 500
+toward those global weights; actions
 with fewer than 100 calibration plays inherit the global mixture. An unshrunk
 control uses the same minimum support. Fixed 10% prior mixing is a smoothing
 control. All weights and support counts are in each fold report.
@@ -206,6 +207,27 @@ p{{font-size:13px;line-height:1.5;color:var(--muted-foreground)}}svg{{display:bl
 </body></html>'''
     (directory / 'comparison.html').write_text(chart)
     print(conclusion)
+
+
+def main():
+    root = Path.cwd()
+    directory = root / 'reports/v2'
+    summary = json.loads((directory / 'summary.json').read_text())
+    dataset = json.loads((root / 'data/processed/manifest.json').read_text())
+    with Run(root, name='v2_retrospective_diagnostics', dataset=dataset,
+             config={'protocol_sha256': digest(directory / 'protocol.json'),
+                     'summary_sha256': digest(directory / 'summary.json'),
+                     'reporter_sha256': digest(Path(__file__)), 'seed': 42, 'bootstrap_resamples': 2000},
+             splits={'folds': summary['protocol']['folds'], 'evidence': summary['evidence_kind']},
+             features=summary['protocol']['candidates'][0]['features']) as run:
+        write_report(root)
+        for name in ['summary.json', 'uncertainty.json', 'results.md', 'comparison.html']:
+            destination = run.path / name
+            shutil.copyfile(directory / name, destination)
+            run.artifact(destination)
+        run.log_metrics({'baseline_nll': summary['candidates']['v1_fixed']['nll'],
+                         'development_decision': summary['promotion']})
+        write_json(directory / 'diagnostics-run.json', {'run_id': run.manifest['run_id']})
 
 
 if __name__ == '__main__':
