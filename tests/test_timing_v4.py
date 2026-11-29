@@ -99,3 +99,17 @@ def test_generate_event_before_timing_and_no_wall_fallback():
     s=k.sample({'action':'extra_point','yardline_100':15},seed=42)[0]
     assert s['game_clock_seconds']==0 and s['game_clock_seconds_kind']=='rule_zero_try'
     with pytest.raises(ValueError):k.sample({'action':'dropback','yardline_100':50,'mechanism_event':'incomplete'})
+
+
+def test_portfolio_wrapper_has_stable_import_path_for_serialization(tmp_path):
+    import subprocess
+
+    import joblib
+
+    from football_transition.timing_v4_portfolio import TimingPortfolio
+    instance=TimingPortfolio.__new__(TimingPortfolio)
+    instance.provenance={'version':4}
+    path=tmp_path/'wrapper.joblib'
+    joblib.dump(instance,path)
+    code='import joblib,sys; p=joblib.load(sys.argv[1]); assert p.provenance=={"version":4}'
+    subprocess.run([__import__('sys').executable,'-c',code,str(path)],check=True)

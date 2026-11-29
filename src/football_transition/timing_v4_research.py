@@ -23,7 +23,7 @@ from .timing_v4_models import (
     scores,
     support_key,
 )
-from .tracking import Run, digest, verify, write_json
+from .tracking import Run, canonical, digest, verify, write_json
 from .train import bootstrap
 
 REPORT = Path('reports/timing-v4')
@@ -112,7 +112,7 @@ def fold_run(root,dataset,p,fold,all_rows):
     name=f"timing_v4_{fold['name']}"
     for path in sorted((root/'experiments').glob('*/run.json'),reverse=True):
         m=json.loads(path.read_text())
-        if m['name']==name and m['status']=='completed' and m['config']==cfg and m['dataset']['dataset_id']==dataset['dataset_id']:
+        if m['name']==name and m['status']=='completed' and canonical(m['config'])==canonical(cfg) and m['dataset']['dataset_id']==dataset['dataset_id']:
             assert verify(root,path.parent)==[]
             output=json.loads((path.parent/'assessment.json').read_text())
             with np.load(path.parent/'predictions.npz') as saved:
