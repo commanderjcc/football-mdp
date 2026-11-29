@@ -11,4 +11,3 @@ class TimingPortfolio(ConditionalTimingKernel):
                 'rule' if result['game_clock_seconds_kind']=='rule_zero_try' else
                 ('conditional_distribution' if result['game_clock_seconds'] is not None else 'unavailable')}
         return results
-
