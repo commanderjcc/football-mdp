@@ -1,0 +1,1380 @@
+{
+  "2021": {
+    "by_action_event": {
+      "dropback|advance": {
+        "endpoint_transformations": 0,
+        "records": 11594,
+        "statuses": {
+          "eligible": 11350,
+          "unclean_record": 244
+        }
+      },
+      "dropback|defense_touchdown": {
+        "endpoint_transformations": 47,
+        "records": 50,
+        "statuses": {
+          "eligible": 49,
+          "unclean_record": 1
+        }
+      },
+      "dropback|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 151,
+        "statuses": {
+          "eligible": 128,
+          "missing_displacement": 4,
+          "unclean_record": 19
+        }
+      },
+      "dropback|incomplete": {
+        "endpoint_transformations": 0,
+        "records": 6321,
+        "statuses": {
+          "eligible": 6177,
+          "unclean_record": 144
+        }
+      },
+      "dropback|interception": {
+        "endpoint_transformations": 0,
+        "records": 405,
+        "statuses": {
+          "eligible": 378,
+          "missing_displacement": 10,
+          "unclean_record": 17
+        }
+      },
+      "dropback|offense_touchdown": {
+        "endpoint_transformations": 1,
+        "records": 914,
+        "statuses": {
+          "eligible": 874,
+          "unclean_record": 40
+        }
+      },
+      "dropback|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1552,
+        "statuses": {
+          "unclean_record": 1552
+        }
+      },
+      "dropback|sack": {
+        "endpoint_transformations": 0,
+        "records": 1218,
+        "statuses": {
+          "eligible": 1174,
+          "unclean_record": 44
+        }
+      },
+      "dropback|safety": {
+        "endpoint_transformations": 0,
+        "records": 2,
+        "statuses": {
+          "eligible": 2
+        }
+      },
+      "dropback|scramble": {
+        "endpoint_transformations": 0,
+        "records": 852,
+        "statuses": {
+          "eligible": 838,
+          "unclean_record": 14
+        }
+      },
+      "extra_point|defensive_try_score": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "extra_point|extra_point_made": {
+        "endpoint_transformations": 0,
+        "records": 1221,
+        "statuses": {
+          "outside_actions": 1221
+        }
+      },
+      "extra_point|extra_point_missed": {
+        "endpoint_transformations": 0,
+        "records": 85,
+        "statuses": {
+          "outside_actions": 85
+        }
+      },
+      "extra_point|penalty": {
+        "endpoint_transformations": 0,
+        "records": 17,
+        "statuses": {
+          "outside_actions": 17
+        }
+      },
+      "field_goal|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "field_goal|field_goal_blocked": {
+        "endpoint_transformations": 0,
+        "records": 16,
+        "statuses": {
+          "outside_actions": 16
+        }
+      },
+      "field_goal|field_goal_made": {
+        "endpoint_transformations": 0,
+        "records": 918,
+        "statuses": {
+          "outside_actions": 918
+        }
+      },
+      "field_goal|field_goal_missed": {
+        "endpoint_transformations": 0,
+        "records": 140,
+        "statuses": {
+          "outside_actions": 140
+        }
+      },
+      "field_goal|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "kickoff|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 9,
+        "statuses": {
+          "outside_actions": 9
+        }
+      },
+      "kickoff|kick_recovered": {
+        "endpoint_transformations": 0,
+        "records": 17,
+        "statuses": {
+          "outside_actions": 17
+        }
+      },
+      "kickoff|kickoff": {
+        "endpoint_transformations": 0,
+        "records": 1117,
+        "statuses": {
+          "outside_actions": 1117
+        }
+      },
+      "kickoff|penalty": {
+        "endpoint_transformations": 0,
+        "records": 107,
+        "statuses": {
+          "outside_actions": 107
+        }
+      },
+      "kickoff|touchback": {
+        "endpoint_transformations": 0,
+        "records": 1664,
+        "statuses": {
+          "outside_actions": 1664
+        }
+      },
+      "kneel|advance": {
+        "endpoint_transformations": 0,
+        "records": 408,
+        "statuses": {
+          "outside_actions": 408
+        }
+      },
+      "punt|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 9,
+        "statuses": {
+          "outside_actions": 9
+        }
+      },
+      "punt|kick_recovered": {
+        "endpoint_transformations": 0,
+        "records": 22,
+        "statuses": {
+          "outside_actions": 22
+        }
+      },
+      "punt|offense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "punt|penalty": {
+        "endpoint_transformations": 0,
+        "records": 148,
+        "statuses": {
+          "outside_actions": 148
+        }
+      },
+      "punt|punt": {
+        "endpoint_transformations": 0,
+        "records": 1863,
+        "statuses": {
+          "outside_actions": 1863
+        }
+      },
+      "punt|punt_blocked": {
+        "endpoint_transformations": 0,
+        "records": 5,
+        "statuses": {
+          "outside_actions": 5
+        }
+      },
+      "punt|safety": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "punt|touchback": {
+        "endpoint_transformations": 0,
+        "records": 138,
+        "statuses": {
+          "outside_actions": 138
+        }
+      },
+      "run|advance": {
+        "endpoint_transformations": 0,
+        "records": 13004,
+        "statuses": {
+          "eligible": 12838,
+          "unclean_record": 166
+        }
+      },
+      "run|defense_touchdown": {
+        "endpoint_transformations": 4,
+        "records": 6,
+        "statuses": {
+          "eligible": 4,
+          "unclean_record": 2
+        }
+      },
+      "run|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 74,
+        "statuses": {
+          "eligible": 47,
+          "unclean_record": 27
+        }
+      },
+      "run|offense_touchdown": {
+        "endpoint_transformations": 2,
+        "records": 480,
+        "statuses": {
+          "eligible": 464,
+          "unclean_record": 16
+        }
+      },
+      "run|penalty": {
+        "endpoint_transformations": 0,
+        "records": 535,
+        "statuses": {
+          "unclean_record": 535
+        }
+      },
+      "run|safety": {
+        "endpoint_transformations": 0,
+        "records": 3,
+        "statuses": {
+          "eligible": 1,
+          "unclean_record": 2
+        }
+      },
+      "spike|incomplete": {
+        "endpoint_transformations": 0,
+        "records": 74,
+        "statuses": {
+          "outside_actions": 74
+        }
+      },
+      "two_point_pass|penalty": {
+        "endpoint_transformations": 0,
+        "records": 2,
+        "statuses": {
+          "outside_actions": 2
+        }
+      },
+      "two_point_pass|try_failure": {
+        "endpoint_transformations": 0,
+        "records": 60,
+        "statuses": {
+          "outside_actions": 60
+        }
+      },
+      "two_point_pass|try_success": {
+        "endpoint_transformations": 0,
+        "records": 52,
+        "statuses": {
+          "outside_actions": 52
+        }
+      },
+      "two_point_run|try_failure": {
+        "endpoint_transformations": 0,
+        "records": 21,
+        "statuses": {
+          "outside_actions": 21
+        }
+      },
+      "two_point_run|try_success": {
+        "endpoint_transformations": 0,
+        "records": 25,
+        "statuses": {
+          "outside_actions": 25
+        }
+      }
+    },
+    "prepared_records": 45304,
+    "statuses": {
+      "eligible": 34324,
+      "missing_displacement": 14,
+      "outside_actions": 8143,
+      "unclean_record": 2823
+    }
+  },
+  "2022": {
+    "by_action_event": {
+      "dropback|advance": {
+        "endpoint_transformations": 0,
+        "records": 11178,
+        "statuses": {
+          "eligible": 10948,
+          "unclean_record": 230
+        }
+      },
+      "dropback|defense_touchdown": {
+        "endpoint_transformations": 52,
+        "records": 54,
+        "statuses": {
+          "eligible": 53,
+          "unclean_record": 1
+        }
+      },
+      "dropback|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 154,
+        "statuses": {
+          "eligible": 133,
+          "missing_displacement": 7,
+          "unclean_record": 14
+        }
+      },
+      "dropback|incomplete": {
+        "endpoint_transformations": 0,
+        "records": 6250,
+        "statuses": {
+          "eligible": 6067,
+          "unclean_record": 183
+        }
+      },
+      "dropback|interception": {
+        "endpoint_transformations": 0,
+        "records": 384,
+        "statuses": {
+          "eligible": 352,
+          "missing_displacement": 10,
+          "unclean_record": 22
+        }
+      },
+      "dropback|offense_touchdown": {
+        "endpoint_transformations": 2,
+        "records": 807,
+        "statuses": {
+          "eligible": 770,
+          "unclean_record": 37
+        }
+      },
+      "dropback|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1414,
+        "statuses": {
+          "unclean_record": 1414
+        }
+      },
+      "dropback|sack": {
+        "endpoint_transformations": 0,
+        "records": 1254,
+        "statuses": {
+          "eligible": 1216,
+          "unclean_record": 38
+        }
+      },
+      "dropback|safety": {
+        "endpoint_transformations": 1,
+        "records": 5,
+        "statuses": {
+          "eligible": 5
+        }
+      },
+      "dropback|scramble": {
+        "endpoint_transformations": 0,
+        "records": 874,
+        "statuses": {
+          "eligible": 851,
+          "unclean_record": 23
+        }
+      },
+      "extra_point|extra_point_made": {
+        "endpoint_transformations": 0,
+        "records": 1168,
+        "statuses": {
+          "outside_actions": 1168
+        }
+      },
+      "extra_point|extra_point_missed": {
+        "endpoint_transformations": 0,
+        "records": 70,
+        "statuses": {
+          "outside_actions": 70
+        }
+      },
+      "extra_point|penalty": {
+        "endpoint_transformations": 0,
+        "records": 19,
+        "statuses": {
+          "outside_actions": 19
+        }
+      },
+      "field_goal|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "field_goal|field_goal_blocked": {
+        "endpoint_transformations": 0,
+        "records": 27,
+        "statuses": {
+          "outside_actions": 27
+        }
+      },
+      "field_goal|field_goal_made": {
+        "endpoint_transformations": 0,
+        "records": 942,
+        "statuses": {
+          "outside_actions": 942
+        }
+      },
+      "field_goal|field_goal_missed": {
+        "endpoint_transformations": 0,
+        "records": 133,
+        "statuses": {
+          "outside_actions": 133
+        }
+      },
+      "field_goal|penalty": {
+        "endpoint_transformations": 0,
+        "records": 2,
+        "statuses": {
+          "outside_actions": 2
+        }
+      },
+      "kickoff|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 6,
+        "statuses": {
+          "outside_actions": 6
+        }
+      },
+      "kickoff|kick_recovered": {
+        "endpoint_transformations": 0,
+        "records": 13,
+        "statuses": {
+          "outside_actions": 13
+        }
+      },
+      "kickoff|kickoff": {
+        "endpoint_transformations": 0,
+        "records": 1043,
+        "statuses": {
+          "outside_actions": 1043
+        }
+      },
+      "kickoff|penalty": {
+        "endpoint_transformations": 0,
+        "records": 103,
+        "statuses": {
+          "outside_actions": 103
+        }
+      },
+      "kickoff|touchback": {
+        "endpoint_transformations": 0,
+        "records": 1676,
+        "statuses": {
+          "outside_actions": 1676
+        }
+      },
+      "kneel|advance": {
+        "endpoint_transformations": 0,
+        "records": 441,
+        "statuses": {
+          "outside_actions": 441
+        }
+      },
+      "kneel|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "punt|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 7,
+        "statuses": {
+          "outside_actions": 7
+        }
+      },
+      "punt|kick_recovered": {
+        "endpoint_transformations": 0,
+        "records": 31,
+        "statuses": {
+          "outside_actions": 31
+        }
+      },
+      "punt|penalty": {
+        "endpoint_transformations": 0,
+        "records": 171,
+        "statuses": {
+          "outside_actions": 171
+        }
+      },
+      "punt|punt": {
+        "endpoint_transformations": 0,
+        "records": 1922,
+        "statuses": {
+          "outside_actions": 1922
+        }
+      },
+      "punt|punt_blocked": {
+        "endpoint_transformations": 0,
+        "records": 7,
+        "statuses": {
+          "outside_actions": 7
+        }
+      },
+      "punt|safety": {
+        "endpoint_transformations": 0,
+        "records": 2,
+        "statuses": {
+          "outside_actions": 2
+        }
+      },
+      "punt|touchback": {
+        "endpoint_transformations": 0,
+        "records": 154,
+        "statuses": {
+          "outside_actions": 154
+        }
+      },
+      "run|advance": {
+        "endpoint_transformations": 0,
+        "records": 13286,
+        "statuses": {
+          "eligible": 13135,
+          "unclean_record": 151
+        }
+      },
+      "run|defense_touchdown": {
+        "endpoint_transformations": 6,
+        "records": 9,
+        "statuses": {
+          "eligible": 7,
+          "unclean_record": 2
+        }
+      },
+      "run|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 79,
+        "statuses": {
+          "eligible": 48,
+          "unclean_record": 31
+        }
+      },
+      "run|offense_touchdown": {
+        "endpoint_transformations": 2,
+        "records": 484,
+        "statuses": {
+          "eligible": 466,
+          "unclean_record": 18
+        }
+      },
+      "run|penalty": {
+        "endpoint_transformations": 0,
+        "records": 509,
+        "statuses": {
+          "unclean_record": 509
+        }
+      },
+      "run|safety": {
+        "endpoint_transformations": 0,
+        "records": 5,
+        "statuses": {
+          "eligible": 4,
+          "unclean_record": 1
+        }
+      },
+      "spike|incomplete": {
+        "endpoint_transformations": 0,
+        "records": 62,
+        "statuses": {
+          "outside_actions": 62
+        }
+      },
+      "spike|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "two_point_pass|penalty": {
+        "endpoint_transformations": 0,
+        "records": 2,
+        "statuses": {
+          "outside_actions": 2
+        }
+      },
+      "two_point_pass|try_failure": {
+        "endpoint_transformations": 0,
+        "records": 51,
+        "statuses": {
+          "outside_actions": 51
+        }
+      },
+      "two_point_pass|try_success": {
+        "endpoint_transformations": 0,
+        "records": 43,
+        "statuses": {
+          "outside_actions": 43
+        }
+      },
+      "two_point_run|try_failure": {
+        "endpoint_transformations": 0,
+        "records": 13,
+        "statuses": {
+          "outside_actions": 13
+        }
+      },
+      "two_point_run|try_success": {
+        "endpoint_transformations": 0,
+        "records": 19,
+        "statuses": {
+          "outside_actions": 19
+        }
+      }
+    },
+    "prepared_records": 44876,
+    "statuses": {
+      "eligible": 34055,
+      "missing_displacement": 17,
+      "outside_actions": 8130,
+      "unclean_record": 2674
+    }
+  },
+  "2023": {
+    "by_action_event": {
+      "dropback|advance": {
+        "endpoint_transformations": 0,
+        "records": 11394,
+        "statuses": {
+          "eligible": 11131,
+          "unclean_record": 263
+        }
+      },
+      "dropback|defense_touchdown": {
+        "endpoint_transformations": 58,
+        "records": 61,
+        "statuses": {
+          "eligible": 59,
+          "unclean_record": 2
+        }
+      },
+      "dropback|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 166,
+        "statuses": {
+          "eligible": 148,
+          "missing_displacement": 5,
+          "unclean_record": 13
+        }
+      },
+      "dropback|incomplete": {
+        "endpoint_transformations": 0,
+        "records": 6249,
+        "statuses": {
+          "eligible": 6070,
+          "unclean_record": 179
+        }
+      },
+      "dropback|interception": {
+        "endpoint_transformations": 0,
+        "records": 380,
+        "statuses": {
+          "eligible": 351,
+          "missing_displacement": 9,
+          "unclean_record": 20
+        }
+      },
+      "dropback|offense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 815,
+        "statuses": {
+          "eligible": 765,
+          "unclean_record": 50
+        }
+      },
+      "dropback|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1476,
+        "statuses": {
+          "unclean_record": 1476
+        }
+      },
+      "dropback|sack": {
+        "endpoint_transformations": 0,
+        "records": 1348,
+        "statuses": {
+          "eligible": 1313,
+          "unclean_record": 35
+        }
+      },
+      "dropback|safety": {
+        "endpoint_transformations": 1,
+        "records": 8,
+        "statuses": {
+          "eligible": 8
+        }
+      },
+      "dropback|scramble": {
+        "endpoint_transformations": 0,
+        "records": 1002,
+        "statuses": {
+          "eligible": 983,
+          "unclean_record": 19
+        }
+      },
+      "extra_point|extra_point_made": {
+        "endpoint_transformations": 0,
+        "records": 1168,
+        "statuses": {
+          "outside_actions": 1168
+        }
+      },
+      "extra_point|extra_point_missed": {
+        "endpoint_transformations": 0,
+        "records": 51,
+        "statuses": {
+          "outside_actions": 51
+        }
+      },
+      "extra_point|penalty": {
+        "endpoint_transformations": 0,
+        "records": 24,
+        "statuses": {
+          "outside_actions": 24
+        }
+      },
+      "field_goal|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "field_goal|field_goal_blocked": {
+        "endpoint_transformations": 0,
+        "records": 18,
+        "statuses": {
+          "outside_actions": 18
+        }
+      },
+      "field_goal|field_goal_made": {
+        "endpoint_transformations": 0,
+        "records": 948,
+        "statuses": {
+          "outside_actions": 948
+        }
+      },
+      "field_goal|field_goal_missed": {
+        "endpoint_transformations": 0,
+        "records": 135,
+        "statuses": {
+          "outside_actions": 135
+        }
+      },
+      "field_goal|penalty": {
+        "endpoint_transformations": 0,
+        "records": 5,
+        "statuses": {
+          "outside_actions": 5
+        }
+      },
+      "kickoff|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 4,
+        "statuses": {
+          "outside_actions": 4
+        }
+      },
+      "kickoff|kick_recovered": {
+        "endpoint_transformations": 0,
+        "records": 9,
+        "statuses": {
+          "outside_actions": 9
+        }
+      },
+      "kickoff|kickoff": {
+        "endpoint_transformations": 0,
+        "records": 698,
+        "statuses": {
+          "outside_actions": 698
+        }
+      },
+      "kickoff|offense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "kickoff|penalty": {
+        "endpoint_transformations": 0,
+        "records": 58,
+        "statuses": {
+          "outside_actions": 58
+        }
+      },
+      "kickoff|touchback": {
+        "endpoint_transformations": 0,
+        "records": 2068,
+        "statuses": {
+          "outside_actions": 2068
+        }
+      },
+      "kneel|advance": {
+        "endpoint_transformations": 0,
+        "records": 453,
+        "statuses": {
+          "outside_actions": 453
+        }
+      },
+      "kneel|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "punt|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 10,
+        "statuses": {
+          "outside_actions": 10
+        }
+      },
+      "punt|kick_recovered": {
+        "endpoint_transformations": 0,
+        "records": 27,
+        "statuses": {
+          "outside_actions": 27
+        }
+      },
+      "punt|penalty": {
+        "endpoint_transformations": 0,
+        "records": 175,
+        "statuses": {
+          "outside_actions": 175
+        }
+      },
+      "punt|punt": {
+        "endpoint_transformations": 0,
+        "records": 1969,
+        "statuses": {
+          "outside_actions": 1969
+        }
+      },
+      "punt|punt_blocked": {
+        "endpoint_transformations": 0,
+        "records": 3,
+        "statuses": {
+          "outside_actions": 3
+        }
+      },
+      "punt|safety": {
+        "endpoint_transformations": 0,
+        "records": 2,
+        "statuses": {
+          "outside_actions": 2
+        }
+      },
+      "punt|touchback": {
+        "endpoint_transformations": 0,
+        "records": 166,
+        "statuses": {
+          "outside_actions": 166
+        }
+      },
+      "run|advance": {
+        "endpoint_transformations": 0,
+        "records": 12988,
+        "statuses": {
+          "eligible": 12848,
+          "unclean_record": 140
+        }
+      },
+      "run|defense_touchdown": {
+        "endpoint_transformations": 1,
+        "records": 2,
+        "statuses": {
+          "eligible": 1,
+          "unclean_record": 1
+        }
+      },
+      "run|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 89,
+        "statuses": {
+          "eligible": 48,
+          "unclean_record": 41
+        }
+      },
+      "run|offense_touchdown": {
+        "endpoint_transformations": 1,
+        "records": 463,
+        "statuses": {
+          "eligible": 441,
+          "unclean_record": 22
+        }
+      },
+      "run|penalty": {
+        "endpoint_transformations": 0,
+        "records": 478,
+        "statuses": {
+          "unclean_record": 478
+        }
+      },
+      "run|safety": {
+        "endpoint_transformations": 0,
+        "records": 4,
+        "statuses": {
+          "eligible": 3,
+          "unclean_record": 1
+        }
+      },
+      "spike|incomplete": {
+        "endpoint_transformations": 0,
+        "records": 69,
+        "statuses": {
+          "outside_actions": 69
+        }
+      },
+      "two_point_pass|defensive_try_score": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "two_point_pass|penalty": {
+        "endpoint_transformations": 0,
+        "records": 5,
+        "statuses": {
+          "outside_actions": 5
+        }
+      },
+      "two_point_pass|try_failure": {
+        "endpoint_transformations": 0,
+        "records": 40,
+        "statuses": {
+          "outside_actions": 40
+        }
+      },
+      "two_point_pass|try_success": {
+        "endpoint_transformations": 0,
+        "records": 38,
+        "statuses": {
+          "outside_actions": 38
+        }
+      },
+      "two_point_run|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "two_point_run|try_failure": {
+        "endpoint_transformations": 0,
+        "records": 17,
+        "statuses": {
+          "outside_actions": 17
+        }
+      },
+      "two_point_run|try_success": {
+        "endpoint_transformations": 0,
+        "records": 30,
+        "statuses": {
+          "outside_actions": 30
+        }
+      }
+    },
+    "prepared_records": 45118,
+    "statuses": {
+      "eligible": 34169,
+      "missing_displacement": 14,
+      "outside_actions": 8195,
+      "unclean_record": 2740
+    }
+  },
+  "2024": {
+    "by_action_event": {
+      "dropback|advance": {
+        "endpoint_transformations": 0,
+        "records": 11066,
+        "statuses": {
+          "eligible": 10800,
+          "unclean_record": 266
+        }
+      },
+      "dropback|defense_touchdown": {
+        "endpoint_transformations": 37,
+        "records": 39,
+        "statuses": {
+          "eligible": 37,
+          "unclean_record": 2
+        }
+      },
+      "dropback|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 132,
+        "statuses": {
+          "eligible": 116,
+          "missing_displacement": 2,
+          "unclean_record": 14
+        }
+      },
+      "dropback|incomplete": {
+        "endpoint_transformations": 0,
+        "records": 5917,
+        "statuses": {
+          "eligible": 5727,
+          "unclean_record": 190
+        }
+      },
+      "dropback|interception": {
+        "endpoint_transformations": 0,
+        "records": 360,
+        "statuses": {
+          "eligible": 331,
+          "missing_displacement": 7,
+          "unclean_record": 22
+        }
+      },
+      "dropback|offense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 868,
+        "statuses": {
+          "eligible": 829,
+          "unclean_record": 39
+        }
+      },
+      "dropback|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1597,
+        "statuses": {
+          "unclean_record": 1597
+        }
+      },
+      "dropback|sack": {
+        "endpoint_transformations": 0,
+        "records": 1300,
+        "statuses": {
+          "eligible": 1258,
+          "unclean_record": 42
+        }
+      },
+      "dropback|safety": {
+        "endpoint_transformations": 0,
+        "records": 6,
+        "statuses": {
+          "eligible": 6
+        }
+      },
+      "dropback|scramble": {
+        "endpoint_transformations": 0,
+        "records": 1037,
+        "statuses": {
+          "eligible": 1007,
+          "unclean_record": 30
+        }
+      },
+      "extra_point|defensive_try_score": {
+        "endpoint_transformations": 0,
+        "records": 2,
+        "statuses": {
+          "outside_actions": 2
+        }
+      },
+      "extra_point|extra_point_made": {
+        "endpoint_transformations": 0,
+        "records": 1235,
+        "statuses": {
+          "outside_actions": 1235
+        }
+      },
+      "extra_point|extra_point_missed": {
+        "endpoint_transformations": 0,
+        "records": 55,
+        "statuses": {
+          "outside_actions": 55
+        }
+      },
+      "extra_point|penalty": {
+        "endpoint_transformations": 0,
+        "records": 16,
+        "statuses": {
+          "outside_actions": 16
+        }
+      },
+      "field_goal|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 3,
+        "statuses": {
+          "outside_actions": 3
+        }
+      },
+      "field_goal|field_goal_blocked": {
+        "endpoint_transformations": 0,
+        "records": 16,
+        "statuses": {
+          "outside_actions": 16
+        }
+      },
+      "field_goal|field_goal_made": {
+        "endpoint_transformations": 0,
+        "records": 978,
+        "statuses": {
+          "outside_actions": 978
+        }
+      },
+      "field_goal|field_goal_missed": {
+        "endpoint_transformations": 0,
+        "records": 165,
+        "statuses": {
+          "outside_actions": 165
+        }
+      },
+      "field_goal|penalty": {
+        "endpoint_transformations": 0,
+        "records": 4,
+        "statuses": {
+          "outside_actions": 4
+        }
+      },
+      "kickoff|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 7,
+        "statuses": {
+          "outside_actions": 7
+        }
+      },
+      "kickoff|kick_recovered": {
+        "endpoint_transformations": 0,
+        "records": 15,
+        "statuses": {
+          "outside_actions": 15
+        }
+      },
+      "kickoff|kickoff": {
+        "endpoint_transformations": 0,
+        "records": 913,
+        "statuses": {
+          "outside_actions": 913
+        }
+      },
+      "kickoff|penalty": {
+        "endpoint_transformations": 0,
+        "records": 163,
+        "statuses": {
+          "outside_actions": 163
+        }
+      },
+      "kickoff|touchback": {
+        "endpoint_transformations": 0,
+        "records": 1857,
+        "statuses": {
+          "outside_actions": 1857
+        }
+      },
+      "kneel|advance": {
+        "endpoint_transformations": 0,
+        "records": 437,
+        "statuses": {
+          "outside_actions": 437
+        }
+      },
+      "punt|defense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 9,
+        "statuses": {
+          "outside_actions": 9
+        }
+      },
+      "punt|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "punt|kick_recovered": {
+        "endpoint_transformations": 0,
+        "records": 22,
+        "statuses": {
+          "outside_actions": 22
+        }
+      },
+      "punt|offense_touchdown": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "punt|penalty": {
+        "endpoint_transformations": 0,
+        "records": 180,
+        "statuses": {
+          "outside_actions": 180
+        }
+      },
+      "punt|punt": {
+        "endpoint_transformations": 0,
+        "records": 1739,
+        "statuses": {
+          "outside_actions": 1739
+        }
+      },
+      "punt|punt_blocked": {
+        "endpoint_transformations": 0,
+        "records": 8,
+        "statuses": {
+          "outside_actions": 8
+        }
+      },
+      "punt|touchback": {
+        "endpoint_transformations": 0,
+        "records": 159,
+        "statuses": {
+          "outside_actions": 159
+        }
+      },
+      "run|advance": {
+        "endpoint_transformations": 0,
+        "records": 13034,
+        "statuses": {
+          "eligible": 12878,
+          "unclean_record": 156
+        }
+      },
+      "run|defense_touchdown": {
+        "endpoint_transformations": 3,
+        "records": 6,
+        "statuses": {
+          "eligible": 3,
+          "unclean_record": 3
+        }
+      },
+      "run|fumble_lost": {
+        "endpoint_transformations": 0,
+        "records": 94,
+        "statuses": {
+          "eligible": 53,
+          "unclean_record": 41
+        }
+      },
+      "run|offense_touchdown": {
+        "endpoint_transformations": 3,
+        "records": 500,
+        "statuses": {
+          "eligible": 488,
+          "unclean_record": 12
+        }
+      },
+      "run|penalty": {
+        "endpoint_transformations": 0,
+        "records": 614,
+        "statuses": {
+          "unclean_record": 614
+        }
+      },
+      "run|safety": {
+        "endpoint_transformations": 0,
+        "records": 8,
+        "statuses": {
+          "eligible": 5,
+          "unclean_record": 3
+        }
+      },
+      "spike|incomplete": {
+        "endpoint_transformations": 0,
+        "records": 75,
+        "statuses": {
+          "outside_actions": 75
+        }
+      },
+      "two_point_pass|penalty": {
+        "endpoint_transformations": 0,
+        "records": 1,
+        "statuses": {
+          "outside_actions": 1
+        }
+      },
+      "two_point_pass|try_failure": {
+        "endpoint_transformations": 0,
+        "records": 68,
+        "statuses": {
+          "outside_actions": 68
+        }
+      },
+      "two_point_pass|try_success": {
+        "endpoint_transformations": 0,
+        "records": 41,
+        "statuses": {
+          "outside_actions": 41
+        }
+      },
+      "two_point_run|try_failure": {
+        "endpoint_transformations": 0,
+        "records": 20,
+        "statuses": {
+          "outside_actions": 20
+        }
+      },
+      "two_point_run|try_success": {
+        "endpoint_transformations": 0,
+        "records": 18,
+        "statuses": {
+          "outside_actions": 18
+        }
+      }
+    },
+    "prepared_records": 44786,
+    "statuses": {
+      "eligible": 33538,
+      "missing_displacement": 9,
+      "outside_actions": 8208,
+      "unclean_record": 3031
+    }
+  }
+}
