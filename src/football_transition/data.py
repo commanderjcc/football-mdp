@@ -10,9 +10,10 @@ from urllib.request import urlopen
 import numpy as np
 import pandas as pd
 
+from .chronology import POLICY, order_plays
 from .tracking import digest, register_dataset, write_json
 
-VERSION = 1
+VERSION = 2
 NUMERIC = ['yardline_100', 'shotgun', 'defenders_in_box', 'temp', 'wind', 'kickoff_touchback_spot']
 CATEGORICAL = ['action', 'posteam', 'defteam', 'roof', 'surface', 'offense_formation',
                'offense_personnel', 'defense_personnel']
@@ -86,9 +87,7 @@ def download(root: Path, seasons: list[int]) -> list[dict]:
 
 
 def prepare_season(p: pd.DataFrame, participation: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
-    p = p.sort_values(['game_id', 'play_id'], kind='stable').reset_index(drop=True).copy()
-    if p.duplicated(['game_id', 'play_id']).any():
-        raise ValueError('Duplicate play-by-play keys')
+    p, chronology = order_plays(p)
     participation = participation.rename(columns={'nflverse_game_id': 'game_id'})
     if participation.duplicated(['game_id', 'play_id']).any():
         raise ValueError('Duplicate participation keys')
@@ -96,7 +95,8 @@ def prepare_season(p: pd.DataFrame, participation: pd.DataFrame) -> tuple[pd.Dat
             'defense_personnel', 'defenders_in_box']
     p = p.merge(participation[cols], on=['game_id', 'play_id'], how='left', validate='one_to_one',
                 indicator=True, sort=False)
-    audit = {'raw_rows': len(p), 'participation_matches': int(p['_merge'].eq('both').sum())}
+    audit = {'raw_rows': len(p), 'participation_matches': int(p['_merge'].eq('both').sum()),
+             'chronology': chronology}
     p['action'] = p.play_type.map({'run': 'run', 'pass': 'dropback', 'punt': 'punt',
                                  'kickoff': 'kickoff', 'field_goal': 'field_goal',
                                  'extra_point': 'extra_point', 'qb_kneel': 'kneel', 'qb_spike': 'spike'})
@@ -220,8 +220,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--seasons', type=int, nargs='+', default=list(range(2021, 2026)))
     parser.add_argument('--root', type=Path, default=Path.cwd())
+    parser.add_argument('--output-dir', type=Path, default=Path('data/processed/chronology-v3'))
     args = parser.parse_args()
     root = args.root.resolve()
+    output = root / args.output_dir
+    manifest_path = output / 'manifest.json'
+    if manifest_path.exists():
+        raise FileExistsError('Refusing to overwrite a registered dataset; choose a new --output-dir')
     sources = download(root, args.seasons)
     frames, audits = [], {}
     for season in args.seasons:
@@ -230,15 +235,18 @@ def main() -> None:
         frames.append(frame)
         audits[str(season)] = audit
         print(season, audit['retained_rows'], flush=True)
-    destination = root / 'data/processed/plays.parquet'
+    destination = output / 'plays.parquet'
     destination.parent.mkdir(parents=True, exist_ok=True)
     pd.concat(frames, ignore_index=True).to_parquet(destination, index=False)
-    write_json(root / 'data/processed/audit.json', audits)
+    write_json(output / 'audit.json', audits)
     register_dataset(root, [root / s['path'] for s in sources] + [destination], sources=sources,
                      recipe={'version': VERSION, 'seasons': args.seasons,
                              'transform_sha256': digest(Path(__file__)), 'features': FEATURES,
+                             'chronology_policy': POLICY,
+                             'chronology_sha256': digest(Path(__file__).with_name('chronology.py')),
+                             'timing_sha256': digest(Path(__file__).with_name('timing.py')),
                              'yard_bins': BINS.tolist(), 'events': EVENTS},
-                     destination=root / 'data/processed/manifest.json')
+                     destination=manifest_path)
 
 
 if __name__ == '__main__':

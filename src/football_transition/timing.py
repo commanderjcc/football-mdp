@@ -4,15 +4,15 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-COLUMNS = ['game_id', 'play_id', 'qtr', 'quarter_seconds_remaining', 'play_type', 'penalty',
+from .chronology import order_plays
+
+COLUMNS = ['order_sequence', 'game_id', 'play_id', 'qtr', 'quarter_seconds_remaining', 'play_type', 'penalty',
            'incomplete_pass', 'interception', 'fumble_lost', 'touchdown', 'safety',
            'punt_blocked', 'kick_distance', 'field_goal_result', 'extra_point_attempt', 'two_point_attempt']
 
 
 def clock_marks(raw: pd.DataFrame) -> pd.DataFrame:
-    p = raw.sort_values(['game_id', 'play_id'], kind='stable').copy()
-    if p.duplicated(['game_id', 'play_id']).any():
-        raise ValueError('Duplicate raw timing keys')
+    p, _ = order_plays(raw)
     next_clock = p.groupby('game_id', sort=False).quarter_seconds_remaining.shift(-1)
     next_quarter = p.groupby('game_id', sort=False).qtr.shift(-1)
     elapsed = p.quarter_seconds_remaining - next_clock
