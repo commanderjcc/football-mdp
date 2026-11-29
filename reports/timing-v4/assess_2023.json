@@ -1,0 +1,830 @@
+{
+  "alpha": 1,
+  "assessment_all_label_rows": 13794,
+  "assessment_common_rows": 13635,
+  "assessment_unsupported_label_rows": 159,
+  "calibration_all_label_rows": 13701,
+  "calibration_common_rows": 13539,
+  "calibration_grid": [
+    {
+      "alpha": 0,
+      "nll": 1.6411952812081254
+    },
+    {
+      "alpha": 0.25,
+      "nll": 1.618302035516342
+    },
+    {
+      "alpha": 0.5,
+      "nll": 1.6033575958116748
+    },
+    {
+      "alpha": 0.75,
+      "nll": 1.5936488243540454
+    },
+    {
+      "alpha": 1,
+      "nll": 1.5898894080469153
+    }
+  ],
+  "fold": {
+    "assessment": [
+      2023
+    ],
+    "calibration": [
+      2022
+    ],
+    "name": "assess_2023",
+    "train": [
+      2021
+    ]
+  },
+  "metrics": {
+    "action_empirical": {
+      "by_action": {
+        "dropback": {
+          "crps_seconds": 1.0043856315588453,
+          "integer_nll": 1.948681468443127,
+          "rows": 7286
+        },
+        "field_goal": {
+          "crps_seconds": 0.4770270234550064,
+          "integer_nll": 1.2578755111585858,
+          "rows": 985
+        },
+        "kickoff": {
+          "crps_seconds": 1.0637306855062516,
+          "integer_nll": 1.013078572534138,
+          "rows": 2755
+        },
+        "punt": {
+          "crps_seconds": 1.3086041804921213,
+          "integer_nll": 2.1690526129883843,
+          "rows": 2104
+        },
+        "run": {
+          "crps_seconds": 1.16766696321287,
+          "integer_nll": 2.122369007084669,
+          "rows": 437
+        },
+        "spike": {
+          "crps_seconds": 0.014547495923473626,
+          "integer_nll": 0.06269082363420746,
+          "rows": 68
+        }
+      },
+      "by_action_event": {
+        "dropback|fumble_lost": {
+          "crps_seconds": 2.8499003737791586,
+          "integer_nll": 3.3761304139523816,
+          "rows": 147
+        },
+        "dropback|incomplete": {
+          "crps_seconds": 0.845284789731376,
+          "integer_nll": 1.8228424769213152,
+          "rows": 6030
+        },
+        "dropback|interception": {
+          "crps_seconds": 2.4942340849591935,
+          "integer_nll": 3.108443247510421,
+          "rows": 349
+        },
+        "dropback|offense_touchdown": {
+          "crps_seconds": 1.2256097090279647,
+          "integer_nll": 2.1384410250117845,
+          "rows": 760
+        },
+        "field_goal|field_goal_made": {
+          "crps_seconds": 0.4851857600109031,
+          "integer_nll": 1.2754788307894247,
+          "rows": 864
+        },
+        "field_goal|field_goal_missed": {
+          "crps_seconds": 0.41876959879141423,
+          "integer_nll": 1.1321790800755716,
+          "rows": 121
+        },
+        "kickoff|kickoff": {
+          "crps_seconds": 2.1245150604407894,
+          "integer_nll": 2.504700824708536,
+          "rows": 689
+        },
+        "kickoff|touchback": {
+          "crps_seconds": 0.7099647443978797,
+          "integer_nll": 0.5156304932755902,
+          "rows": 2066
+        },
+        "punt|punt": {
+          "crps_seconds": 1.3496515491366292,
+          "integer_nll": 2.18797084108238,
+          "rows": 1939
+        },
+        "punt|touchback": {
+          "crps_seconds": 0.8262354059363606,
+          "integer_nll": 1.946734768901972,
+          "rows": 165
+        },
+        "run|offense_touchdown": {
+          "crps_seconds": 1.16766696321287,
+          "integer_nll": 2.122369007084669,
+          "rows": 437
+        },
+        "spike|incomplete": {
+          "crps_seconds": 0.014547495923473626,
+          "integer_nll": 0.06269082363420746,
+          "rows": 68
+        }
+      },
+      "crps_seconds": 1.0255200774926947,
+      "integer_nll": 1.7399015001635547,
+      "intervals": {
+        "0.5": {
+          "forecast_implied_coverage": 0.7110435287421062,
+          "mean_width_seconds": 2.8646131279794647,
+          "observed_coverage": 0.7276127612761276
+        },
+        "0.8": {
+          "forecast_implied_coverage": 0.9105275860647806,
+          "mean_width_seconds": 5.146754675467546,
+          "observed_coverage": 0.9303263659699303
+        },
+        "0.9": {
+          "forecast_implied_coverage": 0.9533483943726095,
+          "mean_width_seconds": 6.228822882288229,
+          "observed_coverage": 0.9626696002933627
+        }
+      },
+      "randomized_pit_deciles": [
+        1682,
+        1590,
+        1395,
+        1461,
+        1440,
+        1432,
+        1346,
+        1180,
+        1144,
+        965
+      ],
+      "rows": 13635,
+      "tails": {
+        "0": {
+          "brier": 0.040676387253262246,
+          "expected": 1664.8449630632044,
+          "observed": 2165
+        },
+        "10": {
+          "brier": 0.05763981694498278,
+          "expected": 1315.1326931336598,
+          "observed": 1150
+        },
+        "20": {
+          "brier": 0.00022128312245625116,
+          "expected": 9.785334847410532,
+          "observed": 3
+        },
+        "40": {
+          "brier": 1.1863422695791459e-07,
+          "expected": 1.8774592662652165,
+          "observed": 0
+        }
+      }
+    },
+    "calibrated_geometry": {
+      "by_action": {
+        "dropback": {
+          "crps_seconds": 0.875387757948765,
+          "integer_nll": 1.8435030398264483,
+          "rows": 7286
+        },
+        "field_goal": {
+          "crps_seconds": 0.32461741255774407,
+          "integer_nll": 1.0024053293131185,
+          "rows": 985
+        },
+        "kickoff": {
+          "crps_seconds": 0.374376525527895,
+          "integer_nll": 0.5820363762088525,
+          "rows": 2755
+        },
+        "punt": {
+          "crps_seconds": 1.2198064999313556,
+          "integer_nll": 2.1122119932901895,
+          "rows": 2104
+        },
+        "run": {
+          "crps_seconds": 0.793642338383243,
+          "integer_nll": 1.7702252426579965,
+          "rows": 437
+        },
+        "spike": {
+          "crps_seconds": 0.18383742275157666,
+          "integer_nll": 0.27353155470894425,
+          "rows": 68
+        }
+      },
+      "by_action_event": {
+        "dropback|fumble_lost": {
+          "crps_seconds": 1.4905232246976052,
+          "integer_nll": 2.4568771559821916,
+          "rows": 147
+        },
+        "dropback|incomplete": {
+          "crps_seconds": 0.8184774606071168,
+          "integer_nll": 1.792208342084307,
+          "rows": 6030
+        },
+        "dropback|interception": {
+          "crps_seconds": 1.5839420665826873,
+          "integer_nll": 2.467614070700797,
+          "rows": 349
+        },
+        "dropback|offense_touchdown": {
+          "crps_seconds": 0.8825702916919504,
+          "integer_nll": 1.8452481484252268,
+          "rows": 760
+        },
+        "field_goal|field_goal_made": {
+          "crps_seconds": 0.32012402393866185,
+          "integer_nll": 0.9880702056138365,
+          "rows": 864
+        },
+        "field_goal|field_goal_missed": {
+          "crps_seconds": 0.3567024354245794,
+          "integer_nll": 1.1047652208517935,
+          "rows": 121
+        },
+        "kickoff|kickoff": {
+          "crps_seconds": 1.484431858094531,
+          "integer_nll": 2.235773509851465,
+          "rows": 689
+        },
+        "kickoff|touchback": {
+          "crps_seconds": 0.004178982382487432,
+          "integer_nll": 0.03052384712862015,
+          "rows": 2066
+        },
+        "punt|punt": {
+          "crps_seconds": 1.2727633725886567,
+          "integer_nll": 2.1575712716561766,
+          "rows": 1939
+        },
+        "punt|touchback": {
+          "crps_seconds": 0.5974830085222176,
+          "integer_nll": 1.5791717463104946,
+          "rows": 165
+        },
+        "run|offense_touchdown": {
+          "crps_seconds": 0.793642338383243,
+          "integer_nll": 1.7702252426579965,
+          "rows": 437
+        },
+        "spike|incomplete": {
+          "crps_seconds": 0.18383742275157666,
+          "integer_nll": 0.27353155470894425,
+          "rows": 68
+        }
+      },
+      "crps_seconds": 0.7814467331198818,
+      "integer_nll": 1.559143764183984,
+      "intervals": {
+        "0.5": {
+          "forecast_implied_coverage": 0.7385972063134538,
+          "mean_width_seconds": 1.8294096076274293,
+          "observed_coverage": 0.7376604327099376
+        },
+        "0.8": {
+          "forecast_implied_coverage": 0.9130719936174948,
+          "mean_width_seconds": 3.5401540154015403,
+          "observed_coverage": 0.916978364503117
+        },
+        "0.9": {
+          "forecast_implied_coverage": 0.9544804863062212,
+          "mean_width_seconds": 4.625742574257425,
+          "observed_coverage": 0.9595159515951596
+        }
+      },
+      "randomized_pit_deciles": [
+        1642,
+        1563,
+        1364,
+        1393,
+        1321,
+        1374,
+        1328,
+        1334,
+        1237,
+        1079
+      ],
+      "rows": 13635,
+      "tails": {
+        "0": {
+          "brier": 0.007810570839066805,
+          "expected": 2082.123206907715,
+          "observed": 2165
+        },
+        "10": {
+          "brier": 0.04941630686197317,
+          "expected": 1268.8384584421174,
+          "observed": 1150
+        },
+        "20": {
+          "brier": 0.0002199718818939353,
+          "expected": 4.777386631218814,
+          "observed": 3
+        },
+        "40": {
+          "brier": 4.517060135372959e-11,
+          "expected": 0.07505606073523541,
+          "observed": 0
+        }
+      }
+    },
+    "geometry_boost": {
+      "by_action": {
+        "dropback": {
+          "crps_seconds": 0.875387757948765,
+          "integer_nll": 1.8435030398264483,
+          "rows": 7286
+        },
+        "field_goal": {
+          "crps_seconds": 0.32461741255774407,
+          "integer_nll": 1.0024053293131185,
+          "rows": 985
+        },
+        "kickoff": {
+          "crps_seconds": 0.374376525527895,
+          "integer_nll": 0.5820363762088525,
+          "rows": 2755
+        },
+        "punt": {
+          "crps_seconds": 1.2198064999313556,
+          "integer_nll": 2.1122119932901895,
+          "rows": 2104
+        },
+        "run": {
+          "crps_seconds": 0.793642338383243,
+          "integer_nll": 1.7702252426579965,
+          "rows": 437
+        },
+        "spike": {
+          "crps_seconds": 0.18383742275157666,
+          "integer_nll": 0.27353155470894425,
+          "rows": 68
+        }
+      },
+      "by_action_event": {
+        "dropback|fumble_lost": {
+          "crps_seconds": 1.4905232246976052,
+          "integer_nll": 2.4568771559821916,
+          "rows": 147
+        },
+        "dropback|incomplete": {
+          "crps_seconds": 0.8184774606071168,
+          "integer_nll": 1.792208342084307,
+          "rows": 6030
+        },
+        "dropback|interception": {
+          "crps_seconds": 1.5839420665826873,
+          "integer_nll": 2.467614070700797,
+          "rows": 349
+        },
+        "dropback|offense_touchdown": {
+          "crps_seconds": 0.8825702916919504,
+          "integer_nll": 1.8452481484252268,
+          "rows": 760
+        },
+        "field_goal|field_goal_made": {
+          "crps_seconds": 0.32012402393866185,
+          "integer_nll": 0.9880702056138365,
+          "rows": 864
+        },
+        "field_goal|field_goal_missed": {
+          "crps_seconds": 0.3567024354245794,
+          "integer_nll": 1.1047652208517935,
+          "rows": 121
+        },
+        "kickoff|kickoff": {
+          "crps_seconds": 1.484431858094531,
+          "integer_nll": 2.235773509851465,
+          "rows": 689
+        },
+        "kickoff|touchback": {
+          "crps_seconds": 0.004178982382487432,
+          "integer_nll": 0.03052384712862015,
+          "rows": 2066
+        },
+        "punt|punt": {
+          "crps_seconds": 1.2727633725886567,
+          "integer_nll": 2.1575712716561766,
+          "rows": 1939
+        },
+        "punt|touchback": {
+          "crps_seconds": 0.5974830085222176,
+          "integer_nll": 1.5791717463104946,
+          "rows": 165
+        },
+        "run|offense_touchdown": {
+          "crps_seconds": 0.793642338383243,
+          "integer_nll": 1.7702252426579965,
+          "rows": 437
+        },
+        "spike|incomplete": {
+          "crps_seconds": 0.18383742275157666,
+          "integer_nll": 0.27353155470894425,
+          "rows": 68
+        }
+      },
+      "crps_seconds": 0.7814467331198818,
+      "integer_nll": 1.559143764183984,
+      "intervals": {
+        "0.5": {
+          "forecast_implied_coverage": 0.7385972063134538,
+          "mean_width_seconds": 1.8294096076274293,
+          "observed_coverage": 0.7376604327099376
+        },
+        "0.8": {
+          "forecast_implied_coverage": 0.9130719936174948,
+          "mean_width_seconds": 3.5401540154015403,
+          "observed_coverage": 0.916978364503117
+        },
+        "0.9": {
+          "forecast_implied_coverage": 0.9544804863062212,
+          "mean_width_seconds": 4.625742574257425,
+          "observed_coverage": 0.9595159515951596
+        }
+      },
+      "randomized_pit_deciles": [
+        1642,
+        1563,
+        1364,
+        1393,
+        1321,
+        1374,
+        1328,
+        1334,
+        1237,
+        1079
+      ],
+      "rows": 13635,
+      "tails": {
+        "0": {
+          "brier": 0.007810570839066805,
+          "expected": 2082.123206907715,
+          "observed": 2165
+        },
+        "10": {
+          "brier": 0.04941630686197317,
+          "expected": 1268.8384584421174,
+          "observed": 1150
+        },
+        "20": {
+          "brier": 0.0002199718818939353,
+          "expected": 4.777386631218814,
+          "observed": 3
+        },
+        "40": {
+          "brier": 4.517060135372959e-11,
+          "expected": 0.07505606073523541,
+          "observed": 0
+        }
+      }
+    },
+    "mechanism_empirical": {
+      "by_action": {
+        "dropback": {
+          "crps_seconds": 0.9101962113755784,
+          "integer_nll": 1.8662869917023863,
+          "rows": 7286
+        },
+        "field_goal": {
+          "crps_seconds": 0.4591843443652604,
+          "integer_nll": 1.225761462589783,
+          "rows": 985
+        },
+        "kickoff": {
+          "crps_seconds": 0.35970549510416194,
+          "integer_nll": 0.562154460809828,
+          "rows": 2755
+        },
+        "punt": {
+          "crps_seconds": 1.2951967430756253,
+          "integer_nll": 2.1462131927147245,
+          "rows": 2104
+        },
+        "run": {
+          "crps_seconds": 1.1384046484333212,
+          "integer_nll": 2.1098779534164054,
+          "rows": 437
+        },
+        "spike": {
+          "crps_seconds": 0.00612235148243378,
+          "integer_nll": 0.047810581350606805,
+          "rows": 68
+        }
+      },
+      "by_action_event": {
+        "dropback|fumble_lost": {
+          "crps_seconds": 1.6877571279465444,
+          "integer_nll": 2.533562184747035,
+          "rows": 147
+        },
+        "dropback|incomplete": {
+          "crps_seconds": 0.8191420539752223,
+          "integer_nll": 1.7870576445894508,
+          "rows": 6030
+        },
+        "dropback|interception": {
+          "crps_seconds": 1.5638115024265424,
+          "integer_nll": 2.4391361041195694,
+          "rows": 349
+        },
+        "dropback|offense_touchdown": {
+          "crps_seconds": 1.1820953927064044,
+          "integer_nll": 2.102785898912706,
+          "rows": 760
+        },
+        "field_goal|field_goal_made": {
+          "crps_seconds": 0.47010636444326503,
+          "integer_nll": 1.248336422275318,
+          "rows": 864
+        },
+        "field_goal|field_goal_missed": {
+          "crps_seconds": 0.38119570513058276,
+          "integer_nll": 1.0645650562401792,
+          "rows": 121
+        },
+        "kickoff|kickoff": {
+          "crps_seconds": 1.4192835662727925,
+          "integer_nll": 2.1109836402555593,
+          "rows": 689
+        },
+        "kickoff|touchback": {
+          "crps_seconds": 0.006341849878999183,
+          "integer_nll": 0.04562817589302786,
+          "rows": 2066
+        },
+        "punt|punt": {
+          "crps_seconds": 1.3504175988977885,
+          "integer_nll": 2.1883041157926724,
+          "rows": 1939
+        },
+        "punt|touchback": {
+          "crps_seconds": 0.6462680192018392,
+          "integer_nll": 1.651581072422959,
+          "rows": 165
+        },
+        "run|offense_touchdown": {
+          "crps_seconds": 1.1384046484333212,
+          "integer_nll": 2.1098779534164054,
+          "rows": 437
+        },
+        "spike|incomplete": {
+          "crps_seconds": 0.00612235148243378,
+          "integer_nll": 0.047810581350606805,
+          "rows": 68
+        }
+      },
+      "crps_seconds": 0.8286005070034099,
+      "integer_nll": 1.598443560276655,
+      "intervals": {
+        "0.5": {
+          "forecast_implied_coverage": 0.7482433335461753,
+          "mean_width_seconds": 2.0397506417308398,
+          "observed_coverage": 0.740960762742941
+        },
+        "0.8": {
+          "forecast_implied_coverage": 0.9153099612133583,
+          "mean_width_seconds": 3.8495782911624494,
+          "observed_coverage": 0.918958562522919
+        },
+        "0.9": {
+          "forecast_implied_coverage": 0.9618120410877188,
+          "mean_width_seconds": 4.892189218921892,
+          "observed_coverage": 0.9687568756875687
+        }
+      },
+      "randomized_pit_deciles": [
+        1577,
+        1552,
+        1326,
+        1348,
+        1328,
+        1369,
+        1337,
+        1345,
+        1341,
+        1112
+      ],
+      "rows": 13635,
+      "tails": {
+        "0": {
+          "brier": 0.007382598691021741,
+          "expected": 2061.4239435693294,
+          "observed": 2165
+        },
+        "10": {
+          "brier": 0.054082599497506205,
+          "expected": 1222.270793979685,
+          "observed": 1150
+        },
+        "20": {
+          "brier": 0.00022007448892843182,
+          "expected": 4.203859865292393,
+          "observed": 3
+        },
+        "40": {
+          "brier": 2.8937229725708034e-08,
+          "expected": 0.3293697495154767,
+          "observed": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "action_empirical": {
+      "crps_seconds": {
+        "game_bootstrap_95_ci": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "integer_nll": {
+        "game_bootstrap_95_ci": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "calibrated_geometry": {
+      "crps_seconds": {
+        "game_bootstrap_95_ci": [
+          -0.2587352524516317,
+          -0.2298941776440197
+        ],
+        "mean": -0.24407334437281314,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "integer_nll": {
+        "game_bootstrap_95_ci": [
+          -0.19185586760776638,
+          -0.16960871832324828
+        ],
+        "mean": -0.18075773597957076,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "calibrated_geometry_versus_mechanism": {
+      "crps_seconds": {
+        "game_bootstrap_95_ci": [
+          -0.05241446118120888,
+          -0.04206816711470133
+        ],
+        "mean": -0.04715377388352815,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "integer_nll": {
+        "game_bootstrap_95_ci": [
+          -0.04525350075458014,
+          -0.0336538578940404
+        ],
+        "mean": -0.03929979609267102,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "geometry_boost": {
+      "crps_seconds": {
+        "game_bootstrap_95_ci": [
+          -0.2587352524516317,
+          -0.2298941776440197
+        ],
+        "mean": -0.24407334437281314,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "integer_nll": {
+        "game_bootstrap_95_ci": [
+          -0.19185586760776638,
+          -0.16960871832324828
+        ],
+        "mean": -0.18075773597957076,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "geometry_boost_versus_mechanism": {
+      "crps_seconds": {
+        "game_bootstrap_95_ci": [
+          -0.05241446118120888,
+          -0.04206816711470133
+        ],
+        "mean": -0.04715377388352815,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "integer_nll": {
+        "game_bootstrap_95_ci": [
+          -0.04525350075458014,
+          -0.0336538578940404
+        ],
+        "mean": -0.03929979609267102,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "mechanism_empirical": {
+      "crps_seconds": {
+        "game_bootstrap_95_ci": [
+          -0.20929386000886177,
+          -0.18509255069351516
+        ],
+        "mean": -0.19691957048928502,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "integer_nll": {
+        "game_bootstrap_95_ci": [
+          -0.1487194771648227,
+          -0.13356155293630764
+        ],
+        "mean": -0.14145793988689973,
+        "resamples": 2000,
+        "seed": 42
+      }
+    }
+  },
+  "run_id": "20261129T050512-ab7cad66de",
+  "support": [
+    [
+      "dropback",
+      "fumble_lost",
+      null
+    ],
+    [
+      "dropback",
+      "incomplete",
+      null
+    ],
+    [
+      "dropback",
+      "interception",
+      null
+    ],
+    [
+      "dropback",
+      "offense_touchdown",
+      null
+    ],
+    [
+      "field_goal",
+      "field_goal_made",
+      null
+    ],
+    [
+      "field_goal",
+      "field_goal_missed",
+      null
+    ],
+    [
+      "kickoff",
+      "kickoff",
+      25.0
+    ],
+    [
+      "kickoff",
+      "touchback",
+      25.0
+    ],
+    [
+      "punt",
+      "punt",
+      null
+    ],
+    [
+      "punt",
+      "touchback",
+      null
+    ],
+    [
+      "run",
+      "offense_touchdown",
+      null
+    ],
+    [
+      "spike",
+      "incomplete",
+      null
+    ]
+  ],
+  "train_label_rows": 13869
+}

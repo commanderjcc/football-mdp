@@ -8,6 +8,9 @@ See [the correction guide](docs/chronology-correction.md) and
 preserved; the instructions for the original study below require its archived
 source. Live preparation writes a separately registered corrected dataset.
 
+See also [the separate timing-feasibility study](docs/timing-v4.md): it validates
+conditional clock-stop observations, not full live duration or controller runoff.
+
 ## Goal
 
 Learn the physical transition distribution for an NFL game MDP: ball movement,

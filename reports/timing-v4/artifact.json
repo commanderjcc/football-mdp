@@ -1,0 +1,10 @@
+{
+  "bytes": 9946702,
+  "deployed": false,
+  "package_run_id": "20261129T051204-a7ae05570a",
+  "path": "artifacts/football-timing-v4.tar.gz",
+  "portfolio_path": "experiments/20261129T050949-a97c54aacd/portfolio.joblib",
+  "portfolio_sha256": "142e8842db2c1cc653a610cd6e78044a3f0d890d4f7d23f2aaeaeefd6768d46f",
+  "scope": "supported clean uncensored clock-stop observations; no full timing law",
+  "sha256": "3d329b9279cc252689fbd9de76fb4339882d780a86878448033fb69c8908c386"
+}
