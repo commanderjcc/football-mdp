@@ -1,3 +1,10 @@
+# Current status
+
+The original v1/v2 preparation is superseded by the
+[chronology correction](chronology-correction.md). Original kernels are retained
+for inspection; use an explicit corrected research-kernel path from its metadata.
+The physical input/output contract below remains applicable.
+
 # Transition model contract
 
 This is a stochastic **physical outcome kernel**, composed with your game's rules

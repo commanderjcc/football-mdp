@@ -1,3 +1,9 @@
+# Superseded preparation
+
+The original v2 results remain preserved, but its transition-label preparation is
+superseded by the [chronology correction](chronology-correction.md). Read the new
+audit/refit before relying on the historical conclusions below.
+
 # Bounded second model batch
 
 V1 remains available through its original kernels, bundle and reports. V2 is a

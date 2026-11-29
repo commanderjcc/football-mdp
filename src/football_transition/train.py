@@ -270,6 +270,9 @@ def main() -> None:
     args = parser.parse_args()
     root = args.root.resolve()
     dataset = json.loads((root / 'data/processed/manifest.json').read_text())
+    if dataset['recipe'].get('version', 1) < 2:
+        raise ValueError('This v1 preparation is superseded by the chronology correction. '
+                         'Use chronology_research with the corrected dataset, or archived source for historical reproduction.')
     for f in dataset['files']:
         if digest(root / f['path']) != f['sha256']:
             raise ValueError(f"Data integrity failure: {f['path']}")

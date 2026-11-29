@@ -246,6 +246,10 @@ def main() -> None:
     args = parser.parse_args()
     path = args.model
     if path is None:
+        if Path('reports/chronology-v3/supersession.json').exists():
+            parser.error('Default v1/v2 kernels are superseded by corrected chronology. '
+                         'Specify --model from reports/chronology-v3/candidate.json for the corrected research kernel, '
+                         'or an explicit historical model path for intentional reproduction.')
         manifest = Path('reports/deployment.json')
         if not manifest.exists():
             manifest = Path('reports/evaluated_model.json')

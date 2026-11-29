@@ -2,6 +2,12 @@
 
 # test-football-model
 
+**Chronology correction:** the original v1/v2 transition labels are superseded.
+See [the correction guide](docs/chronology-correction.md) and
+[corrected results](reports/chronology-v3/results.md). Original artifacts remain
+preserved; the instructions for the original study below require its archived
+source. Live preparation writes a separately registered corrected dataset.
+
 ## Goal
 
 Learn the physical transition distribution for an NFL game MDP: ball movement,

@@ -1,0 +1,6 @@
+{
+  "order_sequence_definition": "Column provided by NFL to fix out-of-order plays. Available 2011 and beyond with source \"nfl\".",
+  "retrieved_at": "2026-11-29T04:34:18.094993+00:00",
+  "sha256": "137f3c1ae4794e2a1a4bc55ac543d807d36c6c3c24c8088e0489dd7a5c156f33",
+  "url": "https://raw.githubusercontent.com/nflverse/nflreadr/main/data-raw/dictionary_pbp.csv"
+}

@@ -53,3 +53,34 @@ def test_absent_nonnumeric_and_infinite_sequence_are_audited():
     assert audit['missing_or_invalid_sequence_rows'] == 2
     assert audit['nonnumeric_sequence_rows'] == 1
     assert order_plays(raw.drop(columns='order_sequence'))[0].play_id.tolist() == [30, 10, 20]
+
+
+def test_numeric_strings_are_sorted_numerically_not_lexically():
+    raw = pd.DataFrame({'game_id': ['a'] * 3, 'play_id': [30, 20, 10], 'order_sequence': ['10', '2', '1']})
+    ordered, audit = order_plays(raw)
+    assert ordered.play_id.tolist() == [10, 20, 30]
+    assert not audit['source_order_fallback_games']
+
+
+def test_known_superseded_default_inference_is_blocked(tmp_path, monkeypatch, capsys):
+    from football_transition.sampling import main
+    status = tmp_path / 'reports/chronology-v3/supersession.json'
+    status.parent.mkdir(parents=True)
+    status.write_text('{}')
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr('sys.argv', ['football-sample', '--context', '{"action":"run","yardline_100":50}'])
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 2
+    assert 'superseded' in capsys.readouterr().err
+
+
+def test_new_legacy_training_requires_historical_source(tmp_path, monkeypatch):
+    from football_transition.train import main
+    manifest = tmp_path / 'data/processed/manifest.json'
+    manifest.parent.mkdir(parents=True)
+    manifest.write_text('{"recipe":{"version":1}}')
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr('sys.argv', ['football-train', 'search'])
+    with pytest.raises(ValueError, match='superseded'):
+        main()

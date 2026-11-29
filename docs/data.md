@@ -1,3 +1,9 @@
+# Current preparation: chronology correction
+
+See [the correction guide](chronology-correction.md). Live preparation is recipe
+version 2, defaults to `data/processed/chronology-v3/`, and refuses overwrite.
+The original dataset described below remains preserved for historical inspection.
+
 # Dataset guide
 
 The project uses nflverse play-by-play and participation data. The files are upstream snapshots, not a prepared snap-level dataset: play-by-play includes administrative and other non-snap rows, and the distinction between snaps and other records must be resolved in future work. Participation coverage and columns vary by season, and some plays have no participation record.
