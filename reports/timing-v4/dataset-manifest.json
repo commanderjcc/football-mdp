@@ -1,0 +1,102 @@
+{
+  "dataset_id": "60696c526bfe40d37027bc8afbd1e52f00026da2d7916ecf0339f3c908087065",
+  "files": [
+    {
+      "bytes": 3736357,
+      "path": "data/processed/chronology-v3/plays.parquet",
+      "sha256": "98029f953fd08f65e1c8f6a65a2d563744bde305726a347065c0b10a48db23de",
+      "snapshot": "data/objects/98029f953fd08f65e1c8f6a65a2d563744bde305726a347065c0b10a48db23de"
+    },
+    {
+      "bytes": 1258058,
+      "path": "data/processed/timing-v4/evidence.parquet",
+      "sha256": "4a03dc3c6aeda35b28818379a589578605b697c6f26e2652453985423579051f",
+      "snapshot": "data/objects/4a03dc3c6aeda35b28818379a589578605b697c6f26e2652453985423579051f"
+    },
+    {
+      "bytes": 22101641,
+      "path": "data/raw/play_by_play_2021.parquet",
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "snapshot": "data/objects/525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4"
+    },
+    {
+      "bytes": 22234819,
+      "path": "data/raw/play_by_play_2022.parquet",
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "snapshot": "data/objects/4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63"
+    },
+    {
+      "bytes": 22380522,
+      "path": "data/raw/play_by_play_2023.parquet",
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "snapshot": "data/objects/110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053"
+    },
+    {
+      "bytes": 22221617,
+      "path": "data/raw/play_by_play_2024.parquet",
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "snapshot": "data/objects/01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+    }
+  ],
+  "recipe": {
+    "chronology_sha256": "a89365c79927d3934679792dff3991badd2ab87e6247857823c54ad5554f25a5",
+    "kind": "timing_evidence_pre2025",
+    "label_definitions": {
+      "between_play_runoff": "Controller/rules responsibility; unmodeled and not inferred from ordinary between-row clocks.",
+      "boundary": "Conditional on clean, uncensored, observable played-record cohort. Missingness/censoring may be informative; not a full action-level duration law or penalty exposure model.",
+      "clock_stop": "Incomplete forward pass, explicit turnover/scoring, free kick, positive-distance punt, or made/missed field goal. Blocked kicks excluded. NFL Rule4 \u00a7\u00a73\u20134.",
+      "elapsed_live_seconds": "Not independently identified by these source fields; unavailable, never filled from game-clock labels.",
+      "exclusions": "Unknown prepared action, penalties/offsetting text or flag, no-play records, replay/review, deleted/aborted plays, non-stop outcomes, missing/out-of-range clocks, quarter changes, next clock0 (period-end censoring), negative/noninteger difference.",
+      "game_clock_seconds": "Observed within-quarter game-clock difference to immediate next ordered raw row, only on a clean played record whose outcome guarantees a stopped clock; next clock strictly positive; both readings within0..900, nonnegative integer difference. Zero readings retained at source resolution. No arbitrary40-second upper cap.",
+      "rule_zero": "Extra-point and two-point try actions have deterministic game-clock consumption0; separate branch, never pooled with learned timing observations.",
+      "sources": [
+        "https://nflreadr.nflverse.com/articles/dictionary_pbp.html",
+        "https://operations.nfl.com/the-rules/nfl-rulebook/"
+      ],
+      "utc_interval_seconds": "Untruncated UTC end_clock_time minus time_of_day. Source dictionary does not establish these are exact snap/whistle endpoints. Audit proxy only, not live-duration truth."
+    },
+    "model_rows": "strictly2021..2024; parent file contains2025 but not read into modeling frame",
+    "parent_dataset_id": "9400fa9ac6b143dd4dbb3c9afb398c7ca060d697e76d114ff1abd6f5f59f7e9b",
+    "source_sha256": "018915edea21c9772115630e684db08d45ede5fa928e464e73bbba1e32be1161",
+    "version": 4
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "attribution": "nflverse; participation includes NFL NGS / FTN charting",
+      "license": "See https://nflverse.nflverse.com/#data and upstream source terms; do not assume participation has the same terms as play-by-play",
+      "path": "data/raw/play_by_play_2021.parquet",
+      "registered_at": "2026-11-29T02:16:48.575360+00:00",
+      "retrieval_time_kind": "preexisting_file_actual_download_time_unknown",
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet"
+    },
+    {
+      "attribution": "nflverse; participation includes NFL NGS / FTN charting",
+      "license": "See https://nflverse.nflverse.com/#data and upstream source terms; do not assume participation has the same terms as play-by-play",
+      "path": "data/raw/play_by_play_2022.parquet",
+      "registered_at": "2026-11-29T02:16:48.627142+00:00",
+      "retrieval_time_kind": "preexisting_file_actual_download_time_unknown",
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
+    },
+    {
+      "attribution": "nflverse; participation includes NFL NGS / FTN charting",
+      "license": "See https://nflverse.nflverse.com/#data and upstream source terms; do not assume participation has the same terms as play-by-play",
+      "path": "data/raw/play_by_play_2023.parquet",
+      "registered_at": "2026-11-29T02:16:48.678529+00:00",
+      "retrieval_time_kind": "preexisting_file_actual_download_time_unknown",
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
+    },
+    {
+      "attribution": "nflverse; participation includes NFL NGS / FTN charting",
+      "license": "See https://nflverse.nflverse.com/#data and upstream source terms; do not assume participation has the same terms as play-by-play",
+      "path": "data/raw/play_by_play_2024.parquet",
+      "registered_at": "2026-11-29T02:16:48.731980+00:00",
+      "retrieval_time_kind": "preexisting_file_actual_download_time_unknown",
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
+    }
+  ]
+}
