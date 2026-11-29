@@ -1,0 +1,91 @@
+{
+  "assessment_replay_nll": 2.31299543014129,
+  "assessment_seasons": [
+    2024
+  ],
+  "calibration_seasons": [
+    2023
+  ],
+  "component_runs": {
+    "context": "20261129T043739-fc80dc353a",
+    "field_prior": "20261129T043913-b4fb219ae9",
+    "physical": "20261129T043559-f952f08869"
+  },
+  "components": [
+    "physical",
+    "context",
+    "field_prior"
+  ],
+  "dataset_id": "9400fa9ac6b143dd4dbb3c9afb398c7ca060d697e76d114ff1abd6f5f59f7e9b",
+  "deployed": false,
+  "kernel_path": "experiments/20261129T044055-8e0db9263c/kernel.joblib",
+  "kernel_sha256": "dd225ff0c01ba0b4487686b71821f4c79956056aea9c0b0fe27b53e17e0917dc",
+  "new_untouched_test": null,
+  "preparation_schema": 2,
+  "protocol_sha256": "d08c9aa2dc59de219b5ef06aee2dfe250d3bf3b090c719d8f14cfe288ee2043b",
+  "purpose": "corrected_chronology_development_candidate_not_deployed",
+  "run_id": "20261129T044055-8e0db9263c",
+  "sample_bound_checks": 300,
+  "seed": 42,
+  "selected": "action_unshrunk_control",
+  "source_assessment_run": "20261129T043917-ed02f04e22",
+  "summary_sha256": "14e6b3363bf3e32da75196d2b85387bcfce32c28cea2f868f8754573ece0f286",
+  "timing_source_sha256": "27162111974a58a33bbb0eeb4ccb29b93d2962f54b03901df719723e67705e17",
+  "training_seasons": [
+    2021,
+    2022
+  ],
+  "warning": "Corrected chronology candidate for further validation. Not refitted on2025; does not replace either v1 kernel or reproduce v1 test conditions.",
+  "weights": {
+    "dropback": [
+      0.19099933976625957,
+      0.5323872369508827,
+      0.27661342328285765
+    ],
+    "extra_point": [
+      0.9924406575442909,
+      0.007559342455709148,
+      0.0
+    ],
+    "field_goal": [
+      0.9807336345205246,
+      0.0057401898306198304,
+      0.013526175648855554
+    ],
+    "kickoff": [
+      0.9999999999999999,
+      0.0,
+      1.6653345369377348e-16
+    ],
+    "kneel": [
+      6.712837750944001e-16,
+      0.003750783993768395,
+      0.996249216006231
+    ],
+    "punt": [
+      0.641663302504781,
+      0.007855616748348684,
+      0.35048108074687045
+    ],
+    "run": [
+      0.2960441415265366,
+      0.633438992895159,
+      0.07051686557830443
+    ],
+    "spike": [
+      0.6504759523176225,
+      0.0071205503109984004,
+      0.3424034973713791
+    ],
+    "two_point_pass": [
+      0.6504759523176225,
+      0.0071205503109984004,
+      0.3424034973713791
+    ],
+    "two_point_run": [
+      0.6504759523176225,
+      0.0071205503109984004,
+      0.3424034973713791
+    ]
+  }
+}

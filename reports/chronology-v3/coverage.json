@@ -1,0 +1,242 @@
+{
+  "2021": {
+    "by_action": {
+      "dropback": {
+        "common_coverage_rows": 23003,
+        "rows": 23059
+      },
+      "extra_point": {
+        "common_coverage_rows": 0,
+        "rows": 1324
+      },
+      "field_goal": {
+        "common_coverage_rows": 0,
+        "rows": 1076
+      },
+      "kickoff": {
+        "common_coverage_rows": 0,
+        "rows": 2914
+      },
+      "kneel": {
+        "common_coverage_rows": 0,
+        "rows": 408
+      },
+      "punt": {
+        "common_coverage_rows": 0,
+        "rows": 2187
+      },
+      "run": {
+        "common_coverage_rows": 14080,
+        "rows": 14102
+      },
+      "spike": {
+        "common_coverage_rows": 0,
+        "rows": 74
+      },
+      "two_point_pass": {
+        "common_coverage_rows": 0,
+        "rows": 114
+      },
+      "two_point_run": {
+        "common_coverage_rows": 0,
+        "rows": 46
+      }
+    },
+    "common_coverage_rows": 37083,
+    "derived_feature_coverage": {
+      "v2_box_minus_skill_blockers": 0.832707928659721,
+      "v2_box_per_available_blocker": 0.832707928659721,
+      "v2_box_times_wr": 0.832707928659721,
+      "v2_db": 0.8344075578315381,
+      "v2_field_goal_distance": 0.023750662193183825,
+      "v2_front": 0.8344075578315381,
+      "v2_goal_proximity": 1.0,
+      "v2_nearest_goal": 1.0,
+      "v2_own_goal_distance": 1.0,
+      "v2_rb_fb": 0.8344075578315381,
+      "v2_te": 0.8344075578315381,
+      "v2_wr": 0.8344075578315381
+    },
+    "rows": 45304
+  },
+  "2022": {
+    "by_action": {
+      "dropback": {
+        "common_coverage_rows": 22317,
+        "rows": 22374
+      },
+      "extra_point": {
+        "common_coverage_rows": 0,
+        "rows": 1257
+      },
+      "field_goal": {
+        "common_coverage_rows": 0,
+        "rows": 1105
+      },
+      "kickoff": {
+        "common_coverage_rows": 0,
+        "rows": 2841
+      },
+      "kneel": {
+        "common_coverage_rows": 0,
+        "rows": 442
+      },
+      "punt": {
+        "common_coverage_rows": 0,
+        "rows": 2294
+      },
+      "run": {
+        "common_coverage_rows": 14346,
+        "rows": 14372
+      },
+      "spike": {
+        "common_coverage_rows": 0,
+        "rows": 63
+      },
+      "two_point_pass": {
+        "common_coverage_rows": 0,
+        "rows": 96
+      },
+      "two_point_run": {
+        "common_coverage_rows": 0,
+        "rows": 32
+      }
+    },
+    "common_coverage_rows": 36663,
+    "derived_feature_coverage": {
+      "v2_box_minus_skill_blockers": 0.8310901149835102,
+      "v2_box_per_available_blocker": 0.8310901149835102,
+      "v2_box_times_wr": 0.8310901149835102,
+      "v2_db": 0.8329619395668063,
+      "v2_field_goal_distance": 0.0246234067207416,
+      "v2_front": 0.8329619395668063,
+      "v2_goal_proximity": 1.0,
+      "v2_nearest_goal": 1.0,
+      "v2_own_goal_distance": 1.0,
+      "v2_rb_fb": 0.8329619395668063,
+      "v2_te": 0.8329619395668063,
+      "v2_wr": 0.8329619395668063
+    },
+    "rows": 44876
+  },
+  "2023": {
+    "by_action": {
+      "dropback": {
+        "common_coverage_rows": 22853,
+        "rows": 22899
+      },
+      "extra_point": {
+        "common_coverage_rows": 0,
+        "rows": 1243
+      },
+      "field_goal": {
+        "common_coverage_rows": 0,
+        "rows": 1107
+      },
+      "kickoff": {
+        "common_coverage_rows": 0,
+        "rows": 2838
+      },
+      "kneel": {
+        "common_coverage_rows": 0,
+        "rows": 454
+      },
+      "punt": {
+        "common_coverage_rows": 0,
+        "rows": 2352
+      },
+      "run": {
+        "common_coverage_rows": 13977,
+        "rows": 14024
+      },
+      "spike": {
+        "common_coverage_rows": 0,
+        "rows": 69
+      },
+      "two_point_pass": {
+        "common_coverage_rows": 0,
+        "rows": 84
+      },
+      "two_point_run": {
+        "common_coverage_rows": 0,
+        "rows": 48
+      }
+    },
+    "common_coverage_rows": 36830,
+    "derived_feature_coverage": {
+      "v2_box_minus_skill_blockers": 0.8194068886032182,
+      "v2_box_per_available_blocker": 0.8194068886032182,
+      "v2_box_times_wr": 0.8194068886032182,
+      "v2_db": 1.0,
+      "v2_field_goal_distance": 0.02453566204175717,
+      "v2_front": 1.0,
+      "v2_goal_proximity": 1.0,
+      "v2_nearest_goal": 1.0,
+      "v2_own_goal_distance": 1.0,
+      "v2_rb_fb": 1.0,
+      "v2_te": 1.0,
+      "v2_wr": 1.0
+    },
+    "rows": 45118
+  },
+  "2024": {
+    "by_action": {
+      "dropback": {
+        "common_coverage_rows": 22298,
+        "rows": 22322
+      },
+      "extra_point": {
+        "common_coverage_rows": 0,
+        "rows": 1308
+      },
+      "field_goal": {
+        "common_coverage_rows": 0,
+        "rows": 1166
+      },
+      "kickoff": {
+        "common_coverage_rows": 0,
+        "rows": 2955
+      },
+      "kneel": {
+        "common_coverage_rows": 0,
+        "rows": 437
+      },
+      "punt": {
+        "common_coverage_rows": 0,
+        "rows": 2119
+      },
+      "run": {
+        "common_coverage_rows": 14236,
+        "rows": 14256
+      },
+      "spike": {
+        "common_coverage_rows": 0,
+        "rows": 75
+      },
+      "two_point_pass": {
+        "common_coverage_rows": 0,
+        "rows": 110
+      },
+      "two_point_run": {
+        "common_coverage_rows": 0,
+        "rows": 38
+      }
+    },
+    "common_coverage_rows": 36534,
+    "derived_feature_coverage": {
+      "v2_box_minus_skill_blockers": 0.8190952529808422,
+      "v2_box_per_available_blocker": 0.8190952529808422,
+      "v2_box_times_wr": 0.8190952529808422,
+      "v2_db": 1.0,
+      "v2_field_goal_distance": 0.026034921627294243,
+      "v2_front": 1.0,
+      "v2_goal_proximity": 1.0,
+      "v2_nearest_goal": 1.0,
+      "v2_own_goal_distance": 1.0,
+      "v2_rb_fb": 1.0,
+      "v2_te": 1.0,
+      "v2_wr": 1.0
+    },
+    "rows": 44786
+  }
+}

@@ -90,6 +90,27 @@ def replay(root, dataset, protocol):
     return output
 
 
+def write_chart(directory, summary, leader_text):
+    baseline = summary['candidates']['v1_fixed']['nll']
+    bars = []
+    for name in PREDICTORS:
+        x = summary['candidates'][name]
+        value = x['nll']
+        width = 10 + 90 * (value - min(v['nll'] for v in summary['candidates'].values())) / max(
+            baseline - min(v['nll'] for v in summary['candidates'].values()), .00001)
+        bars.append(f'<div class="row"><span>{name}</span><div class="track"><div class="bar" style="width:{width:.1f}%"></div></div><b>{value:.6f}</b></div>')
+    chart = f'''<!doctype html><html><head><style>:root{{font-family:var(--font-sans)}}
+*{{box-sizing:border-box}}h3{{font-size:16px}}p{{font-size:13px;line-height:1.5;color:var(--muted-foreground)}}
+.row{{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:12px}}.row span{{width:190px;flex-shrink:0}}
+.track{{width:340px;max-width:40vw;flex:0 1 340px}}.bar{{height:18px;background:var(--chart-1);border-radius:3px}}b{{font-variant-numeric:tabular-nums}}
+</style></head><body><h3>Chronology-corrected retrospective development · 2023–2024</h3>
+<p>{leader_text.replace('**','')} Original v1/v2 reports and artifacts remain unchanged and are marked superseded.</p>
+{''.join(bars)}<p>Corrected pooled joint NLL; lower is better. Bars use a truncated scale. Earlier calibration only; no 2025 evaluation.</p>
+<p>Pre-2025 correction: 15 yard-bin labels, 25 physical displacements, 190 recorded next coordinates and 2,032 clock labels. Retained keys, actions and predictor values unchanged.</p>
+</body></html>'''
+    (directory / 'comparison.html').write_text(chart)
+
+
 def main():
     root = Path.cwd()
     directory = root / DIRECTORY
@@ -256,24 +277,7 @@ chronology. The corrected candidate is packaged separately when available.
                  f"{candidate['refit_minus_legacy_weights_same_corrected_labels']['mean']:+.6f} "
                  f"[{ci[0]:+.6f}, {ci[1]:+.6f}].\n")
     (directory / 'results.md').write_text(text)
-    baseline = summary['candidates']['v1_fixed']['nll']
-    bars = []
-    for name in PREDICTORS:
-        x = summary['candidates'][name]
-        value = x['nll']
-        width = 40 + 300 * (value - min(v['nll'] for v in summary['candidates'].values())) / max(
-            baseline - min(v['nll'] for v in summary['candidates'].values()), .00001)
-        bars.append(f'<div class="row"><span>{name}</span><div class="bar" style="width:{width:.1f}px"></div><b>{value:.6f}</b></div>')
-    chart = f'''<!doctype html><html><head><style>:root{{font-family:var(--font-sans)}}
-*{{box-sizing:border-box}}h3{{font-size:16px}}p{{font-size:13px;line-height:1.5;color:var(--muted-foreground)}}
-.row{{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:12px}}.row span{{width:190px;flex-shrink:0}}
-.bar{{height:18px;max-width:40vw;background:var(--chart-1);border-radius:3px}}b{{font-variant-numeric:tabular-nums}}
-</style></head><body><h3>Chronology-corrected retrospective development · 2023–2024</h3>
-<p>{leader_text.replace('**','')} Original v1/v2 reports and artifacts remain unchanged and are marked superseded.</p>
-{''.join(bars)}<p>Corrected pooled joint NLL; lower is better. Bars use a truncated scale. Earlier calibration only; no 2025 evaluation.</p>
-<p>Pre-2025 correction: 15 yard-bin labels, 25 physical displacements, 190 recorded next coordinates and 2,032 clock labels. Retained keys, actions and predictor values unchanged.</p>
-</body></html>'''
-    (directory / 'comparison.html').write_text(chart)
+    write_chart(directory, summary, leader_text)
     cfg = {'protocol_sha256': digest(directory / 'protocol.json'), 'reporter_sha256': digest(Path(__file__)),
            'summary_sha256': digest(directory / 'summary.json'), 'seed': 42}
     with Run(root, name='chronology_v3_corrected_report', dataset=dataset, config=cfg,
