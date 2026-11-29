@@ -14,6 +14,9 @@ conditional clock-stop observations, not full live duration or controller runoff
 The [exact-yard completion study](docs/exact-yards-v5.md) evaluates the actual
 sampler distribution and documents support holes and bounded smoothing results.
 
+The [separate support-repair study](docs/support-repair-v6.md) qualifies a calibrated
+positive mixture for exact endpoints while preserving v5's original decision.
+
 ## Goal
 
 Learn the physical transition distribution for an NFL game MDP: ball movement,

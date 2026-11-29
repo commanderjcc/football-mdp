@@ -1,0 +1,144 @@
+{
+  "folds": {
+    "assess_2023": {
+      "assessment_records": 45118,
+      "assessment_rows": 34169,
+      "assessment_statuses": {
+        "eligible": 34169,
+        "missing_displacement": 14,
+        "outside_actions": 8195,
+        "unclean_record": 2740
+      },
+      "calibration_eligible": 34055,
+      "calibration_records": 44876,
+      "calibration_rows": 34055,
+      "calibration_statuses": {
+        "eligible": 34055,
+        "missing_displacement": 17,
+        "outside_actions": 8130,
+        "unclean_record": 2674
+      },
+      "feature_coverage": {
+        "assessment": {
+          "action": 1.0,
+          "defenders_in_box": 0.8194068886032182,
+          "defense_personnel": 1.0,
+          "defteam": 1.0,
+          "kickoff_touchback_spot": 1.0,
+          "offense_formation": 0.8191187552639745,
+          "offense_personnel": 1.0,
+          "posteam": 1.0,
+          "roof": 1.0,
+          "shotgun": 1.0,
+          "surface": 1.0,
+          "temp": 0.549448113834833,
+          "wind": 0.549448113834833,
+          "yardline_100": 1.0
+        },
+        "calibration": {
+          "action": 1.0,
+          "defenders_in_box": 0.8310901149835102,
+          "defense_personnel": 0.8329619395668063,
+          "defteam": 1.0,
+          "kickoff_touchback_spot": 1.0,
+          "offense_formation": 0.8197923166057581,
+          "offense_personnel": 0.8329619395668063,
+          "posteam": 1.0,
+          "roof": 1.0,
+          "shotgun": 1.0,
+          "surface": 1.0,
+          "temp": 0.3750779926909707,
+          "wind": 0.3750779926909707,
+          "yardline_100": 1.0
+        },
+        "train": {
+          "action": 1.0,
+          "defenders_in_box": 0.832707928659721,
+          "defense_personnel": 0.8344296309376655,
+          "defteam": 1.0,
+          "kickoff_touchback_spot": 1.0,
+          "offense_formation": 0.8171022426275826,
+          "offense_personnel": 0.8344296309376655,
+          "posteam": 1.0,
+          "roof": 1.0,
+          "shotgun": 1.0,
+          "surface": 1.0,
+          "temp": 0.6675348755076814,
+          "wind": 0.6675348755076814,
+          "yardline_100": 1.0
+        }
+      }
+    },
+    "assess_2024": {
+      "assessment_records": 44786,
+      "assessment_rows": 33538,
+      "assessment_statuses": {
+        "eligible": 33538,
+        "missing_displacement": 9,
+        "outside_actions": 8208,
+        "unclean_record": 3031
+      },
+      "calibration_eligible": 34169,
+      "calibration_records": 45118,
+      "calibration_rows": 34169,
+      "calibration_statuses": {
+        "eligible": 34169,
+        "missing_displacement": 14,
+        "outside_actions": 8195,
+        "unclean_record": 2740
+      },
+      "feature_coverage": {
+        "assessment": {
+          "action": 1.0,
+          "defenders_in_box": 0.8190952529808422,
+          "defense_personnel": 1.0,
+          "defteam": 1.0,
+          "kickoff_touchback_spot": 1.0,
+          "offense_formation": 0.8190059393560488,
+          "offense_personnel": 1.0,
+          "posteam": 1.0,
+          "roof": 1.0,
+          "shotgun": 1.0,
+          "surface": 1.0,
+          "temp": 0.6346849461885411,
+          "wind": 0.6346849461885411,
+          "yardline_100": 1.0
+        },
+        "calibration": {
+          "action": 1.0,
+          "defenders_in_box": 0.8194068886032182,
+          "defense_personnel": 1.0,
+          "defteam": 1.0,
+          "kickoff_touchback_spot": 1.0,
+          "offense_formation": 0.8191187552639745,
+          "offense_personnel": 1.0,
+          "posteam": 1.0,
+          "roof": 1.0,
+          "shotgun": 1.0,
+          "surface": 1.0,
+          "temp": 0.549448113834833,
+          "wind": 0.549448113834833,
+          "yardline_100": 1.0
+        },
+        "train": {
+          "action": 1.0,
+          "defenders_in_box": 0.8319028609447772,
+          "defense_personnel": 0.8336992681304058,
+          "defteam": 1.0,
+          "kickoff_touchback_spot": 1.0,
+          "offense_formation": 0.8184408959858062,
+          "offense_personnel": 0.8336992681304058,
+          "posteam": 1.0,
+          "roof": 1.0,
+          "shotgun": 1.0,
+          "surface": 1.0,
+          "temp": 0.5220004435573298,
+          "wind": 0.5220004435573298,
+          "yardline_100": 1.0
+        }
+      }
+    }
+  },
+  "parent_coverage_sha256": "d6f009d3cd1065834310c8ad59cb211b48cf798d3a2b45eef7fe48272434d36a",
+  "parent_definition": "Identical v5 targets/eligibility/support; no relabeling or low-probability exclusions."
+}

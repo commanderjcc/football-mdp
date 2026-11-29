@@ -54,3 +54,50 @@ Exact data/raw/code hashes, eligibility, coefficient bounds, seeds, folds,
 forecasts, artifacts and negative outcomes use the existing tracker. The newly
 registered study inputs reuse v5's exact target bytes; labels are not changed.
 Ignored binary inputs and fitted artifacts require separate retention from Git.
+
+The [completed results](../reports/support-repair-v6/results.md) qualify the
+earlier-calibrated repair. Both earlier calibration seasons choose the declared
+25% cap; the cap is preserved after assessment. On 67,707 matched later plays,
+all 196 baseline support failures are repaired. Joint log loss is 3.167180 versus
+3.181676 for the fixed 1% repair, and both exact-yard CRPS noninferiority and tail
+guards pass. The full hierarchy remains better at 3.159918. This is a bounded,
+baseline-anchored repair, not a claim of an unrestricted optimum or that v5 passed
+its original promotion rule.
+
+The [support verification](../reports/support-repair-v6/support-verification.json)
+checks 11,263 legal cells and 69,300 feasible integer endpoint values per fold.
+Reported minimum joint probabilities refer to the scanned default optional
+context; the positive field-prior component establishes coarse support for other
+optional contexts. Formal support is not empirical calibration of rare tails.
+All 196 observed zero-mass cases and their causes remain individually recorded.
+
+```python
+import json
+from pathlib import Path
+import joblib
+
+metadata = json.loads(Path('reports/support-repair-v6/candidate.json').read_text())
+portfolio = joblib.load(metadata['path'])  # trusted local artifacts only
+forecast = portfolio.predict({'action': 'run', 'yardline_100': 50})
+sample = portfolio.sample({'action': 'dropback', 'yardline_100': 50}, seed=42)[0]
+assert sample['source'] is None
+assert sample['requires_joint_marks_resolution']
+```
+
+The candidate has a distinct name and path and does not replace a historical
+sampler. It supports clean run/dropback endpoints at integer field spots. Event,
+bin and yard are generated internally; outcome/tactical inputs are rejected.
+`yard_model_provenance` identifies the trained mixture and earlier coefficient
+calibration. Timing, elapsed duration, between-play runoff and out-of-bounds remain
+`None`; turnover recovery chains remain explicitly unresolved. No copied donor's
+marks are presented as observations for a synthetic endpoint.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.support_repair_report
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.support_repair_artifact
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.support_repair_package
+```
+
+These stages preserve completed outputs and refuse overwrite. The bundle retains
+calibration and assessment forecasts, coefficient traces, support/zero-case
+audits, the verified candidate, exact source snapshots and negative controls.

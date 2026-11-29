@@ -1,0 +1,62 @@
+{
+  "assess_2023": {
+    "calibrated_repair": {
+      "contexts": 198,
+      "feasible_integer_cell_values": 69300,
+      "illegal_cells_checked": 66155,
+      "legal_cells": 11263,
+      "minimum_conditional_probability": 0.00018630994522487608,
+      "minimum_joint_probability": 4.191315117488712e-07,
+      "passed": true,
+      "positive_field_prior_weights": {
+        "dropback": 0.341041931986802,
+        "run": 0.11250319455894492
+      },
+      "scope": "Every integer field spot and legal clean action/event/bin; endpoint law ignores optional context. Positive field-prior component preserves coarse support."
+    },
+    "fixed_repair": {
+      "contexts": 198,
+      "feasible_integer_cell_values": 69300,
+      "illegal_cells_checked": 66155,
+      "legal_cells": 11263,
+      "minimum_conditional_probability": 7.452397808995043e-06,
+      "minimum_joint_probability": 1.6765260469954848e-08,
+      "passed": true,
+      "positive_field_prior_weights": {
+        "dropback": 0.341041931986802,
+        "run": 0.11250319455894492
+      },
+      "scope": "Every integer field spot and legal clean action/event/bin; endpoint law ignores optional context. Positive field-prior component preserves coarse support."
+    }
+  },
+  "assess_2024": {
+    "calibrated_repair": {
+      "contexts": 198,
+      "feasible_integer_cell_values": 69300,
+      "illegal_cells_checked": 66155,
+      "legal_cells": 11263,
+      "minimum_conditional_probability": 5.1763049464770075e-05,
+      "minimum_joint_probability": 1.5947731879581626e-07,
+      "passed": true,
+      "positive_field_prior_weights": {
+        "dropback": 0.27661342328285765,
+        "run": 0.07051686557830443
+      },
+      "scope": "Every integer field spot and legal clean action/event/bin; endpoint law ignores optional context. Positive field-prior component preserves coarse support."
+    },
+    "fixed_repair": {
+      "contexts": 198,
+      "feasible_integer_cell_values": 69300,
+      "illegal_cells_checked": 66155,
+      "legal_cells": 11263,
+      "minimum_conditional_probability": 2.070521978590803e-06,
+      "minimum_joint_probability": 6.37909275183265e-09,
+      "passed": true,
+      "positive_field_prior_weights": {
+        "dropback": 0.27661342328285765,
+        "run": 0.07051686557830443
+      },
+      "scope": "Every integer field spot and legal clean action/event/bin; endpoint law ignores optional context. Positive field-prior component preserves coarse support."
+    }
+  }
+}
