@@ -1,0 +1,27 @@
+{
+  "coefficient": "one constant fitted per earlier calibration fold; no tactical predictors",
+  "completion_factors": [
+    "action",
+    "generated_event",
+    "generated_bin",
+    "yardline_100"
+  ],
+  "future_outcomes": "Training/evaluation labels only; event/bin generated first at inference.",
+  "joint_marks": "Unknown, not copied from a donor for a synthetic endpoint.",
+  "pre_snap_allowlist": [
+    "yardline_100",
+    "shotgun",
+    "defenders_in_box",
+    "temp",
+    "wind",
+    "kickoff_touchback_spot",
+    "action",
+    "posteam",
+    "defteam",
+    "roof",
+    "surface",
+    "offense_formation",
+    "offense_personnel",
+    "defense_personnel"
+  ]
+}

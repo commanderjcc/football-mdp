@@ -1,0 +1,35 @@
+{
+  "alpha": 1.0,
+  "assessment_replay_integer_nll": 1.7734993814147417,
+  "checks": {
+    "caller_outcome_rejection_checked": true,
+    "samples": 300,
+    "supported_clock_draws": 120,
+    "unseen_rule_rejection_checks": 10,
+    "unsupported_clock_draws": 90,
+    "zero_try_draws": 90
+  },
+  "deployed": false,
+  "full_timing_law_identified": false,
+  "path": "experiments/20261129T050949-a97c54aacd/portfolio.joblib",
+  "penalty_hazard_model": null,
+  "provenance": {
+    "between_play_runoff_modeled": false,
+    "calibration_seasons": [
+      2023
+    ],
+    "elapsed_live_duration_identified": false,
+    "scope": "clean uncensored supported rule-stop cohort",
+    "timing_dataset_id": "60696c526bfe40d37027bc8afbd1e52f00026da2d7916ecf0339f3c908087065",
+    "timing_fold_run_id": "20261129T050520-6c083c8931",
+    "timing_head_kind": "geometry_boost",
+    "training_seasons": [
+      2021,
+      2022
+    ]
+  },
+  "run_id": "20261129T050949-a97c54aacd",
+  "selected": "geometry_boost",
+  "sha256": "142e8842db2c1cc653a610cd6e78044a3f0d890d4f7d23f2aaeaeefd6768d46f",
+  "unseen_2024_kickoff_rule_supported": false
+}

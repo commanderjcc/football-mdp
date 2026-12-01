@@ -1,0 +1,10 @@
+{
+  "bundle_members_verified": 21,
+  "bytes": 8577536,
+  "deployed": false,
+  "kernel_path": "experiments/20261129T044055-8e0db9263c/kernel.joblib",
+  "kernel_sha256": "dd225ff0c01ba0b4487686b71821f4c79956056aea9c0b0fe27b53e17e0917dc",
+  "package_run_id": "20261129T044506-738537eb17",
+  "path": "artifacts/football-transition-chronology-v3.tar.gz",
+  "sha256": "58cdbc7be013a0973778eb48715bd93b35faede485eecf8d85fedf6531543c19"
+}

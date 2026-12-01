@@ -1,0 +1,262 @@
+{
+  "calibration": {
+    "action_l2_pseudoplays": 500,
+    "action_minimum_plays": 100,
+    "component_order": [
+      "physical",
+      "context",
+      "field_prior"
+    ],
+    "fixed_prior10_weights": [
+      0.45,
+      0.45,
+      0.1
+    ],
+    "global_l2_pseudoplays": 200,
+    "unshrunk_control_minimum": 100
+  },
+  "candidates": [
+    {
+      "features": [
+        "yardline_100",
+        "action",
+        "kickoff_touchback_spot"
+      ],
+      "kind": "lightgbm",
+      "name": "physical",
+      "normalize_personnel": false,
+      "params": {
+        "learning_rate": 0.04,
+        "min_child_samples": 200,
+        "n_estimators": 220,
+        "num_leaves": 12,
+        "reg_lambda": 20
+      }
+    },
+    {
+      "features": [
+        "yardline_100",
+        "shotgun",
+        "defenders_in_box",
+        "temp",
+        "wind",
+        "kickoff_touchback_spot",
+        "action",
+        "posteam",
+        "defteam",
+        "roof",
+        "surface",
+        "offense_formation",
+        "offense_personnel",
+        "defense_personnel"
+      ],
+      "kind": "catboost",
+      "name": "context",
+      "normalize_personnel": true,
+      "params": {
+        "depth": 5,
+        "iterations": 260,
+        "l2_leaf_reg": 40,
+        "learning_rate": 0.07,
+        "one_hot_max_size": 128
+      }
+    },
+    {
+      "features": [
+        "yardline_100",
+        "shotgun",
+        "defenders_in_box",
+        "temp",
+        "wind",
+        "kickoff_touchback_spot",
+        "action",
+        "posteam",
+        "defteam",
+        "roof",
+        "surface",
+        "offense_formation",
+        "offense_personnel",
+        "defense_personnel",
+        "v2_own_goal_distance",
+        "v2_goal_proximity",
+        "v2_nearest_goal",
+        "v2_field_goal_distance"
+      ],
+      "kind": "catboost",
+      "name": "geometry",
+      "normalize_personnel": true,
+      "params": {
+        "depth": 5,
+        "iterations": 260,
+        "l2_leaf_reg": 40,
+        "learning_rate": 0.07,
+        "one_hot_max_size": 128
+      }
+    },
+    {
+      "features": [
+        "yardline_100",
+        "shotgun",
+        "defenders_in_box",
+        "temp",
+        "wind",
+        "kickoff_touchback_spot",
+        "action",
+        "posteam",
+        "defteam",
+        "roof",
+        "surface",
+        "offense_formation",
+        "offense_personnel",
+        "defense_personnel",
+        "v2_rb_fb",
+        "v2_te",
+        "v2_wr",
+        "v2_db",
+        "v2_front"
+      ],
+      "kind": "catboost",
+      "name": "personnel_main",
+      "normalize_personnel": true,
+      "params": {
+        "depth": 5,
+        "iterations": 260,
+        "l2_leaf_reg": 40,
+        "learning_rate": 0.07,
+        "one_hot_max_size": 128
+      }
+    },
+    {
+      "features": [
+        "yardline_100",
+        "shotgun",
+        "defenders_in_box",
+        "temp",
+        "wind",
+        "kickoff_touchback_spot",
+        "action",
+        "posteam",
+        "defteam",
+        "roof",
+        "surface",
+        "offense_formation",
+        "offense_personnel",
+        "defense_personnel",
+        "v2_rb_fb",
+        "v2_te",
+        "v2_wr",
+        "v2_db",
+        "v2_front",
+        "v2_box_minus_skill_blockers",
+        "v2_box_per_available_blocker",
+        "v2_box_times_wr"
+      ],
+      "kind": "catboost",
+      "name": "personnel_interactions",
+      "normalize_personnel": true,
+      "params": {
+        "depth": 5,
+        "iterations": 260,
+        "l2_leaf_reg": 40,
+        "learning_rate": 0.07,
+        "one_hot_max_size": 128
+      }
+    },
+    {
+      "features": [
+        "yardline_100",
+        "action",
+        "kickoff_touchback_spot"
+      ],
+      "kind": "empirical",
+      "name": "field_prior",
+      "shrinkage": 100,
+      "width": 5
+    }
+  ],
+  "cpu_threads_per_fit": 1,
+  "dataset_id": "e034f77e4cb444b8b53f329fb1c104ab2b4fe87686004e33ef926122bd612f66",
+  "declared_at": "2026-11-29T03:46:09.967796+00:00",
+  "dependencies": {
+    "data.py": "f7aa3153b00a0b9703890c25fa7b3e781aae31dd2f5225428ff0244d67abfb8b",
+    "models.py": "faeba19de3ea5e112a4fcd3f4924bc2882095789d2a6b5393eb697adc65c61e7",
+    "v2_models.py": "d024f38ccc67a894b6d446fac32fc58c3267e81ef410ad6c72c9bf6e2c0f3c1e"
+  },
+  "feature_definitions": {
+    "coverage": "Same rows for every candidate. Separate common-coverage run/dropback slice requires valid offense and defense personnel and 1..11 box count; outcome never determines coverage.",
+    "missing": "-999; unknown inputs are never treated as zero counts",
+    "v2_box_minus_skill_blockers": "defenders_in_box - (RB+FB+TE), personnel proxy, not actual blocking assignment",
+    "v2_box_per_available_blocker": "defenders_in_box / (5+RB+FB+TE), personnel proxy; five OL assumed only for proxy",
+    "v2_box_times_wr": "defenders_in_box * WR",
+    "v2_db": "Count DB+CB+FS+SS+S from original pre-snap defense_personnel",
+    "v2_field_goal_distance": "yardline_100 + 17 for field_goal action; -999 otherwise",
+    "v2_front": "Count DL+DE+DT+NT+LB+ILB+MLB+OLB from original pre-snap defense_personnel",
+    "v2_goal_proximity": "1 / (1 + yardline_100)",
+    "v2_nearest_goal": "min(yardline_100, 100-yardline_100)",
+    "v2_own_goal_distance": "100 - yardline_100",
+    "v2_rb_fb": "Count RB+FB from original pre-snap offense_personnel",
+    "v2_te": "Count TE from original pre-snap offense_personnel",
+    "v2_wr": "Count WR from original pre-snap offense_personnel"
+  },
+  "folds": [
+    {
+      "assessment": [
+        2023
+      ],
+      "calibration": [
+        2022
+      ],
+      "name": "assess_2023",
+      "train": [
+        2021
+      ]
+    },
+    {
+      "assessment": [
+        2024
+      ],
+      "calibration": [
+        2023
+      ],
+      "name": "assess_2024",
+      "train": [
+        2021,
+        2022
+      ]
+    }
+  ],
+  "predictors": [
+    "v1_fixed",
+    "fixed_prior10",
+    "global_calibrated",
+    "action_shrunk",
+    "action_unshrunk_control",
+    "geometry_blend",
+    "personnel_main_blend",
+    "personnel_interactions_blend"
+  ],
+  "promotion": {
+    "caveat": "Retrospective, multiple-comparison development evidence; no new untouched final test.",
+    "every_fold_nll_delta_less_than": 0,
+    "fallback": "retain_v1",
+    "pooled_delta_ci_upper_less_than": -0.002,
+    "rare_brier_guard_minimum_events": 50,
+    "rare_brier_relative_degradation_limit": 0.05
+  },
+  "rules": [
+    "Use only prepared season<=2024 rows; never assess, calibrate or select on 2025.",
+    "Base models are frozen between calibration and assessment; no validation early stopping.",
+    "V1 architecture/hyperparameters are historical choices; these are retrospective development folds, not untouched tests.",
+    "All features compared on identical assessment keys plus a common pre-snap coverage subset.",
+    "Five boosted configurations and one empirical prior per fold; no broad grid."
+  ],
+  "seed": 42,
+  "v1_preserved": {
+    "artifacts/football-transition-v1.tar.gz": "3dee50f39143aaa5db5a49b64a364bf3c835a258cc0df3de1b6cbb95a6d7dfaa",
+    "reports/deployment.json": "02219c5bb3717a4c6e211d7fcd0397306564b36f1a42646df6b9f1a2ba8d50e0",
+    "reports/results.md": "8ffa216a53e5b140b21e9cd1a906cc70fbe1cc168f4be09a0e0f426afbb84c14",
+    "reports/selection.json": "a8479e6a077737346af59c6fc3bfa956c322bca2270d6ecb95f35618decdebfd",
+    "reports/test.json": "17eb4b9757c6de06fc88d7693371ccfcd3e49f0f3460ed5ce4dda906026ced2c"
+  },
+  "version": 2
+}

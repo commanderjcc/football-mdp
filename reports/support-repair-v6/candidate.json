@@ -1,0 +1,28 @@
+{
+  "alpha": 0.25,
+  "assessment_seasons": [
+    2024
+  ],
+  "calibration_run": "20261129T095446-2e1b059b32",
+  "calibration_seasons": [
+    2023
+  ],
+  "dataset_id": "6b430e51ef298d9f023421fba759f30473d97a413deb3757d0218cf53677d3bb",
+  "deployed": false,
+  "endpoint_source": "trained positive mixture; no historical donor identity",
+  "no_2025_observations": true,
+  "parent_laws_path": "experiments/20261129T094100-10bef2c222/laws.joblib",
+  "parent_laws_sha256": "e4a9ce610c123facdb28f5b40e029166cc659f3581d5c95e78c06dac66fb7ea0",
+  "path": "experiments/20261129T095852-eb2e352069/repaired-endpoint-portfolio.joblib",
+  "protocol_sha256": "e264fd19184fa188b1ed3c1d64afd845159ee7a39a45185c859277a5a51f25ee",
+  "run_id": "20261129T095852-eb2e352069",
+  "scope": "clean observed run/dropback endpoint only",
+  "selected": "calibrated_repair",
+  "separately_named_support_repair": true,
+  "sha256": "eca925dc966fc635e3b4336f64b27843ddbc6f2bb1bbf5c852f0ddcd622b3260",
+  "training_seasons": [
+    2021,
+    2022
+  ],
+  "version": 6
+}

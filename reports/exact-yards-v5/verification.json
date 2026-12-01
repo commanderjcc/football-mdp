@@ -1,0 +1,78 @@
+{
+  "fresh_process_load_verified": true,
+  "invalid_input_rejections": 6,
+  "law_bin_mass_checks": "Every positive fixed event/bin cell has normalized conditional support.",
+  "monte_carlo_role": "Reference check only; forecasts/scores use the analytic law.",
+  "point_mass_and_rule_geometry_tests": "tests/test_exact_yards.py",
+  "protected_files_verified": 347,
+  "reference_sampler": [
+    {
+      "clean_draws": 3197,
+      "context": {
+        "action": "run",
+        "yardline_100": 2
+      },
+      "dkw_union_99_percent_envelope": 0.033299610593091965,
+      "draws": 5000,
+      "max_cdf_error": 0.009595855764017697,
+      "removed_penalty_probability": 0.36836639636804125
+    },
+    {
+      "clean_draws": 2565,
+      "context": {
+        "action": "run",
+        "yardline_100": 50
+      },
+      "dkw_union_99_percent_envelope": 0.03717635343248783,
+      "draws": 5000,
+      "max_cdf_error": 0.014500131218710965,
+      "removed_penalty_probability": 0.49607240820363574
+    },
+    {
+      "clean_draws": 2647,
+      "context": {
+        "action": "run",
+        "yardline_100": 98
+      },
+      "dkw_union_99_percent_envelope": 0.0365959901782191,
+      "draws": 5000,
+      "max_cdf_error": 0.019768930070703572,
+      "removed_penalty_probability": 0.4808672412482915
+    },
+    {
+      "clean_draws": 3375,
+      "context": {
+        "action": "dropback",
+        "yardline_100": 2
+      },
+      "dkw_union_99_percent_envelope": 0.03240959354031318,
+      "draws": 5000,
+      "max_cdf_error": 0.0062406872596361684,
+      "removed_penalty_probability": 0.3323464988967548
+    },
+    {
+      "clean_draws": 2856,
+      "context": {
+        "action": "dropback",
+        "yardline_100": 50
+      },
+      "dkw_union_99_percent_envelope": 0.035231519272391765,
+      "draws": 5000,
+      "max_cdf_error": 0.022100118884963882,
+      "removed_penalty_probability": 0.43834671385653434
+    },
+    {
+      "clean_draws": 2932,
+      "context": {
+        "action": "dropback",
+        "yardline_100": 98
+      },
+      "dkw_union_99_percent_envelope": 0.03477190544903503,
+      "draws": 5000,
+      "max_cdf_error": 0.014789327482978565,
+      "removed_penalty_probability": 0.4220528644822238
+    }
+  ],
+  "run_id": "20261129T094356-d332c16bdb",
+  "sample_checks": 3000
+}

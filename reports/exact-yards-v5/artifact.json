@@ -1,0 +1,8 @@
+{
+  "bytes": 179780285,
+  "deployed": false,
+  "path": "artifacts/football-exact-yards-v5.tar.gz",
+  "run_id": "20261129T094602-ec1a100b5a",
+  "scope": "conditional clean endpoint research",
+  "sha256": "e9cd2d69ebb440e8ec96211f188ade6268bc88bce30c50cf630862db3b078131"
+}

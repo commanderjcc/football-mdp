@@ -1,0 +1,32 @@
+{
+  "2021": {
+    "changed_retained_clock_labels": 36,
+    "missing_to_observed": 29,
+    "observed_to_missing": 0,
+    "observed_value_changed": 7
+  },
+  "2022": {
+    "changed_retained_clock_labels": 626,
+    "missing_to_observed": 606,
+    "observed_to_missing": 1,
+    "observed_value_changed": 19
+  },
+  "2023": {
+    "changed_retained_clock_labels": 668,
+    "missing_to_observed": 653,
+    "observed_to_missing": 2,
+    "observed_value_changed": 13
+  },
+  "2024": {
+    "changed_retained_clock_labels": 702,
+    "missing_to_observed": 684,
+    "observed_to_missing": 1,
+    "observed_value_changed": 17
+  },
+  "2025": {
+    "changed_retained_clock_labels": 687,
+    "missing_to_observed": 682,
+    "observed_to_missing": 0,
+    "observed_value_changed": 5
+  }
+}

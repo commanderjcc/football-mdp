@@ -1,0 +1,20 @@
+{
+  "corrected_dataset_id": "9400fa9ac6b143dd4dbb3c9afb398c7ca060d697e76d114ff1abd6f5f59f7e9b",
+  "corrected_dataset_manifest": "reports/chronology-v3/dataset-manifest.json",
+  "corrected_results": "reports/chronology-v3/results.md",
+  "historical_2025": "Already examined; not used for corrected model selection or a new untouched test.",
+  "leading_candidate": "action_unshrunk_control",
+  "leading_family_changed": false,
+  "legacy_files_preserved": true,
+  "old_dataset_id": "e034f77e4cb444b8b53f329fb1c104ab2b4fe87686004e33ef926122bd612f66",
+  "reason": "play_id used as chronology despite NFL order_sequence corrections",
+  "status": "Original values retained for provenance; conclusions about corrected-label performance must use reports/chronology-v3. Original v1/v2 kernels contain superseded donor endpoints/timing.",
+  "superseded": [
+    "reports/results.md",
+    "reports/test.json",
+    "reports/v2/results.md",
+    "reports/v2/summary.json",
+    "reports/deployment.json",
+    "reports/v2/candidate.json"
+  ]
+}

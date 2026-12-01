@@ -1,0 +1,10 @@
+{
+  "compatible_models_sha256": [
+    "751b83554ce4951f25fc677189e774d529e6d227b219e11febc1c9cfc754cc14",
+    "f81179bfda77c00fe13e498e0ed42d389b85ed8de61231ee7ab316a0df12630a",
+    "fa0f76576ceac8e6dc7f35f7fd4adc678f2936133ae944befac62554d7dc78ba"
+  ],
+  "current_models_sha256": "faeba19de3ea5e112a4fcd3f4924bc2882095789d2a6b5393eb697adc65c61e7",
+  "dataset_id": "e034f77e4cb444b8b53f329fb1c104ab2b4fe87686004e33ef926122bd612f66",
+  "reason": "Reviewed migration of initial validation runs: added optional personnel normalization and optional validation early stopping. Existing configs without these flags retain the same training and inference behavior. Diagnostic-only CRPS was also added. Compatibility applies only to these exact archived source hashes and this dataset; later code changes invalidate it. Follow-up adds identity-checked completed-head checkpoints and CatBoost training snapshots only; mathematical behavior of completed candidates is unchanged."
+}

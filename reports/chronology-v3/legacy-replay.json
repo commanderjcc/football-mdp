@@ -1,0 +1,490 @@
+{
+  "candidates": {
+    "action_shrunk": {
+      "corrected_refit_nll": 2.3260014057159424,
+      "label_only_delta": {
+        "game_bootstrap_95_ci": [
+          -0.0002758263670555892,
+          0.0
+        ],
+        "mean": -0.00010169213055633008,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "legacy_weights_corrected_labels_nll": 2.3273143768310547,
+      "original_nll": 2.327415943145752,
+      "refit_minus_legacy_weights_same_corrected_labels": {
+        "game_bootstrap_95_ci": [
+          -0.0014662758223799126,
+          -0.0011633753553359054
+        ],
+        "mean": -0.0013128690188750625,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "action_unshrunk_control": {
+      "corrected_refit_nll": 2.3141140937805176,
+      "label_only_delta": {
+        "game_bootstrap_95_ci": [
+          -0.00028591614916053044,
+          0.0
+        ],
+        "mean": -0.00010503721568966284,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "legacy_weights_corrected_labels_nll": 2.3148317337036133,
+      "original_nll": 2.314936876296997,
+      "refit_minus_legacy_weights_same_corrected_labels": {
+        "game_bootstrap_95_ci": [
+          -0.0008779826528843063,
+          -0.0005610336536312684
+        ],
+        "mean": -0.0007176462677307427,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "fixed_prior10": {
+      "corrected_refit_nll": 2.3480091094970703,
+      "label_only_delta": {
+        "game_bootstrap_95_ci": [
+          -0.0002803854622882008,
+          0.0
+        ],
+        "mean": -0.00010310723882867023,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "legacy_weights_corrected_labels_nll": 2.3483707904815674,
+      "original_nll": 2.3484737873077393,
+      "refit_minus_legacy_weights_same_corrected_labels": {
+        "game_bootstrap_95_ci": [
+          -0.00048706756023396907,
+          -0.00023632545017552222
+        ],
+        "mean": -0.0003617305774241686,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "geometry_blend": {
+      "label_only_delta": {
+        "game_bootstrap_95_ci": [
+          -0.00028396308031563834,
+          0.0
+        ],
+        "mean": -0.00010432743147248402,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "legacy_weights_corrected_labels_nll": 2.3516552448272705,
+      "original_nll": 2.351759672164917
+    },
+    "global_calibrated": {
+      "corrected_refit_nll": 2.331112861633301,
+      "label_only_delta": {
+        "game_bootstrap_95_ci": [
+          -0.00027522536719442714,
+          0.0
+        ],
+        "mean": -0.00010149169247597456,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "legacy_weights_corrected_labels_nll": 2.332266330718994,
+      "original_nll": 2.3323676586151123,
+      "refit_minus_legacy_weights_same_corrected_labels": {
+        "game_bootstrap_95_ci": [
+          -0.0012919527016351843,
+          -0.0010232475261247494
+        ],
+        "mean": -0.0011533302022144198,
+        "resamples": 2000,
+        "seed": 42
+      }
+    },
+    "personnel_interactions_blend": {
+      "label_only_delta": {
+        "game_bootstrap_95_ci": [
+          -0.0002808680266974162,
+          0.0
+        ],
+        "mean": -0.00010315379040548578,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "legacy_weights_corrected_labels_nll": 2.3545072078704834,
+      "original_nll": 2.3546104431152344
+    },
+    "personnel_main_blend": {
+      "label_only_delta": {
+        "game_bootstrap_95_ci": [
+          -0.00028270969638060305,
+          0.0
+        ],
+        "mean": -0.00010393169213784859,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "legacy_weights_corrected_labels_nll": 2.391887903213501,
+      "original_nll": 2.3919918537139893
+    },
+    "v1_fixed": {
+      "corrected_refit_nll": 2.3545238971710205,
+      "label_only_delta": {
+        "game_bootstrap_95_ci": [
+          -0.000282813017015699,
+          0.0
+        ],
+        "mean": -0.00010389107774244621,
+        "resamples": 2000,
+        "seed": 42
+      },
+      "legacy_weights_corrected_labels_nll": 2.3549458980560303,
+      "original_nll": 2.3550496101379395,
+      "refit_minus_legacy_weights_same_corrected_labels": {
+        "game_bootstrap_95_ci": [
+          -0.0005600816989930269,
+          -0.00028215435235328203
+        ],
+        "mean": -0.0004217938694637269,
+        "resamples": 2000,
+        "seed": 42
+      }
+    }
+  },
+  "corrected_leader": "action_unshrunk_control",
+  "folds": [
+    {
+      "candidates": {
+        "action_shrunk": {
+          "corrected_refit_nll": 2.3373074531555176,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.0004300242202525937,
+              0.0
+            ],
+            "mean": -0.00014321645721793175,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.339911699295044,
+          "original_report_nll": 2.340054750442505,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              -0.002808037642629513,
+              -0.002389769589838317
+            ],
+            "mean": -0.0026042901445180178,
+            "resamples": 2000,
+            "seed": 42
+          }
+        },
+        "action_unshrunk_control": {
+          "corrected_refit_nll": 2.3152244091033936,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.0004502400021278939,
+              0.0
+            ],
+            "mean": -0.00014994919183664024,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3166677951812744,
+          "original_report_nll": 2.3168177604675293,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              -0.0016900401017553694,
+              -0.0011923907695746306
+            ],
+            "mean": -0.001443300861865282,
+            "resamples": 2000,
+            "seed": 42
+          }
+        },
+        "fixed_prior10": {
+          "corrected_refit_nll": 2.34240460395813,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.0004403121045263487,
+              0.0
+            ],
+            "mean": -0.00014664277841802686,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.343545436859131,
+          "original_report_nll": 2.3436920642852783,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              -0.0013088374713141689,
+              -0.0009764626732720447
+            ],
+            "mean": -0.0011406408157199621,
+            "resamples": 2000,
+            "seed": 42
+          }
+        },
+        "geometry_blend": {
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00044707213633706855,
+              0.0
+            ],
+            "mean": -0.00014889414887875319,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3515307903289795,
+          "original_report_nll": 2.351679801940918
+        },
+        "global_calibrated": {
+          "corrected_refit_nll": 2.3443000316619873,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00042883441945069695,
+              0.0
+            ],
+            "mean": -0.00014282020856626332,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3465633392333984,
+          "original_report_nll": 2.3467063903808594,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              -0.0024516172899448903,
+              -0.0020693125957636344
+            ],
+            "mean": -0.002263586036860943,
+            "resamples": 2000,
+            "seed": 42
+          }
+        },
+        "personnel_interactions_blend": {
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00044263640493355337,
+              0.0
+            ],
+            "mean": -0.00014741686754859984,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3440868854522705,
+          "original_report_nll": 2.3442342281341553
+        },
+        "personnel_main_blend": {
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00044432383188164885,
+              0.0
+            ],
+            "mean": -0.00014797884796280414,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.390197277069092,
+          "original_report_nll": 2.3903450965881348
+        },
+        "v1_fixed": {
+          "corrected_refit_nll": 2.348177909851074,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00044542697862798785,
+              0.0
+            ],
+            "mean": -0.00014834624016657472,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.349513292312622,
+          "original_report_nll": 2.3496615886688232,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              -0.001514760488845952,
+              -0.0011619050673348594
+            ],
+            "mean": -0.001335146720521152,
+            "resamples": 2000,
+            "seed": 42
+          }
+        }
+      },
+      "corrected_run": "20261129T043554-6abdf8a967",
+      "name": "assess_2023",
+      "old_run": "20261129T035213-f16d8b7453",
+      "rows": 45118
+    },
+    {
+      "candidates": {
+        "action_shrunk": {
+          "corrected_refit_nll": 2.3146116733551025,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00018034920622085585,
+              0.0
+            ],
+            "mean": -5.985998723190278e-05,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3146238327026367,
+          "original_report_nll": 2.314683675765991,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              -0.00011050810064530086,
+              8.829525473555743e-05
+            ],
+            "mean": -1.1874446499859914e-05,
+            "resamples": 2000,
+            "seed": 42
+          }
+        },
+        "action_unshrunk_control": {
+          "corrected_refit_nll": 2.312995433807373,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.0001801453193270359,
+              0.0
+            ],
+            "mean": -5.979231355013326e-05,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3129820823669434,
+          "original_report_nll": 2.313041925430298,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              -0.0001388307548482348,
+              0.00015974978470339874
+            ],
+            "mean": 1.3387640137807466e-05,
+            "resamples": 2000,
+            "seed": 42
+          }
+        },
+        "fixed_prior10": {
+          "corrected_refit_nll": 2.353654623031616,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00017850834323502454,
+              0.0
+            ],
+            "mean": -5.924898505327292e-05,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.353231906890869,
+          "original_report_nll": 2.3532910346984863,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              0.0002757808245487705,
+              0.0005632244933689451
+            ],
+            "mean": 0.00042295380262658,
+            "resamples": 2000,
+            "seed": 42
+          }
+        },
+        "geometry_blend": {
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00017905473615899137,
+              0.0
+            ],
+            "mean": -5.943033829680644e-05,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.351780891418457,
+          "original_report_nll": 2.3518404960632324
+        },
+        "global_calibrated": {
+          "corrected_refit_nll": 2.3178281784057617,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00018033960424735832,
+              0.0
+            ],
+            "mean": -5.985679672448896e-05,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3178627490997314,
+          "original_report_nll": 2.317922592163086,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              -0.00012951604624608813,
+              5.818428252800108e-05
+            ],
+            "mean": -3.484404442133382e-05,
+            "resamples": 2000,
+            "seed": 42
+          }
+        },
+        "personnel_interactions_blend": {
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.0001764403262124662,
+              0.0
+            ],
+            "mean": -5.856258576386608e-05,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3650050163269043,
+          "original_report_nll": 2.365063428878784
+        },
+        "personnel_main_blend": {
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.0001794393925004157,
+              0.0
+            ],
+            "mean": -5.9558009525062516e-05,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3935909271240234,
+          "original_report_nll": 2.393650531768799
+        },
+        "v1_fixed": {
+          "corrected_refit_nll": 2.360917091369629,
+          "label_only_delta": {
+            "game_bootstrap_95_ci": [
+              -0.00017807861749683855,
+              0.0
+            ],
+            "mean": -5.910635445616208e-05,
+            "resamples": 2000,
+            "seed": 42
+          },
+          "legacy_weights_corrected_labels_nll": 2.3604187965393066,
+          "original_report_nll": 2.360477924346924,
+          "refit_minus_legacy_weights_same_corrected_labels": {
+            "game_bootstrap_95_ci": [
+              0.00033399135135488915,
+              0.0006521048890246197
+            ],
+            "mean": 0.0004983296385034919,
+            "resamples": 2000,
+            "seed": 42
+          }
+        }
+      },
+      "corrected_run": "20261129T043917-ed02f04e22",
+      "name": "assess_2024",
+      "old_run": "20261129T040158-d68e53ee5c",
+      "rows": 44786
+    }
+  ],
+  "leader_changed": false,
+  "legacy_reports_superseded": true,
+  "note": "Legacy saved forecasts rescored on corrected labels by exact game/play keys; this is distinct from corrected-data retraining and does not use2025.",
+  "old_leader": "action_unshrunk_control",
+  "run_id": "20261129T044222-498aa50fe3"
+}

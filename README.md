@@ -1,226 +1,81 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Explainable NFL transition models
+# NFL transition models
 
-This project estimates **a distribution of play mechanisms and enforced field
-movement given the chosen broad action and field position**. It separates that
-learned outcome kernel from the NFL rules that update downs, possession, scores,
-and the clock. Down, distance to gain, game clock, score, timeouts, and team
-identifiers never enter the learned model.
+Two model families estimate physical play outcomes for a future football-game
+controller. Choose **explainable** for coach-readable probability calculations,
+or **predictive** for flexible boosted models and ensembles. Both are installed
+by the same `uv sync --locked --python 3.12` command and can be imported together.
 
-The first benchmark uses public nflverse 2018–2025 play-by-play with exact source
-provenance, and audits 2023–2025 FTN participation labels. It compares smoothed
-field-zone tables, shallow honest trees, spline multinomial curves, and explicit
-mechanism → gain factorization. A validation-selected portfolio can use a different
-transparent family for each action. Physical constraints remove impossible gains
-and fix scoring endpoints before any evaluation or sampling.
+| | Explainable | Predictive |
+| --- | --- | --- |
+| Approach | Smoothed tables, shallow trees, additive spline curves | LightGBM, CatBoost, calibrated action-specific ensembles |
+| Public Python API | `football_transition.explainable` | `football_transition.predictive` |
+| Commands | `football-explainable-*` | `football-predictive-*` |
+| Data | `data/explainable/` | `data/raw/`, `data/processed/`, `data/objects/` |
+| Runs | `experiments/explainable/<run-id>/` | `experiments/<run-id>/` |
+| Guides and evidence | [Explainable guide](docs/explainable/README.md), [review guide](docs/explainable/review_guide.md) | [Predictive guide](docs/predictive.md), [corrected results](reports/chronology-v3/results.md) |
 
-See [data and provenance](docs/data.md), the [MDP contract](docs/mdp.md), and the
-[benchmark report](docs/model_report.md) for the measured result and its limits.
-The [review guide](docs/review_guide.md) summarizes the retained recommendation,
-follow-up evidence, artifact availability and integration limitations.
+The layouts preserve the predictive family's historical artifact paths. New
+explainable artifacts have their own namespace and store. Existing unprefixed
+`football-data`, `football-train`, `football-sample`, and `football-exp` commands
+are compatibility aliases for the **predictive** family. Prefer the explicit
+family commands in new scripts.
 
-## Run
-
-Python 3.12 or newer and `uv` are required.
+## Start here
 
 ```sh
-uv sync --locked
-uv run python scripts/download_data.py --seasons 2018 2019 2020 2021 2022 2023 2024 2025 --sources pbp
-uv run python scripts/download_data.py --seasons 2023 2024 2025 --sources pbp_participation
-uv run football-data
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run football-train
-uv run python scripts/report_results.py
-uv run football-exp compare --metric validation_nll
-uv run football-exp verify
-uv run pytest -q
+uv sync --locked --python 3.12
+uv run football-explainable-data --help
+uv run football-explainable-train --help
+uv run football-explainable-sample --help
+uv run football-predictive-data --help
+uv run football-predictive-train --help
+uv run football-predictive-sample --help
+```
+
+These help commands do not download data or fit models. See each guide for the
+family's acquisition and reproduction workflow. Raw data and trained weights are
+local archives, excluded from Git; installation alone does not supply a trained
+model. [Artifact loading and migration](docs/model-families.md) explains how to
+use the measured models without replacing historical evidence.
+
+```python
+from football_transition.explainable.kernel import TransitionKernel
+from football_transition.predictive import Kernel
+
+# Separate implementations, available in one Python process.
+# See docs/model-families.md for loading verified local artifacts.
+```
+
+## Choose an outcome contract
+
+The explainable portfolio predicts **mechanism × gain-bin** probabilities and
+exposes its counts, splits, and additive contributions. Its donor-based exact-yard
+completion has a different validation scope from its scored bin probabilities.
+
+The predictive portfolio has corrected coarse event/bin distributions plus
+separately named research candidates for supported clock-stop timing and clean
+run/dropback exact endpoints. [The endpoint study](docs/exact-yards-v5.md) and
+[support repair](docs/support-repair-v6.md) document those candidates and their
+limits. No single candidate certifies a full joint NFL transition law.
+
+Both exclude tactical down, distance-to-gain, score, clock, and post-snap observations
+from kernel predictors. The controller chooses actions; external rules administer
+downs, possession, scoring, and clock policy. Penalty intended-action/exposure
+identification, live-play timing, and counterfactual policy transport remain
+limitations. Family scores use different cohorts and target schemas and cannot
+be ranked directly from their historical headline numbers. The 2025 results have
+already been examined; further selection needs a declared development protocol.
+
+## Development
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run pytest -q
 uv run ruff check .
 ```
 
-The downloader preserves upstream bytes and writes retrieval/hash sidecars.
-Existing files are retained; `--force` deliberately replaces them. Mutable upstream
-URLs do not guarantee the same dataset on a later download. Preserve the recorded
-raw bytes and experiment directories for exact reproduction.
-
-`football-train --quick` exercises data preparation and two validation candidates
-without evaluating the test season. The full search selects using 2024 only,
-freezes its choices, refits those structures on 2018–2024, then evaluates 2025 once
-within that invocation. Repeatedly tuning against this report's 2025 results would
-invalidate its holdout interpretation. Run artifacts preserve the source bytes,
-dataset identity, parameters, split protocol, metrics, and model hashes.
-
-## Use the outcome kernel
-
-The report identifies the final evaluation run. Load only trusted local artifacts;
-`joblib` is executable Python serialization. Loading verifies registered hashes.
-
-```python
-from pathlib import Path
-import numpy as np
-from football_transition.kernel import TransitionKernel
-from football_transition.mdp import GameState, apply_outcome, model_features
-
-kernel = TransitionKernel.load(Path.cwd(), "20261129T030655-da3f20de6f")
-state = GameState("KC", "BUF", yardline_100=70, down=4, yards_to_go=1)
-features = model_features(state, "run")  # action and field position only
-probabilities = kernel.distribution(**features)
-explanation = kernel.explain(**features)
-sample = kernel.sample(**features, rng=np.random.default_rng(42))
-if not sample.requires_external_rules:
-    # Live-play time must come from a separate timing model/input.
-    next_state = apply_outcome(state, "run", sample.outcome, elapsed_seconds=4)
-```
-
-Selectable actions are run, dropback (including sacks and scrambles), punt,
-field goal, extra point, kickoff, kneel, spike, and run/pass two-point tries.
-A kickoff's actor is the kicking team. Each sampled empirical outcome retains
-its original season/game/play keys. Within-bin exact-yard resampling is a stated
-simulation completion; held-out scores validate the **joint mechanism × gain-bin
-distribution**, rather than an exact-yard or duration density.
-
-## Scope
-
-This is a measured **partial outcome kernel**, not yet a complete NFL game
-simulator. Deployment still needs live-play timing, reliable attribution or an
-exogenous model for nullifying penalties, full penalty enforcement and rare-rule
-administration, overtime, and explicit handling of changing kickoff rules.
-Unattributed penalty rows remain auditable diagnostics and cannot be selected by
-a controller; they are excluded from primary controllable-action scores.
-
-FTN participation includes charted defensive coverage and routes, but these are
-realized post-play annotations, not guaranteed intended calls. This benchmark
-averages over historical defenses and team strengths. Its observational
-conditionals do not identify counterfactual outcomes under an arbitrary offensive
-and defensive policy. It cannot distinguish inside runs/deep-pass designs or
-accept a chosen Cover 0/drop-eight call yet. These limitations matter before using
-a controller to optimize against it; omitted strategic state can still confound
-observational action effects even when it is excluded from the predictors.
-
-## Experiment tracking
-
-The local tracker has no service dependency:
-
-```python
-from pathlib import Path
-from football_transition.tracking import Run, register_dataset
-
-root = Path.cwd()
-dataset = register_dataset(
-    root, [root / "data/plays.parquet"],
-    sources=[{"url": "https://example.org/plays.parquet", "retrieved_at": "...",
-              "attribution": "...", "license": "..."}],
-    recipe={"version": 1, "filters": "..."},
-    destination=root / "data/manifest.json",
-)
-with Run(root, name="baseline", dataset=dataset, config={"seed": 42},
-         splits={"train": [2022, 2023], "validation": [2024], "test": [2025]},
-         features=["action", "yardline_100"]) as run:
-    run.log_metrics({"validation_nll": 2.3})
-```
-
-Each `experiments/<run-id>/run.json` records exact dataset hashes, source provenance,
-configuration, features, splits, package versions, timestamps, metrics, status,
-and registered artifact hashes. `source.zip` preserves actual source bytes,
-including dirty and untracked files. Secrets in `.env*`, data, experiments,
-symlinks, and ignored files are excluded. Follow normal source/config secret hygiene.
-
-```sh
-uv run football-exp list
-uv run football-exp show RUN_ID
-uv run football-exp compare --metric validation_nll
-uv run football-exp verify RUN_ID
-```
-
-`compare` requires identical dataset identities and split protocols and ranks
-completed runs by the requested metric (lower is better). `verify` checks the
-source archive, dataset files, and registered artifacts. Failed runs are retained.
-Data and run artifacts are Git-ignored; archive them separately for long-term
-retention. Dataset identity includes file content and transformation recipes;
-retrieval timestamps and attribution are preserved as provenance.
-
-After running multiple studies, pass explicit compatible run IDs to `compare`;
-the global comparison intentionally rejects mixed cohorts and split protocols.
-Exact deployment/report artifact references are in
-[the artifact index](docs/artifact_index.json). Raw data and saved weights must be
-restored separately; the PR contains their hashes and reproduction instructions.
-
-## Pre-snap feature development
-
-A separate [pre-snap report](docs/presnap_report.md) tests normalized formation,
-personnel, box density and explicit interactions on identical covered run/dropback
-plays. It uses retrospective pre-2025 rolling validation, retains the first
-benchmark and its saved portfolio, and records useful negative results. The
-matched-estimator control isolates a small box/personnel contribution from changes
-to smoothing. New results do not claim an untouched 2025 test.
-
-```sh
-uv run python scripts/download_data.py --sources pbp_participation --seasons 2020 2021 2022
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.context_experiments
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python scripts/control_presnap.py
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python scripts/report_presnap.py
-```
-
-## Field-goal environment research
-
-The [field-goal report](docs/field_goal_report.md) compares monotone distance curves
-with roof and recorded outdoor wind/temperature on matched pre-2025 samples. The
-fields are audited game-level proxies, with no verified kick-time availability;
-no missing weather or headwind is invented. The bounded batch found no clear
-proper-score gain and retains the incumbent. Its conditional clean, unblocked
-make/miss target does not replace the richer transition distribution.
-
-```sh
-uv run python scripts/download_fg_dictionary.py
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.field_goal_experiments
-uv run python scripts/report_field_goal.py
-```
-
-## Dropback spline convergence study
-
-The [convergence report](docs/convergence_report.md) diagnoses the saved dropback
-spline's 300-iteration cap. Exact field/target count aggregation preserves the
-original objective while making a bounded larger-budget comparison inexpensive.
-It records objective/gradient checks, conditioning, probability sensitivity,
-rolling pre-2025 proper scores and calibration. Numerical improvement and small
-development gains are kept separate from replacing the saved portfolio; the
-examined 2025 artifacts remain unchanged.
-
-```sh
-timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.convergence_experiments
-uv run python scripts/report_convergence.py
-```
-
-## Nullifying-penalty completeness audit
-
-The [penalty identification report](docs/penalty_report.md) retains all raw
-pre-2025 rows and separates live nullifications, no-snap evidence, declined and
-offsetting/compound cases. Narrative recovered labels are outcome-audit evidence,
-not predictors. The source does not identify the complete intended-action and
-ready-for-play exposure denominator, so no unbiased full penalty hazard is fitted.
-Missing-action allocation scenarios and exact data/code hashes are preserved.
-
-A future controller can call `assess_penalty_support` from
-`football_transition.penalty_contract`. It flags missing population hazard even
-on an ordinary sampled outcome; explicit scenario acknowledgements do not turn
-unknown probability into zero or clear data-coverage blockers. Individual fouls
-also need adjudication. The saved kernel and examined 2025 artifacts are retained.
-
-```sh
-timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.penalty_experiments
-uv run python scripts/report_penalties.py
-```
-
-## Historical kicker ability research
-
-The [kicker report](docs/kicker_report.md) compares the same monotone distance
-curve with two partially pooled player offsets. Ratings use strictly earlier
-game dates, with every game's estimates frozen before its date's outcomes enter
-history. The caller must supply the intended kicker before the attempt; omitted
-or unseen actors use the population curve exactly. Small average improvements
-do not clear the declared uncertainty rule, so the simpler control and saved
-joint portfolio are retained. No new 2025 forecasts are made.
-
-```sh
-timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.kicker_experiments
-uv run python scripts/report_kicker.py
-```
+Both families run in the same CI job, including integration checks for import,
+artifact, and experiment-store isolation. Study reports and recorded source/data
+hashes remain historical evidence; this integration performs no training or new
+season assessment.

@@ -1,0 +1,1976 @@
+{
+  "2021": {
+    "by_action": {
+      "dropback": {
+        "clock_observations": 7556,
+        "raw_records": 23059,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 23059,
+        "unsupported_clock": 15503,
+        "utc_intervals": 0
+      },
+      "extra_point": {
+        "clock_observations": 0,
+        "raw_records": 1324,
+        "rule_zero_tries": 1324,
+        "unknown_elapsed_live": 1324,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "field_goal": {
+        "clock_observations": 958,
+        "raw_records": 1076,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1076,
+        "unsupported_clock": 118,
+        "utc_intervals": 0
+      },
+      "kickoff": {
+        "clock_observations": 2780,
+        "raw_records": 2914,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2914,
+        "unsupported_clock": 134,
+        "utc_intervals": 0
+      },
+      "kneel": {
+        "clock_observations": 0,
+        "raw_records": 408,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 408,
+        "unsupported_clock": 408,
+        "utc_intervals": 0
+      },
+      "nan": {
+        "clock_observations": 0,
+        "raw_records": 4618,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4618,
+        "unsupported_clock": 4618,
+        "utc_intervals": 0
+      },
+      "punt": {
+        "clock_observations": 1990,
+        "raw_records": 2187,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2187,
+        "unsupported_clock": 197,
+        "utc_intervals": 0
+      },
+      "run": {
+        "clock_observations": 512,
+        "raw_records": 14102,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 14102,
+        "unsupported_clock": 13590,
+        "utc_intervals": 0
+      },
+      "spike": {
+        "clock_observations": 73,
+        "raw_records": 74,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 74,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "two_point_pass": {
+        "clock_observations": 0,
+        "raw_records": 114,
+        "rule_zero_tries": 114,
+        "unknown_elapsed_live": 114,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "two_point_run": {
+        "clock_observations": 0,
+        "raw_records": 46,
+        "rule_zero_tries": 46,
+        "unknown_elapsed_live": 46,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      }
+    },
+    "by_action_event": {
+      "dropback|advance": {
+        "clock_observations": 0,
+        "raw_records": 11594,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 11594,
+        "unsupported_clock": 11594,
+        "utc_intervals": 0
+      },
+      "dropback|defense_touchdown": {
+        "clock_observations": 48,
+        "raw_records": 50,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 50,
+        "unsupported_clock": 2,
+        "utc_intervals": 0
+      },
+      "dropback|fumble_lost": {
+        "clock_observations": 128,
+        "raw_records": 151,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 151,
+        "unsupported_clock": 23,
+        "utc_intervals": 0
+      },
+      "dropback|incomplete": {
+        "clock_observations": 6132,
+        "raw_records": 6321,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 6321,
+        "unsupported_clock": 189,
+        "utc_intervals": 0
+      },
+      "dropback|interception": {
+        "clock_observations": 378,
+        "raw_records": 405,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 405,
+        "unsupported_clock": 27,
+        "utc_intervals": 0
+      },
+      "dropback|offense_touchdown": {
+        "clock_observations": 868,
+        "raw_records": 914,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 914,
+        "unsupported_clock": 46,
+        "utc_intervals": 0
+      },
+      "dropback|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1552,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1552,
+        "unsupported_clock": 1552,
+        "utc_intervals": 0
+      },
+      "dropback|sack": {
+        "clock_observations": 0,
+        "raw_records": 1218,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1218,
+        "unsupported_clock": 1218,
+        "utc_intervals": 0
+      },
+      "dropback|safety": {
+        "clock_observations": 2,
+        "raw_records": 2,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "dropback|scramble": {
+        "clock_observations": 0,
+        "raw_records": 852,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 852,
+        "unsupported_clock": 852,
+        "utc_intervals": 0
+      },
+      "extra_point|defensive_try_score": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 1,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "extra_point|extra_point_made": {
+        "clock_observations": 0,
+        "raw_records": 1221,
+        "rule_zero_tries": 1221,
+        "unknown_elapsed_live": 1221,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "extra_point|extra_point_missed": {
+        "clock_observations": 0,
+        "raw_records": 85,
+        "rule_zero_tries": 85,
+        "unknown_elapsed_live": 85,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "extra_point|penalty": {
+        "clock_observations": 0,
+        "raw_records": 17,
+        "rule_zero_tries": 17,
+        "unknown_elapsed_live": 17,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "field_goal|defense_touchdown": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "field_goal|field_goal_blocked": {
+        "clock_observations": 0,
+        "raw_records": 16,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 16,
+        "unsupported_clock": 16,
+        "utc_intervals": 0
+      },
+      "field_goal|field_goal_made": {
+        "clock_observations": 839,
+        "raw_records": 918,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 918,
+        "unsupported_clock": 79,
+        "utc_intervals": 0
+      },
+      "field_goal|field_goal_missed": {
+        "clock_observations": 119,
+        "raw_records": 140,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 140,
+        "unsupported_clock": 21,
+        "utc_intervals": 0
+      },
+      "field_goal|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "kickoff|defense_touchdown": {
+        "clock_observations": 9,
+        "raw_records": 9,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 9,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "kickoff|kick_recovered": {
+        "clock_observations": 15,
+        "raw_records": 17,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 17,
+        "unsupported_clock": 2,
+        "utc_intervals": 0
+      },
+      "kickoff|kickoff": {
+        "clock_observations": 1093,
+        "raw_records": 1117,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1117,
+        "unsupported_clock": 24,
+        "utc_intervals": 0
+      },
+      "kickoff|penalty": {
+        "clock_observations": 0,
+        "raw_records": 107,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 107,
+        "unsupported_clock": 107,
+        "utc_intervals": 0
+      },
+      "kickoff|touchback": {
+        "clock_observations": 1663,
+        "raw_records": 1664,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1664,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "kneel|advance": {
+        "clock_observations": 0,
+        "raw_records": 408,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 408,
+        "unsupported_clock": 408,
+        "utc_intervals": 0
+      },
+      "nan|nan": {
+        "clock_observations": 0,
+        "raw_records": 4618,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4618,
+        "unsupported_clock": 4618,
+        "utc_intervals": 0
+      },
+      "punt|defense_touchdown": {
+        "clock_observations": 1,
+        "raw_records": 9,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 9,
+        "unsupported_clock": 8,
+        "utc_intervals": 0
+      },
+      "punt|kick_recovered": {
+        "clock_observations": 18,
+        "raw_records": 22,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 22,
+        "unsupported_clock": 4,
+        "utc_intervals": 0
+      },
+      "punt|offense_touchdown": {
+        "clock_observations": 1,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "punt|penalty": {
+        "clock_observations": 0,
+        "raw_records": 148,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 148,
+        "unsupported_clock": 148,
+        "utc_intervals": 0
+      },
+      "punt|punt": {
+        "clock_observations": 1834,
+        "raw_records": 1863,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1863,
+        "unsupported_clock": 29,
+        "utc_intervals": 0
+      },
+      "punt|punt_blocked": {
+        "clock_observations": 0,
+        "raw_records": 5,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 5,
+        "unsupported_clock": 5,
+        "utc_intervals": 0
+      },
+      "punt|safety": {
+        "clock_observations": 1,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "punt|touchback": {
+        "clock_observations": 135,
+        "raw_records": 138,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 138,
+        "unsupported_clock": 3,
+        "utc_intervals": 0
+      },
+      "run|advance": {
+        "clock_observations": 0,
+        "raw_records": 13004,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 13004,
+        "unsupported_clock": 13004,
+        "utc_intervals": 0
+      },
+      "run|defense_touchdown": {
+        "clock_observations": 3,
+        "raw_records": 6,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 6,
+        "unsupported_clock": 3,
+        "utc_intervals": 0
+      },
+      "run|fumble_lost": {
+        "clock_observations": 47,
+        "raw_records": 74,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 74,
+        "unsupported_clock": 27,
+        "utc_intervals": 0
+      },
+      "run|offense_touchdown": {
+        "clock_observations": 461,
+        "raw_records": 480,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 480,
+        "unsupported_clock": 19,
+        "utc_intervals": 0
+      },
+      "run|penalty": {
+        "clock_observations": 0,
+        "raw_records": 535,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 535,
+        "unsupported_clock": 535,
+        "utc_intervals": 0
+      },
+      "run|safety": {
+        "clock_observations": 1,
+        "raw_records": 3,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 3,
+        "unsupported_clock": 2,
+        "utc_intervals": 0
+      },
+      "spike|incomplete": {
+        "clock_observations": 73,
+        "raw_records": 74,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 74,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "two_point_pass|penalty": {
+        "clock_observations": 0,
+        "raw_records": 2,
+        "rule_zero_tries": 2,
+        "unknown_elapsed_live": 2,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "two_point_pass|try_failure": {
+        "clock_observations": 0,
+        "raw_records": 60,
+        "rule_zero_tries": 60,
+        "unknown_elapsed_live": 60,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "two_point_pass|try_success": {
+        "clock_observations": 0,
+        "raw_records": 52,
+        "rule_zero_tries": 52,
+        "unknown_elapsed_live": 52,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "two_point_run|try_failure": {
+        "clock_observations": 0,
+        "raw_records": 21,
+        "rule_zero_tries": 21,
+        "unknown_elapsed_live": 21,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "two_point_run|try_success": {
+        "clock_observations": 0,
+        "raw_records": 25,
+        "rule_zero_tries": 25,
+        "unknown_elapsed_live": 25,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      }
+    },
+    "clock_filter_audit": {
+      "above40": 0,
+      "maximum": 32.0,
+      "zero_non_kick": 0
+    },
+    "clock_observations": 13869,
+    "clock_status": {
+      "blocked_kick": 29,
+      "clock_not_guaranteed_stopped": 26609,
+      "observed_rule_stop": 13869,
+      "penalty_review_deleted_aborted_or_no_play": 3104,
+      "period_end_censoring": 209,
+      "rule_zero_try": 1484,
+      "unknown_action": 4618
+    },
+    "raw_records": 49922,
+    "rule_zero_tries": 1484,
+    "unknown_elapsed_live": 49922,
+    "unsupported_clock": 34569,
+    "utc_filter_audit": {
+      "above40": 0,
+      "maximum": null,
+      "negative": 0,
+      "positive_below_point25": 0,
+      "zero": 0
+    },
+    "utc_intervals": 0
+  },
+  "2022": {
+    "by_action": {
+      "dropback": {
+        "clock_observations": 7338,
+        "raw_records": 22374,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 22374,
+        "unsupported_clock": 15036,
+        "utc_intervals": 19876
+      },
+      "extra_point": {
+        "clock_observations": 0,
+        "raw_records": 1257,
+        "rule_zero_tries": 1257,
+        "unknown_elapsed_live": 1257,
+        "unsupported_clock": 0,
+        "utc_intervals": 43
+      },
+      "field_goal": {
+        "clock_observations": 971,
+        "raw_records": 1105,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1105,
+        "unsupported_clock": 134,
+        "utc_intervals": 109
+      },
+      "kickoff": {
+        "clock_observations": 2720,
+        "raw_records": 2841,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2841,
+        "unsupported_clock": 121,
+        "utc_intervals": 2657
+      },
+      "kneel": {
+        "clock_observations": 0,
+        "raw_records": 442,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 442,
+        "unsupported_clock": 442,
+        "utc_intervals": 322
+      },
+      "nan": {
+        "clock_observations": 0,
+        "raw_records": 4558,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4558,
+        "unsupported_clock": 4558,
+        "utc_intervals": 70
+      },
+      "punt": {
+        "clock_observations": 2089,
+        "raw_records": 2294,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2294,
+        "unsupported_clock": 205,
+        "utc_intervals": 454
+      },
+      "run": {
+        "clock_observations": 523,
+        "raw_records": 14372,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 14372,
+        "unsupported_clock": 13849,
+        "utc_intervals": 13075
+      },
+      "spike": {
+        "clock_observations": 60,
+        "raw_records": 63,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 63,
+        "unsupported_clock": 3,
+        "utc_intervals": 48
+      },
+      "two_point_pass": {
+        "clock_observations": 0,
+        "raw_records": 96,
+        "rule_zero_tries": 96,
+        "unknown_elapsed_live": 96,
+        "unsupported_clock": 0,
+        "utc_intervals": 20
+      },
+      "two_point_run": {
+        "clock_observations": 0,
+        "raw_records": 32,
+        "rule_zero_tries": 32,
+        "unknown_elapsed_live": 32,
+        "unsupported_clock": 0,
+        "utc_intervals": 5
+      }
+    },
+    "by_action_event": {
+      "dropback|advance": {
+        "clock_observations": 0,
+        "raw_records": 11178,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 11178,
+        "unsupported_clock": 11178,
+        "utc_intervals": 10516
+      },
+      "dropback|defense_touchdown": {
+        "clock_observations": 51,
+        "raw_records": 54,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 54,
+        "unsupported_clock": 3,
+        "utc_intervals": 15
+      },
+      "dropback|fumble_lost": {
+        "clock_observations": 133,
+        "raw_records": 154,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 154,
+        "unsupported_clock": 21,
+        "utc_intervals": 84
+      },
+      "dropback|incomplete": {
+        "clock_observations": 6034,
+        "raw_records": 6250,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 6250,
+        "unsupported_clock": 216,
+        "utc_intervals": 5765
+      },
+      "dropback|interception": {
+        "clock_observations": 351,
+        "raw_records": 384,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 384,
+        "unsupported_clock": 33,
+        "utc_intervals": 138
+      },
+      "dropback|offense_touchdown": {
+        "clock_observations": 765,
+        "raw_records": 807,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 807,
+        "unsupported_clock": 42,
+        "utc_intervals": 111
+      },
+      "dropback|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1414,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1414,
+        "unsupported_clock": 1414,
+        "utc_intervals": 1284
+      },
+      "dropback|sack": {
+        "clock_observations": 0,
+        "raw_records": 1254,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1254,
+        "unsupported_clock": 1254,
+        "utc_intervals": 1137
+      },
+      "dropback|safety": {
+        "clock_observations": 4,
+        "raw_records": 5,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 5,
+        "unsupported_clock": 1,
+        "utc_intervals": 4
+      },
+      "dropback|scramble": {
+        "clock_observations": 0,
+        "raw_records": 874,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 874,
+        "unsupported_clock": 874,
+        "utc_intervals": 822
+      },
+      "extra_point|extra_point_made": {
+        "clock_observations": 0,
+        "raw_records": 1168,
+        "rule_zero_tries": 1168,
+        "unknown_elapsed_live": 1168,
+        "unsupported_clock": 0,
+        "utc_intervals": 32
+      },
+      "extra_point|extra_point_missed": {
+        "clock_observations": 0,
+        "raw_records": 70,
+        "rule_zero_tries": 70,
+        "unknown_elapsed_live": 70,
+        "unsupported_clock": 0,
+        "utc_intervals": 3
+      },
+      "extra_point|penalty": {
+        "clock_observations": 0,
+        "raw_records": 19,
+        "rule_zero_tries": 19,
+        "unknown_elapsed_live": 19,
+        "unsupported_clock": 0,
+        "utc_intervals": 8
+      },
+      "field_goal|defense_touchdown": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "field_goal|field_goal_blocked": {
+        "clock_observations": 0,
+        "raw_records": 27,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 27,
+        "unsupported_clock": 27,
+        "utc_intervals": 6
+      },
+      "field_goal|field_goal_made": {
+        "clock_observations": 855,
+        "raw_records": 942,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 942,
+        "unsupported_clock": 87,
+        "utc_intervals": 87
+      },
+      "field_goal|field_goal_missed": {
+        "clock_observations": 116,
+        "raw_records": 133,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 133,
+        "unsupported_clock": 17,
+        "utc_intervals": 16
+      },
+      "field_goal|penalty": {
+        "clock_observations": 0,
+        "raw_records": 2,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2,
+        "unsupported_clock": 2,
+        "utc_intervals": 0
+      },
+      "kickoff|defense_touchdown": {
+        "clock_observations": 6,
+        "raw_records": 6,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 6,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "kickoff|kick_recovered": {
+        "clock_observations": 11,
+        "raw_records": 13,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 13,
+        "unsupported_clock": 2,
+        "utc_intervals": 7
+      },
+      "kickoff|kickoff": {
+        "clock_observations": 1028,
+        "raw_records": 1043,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1043,
+        "unsupported_clock": 15,
+        "utc_intervals": 974
+      },
+      "kickoff|penalty": {
+        "clock_observations": 0,
+        "raw_records": 103,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 103,
+        "unsupported_clock": 103,
+        "utc_intervals": 96
+      },
+      "kickoff|touchback": {
+        "clock_observations": 1675,
+        "raw_records": 1676,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1676,
+        "unsupported_clock": 1,
+        "utc_intervals": 1580
+      },
+      "kneel|advance": {
+        "clock_observations": 0,
+        "raw_records": 441,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 441,
+        "unsupported_clock": 441,
+        "utc_intervals": 322
+      },
+      "kneel|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "nan|nan": {
+        "clock_observations": 0,
+        "raw_records": 4558,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4558,
+        "unsupported_clock": 4558,
+        "utc_intervals": 70
+      },
+      "punt|defense_touchdown": {
+        "clock_observations": 3,
+        "raw_records": 7,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 7,
+        "unsupported_clock": 4,
+        "utc_intervals": 0
+      },
+      "punt|kick_recovered": {
+        "clock_observations": 28,
+        "raw_records": 31,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 31,
+        "unsupported_clock": 3,
+        "utc_intervals": 15
+      },
+      "punt|penalty": {
+        "clock_observations": 0,
+        "raw_records": 171,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 171,
+        "unsupported_clock": 171,
+        "utc_intervals": 57
+      },
+      "punt|punt": {
+        "clock_observations": 1905,
+        "raw_records": 1922,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1922,
+        "unsupported_clock": 17,
+        "utc_intervals": 358
+      },
+      "punt|punt_blocked": {
+        "clock_observations": 0,
+        "raw_records": 7,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 7,
+        "unsupported_clock": 7,
+        "utc_intervals": 4
+      },
+      "punt|safety": {
+        "clock_observations": 1,
+        "raw_records": 2,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "punt|touchback": {
+        "clock_observations": 152,
+        "raw_records": 154,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 154,
+        "unsupported_clock": 2,
+        "utc_intervals": 20
+      },
+      "run|advance": {
+        "clock_observations": 0,
+        "raw_records": 13286,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 13286,
+        "unsupported_clock": 13286,
+        "utc_intervals": 12500
+      },
+      "run|defense_touchdown": {
+        "clock_observations": 6,
+        "raw_records": 9,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 9,
+        "unsupported_clock": 3,
+        "utc_intervals": 6
+      },
+      "run|fumble_lost": {
+        "clock_observations": 48,
+        "raw_records": 79,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 79,
+        "unsupported_clock": 31,
+        "utc_intervals": 41
+      },
+      "run|offense_touchdown": {
+        "clock_observations": 465,
+        "raw_records": 484,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 484,
+        "unsupported_clock": 19,
+        "utc_intervals": 55
+      },
+      "run|penalty": {
+        "clock_observations": 0,
+        "raw_records": 509,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 509,
+        "unsupported_clock": 509,
+        "utc_intervals": 471
+      },
+      "run|safety": {
+        "clock_observations": 4,
+        "raw_records": 5,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 5,
+        "unsupported_clock": 1,
+        "utc_intervals": 2
+      },
+      "spike|incomplete": {
+        "clock_observations": 60,
+        "raw_records": 62,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 62,
+        "unsupported_clock": 2,
+        "utc_intervals": 48
+      },
+      "spike|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 1,
+        "utc_intervals": 0
+      },
+      "two_point_pass|penalty": {
+        "clock_observations": 0,
+        "raw_records": 2,
+        "rule_zero_tries": 2,
+        "unknown_elapsed_live": 2,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "two_point_pass|try_failure": {
+        "clock_observations": 0,
+        "raw_records": 51,
+        "rule_zero_tries": 51,
+        "unknown_elapsed_live": 51,
+        "unsupported_clock": 0,
+        "utc_intervals": 12
+      },
+      "two_point_pass|try_success": {
+        "clock_observations": 0,
+        "raw_records": 43,
+        "rule_zero_tries": 43,
+        "unknown_elapsed_live": 43,
+        "unsupported_clock": 0,
+        "utc_intervals": 8
+      },
+      "two_point_run|try_failure": {
+        "clock_observations": 0,
+        "raw_records": 13,
+        "rule_zero_tries": 13,
+        "unknown_elapsed_live": 13,
+        "unsupported_clock": 0,
+        "utc_intervals": 3
+      },
+      "two_point_run|try_success": {
+        "clock_observations": 0,
+        "raw_records": 19,
+        "rule_zero_tries": 19,
+        "unknown_elapsed_live": 19,
+        "unsupported_clock": 0,
+        "utc_intervals": 2
+      }
+    },
+    "clock_filter_audit": {
+      "above40": 0,
+      "maximum": 22.0,
+      "zero_non_kick": 1
+    },
+    "clock_observations": 13701,
+    "clock_status": {
+      "blocked_kick": 40,
+      "clock_not_guaranteed_stopped": 26591,
+      "observed_rule_stop": 13701,
+      "penalty_review_deleted_aborted_or_no_play": 2978,
+      "period_end_censoring": 181,
+      "rule_zero_try": 1385,
+      "unknown_action": 4558
+    },
+    "raw_records": 49434,
+    "rule_zero_tries": 1385,
+    "unknown_elapsed_live": 49434,
+    "unsupported_clock": 34348,
+    "utc_filter_audit": {
+      "above40": 2,
+      "maximum": 63.256,
+      "negative": 6,
+      "positive_below_point25": 8,
+      "zero": 0
+    },
+    "utc_intervals": 36679
+  },
+  "2023": {
+    "by_action": {
+      "dropback": {
+        "clock_observations": 7351,
+        "raw_records": 22899,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 22899,
+        "unsupported_clock": 15548,
+        "utc_intervals": 22180
+      },
+      "extra_point": {
+        "clock_observations": 0,
+        "raw_records": 1243,
+        "rule_zero_tries": 1243,
+        "unknown_elapsed_live": 1243,
+        "unsupported_clock": 0,
+        "utc_intervals": 20
+      },
+      "field_goal": {
+        "clock_observations": 985,
+        "raw_records": 1107,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1107,
+        "unsupported_clock": 122,
+        "utc_intervals": 867
+      },
+      "kickoff": {
+        "clock_observations": 2767,
+        "raw_records": 2838,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2838,
+        "unsupported_clock": 71,
+        "utc_intervals": 2713
+      },
+      "kneel": {
+        "clock_observations": 0,
+        "raw_records": 454,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 454,
+        "unsupported_clock": 454,
+        "utc_intervals": 372
+      },
+      "nan": {
+        "clock_observations": 0,
+        "raw_records": 4547,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4547,
+        "unsupported_clock": 4547,
+        "utc_intervals": 91
+      },
+      "punt": {
+        "clock_observations": 2135,
+        "raw_records": 2352,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2352,
+        "unsupported_clock": 217,
+        "utc_intervals": 1720
+      },
+      "run": {
+        "clock_observations": 488,
+        "raw_records": 14024,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 14024,
+        "unsupported_clock": 13536,
+        "utc_intervals": 13593
+      },
+      "spike": {
+        "clock_observations": 68,
+        "raw_records": 69,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 69,
+        "unsupported_clock": 1,
+        "utc_intervals": 56
+      },
+      "two_point_pass": {
+        "clock_observations": 0,
+        "raw_records": 84,
+        "rule_zero_tries": 84,
+        "unknown_elapsed_live": 84,
+        "unsupported_clock": 0,
+        "utc_intervals": 17
+      },
+      "two_point_run": {
+        "clock_observations": 0,
+        "raw_records": 48,
+        "rule_zero_tries": 48,
+        "unknown_elapsed_live": 48,
+        "unsupported_clock": 0,
+        "utc_intervals": 4
+      }
+    },
+    "by_action_event": {
+      "dropback|advance": {
+        "clock_observations": 0,
+        "raw_records": 11394,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 11394,
+        "unsupported_clock": 11394,
+        "utc_intervals": 11094
+      },
+      "dropback|defense_touchdown": {
+        "clock_observations": 57,
+        "raw_records": 61,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 61,
+        "unsupported_clock": 4,
+        "utc_intervals": 50
+      },
+      "dropback|fumble_lost": {
+        "clock_observations": 147,
+        "raw_records": 166,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 166,
+        "unsupported_clock": 19,
+        "utc_intervals": 154
+      },
+      "dropback|incomplete": {
+        "clock_observations": 6030,
+        "raw_records": 6249,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 6249,
+        "unsupported_clock": 219,
+        "utc_intervals": 6058
+      },
+      "dropback|interception": {
+        "clock_observations": 349,
+        "raw_records": 380,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 380,
+        "unsupported_clock": 31,
+        "utc_intervals": 345
+      },
+      "dropback|offense_touchdown": {
+        "clock_observations": 760,
+        "raw_records": 815,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 815,
+        "unsupported_clock": 55,
+        "utc_intervals": 755
+      },
+      "dropback|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1476,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1476,
+        "unsupported_clock": 1476,
+        "utc_intervals": 1414
+      },
+      "dropback|sack": {
+        "clock_observations": 0,
+        "raw_records": 1348,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1348,
+        "unsupported_clock": 1348,
+        "utc_intervals": 1322
+      },
+      "dropback|safety": {
+        "clock_observations": 8,
+        "raw_records": 8,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 8,
+        "unsupported_clock": 0,
+        "utc_intervals": 6
+      },
+      "dropback|scramble": {
+        "clock_observations": 0,
+        "raw_records": 1002,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1002,
+        "unsupported_clock": 1002,
+        "utc_intervals": 982
+      },
+      "extra_point|extra_point_made": {
+        "clock_observations": 0,
+        "raw_records": 1168,
+        "rule_zero_tries": 1168,
+        "unknown_elapsed_live": 1168,
+        "unsupported_clock": 0,
+        "utc_intervals": 13
+      },
+      "extra_point|extra_point_missed": {
+        "clock_observations": 0,
+        "raw_records": 51,
+        "rule_zero_tries": 51,
+        "unknown_elapsed_live": 51,
+        "unsupported_clock": 0,
+        "utc_intervals": 3
+      },
+      "extra_point|penalty": {
+        "clock_observations": 0,
+        "raw_records": 24,
+        "rule_zero_tries": 24,
+        "unknown_elapsed_live": 24,
+        "unsupported_clock": 0,
+        "utc_intervals": 4
+      },
+      "field_goal|defense_touchdown": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 1,
+        "utc_intervals": 1
+      },
+      "field_goal|field_goal_blocked": {
+        "clock_observations": 0,
+        "raw_records": 18,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 18,
+        "unsupported_clock": 18,
+        "utc_intervals": 17
+      },
+      "field_goal|field_goal_made": {
+        "clock_observations": 864,
+        "raw_records": 948,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 948,
+        "unsupported_clock": 84,
+        "utc_intervals": 730
+      },
+      "field_goal|field_goal_missed": {
+        "clock_observations": 121,
+        "raw_records": 135,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 135,
+        "unsupported_clock": 14,
+        "utc_intervals": 114
+      },
+      "field_goal|penalty": {
+        "clock_observations": 0,
+        "raw_records": 5,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 5,
+        "unsupported_clock": 5,
+        "utc_intervals": 5
+      },
+      "kickoff|defense_touchdown": {
+        "clock_observations": 4,
+        "raw_records": 4,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4,
+        "unsupported_clock": 0,
+        "utc_intervals": 4
+      },
+      "kickoff|kick_recovered": {
+        "clock_observations": 7,
+        "raw_records": 9,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 9,
+        "unsupported_clock": 2,
+        "utc_intervals": 9
+      },
+      "kickoff|kickoff": {
+        "clock_observations": 689,
+        "raw_records": 698,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 698,
+        "unsupported_clock": 9,
+        "utc_intervals": 671
+      },
+      "kickoff|offense_touchdown": {
+        "clock_observations": 1,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 0,
+        "utc_intervals": 1
+      },
+      "kickoff|penalty": {
+        "clock_observations": 0,
+        "raw_records": 58,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 58,
+        "unsupported_clock": 58,
+        "utc_intervals": 57
+      },
+      "kickoff|touchback": {
+        "clock_observations": 2066,
+        "raw_records": 2068,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2068,
+        "unsupported_clock": 2,
+        "utc_intervals": 1971
+      },
+      "kneel|advance": {
+        "clock_observations": 0,
+        "raw_records": 453,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 453,
+        "unsupported_clock": 453,
+        "utc_intervals": 371
+      },
+      "kneel|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 1,
+        "utc_intervals": 1
+      },
+      "nan|nan": {
+        "clock_observations": 0,
+        "raw_records": 4547,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4547,
+        "unsupported_clock": 4547,
+        "utc_intervals": 91
+      },
+      "punt|defense_touchdown": {
+        "clock_observations": 9,
+        "raw_records": 10,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 10,
+        "unsupported_clock": 1,
+        "utc_intervals": 6
+      },
+      "punt|kick_recovered": {
+        "clock_observations": 22,
+        "raw_records": 27,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 27,
+        "unsupported_clock": 5,
+        "utc_intervals": 25
+      },
+      "punt|penalty": {
+        "clock_observations": 0,
+        "raw_records": 175,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 175,
+        "unsupported_clock": 175,
+        "utc_intervals": 132
+      },
+      "punt|punt": {
+        "clock_observations": 1939,
+        "raw_records": 1969,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1969,
+        "unsupported_clock": 30,
+        "utc_intervals": 1408
+      },
+      "punt|punt_blocked": {
+        "clock_observations": 0,
+        "raw_records": 3,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 3,
+        "unsupported_clock": 3,
+        "utc_intervals": 3
+      },
+      "punt|safety": {
+        "clock_observations": 0,
+        "raw_records": 2,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2,
+        "unsupported_clock": 2,
+        "utc_intervals": 2
+      },
+      "punt|touchback": {
+        "clock_observations": 165,
+        "raw_records": 166,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 166,
+        "unsupported_clock": 1,
+        "utc_intervals": 144
+      },
+      "run|advance": {
+        "clock_observations": 0,
+        "raw_records": 12988,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 12988,
+        "unsupported_clock": 12988,
+        "utc_intervals": 12629
+      },
+      "run|defense_touchdown": {
+        "clock_observations": 1,
+        "raw_records": 2,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2,
+        "unsupported_clock": 1,
+        "utc_intervals": 2
+      },
+      "run|fumble_lost": {
+        "clock_observations": 47,
+        "raw_records": 89,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 89,
+        "unsupported_clock": 42,
+        "utc_intervals": 84
+      },
+      "run|offense_touchdown": {
+        "clock_observations": 437,
+        "raw_records": 463,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 463,
+        "unsupported_clock": 26,
+        "utc_intervals": 412
+      },
+      "run|penalty": {
+        "clock_observations": 0,
+        "raw_records": 478,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 478,
+        "unsupported_clock": 478,
+        "utc_intervals": 462
+      },
+      "run|safety": {
+        "clock_observations": 3,
+        "raw_records": 4,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4,
+        "unsupported_clock": 1,
+        "utc_intervals": 4
+      },
+      "spike|incomplete": {
+        "clock_observations": 68,
+        "raw_records": 69,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 69,
+        "unsupported_clock": 1,
+        "utc_intervals": 56
+      },
+      "two_point_pass|defensive_try_score": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 1,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "two_point_pass|penalty": {
+        "clock_observations": 0,
+        "raw_records": 5,
+        "rule_zero_tries": 5,
+        "unknown_elapsed_live": 5,
+        "unsupported_clock": 0,
+        "utc_intervals": 2
+      },
+      "two_point_pass|try_failure": {
+        "clock_observations": 0,
+        "raw_records": 40,
+        "rule_zero_tries": 40,
+        "unknown_elapsed_live": 40,
+        "unsupported_clock": 0,
+        "utc_intervals": 9
+      },
+      "two_point_pass|try_success": {
+        "clock_observations": 0,
+        "raw_records": 38,
+        "rule_zero_tries": 38,
+        "unknown_elapsed_live": 38,
+        "unsupported_clock": 0,
+        "utc_intervals": 6
+      },
+      "two_point_run|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 1,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 0,
+        "utc_intervals": 1
+      },
+      "two_point_run|try_failure": {
+        "clock_observations": 0,
+        "raw_records": 17,
+        "rule_zero_tries": 17,
+        "unknown_elapsed_live": 17,
+        "unsupported_clock": 0,
+        "utc_intervals": 1
+      },
+      "two_point_run|try_success": {
+        "clock_observations": 0,
+        "raw_records": 30,
+        "rule_zero_tries": 30,
+        "unknown_elapsed_live": 30,
+        "unsupported_clock": 0,
+        "utc_intervals": 2
+      }
+    },
+    "clock_filter_audit": {
+      "above40": 0,
+      "maximum": 29.0,
+      "zero_non_kick": 0
+    },
+    "clock_observations": 13794,
+    "clock_status": {
+      "blocked_kick": 24,
+      "clock_not_guaranteed_stopped": 26726,
+      "missing_or_invalid_clock": 2,
+      "observed_rule_stop": 13794,
+      "penalty_review_deleted_aborted_or_no_play": 3020,
+      "period_end_censoring": 177,
+      "rule_zero_try": 1375,
+      "unknown_action": 4547
+    },
+    "raw_records": 49665,
+    "rule_zero_tries": 1375,
+    "unknown_elapsed_live": 49665,
+    "unsupported_clock": 34496,
+    "utc_filter_audit": {
+      "above40": 1,
+      "maximum": 112.713,
+      "negative": 7,
+      "positive_below_point25": 5,
+      "zero": 2
+    },
+    "utc_intervals": 41633
+  },
+  "2024": {
+    "by_action": {
+      "dropback": {
+        "clock_observations": 6999,
+        "raw_records": 22322,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 22322,
+        "unsupported_clock": 15323,
+        "utc_intervals": 21649
+      },
+      "extra_point": {
+        "clock_observations": 0,
+        "raw_records": 1308,
+        "rule_zero_tries": 1308,
+        "unknown_elapsed_live": 1308,
+        "unsupported_clock": 0,
+        "utc_intervals": 12
+      },
+      "field_goal": {
+        "clock_observations": 1042,
+        "raw_records": 1166,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1166,
+        "unsupported_clock": 124,
+        "utc_intervals": 922
+      },
+      "kickoff": {
+        "clock_observations": 2765,
+        "raw_records": 2955,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2955,
+        "unsupported_clock": 190,
+        "utc_intervals": 2867
+      },
+      "kneel": {
+        "clock_observations": 0,
+        "raw_records": 437,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 437,
+        "unsupported_clock": 437,
+        "utc_intervals": 379
+      },
+      "nan": {
+        "clock_observations": 0,
+        "raw_records": 4706,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4706,
+        "unsupported_clock": 4706,
+        "utc_intervals": 94
+      },
+      "punt": {
+        "clock_observations": 1888,
+        "raw_records": 2119,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 2119,
+        "unsupported_clock": 231,
+        "utc_intervals": 1557
+      },
+      "run": {
+        "clock_observations": 548,
+        "raw_records": 14256,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 14256,
+        "unsupported_clock": 13708,
+        "utc_intervals": 13868
+      },
+      "spike": {
+        "clock_observations": 75,
+        "raw_records": 75,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 75,
+        "unsupported_clock": 0,
+        "utc_intervals": 72
+      },
+      "two_point_pass": {
+        "clock_observations": 0,
+        "raw_records": 110,
+        "rule_zero_tries": 110,
+        "unknown_elapsed_live": 110,
+        "unsupported_clock": 0,
+        "utc_intervals": 17
+      },
+      "two_point_run": {
+        "clock_observations": 0,
+        "raw_records": 38,
+        "rule_zero_tries": 38,
+        "unknown_elapsed_live": 38,
+        "unsupported_clock": 0,
+        "utc_intervals": 4
+      }
+    },
+    "by_action_event": {
+      "dropback|advance": {
+        "clock_observations": 0,
+        "raw_records": 11066,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 11066,
+        "unsupported_clock": 11066,
+        "utc_intervals": 10786
+      },
+      "dropback|defense_touchdown": {
+        "clock_observations": 37,
+        "raw_records": 39,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 39,
+        "unsupported_clock": 2,
+        "utc_intervals": 32
+      },
+      "dropback|fumble_lost": {
+        "clock_observations": 115,
+        "raw_records": 132,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 132,
+        "unsupported_clock": 17,
+        "utc_intervals": 116
+      },
+      "dropback|incomplete": {
+        "clock_observations": 5688,
+        "raw_records": 5917,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 5917,
+        "unsupported_clock": 229,
+        "utc_intervals": 5767
+      },
+      "dropback|interception": {
+        "clock_observations": 330,
+        "raw_records": 360,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 360,
+        "unsupported_clock": 30,
+        "utc_intervals": 317
+      },
+      "dropback|offense_touchdown": {
+        "clock_observations": 823,
+        "raw_records": 868,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 868,
+        "unsupported_clock": 45,
+        "utc_intervals": 811
+      },
+      "dropback|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1597,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1597,
+        "unsupported_clock": 1597,
+        "utc_intervals": 1534
+      },
+      "dropback|sack": {
+        "clock_observations": 0,
+        "raw_records": 1300,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1300,
+        "unsupported_clock": 1300,
+        "utc_intervals": 1273
+      },
+      "dropback|safety": {
+        "clock_observations": 6,
+        "raw_records": 6,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 6,
+        "unsupported_clock": 0,
+        "utc_intervals": 6
+      },
+      "dropback|scramble": {
+        "clock_observations": 0,
+        "raw_records": 1037,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1037,
+        "unsupported_clock": 1037,
+        "utc_intervals": 1007
+      },
+      "extra_point|defensive_try_score": {
+        "clock_observations": 0,
+        "raw_records": 2,
+        "rule_zero_tries": 2,
+        "unknown_elapsed_live": 2,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "extra_point|extra_point_made": {
+        "clock_observations": 0,
+        "raw_records": 1235,
+        "rule_zero_tries": 1235,
+        "unknown_elapsed_live": 1235,
+        "unsupported_clock": 0,
+        "utc_intervals": 10
+      },
+      "extra_point|extra_point_missed": {
+        "clock_observations": 0,
+        "raw_records": 55,
+        "rule_zero_tries": 55,
+        "unknown_elapsed_live": 55,
+        "unsupported_clock": 0,
+        "utc_intervals": 1
+      },
+      "extra_point|penalty": {
+        "clock_observations": 0,
+        "raw_records": 16,
+        "rule_zero_tries": 16,
+        "unknown_elapsed_live": 16,
+        "unsupported_clock": 0,
+        "utc_intervals": 1
+      },
+      "field_goal|defense_touchdown": {
+        "clock_observations": 0,
+        "raw_records": 3,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 3,
+        "unsupported_clock": 3,
+        "utc_intervals": 1
+      },
+      "field_goal|field_goal_blocked": {
+        "clock_observations": 0,
+        "raw_records": 16,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 16,
+        "unsupported_clock": 16,
+        "utc_intervals": 13
+      },
+      "field_goal|field_goal_made": {
+        "clock_observations": 894,
+        "raw_records": 978,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 978,
+        "unsupported_clock": 84,
+        "utc_intervals": 760
+      },
+      "field_goal|field_goal_missed": {
+        "clock_observations": 148,
+        "raw_records": 165,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 165,
+        "unsupported_clock": 17,
+        "utc_intervals": 144
+      },
+      "field_goal|penalty": {
+        "clock_observations": 0,
+        "raw_records": 4,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4,
+        "unsupported_clock": 4,
+        "utc_intervals": 4
+      },
+      "kickoff|defense_touchdown": {
+        "clock_observations": 7,
+        "raw_records": 7,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 7,
+        "unsupported_clock": 0,
+        "utc_intervals": 3
+      },
+      "kickoff|kick_recovered": {
+        "clock_observations": 13,
+        "raw_records": 15,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 15,
+        "unsupported_clock": 2,
+        "utc_intervals": 13
+      },
+      "kickoff|kickoff": {
+        "clock_observations": 888,
+        "raw_records": 913,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 913,
+        "unsupported_clock": 25,
+        "utc_intervals": 888
+      },
+      "kickoff|penalty": {
+        "clock_observations": 0,
+        "raw_records": 163,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 163,
+        "unsupported_clock": 163,
+        "utc_intervals": 159
+      },
+      "kickoff|touchback": {
+        "clock_observations": 1857,
+        "raw_records": 1857,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1857,
+        "unsupported_clock": 0,
+        "utc_intervals": 1804
+      },
+      "kneel|advance": {
+        "clock_observations": 0,
+        "raw_records": 437,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 437,
+        "unsupported_clock": 437,
+        "utc_intervals": 379
+      },
+      "nan|nan": {
+        "clock_observations": 0,
+        "raw_records": 4706,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 4706,
+        "unsupported_clock": 4706,
+        "utc_intervals": 94
+      },
+      "punt|defense_touchdown": {
+        "clock_observations": 5,
+        "raw_records": 9,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 9,
+        "unsupported_clock": 4,
+        "utc_intervals": 7
+      },
+      "punt|fumble_lost": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 1,
+        "utc_intervals": 1
+      },
+      "punt|kick_recovered": {
+        "clock_observations": 21,
+        "raw_records": 22,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 22,
+        "unsupported_clock": 1,
+        "utc_intervals": 21
+      },
+      "punt|offense_touchdown": {
+        "clock_observations": 1,
+        "raw_records": 1,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 0,
+        "utc_intervals": 1
+      },
+      "punt|penalty": {
+        "clock_observations": 0,
+        "raw_records": 180,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 180,
+        "unsupported_clock": 180,
+        "utc_intervals": 143
+      },
+      "punt|punt": {
+        "clock_observations": 1706,
+        "raw_records": 1739,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 1739,
+        "unsupported_clock": 33,
+        "utc_intervals": 1233
+      },
+      "punt|punt_blocked": {
+        "clock_observations": 0,
+        "raw_records": 8,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 8,
+        "unsupported_clock": 8,
+        "utc_intervals": 8
+      },
+      "punt|touchback": {
+        "clock_observations": 155,
+        "raw_records": 159,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 159,
+        "unsupported_clock": 4,
+        "utc_intervals": 143
+      },
+      "run|advance": {
+        "clock_observations": 0,
+        "raw_records": 13034,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 13034,
+        "unsupported_clock": 13034,
+        "utc_intervals": 12717
+      },
+      "run|defense_touchdown": {
+        "clock_observations": 3,
+        "raw_records": 6,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 6,
+        "unsupported_clock": 3,
+        "utc_intervals": 5
+      },
+      "run|fumble_lost": {
+        "clock_observations": 53,
+        "raw_records": 94,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 94,
+        "unsupported_clock": 41,
+        "utc_intervals": 89
+      },
+      "run|offense_touchdown": {
+        "clock_observations": 487,
+        "raw_records": 500,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 500,
+        "unsupported_clock": 13,
+        "utc_intervals": 456
+      },
+      "run|penalty": {
+        "clock_observations": 0,
+        "raw_records": 614,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 614,
+        "unsupported_clock": 614,
+        "utc_intervals": 593
+      },
+      "run|safety": {
+        "clock_observations": 5,
+        "raw_records": 8,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 8,
+        "unsupported_clock": 3,
+        "utc_intervals": 8
+      },
+      "spike|incomplete": {
+        "clock_observations": 75,
+        "raw_records": 75,
+        "rule_zero_tries": 0,
+        "unknown_elapsed_live": 75,
+        "unsupported_clock": 0,
+        "utc_intervals": 72
+      },
+      "two_point_pass|penalty": {
+        "clock_observations": 0,
+        "raw_records": 1,
+        "rule_zero_tries": 1,
+        "unknown_elapsed_live": 1,
+        "unsupported_clock": 0,
+        "utc_intervals": 0
+      },
+      "two_point_pass|try_failure": {
+        "clock_observations": 0,
+        "raw_records": 68,
+        "rule_zero_tries": 68,
+        "unknown_elapsed_live": 68,
+        "unsupported_clock": 0,
+        "utc_intervals": 12
+      },
+      "two_point_pass|try_success": {
+        "clock_observations": 0,
+        "raw_records": 41,
+        "rule_zero_tries": 41,
+        "unknown_elapsed_live": 41,
+        "unsupported_clock": 0,
+        "utc_intervals": 5
+      },
+      "two_point_run|try_failure": {
+        "clock_observations": 0,
+        "raw_records": 20,
+        "rule_zero_tries": 20,
+        "unknown_elapsed_live": 20,
+        "unsupported_clock": 0,
+        "utc_intervals": 2
+      },
+      "two_point_run|try_success": {
+        "clock_observations": 0,
+        "raw_records": 18,
+        "rule_zero_tries": 18,
+        "unknown_elapsed_live": 18,
+        "unsupported_clock": 0,
+        "utc_intervals": 2
+      }
+    },
+    "clock_filter_audit": {
+      "above40": 0,
+      "maximum": 21.0,
+      "zero_non_kick": 1
+    },
+    "clock_observations": 13317,
+    "clock_status": {
+      "blocked_kick": 31,
+      "clock_not_guaranteed_stopped": 26380,
+      "missing_or_invalid_clock": 1,
+      "observed_rule_stop": 13317,
+      "penalty_review_deleted_aborted_or_no_play": 3412,
+      "period_end_censoring": 189,
+      "rule_zero_try": 1456,
+      "unknown_action": 4706
+    },
+    "raw_records": 49492,
+    "rule_zero_tries": 1456,
+    "unknown_elapsed_live": 49492,
+    "unsupported_clock": 34719,
+    "utc_filter_audit": {
+      "above40": 2,
+      "maximum": 72.47,
+      "negative": 2,
+      "positive_below_point25": 6,
+      "zero": 1
+    },
+    "utc_intervals": 41441
+  }
+}

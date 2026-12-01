@@ -1,0 +1,12 @@
+{
+  "dataset_id": "e034f77e4cb444b8b53f329fb1c104ab2b4fe87686004e33ef926122bd612f66",
+  "independent_test_available_for_these_weights": true,
+  "kernel_path": "experiments/20261129T033205-ff3412de5f/kernel.joblib",
+  "run_id": "20261129T033205-ff3412de5f",
+  "training_seasons": [
+    2021,
+    2022,
+    2023,
+    2024
+  ]
+}

@@ -1,522 +1,345 @@
-"""Transparent conditional distributions over discrete play mechanisms and gains.
-
-The only predictors are the chosen broad action and distance to the opponent's
-end zone. Down, distance to gain, score, clock, and post-snap annotations never
-enter the design matrix. All fitting, including probability smoothing, uses the
-training frame only.
-"""
-
+"""Autoregressive outcome distributions: P(event|x) P(yard bin|event,x)."""
 from __future__ import annotations
 
-from typing import Any
+import hashlib
+import importlib.metadata
+import re
+from dataclasses import dataclass
+from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import SplineTransformer
-from sklearn.tree import DecisionTreeClassifier
+from catboost import CatBoostClassifier
+from lightgbm import LGBMClassifier, early_stopping
 
-FEATURES = ("action", "yardline_100")
-FAMILIES = ("prior", "zones", "tree", "spline")
+from .data import ACTIONS, ALLOWED, BINS, CATEGORICAL, EVENTS, FIXED_ZERO
+from .tracking import canonical, digest, write_json
 
-
-def _inputs(frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
-    missing = set(FEATURES) - set(frame.columns)
-    if missing:
-        raise ValueError(f"Missing predictors: {sorted(missing)}")
-    if frame["action"].isna().any():
-        raise ValueError("action must be a nonmissing string")
-    actions = frame["action"].astype(str).to_numpy()
-    field = frame["yardline_100"].to_numpy(dtype=float)
-    if not np.isfinite(field).all() or ((field < 0) | (field > 100)).any():
-        raise ValueError("yardline_100 must contain finite values between 0 and 100")
-    return actions, field
+N_BINS = len(BINS) - 1
+ZERO_BIN = int(np.searchsorted(BINS[1:-1], 0, side='right'))
 
 
-class DistributionModel:
-    """Action-conditioned categorical transition probabilities.
-
-    ``support`` is an optional action-to-target vocabulary defined by the data
-    schema *before* observing held-out targets. Unsupported action/target pairs
-    have exactly zero probability; supported labels receive positive smoothing
-    even when absent from training. Unknown inference actions raise an error.
-
-    Families share a training-only Dirichlet-smoothed action prior. ``zones``
-    shrinks field-zone counts to that prior. ``tree`` chooses field thresholds on
-    one subsample and estimates leaf counts on the other. ``spline`` is a
-    multinomial logistic model with cubic B-spline field-position terms. Its
-    probabilities are mixed with the action prior to cover rare unseen labels.
-    """
-
-    def __init__(self, family: str = "prior", config: dict[str, Any] | None = None) -> None:
-        if family not in FAMILIES:
-            raise ValueError(f"Unknown family {family!r}; choose from {FAMILIES}")
-        self.family = family
-        self.config = dict(config or {})
-        self._validate_config()
-
-    def _validate_config(self) -> None:
-        if float(self.config.get("prior_strength", 1.0)) <= 0:
-            raise ValueError("prior_strength must be positive")
-        if float(self.config.get("strength", 100.0)) <= 0:
-            raise ValueError("strength must be positive")
-        if float(self.config.get("zone_width", 10.0)) <= 0:
-            raise ValueError("zone_width must be positive")
-        if not 0 < float(self.config.get("prior_weight", 0.01)) <= 1:
-            raise ValueError("prior_weight must be in (0, 1]")
-        if int(self.config.get("n_knots", 6)) < 2:
-            raise ValueError("n_knots must be at least 2")
-        if float(self.config.get("C", 0.1)) <= 0:
-            raise ValueError("C must be positive")
-
-    def fit(
-        self, frame: pd.DataFrame, support: dict[str, list[str]] | None = None,
-    ) -> DistributionModel:
-        actions, field = _inputs(frame)
-        if frame.empty:
-            raise ValueError("Cannot fit an empty training frame")
-        if "target" not in frame or frame["target"].isna().any():
-            raise ValueError("Training requires nonmissing string target labels")
-        targets = frame["target"].astype(str).to_numpy()
-        if support is None:
-            support = {a: sorted(set(targets[actions == a])) for a in sorted(set(actions))}
+def constrain(joint: np.ndarray, frame: pd.DataFrame) -> np.ndarray:
+    """Physical support only. No down/clock/line-to-gain constraints."""
+    for a in ACTIONS:
+        rows = np.flatnonzero(frame.action.to_numpy() == a)
+        forbidden = [i for i, e in enumerate(EVENTS) if e not in ALLOWED[a]]
+        joint[np.ix_(rows, forbidden, range(N_BINS))] = 0
+    y = frame.yardline_100.to_numpy()
+    feasible = ((BINS[1:][None, :] > (y - 100 + .001)[:, None]) &
+                (BINS[:-1][None, :] < (y - .001)[:, None]))
+    # Integer yard bins have integer support; exclude a bin if no integer gain fits.
+    feasible &= ((np.ceil(BINS[:-1])[None, :] <= np.floor(y - .001)[:, None]) &
+                 (np.ceil(y - 100 + .001)[:, None] <= (BINS[1:] - 1)[None, :]))
+    for k, event in enumerate(EVENTS):
+        if event in FIXED_ZERO:
+            joint[:, k, :] = 0
+            joint[:, k, ZERO_BIN] = 1  # overwritten below by retained event mass
         else:
-            support = {str(a): sorted(set(map(str, labels))) for a, labels in support.items()}
-        if not support or any(not labels for labels in support.values()):
-            raise ValueError("Every supported action needs at least one target label")
-        if set(actions) - set(support):
-            raise ValueError("Training actions are missing from the declared support")
-        for action in set(actions):
-            if set(targets[actions == action]) - set(support[action]):
-                raise ValueError(f"Training targets outside declared support for {action!r}")
-        self.support_ = support
-        self.classes_ = np.array(sorted({t for values in support.values() for t in values}), dtype=object)
-        lookup = {target: i for i, target in enumerate(self.classes_)}
-        self.action_models_: dict[str, dict[str, Any]] = {}
-        self.n_training_ = len(frame)
-        self.features_ = list(FEATURES)
-        for action, labels in support.items():
-            mask = actions == action
-            x = field[mask]
-            label_index = {label: i for i, label in enumerate(labels)}
-            y = np.array([label_index[t] for t in targets[mask]], dtype=int)
-            counts = np.bincount(y, minlength=len(labels)).astype(float)
-            alpha = float(self.config.get("prior_strength", 1.0))
-            prior = (counts + alpha / len(labels)) / (len(y) + alpha)
-            item: dict[str, Any] = {
-                "labels": labels, "indices": np.array([lookup[t] for t in labels]),
-                "counts": counts, "prior": prior, "n": len(y),
-                "field_min": float(x.min()) if len(x) else None,
-                "field_max": float(x.max()) if len(x) else None,
-            }
-            if self.family == "zones":
-                width = float(self.config.get("zone_width", 10.0))
-                zone_ids = self._zones(x, width)
-                item["zones"] = {int(z): np.bincount(y[zone_ids == z], minlength=len(labels))
-                                 for z in np.unique(zone_ids)}
-            elif self.family == "tree" and len(y) >= 4 and len(np.unique(y)) > 1:
-                rng = np.random.default_rng(int(self.config.get("seed", 42)))
-                shuffled = rng.permutation(len(y))
-                partition = shuffled[:len(y) // 2]
-                calibration = shuffled[len(y) // 2:]
-                tree = DecisionTreeClassifier(
-                    criterion="log_loss", max_depth=int(self.config.get("max_depth", 3)),
-                    min_samples_leaf=int(self.config.get("min_samples_leaf", 200)),
-                    random_state=int(self.config.get("seed", 42)),
-                )
-                tree.fit(x[partition, None], y[partition])
-                leaves = tree.apply(x[calibration, None])
-                item["tree"] = tree
-                item["leaves"] = {
-                    int(leaf): np.bincount(y[calibration][leaves == leaf], minlength=len(labels))
-                    for leaf in np.unique(leaves)
-                }
-                item["partition_n"] = len(partition)
-                item["calibration_n"] = len(calibration)
-            elif (self.family == "spline" and len(np.unique(y)) > 1
-                  and len(np.unique(x)) > 1):
-                knots = np.linspace(0, 100, int(self.config.get("n_knots", 6)))[:, None]
-                spline = SplineTransformer(knots=knots, degree=3, include_bias=False,
-                                           extrapolation="constant")
-                design = spline.fit_transform(x[:, None])
-                logistic = LogisticRegression(
-                    C=float(self.config.get("C", 0.1)), solver="lbfgs",
-                    max_iter=int(self.config.get("max_iter", 400)),
-                    tol=float(self.config.get("tol", 1e-5)),
-                )
-                logistic.fit(design, y)
-                item["spline"] = spline
-                item["logistic"] = logistic
-            self.action_models_[action] = item
+            joint[:, k, :] *= feasible
+    return joint
+
+
+def normalize(joint: np.ndarray, frame: pd.DataFrame) -> np.ndarray:
+    event_mass = joint.sum(axis=2)
+    joint = constrain(joint, frame)
+    # Normalize yard bins within event; retain original event probability.
+    joint /= np.maximum(joint.sum(axis=2, keepdims=True), 1e-30)
+    joint *= event_mass[:, :, None]
+    for a in ACTIONS:
+        rows = np.flatnonzero(frame.action.to_numpy() == a)
+        forbidden = [i for i, e in enumerate(EVENTS) if e not in ALLOWED[a]]
+        joint[np.ix_(rows, forbidden, range(N_BINS))] = 0
+    joint /= np.maximum(joint.sum(axis=(1, 2), keepdims=True), 1e-30)
+    return joint
+
+
+@dataclass
+class Empirical:
+    features: list[str]
+    width: int = 100
+    shrinkage: float = 100
+
+    def fit(self, train: pd.DataFrame) -> Empirical:
+        self.global_counts = {}
+        self.local_counts = {}
+
+        def counts(group):
+            events = np.bincount(group.event.map(EVENTS.index), minlength=len(EVENTS)).astype(float)
+            yards = np.zeros((len(EVENTS), N_BINS))
+            valid = group.ball_displacement.notna() | group.event.isin(FIXED_ZERO)
+            for event, yard_bin in zip(group.loc[valid, 'event'], group.loc[valid, 'yard_bin'], strict=True):
+                yards[EVENTS.index(event), int(yard_bin)] += 1
+            return events, yards
+
+        for action in ACTIONS:
+            subset = train[train.action.eq(action)]
+            events, yards = counts(subset)
+            event_prior = np.array([.01 if e in ALLOWED[action] else 0 for e in EVENTS])
+            events += event_prior
+            global_event = events / events.sum()
+            global_yards = (yards + .01) / (yards + .01).sum(axis=1, keepdims=True)
+            self.global_counts[action] = global_event[:, None] * global_yards
+            for bucket, group in subset.groupby((subset.yardline_100 // self.width).astype(int)):
+                local_event, local_yards = counts(group)
+                local_event += self.shrinkage * global_event
+                local_event /= local_event.sum()
+                local_yards += self.shrinkage * global_yards
+                local_yards /= local_yards.sum(axis=1, keepdims=True)
+                self.local_counts[action, int(bucket)] = local_event[:, None] * local_yards
         return self
 
-    @staticmethod
-    def _zones(x: np.ndarray, width: float) -> np.ndarray:
-        # Keep the opponent's goal line in the same final zone as nearby spots.
-        return np.floor(np.minimum(x, np.nextafter(100.0, 0)) / width).astype(int)
-
-    def _require_fit(self) -> None:
-        if not hasattr(self, "action_models_"):
-            raise ValueError("Fit the model before predicting")
-
-    def predict_proba(self, frame: pd.DataFrame) -> np.ndarray:
-        self._require_fit()
-        actions, field = _inputs(frame)
-        unknown = set(actions) - set(self.action_models_)
-        if unknown:
-            raise ValueError(f"Unknown actions: {sorted(unknown)}; no supported evidence for inference")
-        result = np.zeros((len(frame), len(self.classes_)), dtype=float)
-        for action in np.unique(actions):
-            positions = np.flatnonzero(actions == action)
-            x = field[positions]
-            item = self.action_models_[action]
-            p = np.broadcast_to(item["prior"], (len(x), len(item["labels"]))).copy()
-            strength = float(self.config.get("strength", 100.0))
-            if self.family == "zones":
-                zones = self._zones(x, float(self.config.get("zone_width", 10.0)))
-                for zone in np.unique(zones):
-                    counts = item["zones"].get(int(zone))
-                    if counts is not None:
-                        p[zones == zone] = (counts + strength * item["prior"]) / (counts.sum() + strength)
-            elif self.family == "tree" and "tree" in item:
-                leaves = item["tree"].apply(x[:, None])
-                for leaf in np.unique(leaves):
-                    counts = item["leaves"].get(int(leaf))
-                    if counts is not None:
-                        p[leaves == leaf] = (counts + strength * item["prior"]) / (counts.sum() + strength)
-            elif self.family == "spline" and "logistic" in item:
-                fitted = item["logistic"].predict_proba(item["spline"].transform(x[:, None]))
-                weight = float(self.config.get("prior_weight", 0.01))
-                p *= weight
-                p[:, item["logistic"].classes_] += (1 - weight) * fitted
-            result[np.ix_(positions, item["indices"])] = p
-        return result
-
-    def explain(self, action: str, yardline_100: float, top_n: int = 10) -> dict[str, Any]:
-        """Return a JSON-ready explanation of the *actual* prediction calculation."""
-        frame = pd.DataFrame({"action": [action], "yardline_100": [yardline_100]})
-        probs = self.predict_proba(frame)[0]
-        item = self.action_models_[action]
-        indices = item["indices"]
-        ranking = indices[np.argsort(probs[indices])[::-1]][:top_n]
-        answer: dict[str, Any] = {
-            "family": self.family, "action": action, "yardline_100": float(yardline_100),
-            "predictors": self.features_, "training_plays_for_action": item["n"],
-            "training_field_range": [item["field_min"], item["field_max"]],
-            "outside_training_field_range": (
-                item["field_min"] is None
-                or not item["field_min"] <= yardline_100 <= item["field_max"]
-            ),
-            "top_outcomes": [{"target": str(self.classes_[i]), "probability": float(probs[i])}
-                             for i in ranking],
-            "action_prior_strength": float(self.config.get("prior_strength", 1.0)),
-            "calculation": "Training action counts plus uniform Dirichlet pseudocounts.",
-        }
-        if self.family == "zones":
-            width = float(self.config.get("zone_width", 10.0))
-            zone = int(self._zones(np.array([yardline_100]), width)[0])
-            counts = item["zones"].get(zone, np.zeros(len(indices)))
-            answer.update({"zone_bounds": [zone * width, min(100.0, (zone + 1) * width)],
-                           "local_count": int(counts.sum()),
-                           "backoff_strength": float(self.config.get("strength", 100.0)),
-                           "calculation": "(Zone counts + strength × action prior) / (zone count + strength)."})
-        elif self.family == "tree" and "tree" in item:
-            tree = item["tree"]
-            x = np.array([[yardline_100]])
-            leaf = int(tree.apply(x)[0])
-            counts = item["leaves"].get(leaf, np.zeros(len(indices)))
-            nodes = tree.decision_path(x).indices
-            rules = []
-            for node in nodes:
-                threshold = float(tree.tree_.threshold[node])
-                if tree.tree_.children_left[node] != tree.tree_.children_right[node]:
-                    rules.append({"field_distance": "yardline_100", "threshold": threshold,
-                                  "comparison": "<=" if yardline_100 <= threshold else ">"})
-            answer.update({"field_rules": rules, "local_count": int(counts.sum()),
-                           "partition_n": item["partition_n"], "calibration_n": item["calibration_n"],
-                           "backoff_strength": float(self.config.get("strength", 100.0)),
-                           "calculation": "Field thresholds fit on one half; other-half leaf counts "
-                                          "shrunk to the training action prior."})
-        elif self.family == "spline" and "logistic" in item:
-            spline, logistic = item["spline"], item["logistic"]
-            basis = spline.transform(np.array([[yardline_100]]))[0]
-            learned = logistic.classes_
-            reference = item["labels"][int(learned[0])]
-            terms = []
-            for local in learned:
-                target = item["labels"][int(local)]
-                if len(learned) == 2:
-                    coeff = logistic.coef_[0] if local == learned[1] else np.zeros_like(basis)
-                    intercept = float(logistic.intercept_[0]) if local == learned[1] else 0.0
-                else:
-                    row = int(np.flatnonzero(learned == local)[0])
-                    coeff = logistic.coef_[row] - logistic.coef_[0]
-                    intercept = float(logistic.intercept_[row] - logistic.intercept_[0])
-                terms.append({"target": target, "reference_target": reference,
-                              "intercept_log_odds": intercept,
-                              "field_log_odds": float(basis @ coeff),
-                              "log_odds": float(intercept + basis @ coeff)})
-            answer.update({"log_odds_before_prior_mixture": terms,
-                           "prior_weight": float(self.config.get("prior_weight", 0.01)),
-                           "spline_knots": np.linspace(0, 100, int(self.config.get("n_knots", 6))).tolist(),
-                           "calculation": "Cubic field-position basis contributes additively to outcome "
-                                          "log odds; softmax probabilities are mixed with the action prior."})
-        return answer
+    def predict_joint(self, frame: pd.DataFrame) -> np.ndarray:
+        output = np.empty((len(frame), len(EVENTS), N_BINS), dtype=np.float32)
+        groups = pd.DataFrame({'action': frame.action.to_numpy(),
+                               'bucket': (frame.yardline_100.to_numpy() // self.width).astype(int)})
+        for (action, bucket), idx in groups.groupby(['action', 'bucket']).groups.items():
+            output[idx] = self.local_counts.get((action, bucket), self.global_counts[action])
+        return normalize(output, frame)
 
 
-class ActionPortfolio:
-    """Route each broad action to an already-fitted, separately selected model.
+class Heads:
+    def __init__(self, features: list[str], kind: str, params: dict, seed: int = 42,
+                 normalize_personnel: bool = False, refit_iterations: dict | None = None):
+        self.features, self.kind, self.params, self.seed = features, kind, params, seed
+        self.normalize_personnel = normalize_personnel
+        self.refit_iterations = refit_iterations or {}
 
-    Selection belongs to the validation protocol outside this class. No training
-    or selection occurs during construction or prediction. All component models
-    must use the same schema-declared global vocabulary.
-    """
+    def physical(self, frame: pd.DataFrame) -> pd.DataFrame:
+        frame = frame.copy()
+        if not getattr(self, 'normalize_personnel', False):
+            return frame
 
-    family = "portfolio"
+        def personnel(value, offense):
+            pairs = re.findall(r'(\d+)\s+([A-Z]+)', str(value).upper())
+            if not pairs:
+                return 'unknown'
+            counts = {name: int(n) for n, name in pairs}
+            if offense:
+                return f"RB{counts.get('RB', 0) + counts.get('FB', 0)}_TE{counts.get('TE', 0)}_WR{counts.get('WR', 0)}"
+            db = sum(counts.get(p, 0) for p in ['DB', 'CB', 'FS', 'SS', 'S'])
+            front = sum(counts.get(p, 0) for p in ['DL', 'DE', 'DT', 'NT', 'LB', 'ILB', 'MLB', 'OLB'])
+            return f'DB{db}_FRONT{front}'
 
-    def __init__(self, models: dict[str, Any]) -> None:
-        if not models:
-            raise ValueError("An action portfolio requires at least one model")
-        self.models = dict(models)
-        first = next(iter(models.values()))
-        self.classes_ = np.asarray(first.classes_).copy()
-        for action, model in models.items():
-            if not np.array_equal(self.classes_, model.classes_):
-                raise ValueError(f"Vocabulary differs for portfolio action {action!r}")
-        self.features_ = list(FEATURES)
-        self.config = {"selected_actions": {a: getattr(m, "family", type(m).__name__)
-                                            for a, m in models.items()}}
+        for c, offense in [('offense_personnel', True), ('defense_personnel', False)]:
+            if c in frame:
+                frame[c] = frame[c].map(lambda v, offense=offense: personnel(v, offense))
+        if 'offense_formation' in frame:
+            pistol = frame.offense_formation.eq('PISTOL')
+            frame['offense_formation'] = np.select(
+                [pistol, frame.shotgun.eq(1), frame.shotgun.eq(0)],
+                ['PISTOL', 'SHOTGUN', 'UNDER CENTER'], default='unknown')
+        return frame
 
-    def predict_proba(self, frame: pd.DataFrame) -> np.ndarray:
-        actions, _ = _inputs(frame)
-        unknown = set(actions) - set(self.models)
-        if unknown:
-            raise ValueError(f"Unknown portfolio actions: {sorted(unknown)}")
-        p = np.zeros((len(frame), len(self.classes_)), dtype=float)
-        for action in np.unique(actions):
-            positions = np.flatnonzero(actions == action)
-            p[positions] = self.models[action].predict_proba(frame.iloc[positions])
-        return p
+    def encode(self, frame: pd.DataFrame, event: str | None = None) -> pd.DataFrame:
+        x = self.physical(frame)[self.features].copy()
+        if event is not None:
+            x['sampled_event'] = event
+        for c in x:
+            if c in CATEGORICAL or c == 'sampled_event':
+                x[c] = x[c].fillna('unknown').astype(str)
+                if self.kind == 'lightgbm':
+                    x[c] = pd.Categorical(x[c], categories=self.categories[c])
+            else:
+                x[c] = x[c].fillna(-999).astype(float)
+        return x
 
-    def explain(self, action: str, yardline_100: float, top_n: int = 10) -> dict[str, Any]:
-        if action not in self.models:
-            raise ValueError(f"Unknown portfolio action: {action!r}")
-        return {"family": self.family, "action": action,
-                "selected_model": self.models[action].explain(action, yardline_100, top_n=top_n)}
+    def learner(self, x: pd.DataFrame, head: str):
+        params = self.params.copy()
+        if head in self.refit_iterations:
+            params['n_estimators' if self.kind == 'lightgbm' else 'iterations'] = self.refit_iterations[head]
+        if self.kind == 'lightgbm':
+            return LGBMClassifier(objective='multiclass', verbosity=-1, n_jobs=3,
+                                   random_state=self.seed, deterministic=True, force_col_wise=True,
+                                   **params)
+        return CatBoostClassifier(loss_function='MultiClass', thread_count=3,
+                                  random_seed=self.seed, verbose=False,
+                                  allow_writing_files=getattr(self, 'checkpoint_dir', None) is not None,
+                                  cat_features=[c for c in x if c in CATEGORICAL or c == 'sampled_event'],
+                                  **params)
 
+    def _fit_head(self, learner, x, y, kwargs: dict, name: str):
+        directory = getattr(self, 'checkpoint_dir', None)
+        if directory is not None:
+            path = directory / f'{name}.joblib'
+            metadata = directory / f'{name}.json'
+            if path.exists() and metadata.exists():
+                import json
+                if digest(path) != json.loads(metadata.read_text())['sha256']:
+                    raise ValueError(f'Corrupted completed-head checkpoint: {path}')
+                print('Restored completed', name, 'head', flush=True)
+                return joblib.load(path)
+            if self.kind == 'catboost':
+                learner.set_params(train_dir=str(directory / name))
+                kwargs.update(save_snapshot=True, snapshot_file=str(directory / f'{name}.cbsnapshot'),
+                              snapshot_interval=10)
+        learner.fit(x, y, **kwargs)
+        if directory is not None:
+            temporary = path.with_suffix('.tmp')
+            joblib.dump(learner, temporary, compress=3)
+            temporary.replace(path)
+            write_json(metadata, {'sha256': digest(path)})
+            print('Saved completed', name, 'head checkpoint', flush=True)
+        return learner
 
-class PhysicalModel:
-    """Condition a fitted categorical model on legal field-position geometry.
+    def fit(self, train: pd.DataFrame, validation: pd.DataFrame | None = None,
+            checkpoint_root: Path | None = None) -> Heads:
+        self.checkpoint_dir = None
+        if checkpoint_root is not None:
+            def frame_id(frame):
+                if frame is None:
+                    return None
+                return {'columns': list(frame.columns), 'rows': len(frame),
+                        'sha256': hashlib.sha256(pd.util.hash_pandas_object(frame, index=False).to_numpy().tobytes()).hexdigest()}
+            identity = {'implementation': digest(Path(__file__)), 'features': self.features,
+                        'params': self.params, 'seed': self.seed, 'kind': self.kind,
+                        'normalize_personnel': getattr(self, 'normalize_personnel', False),
+                        'refit_iterations': self.refit_iterations,
+                        'train': frame_id(train), 'validation': frame_id(validation),
+                        'packages': {p: importlib.metadata.version(p)
+                                     for p in ['numpy', 'pandas', 'scikit-learn', 'lightgbm', 'catboost']}}
+            self.checkpoint_key = hashlib.sha256(canonical(identity)).hexdigest()
+            self.checkpoint_dir = checkpoint_root.resolve() / self.checkpoint_key
+            self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+            write_json(self.checkpoint_dir / 'identity.json', identity)
 
-    This shared conditioning rule applies identically to every candidate family.
-    A supported gain bin must contain at least one physically feasible integer
-    displacement. Touchdowns and safeties use exact scoring endpoints; misses and
-    blocks retain their observed enforced endpoint convention rather than being
-    incorrectly forced to zero. Try outcomes use the dataset's canonical zero
-    displacement because they end their own phase.
-    """
-
-    def __init__(self, base: Any) -> None:
-        self.base = base
-
-    @property
-    def classes_(self) -> np.ndarray:
-        return self.base.classes_
-
-    @property
-    def family(self) -> str:
-        return self.base.family
-
-    @property
-    def config(self) -> dict[str, Any]:
-        return self.base.config
-
-    @property
-    def features_(self) -> list[str]:
-        return list(FEATURES)
-
-    def fit(self, frame: pd.DataFrame, support: dict[str, list[str]] | None = None) -> PhysicalModel:
-        self.base.fit(frame, support=support)
+        physical = self.physical(train)
+        self.categories = {c: sorted(physical[c].fillna('unknown').astype(str).unique())
+                           for c in self.features if c in CATEGORICAL}
+        self.categories['sampled_event'] = EVENTS
+        self.prior = Empirical(self.features, width=10, shrinkage=100).fit(train)
+        x = self.encode(train)
+        self.event_model = self.learner(x, 'event')
+        kwargs = {}
+        if validation is not None:
+            kwargs['eval_set'] = [(self.encode(validation), validation.event.map(EVENTS.index).to_numpy())]
+            kwargs.update({'callbacks': [early_stopping(30, verbose=False)]} if self.kind == 'lightgbm'
+                          else {'early_stopping_rounds': 30})
+        self.event_model = self._fit_head(self.event_model, x, train.event.map(EVENTS.index).to_numpy(),
+                                          kwargs, 'event')
+        valid_yard = train.ball_displacement.notna() | train.event.isin(FIXED_ZERO)
+        z = self.encode(train.loc[valid_yard])
+        if self.kind == 'lightgbm':
+            z['sampled_event'] = pd.Categorical(train.loc[valid_yard, 'event'], categories=EVENTS)
+        else:
+            z['sampled_event'] = train.loc[valid_yard, 'event'].astype(str)
+        self.yard_model = self.learner(z, 'yard')
+        kwargs = {}
+        if validation is not None:
+            valid_val = validation.ball_displacement.notna() | validation.event.isin(FIXED_ZERO)
+            val_x = self.encode(validation.loc[valid_val])
+            if self.kind == 'lightgbm':
+                val_x['sampled_event'] = pd.Categorical(validation.loc[valid_val, 'event'], categories=EVENTS)
+            else:
+                val_x['sampled_event'] = validation.loc[valid_val, 'event'].astype(str)
+            kwargs['eval_set'] = [(val_x, validation.loc[valid_val, 'yard_bin'].to_numpy())]
+            kwargs.update({'callbacks': [early_stopping(30, verbose=False)]} if self.kind == 'lightgbm'
+                          else {'early_stopping_rounds': 30})
+        self.yard_model = self._fit_head(self.yard_model, z, train.loc[valid_yard, 'yard_bin'].to_numpy(),
+                                         kwargs, 'yard')
+        self.training_iterations = {}
+        for name, learner in [('event', self.event_model), ('yard', self.yard_model)]:
+            if self.kind == 'catboost':
+                self.training_iterations[name] = int(learner.tree_count_)
+            else:
+                self.training_iterations[name] = int(learner.best_iteration_ or learner.n_estimators_)
         return self
 
-    def allowed_mask(self, frame: pd.DataFrame) -> np.ndarray:
-        """Expose the precise deterministic support mask used for conditioning."""
-        from football_transition.data import GAIN_EDGES, GAIN_LABELS
-
-        actions, field = _inputs(frame)
-        labels = {label: i for i, label in enumerate(GAIN_LABELS)}
-        events, bin_indices = [], []
-        for target in self.classes_:
-            try:
-                event, label = str(target).rsplit("|", 1)
-                index = labels[label]
-            except (ValueError, KeyError) as error:
-                raise ValueError(f"Target does not follow the declared event/gain-bin schema: {target!r}") from error
-            events.append(event)
-            bin_indices.append(index)
-        events = np.asarray(events, dtype=object)
-        indices = np.asarray(bin_indices, dtype=int)
-        edges = np.asarray(GAIN_EDGES)
-        lower, upper = edges[indices], edges[indices + 1]
-        # Integer gain bins are [lower, upper); infinite outer edges are safe.
-        integer_lower = np.ceil(lower)
-        integer_upper = np.ceil(upper) - 1
-        # A non-scoring ball must remain strictly between the two goal lines.
-        possible_lower = np.maximum(integer_lower[None, :], np.floor(field[:, None] - 100) + 1)
-        possible_upper = np.minimum(integer_upper[None, :], np.ceil(field[:, None]) - 1)
-        mask = possible_lower <= possible_upper
-        zero_bin = (lower <= 0) & (0 < upper)
-        incomplete = events == "incomplete"
-        mask[:, incomplete] &= zero_bin[None, incomplete]
-        phase_end = np.isin(events, ["kick_made", "two_point_success", "two_point_fail", "defensive_two_point"])
-        mask[:, phase_end] = zero_bin[None, phase_end]
-        for event, displacement in [("offense_td", field), ("defense_td", field - 100),
-                                     ("safety", field - 100)]:
-            selected = events == event
-            endpoint = displacement[:, None]
-            mask[:, selected] = ((lower[None, selected] <= endpoint)
-                                  & (endpoint < upper[None, selected])
-                                  & np.isclose(endpoint, np.round(endpoint)))
-        tries = np.isin(actions, ["extra_point", "two_point_run", "two_point_pass"])
-        mask[tries] = zero_bin[None, :]
-        return mask
-
-    def predict_proba(self, frame: pd.DataFrame) -> np.ndarray:
-        p = self.base.predict_proba(frame)
-        p *= self.allowed_mask(frame)
-        total = p.sum(axis=1, keepdims=True)
-        if (total <= 0).any() or not np.isfinite(total).all():
-            raise ValueError("No finite supported probability remains after physical conditioning")
-        return p / total
-
-    def explain(self, action: str, yardline_100: float, top_n: int = 10) -> dict[str, Any]:
-        frame = pd.DataFrame({"action": [action], "yardline_100": [yardline_100]})
-        unmasked = self.base.predict_proba(frame)[0]
-        mask = self.allowed_mask(frame)[0]
-        normalizer = float(unmasked[mask].sum())
-        final = self.predict_proba(frame)[0]
-        indices = np.flatnonzero(final > 0)
-        ranking = indices[np.argsort(final[indices])[::-1]][:top_n]
-        return {
-            "family": self.family, "action": action, "yardline_100": float(yardline_100),
-            "predictors": list(FEATURES),
-            "physical_conditioning": {
-                "removed_probability_mass": float(unmasked[~mask].sum()),
-                "normalization_constant": normalizer,
-                "calculation": "Set impossible event/gain-bin probabilities to zero, then divide "
-                               "every surviving probability by normalization_constant.",
-                "non_scoring_integer_gain_range": [int(np.floor(yardline_100 - 100) + 1),
-                                                     int(np.ceil(yardline_100) - 1)],
-            },
-            "top_outcomes": [{"target": str(self.classes_[i]), "probability": float(final[i])}
-                             for i in ranking],
-            "unmasked_model": self.base.explain(action, yardline_100, top_n=top_n),
-        }
+    def predict_joint(self, frame: pd.DataFrame) -> np.ndarray:
+        n = len(frame)
+        event = np.zeros((n, len(EVENTS)), dtype=np.float32)
+        event[:, self.event_model.classes_.astype(int)] = self.event_model.predict_proba(self.encode(frame))
+        output = np.zeros((n, len(EVENTS), N_BINS), dtype=np.float32)
+        for e, name in enumerate(EVENTS):
+            valid = frame.action.isin([a for a in ACTIONS if name in ALLOWED[a]]).to_numpy()
+            if not valid.any():
+                continue
+            if name in FIXED_ZERO:
+                output[valid, e, ZERO_BIN] = event[valid, e]
+            else:
+                p = self.yard_model.predict_proba(self.encode(frame.loc[valid], name))
+                rows = np.flatnonzero(valid)
+                output[np.ix_(rows, [e], self.yard_model.classes_.astype(int))] = (
+                    p * event[valid, e, None])[:, None, :]
+        # Fixed prior mixing prevents numerically impossible rare events; tune on validation.
+        output = normalize(output, frame)
+        return .995 * output + .005 * self.prior.predict_joint(frame)
 
 
-class FactorizedModel:
-    """Mechanistic chain rule: P(event | action, field) × P(gain | event, action, field).
+class Ensemble:
+    def __init__(self, models: list, weights: list[float]):
+        self.models, self.weights = models, weights
+        self.features = sorted({f for model in models for f in model.features})
 
-    Mechanism probabilities pool evidence across gain bins, while each mechanism's
-    displacement distribution is fit independently. Event is a generated latent
-    step at inference: all possible events are integrated, rather than supplied
-    as an observed predictor. The outer ``PhysicalModel`` supplies shared geometry.
+    def predict_joint(self, frame: pd.DataFrame) -> np.ndarray:
+        output = None
+        for model, weight in zip(self.models, self.weights, strict=True):
+            prediction = model.predict_joint(frame) * weight
+            output = prediction if output is None else output + prediction
+        return output
+
+
+def log_scores(joint: np.ndarray, frame: pd.DataFrame) -> np.ndarray:
+    idx = np.arange(len(frame))
+    event_idx = frame.event.map(EVENTS.index).to_numpy()
+    event_p = joint.sum(axis=2)[idx, event_idx]
+    cell_p = joint[idx, event_idx, frame.yard_bin.to_numpy().astype(int)]
+    observed = (frame.ball_displacement.notna() | frame.event.isin(FIXED_ZERO)).to_numpy()
+    return -np.log(np.maximum(np.where(observed, cell_p, event_p), 1e-12))
+
+
+def score(joint: np.ndarray, frame: pd.DataFrame) -> dict:
+    losses = log_scores(joint, frame)
+    event_idx = frame.event.map(EVENTS.index).to_numpy()
+    event_p = joint.sum(axis=2)
+    onehot = np.eye(len(EVENTS))[event_idx]
+    metrics = {'nll': float(losses.mean()), 'event_brier': float(np.square(event_p - onehot).sum(axis=1).mean()),
+               'rows': len(frame), 'by_action': {}, 'event_calibration': {}}
+    for action in sorted(frame.action.unique()):
+        idx = frame.action.eq(action).to_numpy()
+        metrics['by_action'][action] = {'rows': int(idx.sum()), 'nll': float(losses[idx].mean())}
+    for e, name in enumerate(EVENTS):
+        metrics['event_calibration'][name] = {'predicted': float(event_p[:, e].mean()),
+                                             'observed': float((event_idx == e).mean()),
+                                             'brier': float(np.square(event_p[:, e] - (event_idx == e)).mean())}
+    metrics['zero_probability_truth_rows'] = int((losses >= -np.log(1e-12) - 1e-5).sum())
+    return metrics
+
+
+def binned_yard_crps(joint: np.ndarray, frame: pd.DataFrame) -> float:
+    """Approximate physical-yard CRPS with bin midpoints, conditional on no penalty.
+
+    This diagnoses the yard forecast; it is not the exact empirical-donor CRPS.
+    Only nonpenalty scrimmage plays with known target displacement are scored.
     """
-
-    def __init__(self, family: str = "zones", config: dict[str, Any] | None = None) -> None:
-        self.component_family = family
-        self.family = f"factorized_{family}"
-        self.config = dict(config or {})
-        self.event_model = DistributionModel(family, self.config)
-        self.gain_model = DistributionModel(family, self.config)
-        self.features_ = list(FEATURES)
-
-    def fit(
-        self, frame: pd.DataFrame, support: dict[str, list[str]] | None = None,
-    ) -> FactorizedModel:
-        actions, field = _inputs(frame)
-        if "target" not in frame or frame["target"].isna().any():
-            raise ValueError("Training requires nonmissing event|gain-bin targets")
-        targets = frame["target"].astype(str).to_numpy()
-        if support is None:
-            support = {a: sorted(set(targets[actions == a])) for a in sorted(set(actions))}
-        self.support_ = {str(a): sorted(set(map(str, values))) for a, values in support.items()}
-        event_support: dict[str, list[str]] = {}
-        gain_support: dict[str, list[str]] = {}
-        self.action_event_bins_: dict[str, dict[str, list[str]]] = {}
-        for action, labels in self.support_.items():
-            by_event: dict[str, list[str]] = {}
-            for label in labels:
-                if "|" not in label:
-                    raise ValueError("Factorized targets must have event|gain-bin form")
-                event, gain = label.rsplit("|", 1)
-                by_event.setdefault(event, []).append(gain)
-            self.action_event_bins_[action] = {e: sorted(set(bins)) for e, bins in by_event.items()}
-            event_support[action] = sorted(by_event)
-            gain_support.update({f"{action}::{event}": bins
-                                 for event, bins in self.action_event_bins_[action].items()})
-        parsed = [target.rsplit("|", 1) for target in targets]
-        if any(len(parts) != 2 for parts in parsed):
-            raise ValueError("Factorized targets must have event|gain-bin form")
-        events = np.array([parts[0] for parts in parsed], dtype=object)
-        gains = np.array([parts[1] for parts in parsed], dtype=object)
-        event_frame = pd.DataFrame({"action": actions, "yardline_100": field, "target": events})
-        gain_frame = pd.DataFrame({"action": [f"{a}::{e}" for a, e in zip(actions, events, strict=True)],
-                                   "yardline_100": field, "target": gains})
-        # Validate the original joint support, including any restricted event/bin pairs.
-        for action in set(actions):
-            if action not in self.support_ or set(targets[actions == action]) - set(self.support_[action]):
-                raise ValueError(f"Training targets outside declared support for {action!r}")
-        self.event_model.fit(event_frame, support=event_support)
-        self.gain_model.fit(gain_frame, support=gain_support)
-        self.classes_ = np.array(sorted({t for values in self.support_.values() for t in values}), dtype=object)
-        self._joint_index = {label: i for i, label in enumerate(self.classes_)}
-        self._event_index = {event: i for i, event in enumerate(self.event_model.classes_)}
-        self._gain_index = {gain: i for i, gain in enumerate(self.gain_model.classes_)}
-        return self
-
-    def predict_proba(self, frame: pd.DataFrame) -> np.ndarray:
-        if not hasattr(self, "classes_"):
-            raise ValueError("Fit the model before predicting")
-        actions, field = _inputs(frame)
-        event_prob = self.event_model.predict_proba(frame)
-        result = np.zeros((len(frame), len(self.classes_)), dtype=float)
-        for action in np.unique(actions):
-            positions = np.flatnonzero(actions == action)
-            for event, bins in self.action_event_bins_[action].items():
-                query = pd.DataFrame({"action": f"{action}::{event}", "yardline_100": field[positions]})
-                conditional = self.gain_model.predict_proba(query)
-                gain_indices = [self._gain_index[gain] for gain in bins]
-                joint_indices = [self._joint_index[f"{event}|{gain}"] for gain in bins]
-                result[np.ix_(positions, joint_indices)] = (
-                    event_prob[positions, self._event_index[event], None] * conditional[:, gain_indices])
-        return result
-
-    def explain(self, action: str, yardline_100: float, top_n: int = 10) -> dict[str, Any]:
-        frame = pd.DataFrame({"action": [action], "yardline_100": [yardline_100]})
-        joint = self.predict_proba(frame)[0]
-        event_prob = self.event_model.predict_proba(frame)[0]
-        mechanisms = []
-        for event, bins in self.action_event_bins_[action].items():
-            key = f"{action}::{event}"
-            query = pd.DataFrame({"action": [key], "yardline_100": [yardline_100]})
-            conditional = self.gain_model.predict_proba(query)[0]
-            mechanisms.append({
-                "event": event, "probability": float(event_prob[self._event_index[event]]),
-                "conditional_gain_probabilities": [
-                    {"gain_bin": gain, "probability": float(conditional[self._gain_index[gain]])}
-                    for gain in bins],
-                "conditional_gain_model": self.gain_model.explain(key, yardline_100, top_n=top_n),
-            })
-        indices = np.flatnonzero(joint > 0)
-        ranking = indices[np.argsort(joint[indices])[::-1]][:top_n]
-        return {
-            "family": self.family, "component_family": self.component_family,
-            "action": action, "yardline_100": float(yardline_100), "predictors": list(FEATURES),
-            "calculation": "Joint probability = mechanism probability × gain-bin probability "
-                           "conditional on that mechanism; integrate over all mechanisms.",
-            "event_model": self.event_model.explain(action, yardline_100, top_n=top_n),
-            "mechanisms": mechanisms,
-            "top_outcomes": [{"target": str(self.classes_[i]), "probability": float(joint[i])}
-                             for i in ranking],
-        }
+    mask = (frame.action.isin(['run', 'dropback', 'kneel', 'spike']) &
+            ~frame.event.eq('penalty') & frame.ball_displacement.notna()).to_numpy()
+    if not mask.any():
+        return 0.0
+    f = frame.loc[mask].reset_index(drop=True)
+    p = joint[mask].copy()
+    p[:, EVENTS.index('penalty'), :] = 0
+    p /= np.maximum(p.sum(axis=(1, 2), keepdims=True), 1e-30)
+    y = f.yardline_100.to_numpy()
+    grid = np.arange(-100, 101)
+    discrete = np.zeros((len(f), len(grid)), dtype=np.float32)
+    centers = np.array([-25, -11, -5, -2, -1, 0, 1, 2, 3, 4, 6, 8, 12, 17, 25, 37, 55])
+    for e, event in enumerate(EVENTS):
+        for b in range(N_BINS):
+            if event == 'offense_touchdown':
+                value = y
+            elif event in ['defense_touchdown', 'safety']:
+                value = y - 100
+            elif event in FIXED_ZERO:
+                value = np.zeros(len(f))
+            else:
+                value = np.clip(np.full(len(f), centers[b]), np.ceil(y - 99.999), np.floor(y - .001))
+            indices = np.rint(value).astype(int).clip(-100, 100) + 100
+            np.add.at(discrete, (np.arange(len(f)), indices), p[:, e, b])
+    truth = f.ball_displacement.to_numpy().copy()
+    truth[f.event.eq('offense_touchdown')] = y[f.event.eq('offense_touchdown')]
+    defensive = f.event.isin(['defense_touchdown', 'safety'])
+    truth[defensive] = y[defensive] - 100
+    cdf = discrete.cumsum(axis=1)
+    return float(np.square(cdf - (grid[None, :] >= truth[:, None])).sum(axis=1).mean())

@@ -1,0 +1,586 @@
+{
+  "assess_2023": {
+    "by_action_event": {
+      "dropback|advance": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 11394,
+        "rule_zero": 0
+      },
+      "dropback|defense_touchdown": {
+        "available_clock_labels": 57,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 61,
+        "rule_zero": 0
+      },
+      "dropback|fumble_lost": {
+        "available_clock_labels": 147,
+        "matched_assessment_labels": 147,
+        "raw_observed_records": 166,
+        "rule_zero": 0
+      },
+      "dropback|incomplete": {
+        "available_clock_labels": 6030,
+        "matched_assessment_labels": 6030,
+        "raw_observed_records": 6249,
+        "rule_zero": 0
+      },
+      "dropback|interception": {
+        "available_clock_labels": 349,
+        "matched_assessment_labels": 349,
+        "raw_observed_records": 380,
+        "rule_zero": 0
+      },
+      "dropback|offense_touchdown": {
+        "available_clock_labels": 760,
+        "matched_assessment_labels": 760,
+        "raw_observed_records": 815,
+        "rule_zero": 0
+      },
+      "dropback|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1476,
+        "rule_zero": 0
+      },
+      "dropback|sack": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1348,
+        "rule_zero": 0
+      },
+      "dropback|safety": {
+        "available_clock_labels": 8,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 8,
+        "rule_zero": 0
+      },
+      "dropback|scramble": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1002,
+        "rule_zero": 0
+      },
+      "extra_point|extra_point_made": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1168,
+        "rule_zero": 1168
+      },
+      "extra_point|extra_point_missed": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 51,
+        "rule_zero": 51
+      },
+      "extra_point|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 24,
+        "rule_zero": 24
+      },
+      "field_goal|defense_touchdown": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1,
+        "rule_zero": 0
+      },
+      "field_goal|field_goal_blocked": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 18,
+        "rule_zero": 0
+      },
+      "field_goal|field_goal_made": {
+        "available_clock_labels": 864,
+        "matched_assessment_labels": 864,
+        "raw_observed_records": 948,
+        "rule_zero": 0
+      },
+      "field_goal|field_goal_missed": {
+        "available_clock_labels": 121,
+        "matched_assessment_labels": 121,
+        "raw_observed_records": 135,
+        "rule_zero": 0
+      },
+      "field_goal|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 5,
+        "rule_zero": 0
+      },
+      "kickoff|defense_touchdown": {
+        "available_clock_labels": 4,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 4,
+        "rule_zero": 0
+      },
+      "kickoff|kick_recovered": {
+        "available_clock_labels": 7,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 9,
+        "rule_zero": 0
+      },
+      "kickoff|kickoff": {
+        "available_clock_labels": 689,
+        "matched_assessment_labels": 689,
+        "raw_observed_records": 698,
+        "rule_zero": 0
+      },
+      "kickoff|offense_touchdown": {
+        "available_clock_labels": 1,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1,
+        "rule_zero": 0
+      },
+      "kickoff|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 58,
+        "rule_zero": 0
+      },
+      "kickoff|touchback": {
+        "available_clock_labels": 2066,
+        "matched_assessment_labels": 2066,
+        "raw_observed_records": 2068,
+        "rule_zero": 0
+      },
+      "kneel|advance": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 453,
+        "rule_zero": 0
+      },
+      "kneel|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1,
+        "rule_zero": 0
+      },
+      "nan|nan": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 4547,
+        "rule_zero": 0
+      },
+      "punt|defense_touchdown": {
+        "available_clock_labels": 9,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 10,
+        "rule_zero": 0
+      },
+      "punt|kick_recovered": {
+        "available_clock_labels": 22,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 27,
+        "rule_zero": 0
+      },
+      "punt|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 175,
+        "rule_zero": 0
+      },
+      "punt|punt": {
+        "available_clock_labels": 1939,
+        "matched_assessment_labels": 1939,
+        "raw_observed_records": 1969,
+        "rule_zero": 0
+      },
+      "punt|punt_blocked": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 3,
+        "rule_zero": 0
+      },
+      "punt|safety": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 2,
+        "rule_zero": 0
+      },
+      "punt|touchback": {
+        "available_clock_labels": 165,
+        "matched_assessment_labels": 165,
+        "raw_observed_records": 166,
+        "rule_zero": 0
+      },
+      "run|advance": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 12988,
+        "rule_zero": 0
+      },
+      "run|defense_touchdown": {
+        "available_clock_labels": 1,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 2,
+        "rule_zero": 0
+      },
+      "run|fumble_lost": {
+        "available_clock_labels": 47,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 89,
+        "rule_zero": 0
+      },
+      "run|offense_touchdown": {
+        "available_clock_labels": 437,
+        "matched_assessment_labels": 437,
+        "raw_observed_records": 463,
+        "rule_zero": 0
+      },
+      "run|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 478,
+        "rule_zero": 0
+      },
+      "run|safety": {
+        "available_clock_labels": 3,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 4,
+        "rule_zero": 0
+      },
+      "spike|incomplete": {
+        "available_clock_labels": 68,
+        "matched_assessment_labels": 68,
+        "raw_observed_records": 69,
+        "rule_zero": 0
+      },
+      "two_point_pass|defensive_try_score": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1,
+        "rule_zero": 1
+      },
+      "two_point_pass|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 5,
+        "rule_zero": 5
+      },
+      "two_point_pass|try_failure": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 40,
+        "rule_zero": 40
+      },
+      "two_point_pass|try_success": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 38,
+        "rule_zero": 38
+      },
+      "two_point_run|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1,
+        "rule_zero": 1
+      },
+      "two_point_run|try_failure": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 17,
+        "rule_zero": 17
+      },
+      "two_point_run|try_success": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 30,
+        "rule_zero": 30
+      }
+    },
+    "matched_clock_labels": 13635,
+    "observed_clock_labels": 13794,
+    "raw_records": 49665,
+    "rule_zero_tries": 1375,
+    "unsupported_label_cells": 159,
+    "unsupported_labeled_kickoffs": 12
+  },
+  "assess_2024": {
+    "by_action_event": {
+      "dropback|advance": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 11066,
+        "rule_zero": 0
+      },
+      "dropback|defense_touchdown": {
+        "available_clock_labels": 37,
+        "matched_assessment_labels": 37,
+        "raw_observed_records": 39,
+        "rule_zero": 0
+      },
+      "dropback|fumble_lost": {
+        "available_clock_labels": 115,
+        "matched_assessment_labels": 115,
+        "raw_observed_records": 132,
+        "rule_zero": 0
+      },
+      "dropback|incomplete": {
+        "available_clock_labels": 5688,
+        "matched_assessment_labels": 5688,
+        "raw_observed_records": 5917,
+        "rule_zero": 0
+      },
+      "dropback|interception": {
+        "available_clock_labels": 330,
+        "matched_assessment_labels": 330,
+        "raw_observed_records": 360,
+        "rule_zero": 0
+      },
+      "dropback|offense_touchdown": {
+        "available_clock_labels": 823,
+        "matched_assessment_labels": 823,
+        "raw_observed_records": 868,
+        "rule_zero": 0
+      },
+      "dropback|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1597,
+        "rule_zero": 0
+      },
+      "dropback|sack": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1300,
+        "rule_zero": 0
+      },
+      "dropback|safety": {
+        "available_clock_labels": 6,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 6,
+        "rule_zero": 0
+      },
+      "dropback|scramble": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1037,
+        "rule_zero": 0
+      },
+      "extra_point|defensive_try_score": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 2,
+        "rule_zero": 2
+      },
+      "extra_point|extra_point_made": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1235,
+        "rule_zero": 1235
+      },
+      "extra_point|extra_point_missed": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 55,
+        "rule_zero": 55
+      },
+      "extra_point|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 16,
+        "rule_zero": 16
+      },
+      "field_goal|defense_touchdown": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 3,
+        "rule_zero": 0
+      },
+      "field_goal|field_goal_blocked": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 16,
+        "rule_zero": 0
+      },
+      "field_goal|field_goal_made": {
+        "available_clock_labels": 894,
+        "matched_assessment_labels": 894,
+        "raw_observed_records": 978,
+        "rule_zero": 0
+      },
+      "field_goal|field_goal_missed": {
+        "available_clock_labels": 148,
+        "matched_assessment_labels": 148,
+        "raw_observed_records": 165,
+        "rule_zero": 0
+      },
+      "field_goal|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 4,
+        "rule_zero": 0
+      },
+      "kickoff|defense_touchdown": {
+        "available_clock_labels": 7,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 7,
+        "rule_zero": 0
+      },
+      "kickoff|kick_recovered": {
+        "available_clock_labels": 13,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 15,
+        "rule_zero": 0
+      },
+      "kickoff|kickoff": {
+        "available_clock_labels": 888,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 913,
+        "rule_zero": 0
+      },
+      "kickoff|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 163,
+        "rule_zero": 0
+      },
+      "kickoff|touchback": {
+        "available_clock_labels": 1857,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1857,
+        "rule_zero": 0
+      },
+      "kneel|advance": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 437,
+        "rule_zero": 0
+      },
+      "nan|nan": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 4706,
+        "rule_zero": 0
+      },
+      "punt|defense_touchdown": {
+        "available_clock_labels": 5,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 9,
+        "rule_zero": 0
+      },
+      "punt|fumble_lost": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1,
+        "rule_zero": 0
+      },
+      "punt|kick_recovered": {
+        "available_clock_labels": 21,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 22,
+        "rule_zero": 0
+      },
+      "punt|offense_touchdown": {
+        "available_clock_labels": 1,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1,
+        "rule_zero": 0
+      },
+      "punt|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 180,
+        "rule_zero": 0
+      },
+      "punt|punt": {
+        "available_clock_labels": 1706,
+        "matched_assessment_labels": 1706,
+        "raw_observed_records": 1739,
+        "rule_zero": 0
+      },
+      "punt|punt_blocked": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 8,
+        "rule_zero": 0
+      },
+      "punt|touchback": {
+        "available_clock_labels": 155,
+        "matched_assessment_labels": 155,
+        "raw_observed_records": 159,
+        "rule_zero": 0
+      },
+      "run|advance": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 13034,
+        "rule_zero": 0
+      },
+      "run|defense_touchdown": {
+        "available_clock_labels": 3,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 6,
+        "rule_zero": 0
+      },
+      "run|fumble_lost": {
+        "available_clock_labels": 53,
+        "matched_assessment_labels": 53,
+        "raw_observed_records": 94,
+        "rule_zero": 0
+      },
+      "run|offense_touchdown": {
+        "available_clock_labels": 487,
+        "matched_assessment_labels": 487,
+        "raw_observed_records": 500,
+        "rule_zero": 0
+      },
+      "run|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 614,
+        "rule_zero": 0
+      },
+      "run|safety": {
+        "available_clock_labels": 5,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 8,
+        "rule_zero": 0
+      },
+      "spike|incomplete": {
+        "available_clock_labels": 75,
+        "matched_assessment_labels": 75,
+        "raw_observed_records": 75,
+        "rule_zero": 0
+      },
+      "two_point_pass|penalty": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 1,
+        "rule_zero": 1
+      },
+      "two_point_pass|try_failure": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 68,
+        "rule_zero": 68
+      },
+      "two_point_pass|try_success": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 41,
+        "rule_zero": 41
+      },
+      "two_point_run|try_failure": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 20,
+        "rule_zero": 20
+      },
+      "two_point_run|try_success": {
+        "available_clock_labels": 0,
+        "matched_assessment_labels": 0,
+        "raw_observed_records": 18,
+        "rule_zero": 18
+      }
+    },
+    "matched_clock_labels": 10511,
+    "observed_clock_labels": 13317,
+    "raw_records": 49492,
+    "rule_zero_tries": 1456,
+    "unsupported_label_cells": 2806,
+    "unsupported_labeled_kickoffs": 2765
+  }
+}

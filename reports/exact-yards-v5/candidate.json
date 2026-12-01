@@ -1,0 +1,24 @@
+{
+  "calibration_seasons": [
+    2023
+  ],
+  "dataset_id": "cd5746468488c209904f382abb882574f1eaa09d1cfbdd725ce8c5e2636b3b1c",
+  "deployed": false,
+  "endpoint_origin": "distribution artifact, not donor identity",
+  "laws_path": "experiments/20261129T094100-10bef2c222/laws.joblib",
+  "laws_run_id": "20261129T094100-10bef2c222",
+  "laws_sha256": "e4a9ce610c123facdb28f5b40e029166cc659f3581d5c95e78c06dac66fb7ea0",
+  "no_2025_rows": true,
+  "not_full_mdp": true,
+  "path": "experiments/20261129T094356-d332c16bdb/portfolio.joblib",
+  "protocol_sha256": "5c62e9ed3e45d8094c2571811f13a3b52f6f2e46428a146f2b55ff1ee192eadd",
+  "run_id": "20261129T094356-d332c16bdb",
+  "scope": "conditional endpoint research",
+  "selection": "donor_exact",
+  "sha256": "5f1bc60271779b2768711d5c275f4c2e17a206cd61210aa4f83f0c8918c6242b",
+  "training_seasons": [
+    2021,
+    2022
+  ],
+  "version": 5
+}

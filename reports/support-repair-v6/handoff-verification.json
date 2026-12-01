@@ -1,0 +1,94 @@
+{
+  "deployed": false,
+  "no_2025_modeling": true,
+  "protected_historical_files": 397,
+  "separate_research_candidate": "calibrated_repair",
+  "unit_tests_passed": 48,
+  "v5_promotion_preserved": true,
+  "verified_runs": [
+    {
+      "artifacts": {
+        "assessment.json": {
+          "bytes": 11752,
+          "sha256": "70741652d09d2301cfe2c50dffcbd82d92eef333ae52f92c7bb279f5ce9cca18"
+        },
+        "forecasts.npz": {
+          "bytes": 190139364,
+          "sha256": "3a2ff89723848921f4f6eff57a6f8acc863a412bdded4f568871020c5b81ee05"
+        }
+      },
+      "error": null,
+      "name": "support_repair_v6_assess_2023",
+      "run_id": "20261129T095337-de9c6b65b2",
+      "run_sha256": "a4335b885902676b5fc45f59797571185707d888424401f872336c8832cefe37",
+      "source_sha256": "2d85b107b927bc69992565e3c90d001b63179dcdc1b14dc5f8e0e0fd3728418d",
+      "status": "completed"
+    },
+    {
+      "artifacts": {
+        "assessment.json": {
+          "bytes": 11757,
+          "sha256": "dd543f4ab36ecfefcdcccbfbfd09a8d4d3d900810527e4d54c40bf5a3abfc552"
+        },
+        "forecasts.npz": {
+          "bytes": 190628650,
+          "sha256": "1413649bf6e5ba0a6867369560684c07f76e922836ed023a872388b1164137b5"
+        }
+      },
+      "error": null,
+      "name": "support_repair_v6_assess_2024",
+      "run_id": "20261129T095446-2e1b059b32",
+      "run_sha256": "d1486e91816d7899588e91db610566c0042b8841e8ad2d38db69fc9c91c7529f",
+      "source_sha256": "34a0e06f41089b873dbf4f764c18f8ba859736f6da100be9e2dcc89766c7dd45",
+      "status": "completed"
+    },
+    {
+      "artifacts": {
+        "calibration.json": {
+          "bytes": 7190,
+          "sha256": "4a28c8c965b03cd00bbf1bb89007f84f68cad67eccd35bae96e8cdb0ccda0023"
+        },
+        "group-calibration.json": {
+          "bytes": 610515,
+          "sha256": "c8e278097bca1d54ffdc3df94ba90b564bb264095f0d39484420234afed8b2e0"
+        },
+        "summary.json": {
+          "bytes": 32764,
+          "sha256": "2d057ef0e2b3744a83a0c67e71970d8978f4f0c46e105e7f4c90a3283f3cf38c"
+        },
+        "support-verification.json": {
+          "bytes": 2473,
+          "sha256": "94026f96213bd8c87a4a45393157c3ed3686bf2b3637f7120b7d04fcc27193bb"
+        },
+        "zero-support-audit.csv": {
+          "bytes": 37572,
+          "sha256": "b421be1d79df5381fbe83b1c827cdab9e9924ee02961479e07ff07b3ac6a7564"
+        }
+      },
+      "error": null,
+      "name": "support_repair_v6_report",
+      "run_id": "20261129T095704-d3bacc0ca2",
+      "run_sha256": "a7d97a5f5a153c0786a97058d75748d56888aaee89ca210cc6f5a1261bcbfdc8",
+      "source_sha256": "0f1b4b18f53510943b91fb983f97651f6ce98bc0d18bb27b59e751d066c1ac85",
+      "status": "completed"
+    },
+    {
+      "artifacts": {
+        "repaired-endpoint-portfolio.joblib": {
+          "bytes": 9668097,
+          "sha256": "eca925dc966fc635e3b4336f64b27843ddbc6f2bb1bbf5c852f0ddcd622b3260"
+        },
+        "verification.json": {
+          "bytes": 1592,
+          "sha256": "b58262bad697ea1ba143e22a467f62416cda7e2c9bae9ab97104e9f6754ff69a"
+        }
+      },
+      "error": null,
+      "name": "support_repair_v6_candidate_verification",
+      "run_id": "20261129T095852-eb2e352069",
+      "run_sha256": "d563da8fe0ea26171931f75af00df764a8b3c7ed76fb297269fb7f9c70d920ce",
+      "source_sha256": "de731405ae1af3432dbf9615820c86ce6de2c7db63b4cc7ed43cd5273dda45e9",
+      "status": "completed"
+    }
+  ]
+}

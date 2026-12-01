@@ -1,0 +1,250 @@
+{
+  "calibrated_repair": {
+    "intervals": {
+      "0.5": {
+        "forecast_implied_coverage": 0.6541735168398597,
+        "mean_width_yards": 8.075176865021342,
+        "observed_coverage": 0.6507155833222562
+      },
+      "0.8": {
+        "forecast_implied_coverage": 0.834254413864501,
+        "mean_width_yards": 14.812397536443795,
+        "observed_coverage": 0.8289394006528129
+      },
+      "0.9": {
+        "forecast_implied_coverage": 0.9166248437585968,
+        "mean_width_yards": 23.625755091792577,
+        "observed_coverage": 0.9132438300323452
+      },
+      "0.95": {
+        "forecast_implied_coverage": 0.9615189256728041,
+        "mean_width_yards": 32.70753393297591,
+        "observed_coverage": 0.9609789238926552
+      }
+    },
+    "randomized_pit_deciles": [
+      7076,
+      6522,
+      6696,
+      6741,
+      6941,
+      6915,
+      6624,
+      6679,
+      6772,
+      6741
+    ],
+    "within_bin_thresholds": {
+      "12": {
+        "brier": 0.12469819771155981,
+        "forecast_count": 10620.11345461565,
+        "observed": 10530,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "25": {
+        "brier": 0.032967032128002005,
+        "forecast_count": 2327.0506440044483,
+        "observed": 2357,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "6": {
+        "brier": 0.22049254755569703,
+        "forecast_count": 25318.072034537054,
+        "observed": 25134,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "8": {
+        "brier": 0.1871672354725587,
+        "forecast_count": 18741.675618061185,
+        "observed": 18576,
+        "use": "additional descriptive within-bin check, not selection guard"
+      }
+    }
+  },
+  "donor_exact": {
+    "intervals": {
+      "0.5": {
+        "forecast_implied_coverage": 0.654102300129934,
+        "mean_width_yards": 8.075501794496876,
+        "observed_coverage": 0.6507155833222562
+      },
+      "0.8": {
+        "forecast_implied_coverage": 0.8342266225088841,
+        "mean_width_yards": 14.80939932355591,
+        "observed_coverage": 0.8289984787392737
+      },
+      "0.9": {
+        "forecast_implied_coverage": 0.9166677899170418,
+        "mean_width_yards": 23.622047941867162,
+        "observed_coverage": 0.9130813652945781
+      },
+      "0.95": {
+        "forecast_implied_coverage": 0.9615813305785119,
+        "mean_width_yards": 32.737663757070905,
+        "observed_coverage": 0.9609936934142703
+      }
+    },
+    "randomized_pit_deciles": [
+      7076,
+      6522,
+      6696,
+      6741,
+      6942,
+      6921,
+      6617,
+      6683,
+      6768,
+      6741
+    ],
+    "within_bin_thresholds": {
+      "12": {
+        "brier": 0.12469670002332073,
+        "forecast_count": 10630.503597288038,
+        "observed": 10530,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "25": {
+        "brier": 0.03296738683979615,
+        "forecast_count": 2330.758191224585,
+        "observed": 2357,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "6": {
+        "brier": 0.2204937252856105,
+        "forecast_count": 25321.02969846819,
+        "observed": 25134,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "8": {
+        "brier": 0.18717146808003404,
+        "forecast_count": 18744.967483049164,
+        "observed": 18576,
+        "use": "additional descriptive within-bin check, not selection guard"
+      }
+    }
+  },
+  "fixed_repair": {
+    "intervals": {
+      "0.5": {
+        "forecast_implied_coverage": 0.654103082049119,
+        "mean_width_yards": 8.075442716410416,
+        "observed_coverage": 0.650700813800641
+      },
+      "0.8": {
+        "forecast_implied_coverage": 0.8342274368829689,
+        "mean_width_yards": 14.809502710207216,
+        "observed_coverage": 0.8289837092176584
+      },
+      "0.9": {
+        "forecast_implied_coverage": 0.9166648723839406,
+        "mean_width_yards": 23.62206271138878,
+        "observed_coverage": 0.9130665957729629
+      },
+      "0.95": {
+        "forecast_implied_coverage": 0.9615788591625052,
+        "mean_width_yards": 32.73685143338207,
+        "observed_coverage": 0.9609936934142703
+      }
+    },
+    "randomized_pit_deciles": [
+      7076,
+      6522,
+      6696,
+      6741,
+      6942,
+      6921,
+      6616,
+      6684,
+      6768,
+      6741
+    ],
+    "within_bin_thresholds": {
+      "12": {
+        "brier": 0.12469675405631786,
+        "forecast_count": 10630.087991581142,
+        "observed": 10530,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "25": {
+        "brier": 0.032967369354986745,
+        "forecast_count": 2330.6098893357794,
+        "observed": 2357,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "6": {
+        "brier": 0.22049367253904434,
+        "forecast_count": 25320.911391910948,
+        "observed": 25134,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "8": {
+        "brier": 0.18717128601300248,
+        "forecast_count": 18744.835808449643,
+        "observed": 18576,
+        "use": "additional descriptive within-bin check, not selection guard"
+      }
+    }
+  },
+  "hierarchical_control": {
+    "intervals": {
+      "0.5": {
+        "forecast_implied_coverage": 0.6543762122466155,
+        "mean_width_yards": 8.073699912859823,
+        "observed_coverage": 0.6507598918871018
+      },
+      "0.8": {
+        "forecast_implied_coverage": 0.8343250816484328,
+        "mean_width_yards": 14.816813623406738,
+        "observed_coverage": 0.8289689396960432
+      },
+      "0.9": {
+        "forecast_implied_coverage": 0.9165635659501435,
+        "mean_width_yards": 23.641868639874755,
+        "observed_coverage": 0.9135539899862644
+      },
+      "0.95": {
+        "forecast_implied_coverage": 0.9613900095268404,
+        "mean_width_yards": 32.61630259795885,
+        "observed_coverage": 0.9609346153278095
+      }
+    },
+    "randomized_pit_deciles": [
+      7076,
+      6522,
+      6696,
+      6741,
+      6936,
+      6915,
+      6632,
+      6660,
+      6787,
+      6742
+    ],
+    "within_bin_thresholds": {
+      "12": {
+        "brier": 0.12470452656766343,
+        "forecast_count": 10588.943026598492,
+        "observed": 10530,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "25": {
+        "brier": 0.03296699809813092,
+        "forecast_count": 2315.9280023440388,
+        "observed": 2357,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "6": {
+        "brier": 0.22049077604397094,
+        "forecast_count": 25309.199042743632,
+        "observed": 25134,
+        "use": "additional descriptive within-bin check, not selection guard"
+      },
+      "8": {
+        "brier": 0.18715852600405783,
+        "forecast_count": 18731.800023097247,
+        "observed": 18576,
+        "use": "additional descriptive within-bin check, not selection guard"
+      }
+    }
+  }
+}

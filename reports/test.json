@@ -1,0 +1,603 @@
+{
+  "baseline": {
+    "by_action": {
+      "dropback": {
+        "nll": 2.7620630264282227,
+        "rows": 21973
+      },
+      "extra_point": {
+        "nll": 0.25052332878112793,
+        "rows": 1330
+      },
+      "field_goal": {
+        "nll": 0.5134437680244446,
+        "rows": 1140
+      },
+      "kickoff": {
+        "nll": 1.8897281885147095,
+        "rows": 2927
+      },
+      "kneel": {
+        "nll": 0.5693340301513672,
+        "rows": 452
+      },
+      "punt": {
+        "nll": 1.414689064025879,
+        "rows": 2042
+      },
+      "run": {
+        "nll": 2.5247137546539307,
+        "rows": 14055
+      },
+      "spike": {
+        "nll": 0.0035836894530802965,
+        "rows": 80
+      },
+      "two_point_pass": {
+        "nll": 0.8556858897209167,
+        "rows": 98
+      },
+      "two_point_run": {
+        "nll": 0.9819585680961609,
+        "rows": 32
+      }
+    },
+    "event_brier": 0.4618413821497566,
+    "event_calibration": {
+      "advance": {
+        "brier": 0.14752405881881714,
+        "observed": 0.5459448435269324,
+        "predicted": 0.5522423386573792
+      },
+      "defense_touchdown": {
+        "brier": 0.001581786316819489,
+        "observed": 0.0015862584694871854,
+        "predicted": 0.0016146211419254541
+      },
+      "defensive_try_score": {
+        "brier": 4.520673610386439e-05,
+        "observed": 4.532167055677672e-05,
+        "predicted": 2.3143820726545528e-05
+      },
+      "extra_point_made": {
+        "brier": 0.0015869946219027042,
+        "observed": 0.02846200910965578,
+        "predicted": 0.02814217284321785
+      },
+      "extra_point_missed": {
+        "brier": 0.001197527744807303,
+        "observed": 0.0012463459403113599,
+        "predicted": 0.0015327862929552794
+      },
+      "field_goal_blocked": {
+        "brier": 0.0004233898944221437,
+        "observed": 0.00043055587028937887,
+        "predicted": 0.00044660380808636546
+      },
+      "field_goal_made": {
+        "brier": 0.003230297937989235,
+        "observed": 0.022048992725871876,
+        "predicted": 0.02195892296731472
+      },
+      "field_goal_missed": {
+        "brier": 0.002783791162073612,
+        "observed": 0.0031725169389743707,
+        "predicted": 0.003323419950902462
+      },
+      "fumble_lost": {
+        "brier": 0.004821118898689747,
+        "observed": 0.00484941874957511,
+        "predicted": 0.0052028317004442215
+      },
+      "incomplete": {
+        "brier": 0.09943517297506332,
+        "observed": 0.13909220693874777,
+        "predicted": 0.13767693936824799
+      },
+      "interception": {
+        "brier": 0.007871085777878761,
+        "observed": 0.007999274853271092,
+        "predicted": 0.008398192003369331
+      },
+      "kick_recovered": {
+        "brier": 0.000788602395914495,
+        "observed": 0.0007931292347435927,
+        "predicted": 0.0008374050376005471
+      },
+      "kickoff": {
+        "brier": 0.02270852029323578,
+        "observed": 0.04507240136871445,
+        "predicted": 0.021659499034285545
+      },
+      "offense_touchdown": {
+        "brier": 0.02969471551477909,
+        "observed": 0.030864057649164948,
+        "predicted": 0.029527051374316216
+      },
+      "penalty": {
+        "brier": 0.054561421275138855,
+        "observed": 0.05817036415962292,
+        "predicted": 0.05170993506908417
+      },
+      "punt": {
+        "brier": 0.006727887783199549,
+        "observed": 0.038115524938249226,
+        "predicted": 0.03873176500201225
+      },
+      "punt_blocked": {
+        "brier": 0.00018066058692056686,
+        "observed": 0.00018128668222710688,
+        "predicted": 0.00011888893641298637
+      },
+      "sack": {
+        "brier": 0.02683532051742077,
+        "observed": 0.02846200910965578,
+        "predicted": 0.02812213823199272
+      },
+      "safety": {
+        "brier": 0.00020391185535117984,
+        "observed": 0.00020394751750549525,
+        "predicted": 0.00025343251763843
+      },
+      "scramble": {
+        "brier": 0.022447777912020683,
+        "observed": 0.023544607854245506,
+        "predicted": 0.0206796582788229
+      },
+      "touchback": {
+        "brier": 0.025736723095178604,
+        "observed": 0.016904983117677717,
+        "predicted": 0.04491730034351349
+      },
+      "try_failure": {
+        "brier": 0.000731097359675914,
+        "observed": 0.001563597634208797,
+        "predicted": 0.0015177391469478607
+      },
+      "try_success": {
+        "brier": 0.0007243299041874707,
+        "observed": 0.0012463459403113599,
+        "predicted": 0.0013632277259603143
+      }
+    },
+    "nll": 2.3994905948638916,
+    "rows": 44129,
+    "scrimmage_binned_yard_crps": 4.0131354331970215,
+    "zero_probability_truth_rows": 0
+  },
+  "baseline_configs": {
+    "action": {
+      "shrinkage": 100,
+      "width": 100
+    },
+    "field": {
+      "shrinkage": 100,
+      "width": 5
+    }
+  },
+  "dataset_id": "e034f77e4cb444b8b53f329fb1c104ab2b4fe87686004e33ef926122bd612f66",
+  "donor_timing_coverage": {
+    "dropback": {
+      "clock_observation_or_try_zero": 29000,
+      "donors": 90654,
+      "missing": 17248,
+      "wall_proxy_fallback": 44406
+    },
+    "extra_point": {
+      "clock_observation_or_try_zero": 5132,
+      "donors": 5132,
+      "missing": 0,
+      "wall_proxy_fallback": 0
+    },
+    "field_goal": {
+      "clock_observation_or_try_zero": 3716,
+      "donors": 4454,
+      "missing": 367,
+      "wall_proxy_fallback": 371
+    },
+    "kickoff": {
+      "clock_observation_or_try_zero": 11028,
+      "donors": 11548,
+      "missing": 520,
+      "wall_proxy_fallback": 0
+    },
+    "kneel": {
+      "clock_observation_or_try_zero": 0,
+      "donors": 1741,
+      "missing": 689,
+      "wall_proxy_fallback": 1052
+    },
+    "punt": {
+      "clock_observation_or_try_zero": 7875,
+      "donors": 8952,
+      "missing": 521,
+      "wall_proxy_fallback": 556
+    },
+    "run": {
+      "clock_observation_or_try_zero": 2158,
+      "donors": 56754,
+      "missing": 15138,
+      "wall_proxy_fallback": 39458
+    },
+    "spike": {
+      "clock_observation_or_try_zero": 274,
+      "donors": 281,
+      "missing": 4,
+      "wall_proxy_fallback": 3
+    },
+    "two_point_pass": {
+      "clock_observation_or_try_zero": 404,
+      "donors": 404,
+      "missing": 0,
+      "wall_proxy_fallback": 0
+    },
+    "two_point_run": {
+      "clock_observation_or_try_zero": 164,
+      "donors": 164,
+      "missing": 0,
+      "wall_proxy_fallback": 0
+    }
+  },
+  "field_baseline": {
+    "by_action": {
+      "dropback": {
+        "nll": 2.695988416671753,
+        "rows": 21973
+      },
+      "extra_point": {
+        "nll": 0.24924339354038239,
+        "rows": 1330
+      },
+      "field_goal": {
+        "nll": 0.46400371193885803,
+        "rows": 1140
+      },
+      "kickoff": {
+        "nll": 1.8898606300354004,
+        "rows": 2927
+      },
+      "kneel": {
+        "nll": 0.5627966523170471,
+        "rows": 452
+      },
+      "punt": {
+        "nll": 1.3455474376678467,
+        "rows": 2042
+      },
+      "run": {
+        "nll": 2.475646734237671,
+        "rows": 14055
+      },
+      "spike": {
+        "nll": 0.00358501635491848,
+        "rows": 80
+      },
+      "two_point_pass": {
+        "nll": 0.8568474650382996,
+        "rows": 98
+      },
+      "two_point_run": {
+        "nll": 0.9842474460601807,
+        "rows": 32
+      }
+    },
+    "event_brier": 0.4478754448419627,
+    "event_calibration": {
+      "advance": {
+        "brier": 0.1397753357887268,
+        "observed": 0.5459448435269324,
+        "predicted": 0.5508019924163818
+      },
+      "defense_touchdown": {
+        "brier": 0.0015807091258466244,
+        "observed": 0.0015862584694871854,
+        "predicted": 0.0015733011532574892
+      },
+      "defensive_try_score": {
+        "brier": 4.52169006166514e-05,
+        "observed": 4.532167055677672e-05,
+        "predicted": 2.3518481611972675e-05
+      },
+      "extra_point_made": {
+        "brier": 0.0015826848102733493,
+        "observed": 0.02846200910965578,
+        "predicted": 0.02817167341709137
+      },
+      "extra_point_missed": {
+        "brier": 0.0011931047774851322,
+        "observed": 0.0012463459403113599,
+        "predicted": 0.0014982627471908927
+      },
+      "field_goal_blocked": {
+        "brier": 0.00042144517647102475,
+        "observed": 0.00043055587028937887,
+        "predicted": 0.00045480323024094105
+      },
+      "field_goal_made": {
+        "brier": 0.0029457705095410347,
+        "observed": 0.022048992725871876,
+        "predicted": 0.021853480488061905
+      },
+      "field_goal_missed": {
+        "brier": 0.0025527477264404297,
+        "observed": 0.0031725169389743707,
+        "predicted": 0.0034261131659150124
+      },
+      "fumble_lost": {
+        "brier": 0.004821162670850754,
+        "observed": 0.00484941874957511,
+        "predicted": 0.005178358405828476
+      },
+      "incomplete": {
+        "brier": 0.09913480281829834,
+        "observed": 0.13909220693874777,
+        "predicted": 0.13806533813476562
+      },
+      "interception": {
+        "brier": 0.007873417809605598,
+        "observed": 0.007999274853271092,
+        "predicted": 0.00834779441356659
+      },
+      "kick_recovered": {
+        "brier": 0.0007894065929576755,
+        "observed": 0.0007931292347435927,
+        "predicted": 0.0008345064707100391
+      },
+      "kickoff": {
+        "brier": 0.02293001487851143,
+        "observed": 0.04507240136871445,
+        "predicted": 0.021436966955661774
+      },
+      "offense_touchdown": {
+        "brier": 0.024177294224500656,
+        "observed": 0.030864057649164948,
+        "predicted": 0.03027568943798542
+      },
+      "penalty": {
+        "brier": 0.05449638143181801,
+        "observed": 0.05817036415962292,
+        "predicted": 0.05197892338037491
+      },
+      "punt": {
+        "brier": 0.006673422176390886,
+        "observed": 0.038115524938249226,
+        "predicted": 0.03866870701313019
+      },
+      "punt_blocked": {
+        "brier": 0.0001811506226658821,
+        "observed": 0.00018128668222710688,
+        "predicted": 0.00011863491818076
+      },
+      "sack": {
+        "brier": 0.02682006172835827,
+        "observed": 0.02846200910965578,
+        "predicted": 0.028074689209461212
+      },
+      "safety": {
+        "brier": 0.00020321748161222786,
+        "observed": 0.00020394751750549525,
+        "predicted": 0.00022715330123901367
+      },
+      "scramble": {
+        "brier": 0.022434379905462265,
+        "observed": 0.023544607854245506,
+        "predicted": 0.020831016823649406
+      },
+      "touchback": {
+        "brier": 0.025784581899642944,
+        "observed": 0.016904983117677717,
+        "predicted": 0.04528029263019562
+      },
+      "try_failure": {
+        "brier": 0.0007328625652007759,
+        "observed": 0.001563597634208797,
+        "predicted": 0.00148763507604599
+      },
+      "try_success": {
+        "brier": 0.0007262692670337856,
+        "observed": 0.0012463459403113599,
+        "predicted": 0.0013912324793636799
+      }
+    },
+    "nll": 2.346393346786499,
+    "rows": 44129,
+    "scrimmage_binned_yard_crps": 3.9699783325195312,
+    "zero_probability_truth_rows": 0
+  },
+  "kernel_path": "experiments/20261129T033205-ff3412de5f/kernel.joblib",
+  "model": {
+    "by_action": {
+      "dropback": {
+        "nll": 2.6907262802124023,
+        "rows": 21973
+      },
+      "extra_point": {
+        "nll": 0.24571244418621063,
+        "rows": 1330
+      },
+      "field_goal": {
+        "nll": 0.45663216710090637,
+        "rows": 1140
+      },
+      "kickoff": {
+        "nll": 1.87258780002594,
+        "rows": 2927
+      },
+      "kneel": {
+        "nll": 0.6033573746681213,
+        "rows": 452
+      },
+      "punt": {
+        "nll": 1.3557193279266357,
+        "rows": 2042
+      },
+      "run": {
+        "nll": 2.461207628250122,
+        "rows": 14055
+      },
+      "spike": {
+        "nll": 0.014653807505965233,
+        "rows": 80
+      },
+      "two_point_pass": {
+        "nll": 0.8649554252624512,
+        "rows": 98
+      },
+      "two_point_run": {
+        "nll": 0.9179198741912842,
+        "rows": 32
+      }
+    },
+    "event_brier": 0.44804827579117396,
+    "event_calibration": {
+      "advance": {
+        "brier": 0.13905206322669983,
+        "observed": 0.5459448435269324,
+        "predicted": 0.5494710803031921
+      },
+      "defense_touchdown": {
+        "brier": 0.0015816603554412723,
+        "observed": 0.0015862584694871854,
+        "predicted": 0.0014294065767899156
+      },
+      "defensive_try_score": {
+        "brier": 4.526242264546454e-05,
+        "observed": 4.532167055677672e-05,
+        "predicted": 2.7390829018258955e-06
+      },
+      "extra_point_made": {
+        "brier": 0.0015322768595069647,
+        "observed": 0.02846200910965578,
+        "predicted": 0.02850542776286602
+      },
+      "extra_point_missed": {
+        "brier": 0.0011760448105633259,
+        "observed": 0.0012463459403113599,
+        "predicted": 0.0011241885367780924
+      },
+      "field_goal_blocked": {
+        "brier": 0.000423401448642835,
+        "observed": 0.00043055587028937887,
+        "predicted": 0.0003000799915753305
+      },
+      "field_goal_made": {
+        "brier": 0.0029116859659552574,
+        "observed": 0.022048992725871876,
+        "predicted": 0.021678082644939423
+      },
+      "field_goal_missed": {
+        "brier": 0.00251991325058043,
+        "observed": 0.0031725169389743707,
+        "predicted": 0.0036206224467605352
+      },
+      "fumble_lost": {
+        "brier": 0.0048212758265435696,
+        "observed": 0.00484941874957511,
+        "predicted": 0.005059411283582449
+      },
+      "incomplete": {
+        "brier": 0.09905175119638443,
+        "observed": 0.13909220693874777,
+        "predicted": 0.1344352662563324
+      },
+      "interception": {
+        "brier": 0.007870148867368698,
+        "observed": 0.007999274853271092,
+        "predicted": 0.007936863228678703
+      },
+      "kick_recovered": {
+        "brier": 0.000788032659329474,
+        "observed": 0.0007931292347435927,
+        "predicted": 0.0007024419610388577
+      },
+      "kickoff": {
+        "brier": 0.023999884724617004,
+        "observed": 0.04507240136871445,
+        "predicted": 0.020100360736250877
+      },
+      "offense_touchdown": {
+        "brier": 0.023815257474780083,
+        "observed": 0.030864057649164948,
+        "predicted": 0.030480163171887398
+      },
+      "penalty": {
+        "brier": 0.0542965792119503,
+        "observed": 0.05817036415962292,
+        "predicted": 0.05671076476573944
+      },
+      "punt": {
+        "brier": 0.006683740299195051,
+        "observed": 0.038115524938249226,
+        "predicted": 0.038210678845644
+      },
+      "punt_blocked": {
+        "brier": 0.00018083618488162756,
+        "observed": 0.00018128668222710688,
+        "predicted": 6.807206955272704e-05
+      },
+      "sack": {
+        "brier": 0.026811650022864342,
+        "observed": 0.02846200910965578,
+        "predicted": 0.028608128428459167
+      },
+      "safety": {
+        "brier": 0.0002022059925366193,
+        "observed": 0.00020394751750549525,
+        "predicted": 0.00024809929891489446
+      },
+      "scramble": {
+        "brier": 0.022412529215216637,
+        "observed": 0.023544607854245506,
+        "predicted": 0.02263886295258999
+      },
+      "touchback": {
+        "brier": 0.026417942717671394,
+        "observed": 0.016904983117677717,
+        "predicted": 0.04579414427280426
+      },
+      "try_failure": {
+        "brier": 0.000738473841920495,
+        "observed": 0.001563597634208797,
+        "predicted": 0.0016701373970136046
+      },
+      "try_success": {
+        "brier": 0.0007156684878282249,
+        "observed": 0.0012463459403113599,
+        "predicted": 0.0012050351360812783
+      }
+    },
+    "nll": 2.3386080265045166,
+    "rows": 44129,
+    "scrimmage_binned_yard_crps": 3.963421583175659,
+    "zero_probability_truth_rows": 0
+  },
+  "paired_nll_delta_vs_action_baseline": {
+    "game_bootstrap_95_ci": [
+      -0.06431844413790429,
+      -0.05783033068151584
+    ],
+    "mean": -0.060882605612277985,
+    "resamples": 2000,
+    "seed": 42
+  },
+  "paired_nll_delta_vs_field_baseline": {
+    "game_bootstrap_95_ci": [
+      -0.009400026379078904,
+      -0.006194245964924738
+    ],
+    "mean": -0.007785332854837179,
+    "resamples": 2000,
+    "seed": 42
+  },
+  "run_id": "20261129T033205-ff3412de5f",
+  "selection_sha256": "a8479e6a077737346af59c6fc3bfa956c322bca2270d6ecb95f35618decdebfd",
+  "test_seasons": [
+    2025
+  ],
+  "training_seasons": [
+    2021,
+    2022,
+    2023,
+    2024
+  ]
+}

@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Reproducible probabilistic NFL transition models"
 requires-python = ">=3.12"
 dependencies = [
+    "catboost>=1.2.10",
     "joblib>=1.6.0",
+    "lightgbm>=4.7.0",
     "numpy>=2.5.5",
     "pandas>=3.1.1",
     "pyarrow>=26.0.1",
@@ -15,7 +17,16 @@ dependencies = [
 [project.scripts]
 football-exp = "football_transition.tracking:main"
 football-data = "football_transition.data:main"
-football-train = "football_transition.experiments:main"
+football-train = "football_transition.train:main"
+football-sample = "football_transition.sampling:main"
+football-predictive-data = "football_transition.data:main"
+football-predictive-train = "football_transition.train:main"
+football-predictive-sample = "football_transition.sampling:main"
+football-predictive-exp = "football_transition.tracking:main"
+football-explainable-data = "football_transition.explainable.data:main"
+football-explainable-train = "football_transition.explainable.experiments:main"
+football-explainable-sample = "football_transition.explainable.cli:main"
+football-explainable-exp = "football_transition.explainable.tracking:main"
 
 [build-system]
 requires = ["hatchling"]

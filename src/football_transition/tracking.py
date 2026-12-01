@@ -7,6 +7,7 @@ import hashlib
 import importlib.metadata
 import json
 import platform
+import shutil
 import subprocess
 import uuid
 import zipfile
@@ -55,9 +56,22 @@ def register_dataset(
             for p in sorted(files)
         ],
     }
-    # Retrieval timestamps describe provenance but do not change the dataset's identity.
+    # Retrieval timestamps and storage locations do not change content identity.
     identity = {"files": manifest["files"], "recipe": recipe}
     manifest["dataset_id"] = hashlib.sha256(canonical(identity)).hexdigest()
+    for item in manifest["files"]:
+        archive = root / "data" / "objects" / item["sha256"]
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        if not archive.exists():
+            temporary = archive.with_suffix(f".{uuid.uuid4().hex}.tmp")
+            shutil.copyfile(root / item["path"], temporary)
+            if digest(temporary) != item["sha256"]:
+                temporary.unlink()
+                raise ValueError("Dataset changed while creating immutable snapshot")
+            temporary.replace(archive)
+        elif digest(archive) != item["sha256"]:
+            raise ValueError(f"Corrupted dataset object: {archive}")
+        item["snapshot"] = str(archive.relative_to(root))
     write_json(destination, manifest)
     return manifest
 
@@ -139,6 +153,7 @@ class Run:
 def verify(root: Path, run_path: Path) -> list[str]:
     run = json.loads((run_path / "run.json").read_text())
     expected = [(root / f["path"], f["sha256"]) for f in run["dataset"]["files"]]
+    expected += [(root / f["snapshot"], f["sha256"]) for f in run["dataset"]["files"] if "snapshot" in f]
     expected += [(run_path / "source.zip", run["code"]["snapshot_sha256"])]
     expected += [(run_path / n, v["sha256"]) for n, v in run["artifacts"].items()]
     return [str(p) for p, sha in expected if not p.is_file() or digest(p) != sha]
@@ -158,7 +173,8 @@ def main() -> None:
     parser.add_argument("--metric", default="validation_nll")
     args = parser.parse_args()
     paths = ([args.root / "experiments" / r for r in args.runs] if args.runs else
-             sorted((args.root / "experiments").glob("*/")))
+             sorted((args.root / "experiments").glob("*/run.json")))
+    paths = [p.parent if p.name == "run.json" else p for p in paths]
     runs = [json.loads((p / "run.json").read_text()) for p in paths]
     if args.command == "show":
         print(json.dumps(runs, indent=2))
