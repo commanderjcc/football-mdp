@@ -48,6 +48,15 @@ bytes, including dirty and untracked files; the Git commit alone is insufficient
 Secrets in `.env*`, data, experiments, symlinks, and ignored files are excluded from
 snapshots. Follow normal secret hygiene for source and configuration.
 
+## Literature
+
+The [football modeling literature review](docs/literature-review.md) compares
+transition modeling with research on yardage distributions, end-zone boundaries,
+penalties, and kicking, and lists open studies and evidence gaps. It was written
+against the parked explainable and predictive families from PR #9.
+
+## Development
+
 ```sh
 uv run football-exp list
 uv run football-exp show RUN_ID
