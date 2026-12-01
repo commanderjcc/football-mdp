@@ -18,15 +18,50 @@ The three problems need different solutions:
   gains. Censoring is appropriate for a declared latent gain model; truncation
   conditions an interior distribution on feasible geometry. These operations do
   not mean the same thing.
-- **Penalties:** separate occurrence, intended action/exposure, foul identity,
-  acceptance, and enforcement. Valuing a recorded penalty does not identify its
-  pre-decision probability.
+- **Penalties:** the recurring treatments are exclusion from clean play models,
+  absorption into observed state transitions/value, or regressions for particular
+  called fouls. For an explicit simulator branch, separate occurrence, intended
+  action/exposure, disposition and enforcement. Valuing a recorded penalty does
+  not identify its pre-decision probability.
 - **Kicking:** a make/miss curve is one component. A transition also needs blocks,
   returns, recovery/possession, enforced spots, rule regime, and timing.
 
 Recommendations below are our synthesis, not findings that the cited authors
 tested in this repository. No paper's reported score is directly comparable with
 our scores without matching targets, cohorts, features and splits.
+
+## Expanded evidence and reading guide
+
+The evidence comprises **41 distinct works with substantive methods inspection**
+and **six additional works limited to abstracts or metadata**. These include
+journal articles, preprints, conference/practitioner papers and an adjacent
+kickoff-injury study; they are not 47 interchangeable transition-model benchmarks.
+The search follows references and citing work, deduplicates publication versions,
+and records retrieval depth. Institutional access through BYU allowed previously
+blocked methods to be inspected. Additional retrieval-only leads, including the
+Patek–Bertsekas chapter, are outside these counts.
+
+| Deduplicated contribution | Methods inspected | Abstract/metadata only |
+| --- | ---: | ---: |
+| Core sources listed at the end of this page | 12 | 1 |
+| Additional yardage/decision works | 6 | 0 |
+| Additional penalty works | 9 | 0 |
+| Value/validation works | 4 | 0 |
+| Tracking/microdynamics works | 5 | 0 |
+| Additional kicking/special-teams works | 5 | 5 |
+| **Total** | **41** | **6** |
+
+| Evidence file | What it adds |
+| --- | --- |
+| [Yardage and decision models](literature/yardage-and-decisions.md) | Run/pass likelihoods, Markov transition models, play-calling and strategic transport |
+| [Penalties and identification](literature/penalties-and-identification.md) | Foul incidence, officiating effects, event denominators and enforcement limits |
+| [Kicking and special teams](literature/kicking-and-special-teams.md) | Distance, ability, environment, punt/return mechanics, tries and rule changes |
+| [Value and validation](literature/value-and-validation.md) | Four additional studies on uncertainty, risk-sensitive decisions, team mixture and transition approximations |
+| [Tracking and within-play mechanics](literature/tracking-and-microdynamics.md) | Five primary studies on inferred coverage, pressure, YAC/ghost defenders, tackling and hypothetical passes |
+
+The main text is the synthesis; the companion files preserve per-paper methods,
+access limits and search records. Do not count duplicate papers appearing in
+multiple files, or working-paper and published versions, as additional evidence.
 
 ## What we are actually building
 
@@ -61,9 +96,10 @@ These differences must survive any comparison with the literature.
 | --- | --- | --- |
 | Target | Possession/next-score value [CM71, YVH19], fourth-down choice [R06], player evaluation [GD20, PC14] | Samples mechanisms and field movement for a future controller; a value model is a downstream component, not a replacement |
 | Tactical context | Down/distance in run models [BW23]; down, time and goal-to-go in EP [YVH19] | Intentionally excluded from the physical kernel; test whether broad actions average over materially different historical tactics |
+| Opponent response | Jordan et al. (2009) update mixed play strategies against perceived defensive formations in an illustrative game; Kovash and Levitt (2009) test strategic predictability | Our broad-action distribution averages historical defensive responses; a changed policy may change that mixture, and neither paper identifies a complete controlled NFL transition |
 | Yardage shape | Parametric skew-t with touchdown mass [BW23]; latent gain adjustment [C16]; within-play density [GD20] | Flexible event/bin models and donor/hierarchical integer completion; a parametric completion is a useful untested comparator |
-| Physical information | All-player tracking during the play [GD20]; punt hang time and coverage [PH18, abstract only] | Mostly broad action/field position with bounded physical-context studies; tracking needs a separately declared observation-time contract |
-| Penalties | Specific foul incidence [F23], exclusion from play prediction [TLK16], inclusion in kick decision value [R06] | Explicit missing-intent/exposure audit and controller-visible coverage blockers; these sources do not clear them |
+| Physical information | All-player tracking during the play [GD20]; video-measured punt flight, hang time and landing position [PH18] | Mostly broad action/field position with bounded physical-context studies; tracking needs a separately declared observation-time contract |
+| Penalties | Run/pass holding and DPI regressions, empirical transitions including penalty consequences, clean-cohort exclusion and kick decision value | Explicit missing-intent/exposure audit and controller-visible coverage blockers; the [penalty evidence](literature/penalties-and-identification.md) supports narrower component models, not complete coverage |
 | Simulation interface | Most reviewed papers answer one valuation/prediction question | Rules separated from stochastic mechanisms, source-linked donors, explicit unresolved joint marks, and separate artifact families |
 | Evidence | Different samples, eras, targets and validation schemes | Chronological development, discrete-support audits, preserved negative results and exact artifact provenance; no cross-paper accuracy ranking follows |
 
@@ -71,6 +107,15 @@ The distinctive contribution here is the combination of interfaces and audited
 limitations. This review does not establish that any individual technique or that
 combination is novel across the entire literature. We also have no reviewed-paper
 benchmark proving that excluding tactical context improves physical realism.
+
+The [yardage/decision studies](literature/yardage-and-decisions.md) also expose
+how much football decision work assumes about dynamics: Biro and Walker's 2022
+MDP treats broad run/pass distributions as static and approximates touchdowns,
+missed-FG spots and muffed-punt recovery locations. Their later playbook-specific
+pass model separates route/event mixtures, but groups sacks, interceptions and
+incompletions together for its target-yardage utility. Those simplifications can
+be appropriate for their objectives while discarding distinctions this
+repository needs to sample next possession, spot and score coherently.
 
 ## End zones: three distinct statistical questions
 
@@ -142,6 +187,29 @@ joint discrete log score, CRPS, touchdown/safety calibration and near-goal
 subgroups separately. Only a later experiment should jointly refit mechanism
 probabilities. No new untouched-2025 claim is available.
 
+### Recorded integer gains are not simply rounded physical gains
+
+Institutional full text of Glazer, Parast and Hooten [GPH26], §§1–4 and Appendix A,
+adds a directly relevant observation model. Their recorded gain is the difference
+between two rounded field spots, rather than a single rounding of true gain.
+They derive the integer PMF using a within-yard uniform component and compare
+rounded normal and asymmetric-Laplace models with player effects. Appendix A
+integrates over uncertain physical truncation bounds. Its negligible change in
+one player example, with few near-boundary plays, does not establish that
+boundaries are unimportant in goal-line queries. Section 4 also acknowledges
+short-yardage record-keeping exceptions. This motivates a separate measurement
+audit before treating our integer endpoints as exact continuous ball locations;
+it does not require changing a simulator whose declared target is recorded
+integer displacement.
+
+Yurko, Nguyen and Pelechrinis's *NFL Ghosts* (2026), §3.1, supplies another
+concrete boundary treatment: evaluate a conditional YAC density on a one-yard
+grid, pad the maximum goal distance by two yards, then normalize grid values.
+Its [methods and limitations](literature/tracking-and-microdynamics.md#t3--conditional-yac-density-and-hypothetical-defenders)
+make it a useful comparator. That smoothing approximation answers a within-play
+valuation problem; it does not replace explicit legal scoring mass in a
+controller-ready endpoint sampler.
+
 ## What tracking and value models add
 
 Yurko et al. [GD20], §§3–4 and 6, predict ball-carrier endpoints using positions,
@@ -171,6 +239,34 @@ value; do not substitute an EP forecast for a sample of the next play.
 ## Penalties: occurrence, missing intent, and enforcement
 
 ### What the papers actually solve
+
+There is no single universal penalty treatment in this corpus. The recurring
+approaches depend on the prediction target:
+
+| Approach | Concrete evidence | What it buys and leaves out |
+| --- | --- | --- |
+| Exclude penalty-affected records | Biro and Walker's clean runs [BW23] and designed passes; Teich et al. [TLK16] | Cleaner ordinary-play outcomes; a simulator still needs a foul branch |
+| Learn observed net state/value changes | Chan, Fernandes and Puterman (2021), §3.2; Goldner (2012), pp.11–12; Romer's kick value [R06] | Retains recorded penalty costs and repeated/awarded downs; does not expose a general foul/enforcement mechanism |
+| Model particular called fouls | Snyder and Lopez (2015), holding on runs/passes and DPI; Farnell [F23], pre-snap fouls | Explicit rates conditional on eligible recorded plays and covariates; selected foul types, incomplete intended-action exposure and dispositions |
+
+The [penalty companion](literature/penalties-and-identification.md) adds ten
+methods-reviewed studies, nine beyond the original review. Snyder and Lopez
+provide the closest direct component-model precedent: separate binomial mixed
+models for run holding, pass holding and DPI, with team-season effects and
+game-state covariates. Their model samples contain 148,225 runs and 210,151
+passes; scrambles are assigned to designed passes. Kitchens (2014) and Lopez
+(2016) further show that officiating position and sideline context affect
+recorded foul rates. Those are rates of **called** fouls, which combine player
+behavior and detection; their papers do not estimate all uncalled violations.
+
+Chan, Fernandes and Puterman's [Markov reward model](literature/yardage-and-decisions.md#5-chan-fernandes--puterman-2021-points-gained-value-functions)
+explicitly permits penalty-driven next states that repeat a down or award a first
+down without ten yards. It is a useful practical precedent for a coarse model
+that learns the final state directly. It averages over historical actions and
+cannot automatically be converted into our intended-action-conditioned kernel.
+Goldner likewise keeps pre-snap no-play penalties in overall team value while
+distinguishing them from run/pass contributions. These studies already recognize
+part of the attribution problem; our audit makes its coverage consequences explicit.
 
 Farnell [F23], “Context, Data & Methodology” and “Results,” studies crowd effects
 on false starts and defensive offside/encroachment/neutral-zone infractions in
@@ -217,6 +313,16 @@ shift. The next executed call is selected after enforcement and cannot simply be
 used as the original intended action. No-snap interruptions also require a clock
 and retry opportunity definition before a per-opportunity rate is meaningful.
 
+This does not prevent building an approximate simulator. A useful staged
+baseline is to fit foul-specific rates on well-defined executed-play cohorts,
+add an explicitly action-independent pre-snap interruption process, and enforce
+the resulting fouls with rules. The independence and exposure assumptions must
+remain visible and be varied in policy sensitivity analyses; the fitted live-play
+rates do not validate the assumed no-snap process. A coarser alternative is a
+net-state transition model like Chan's, if the controller can accept historical
+policy averaging and the loss of explicit foul choices. These are proposed
+engineering choices, not estimators established by this repository's audit.
+
 **Proposed approach:** preserve fail-closed coverage checks, seek linked
 gamebook/film/intended-call and opportunity evidence, and independently audit
 annotation accuracy. If those data remain unavailable, define an explicit
@@ -229,14 +335,28 @@ remain a versioned rules component with compound-case tests.
 
 ### Field goals and kicker ability
 
-The accessible abstract of Pasteur and Cunningham-Rhoads [PC14] describes a
-multivariate logistic make-probability model and replacement-based kicker
-evaluation, rather than ranking kickers by raw percentage. Osborne and Levine
+Pasteur and Cunningham-Rhoads [PC14], now read through institutional full-text
+access, fit 3,000 attempts from 2008–2010 using repeated random five-fold
+validation. Their final logistic model adds weather, altitude, defense,
+replacement status, fatigue and playoffs to distance. Their quarter-based
+hourly weather alignment and assumed indoor conditions differ from our measured
+data contract; their replacement label and full-season defense summary also need
+an explicit as-of redesign for live prediction. Osborne and Levine
 [OL17, abstract only] shrink player-specific success estimates toward a
 distance-dependent population curve and compare link functions. These are direct
 precedents for distance adjustment and partial pooling already explored in our
-[kicker study](explainable/kicker_report.md). Full methods access is needed before
-copying their priors, exclusions or treatment of attempt selection.
+[kicker study](explainable/kicker_report.md). Osborne and Levine's full methods
+are still needed before copying their priors, exclusions or selection treatment.
+
+The [special-teams companion](literature/kicking-and-special-teams.md) also reviews
+Clark, Johnson and Stimpson (2013), Hsu et al. (2019), and Gonzalez Sanchez et al.
+(2024). They add environmental and pressure covariates, separate FG/PAT targets
+across the 2015 try change, and examine icing with matched comparisons. These
+are useful component and design precedents: conditions, rule era and selection
+matter to the question being estimated. The icing study's matching on win
+probability does not by itself remove all confounding, and pressure proxies do
+not measure a kicker's internal psychological state. None constructs the full
+joint kick transition.
 
 The repo has already tested monotone distance curves, roof/weather proxies and
 strictly historical shrunk kicker offsets. The retained simpler models reflect
@@ -263,12 +383,16 @@ fair-catch/free kicks need their own mechanics and cohorts.
 
 ### Punts and kickoffs
 
-Pasteur et al. [PH18, abstract only] evaluate punts using field position,
-touchbacks, hang time, coverage and environment, producing EPA-based metrics.
-This motivates separating the kick's flight from the coverage/return outcome.
-Hang time is a realized measurement, so a pre-snap simulator must generate it
-jointly or integrate it out. The abstract does not establish a full generative
-punt model, its penalty treatment, or its rare-event calibration.
+Pasteur et al. [PH18], now read beyond the abstract, manually measure 2013 punt
+flight, hang time and landing position from video. Their flight cohort excludes
+16 blocks, leaving 2,510 punts; they inspect return penalties against the next
+line of scrimmage and report 257 punts with enforced penalties. Their conditional
+post-landing spot model separates the punt's flight from coverage/return effects
+for yards/points-added evaluation. This is a more concrete decomposition than
+net-yardage-only prediction. Hang time and landing position are realized after
+the snap, so a pre-snap simulator must generate them jointly or integrate them
+out. The model does not supply joint block/foul/recovery/return probabilities;
+rare corner/goal-line punts also have limited sample support.
 
 Weld and Leemis [WL17], §4, provide an accessible kickoff example: a mixture of
 rule-fixed spots/scoring endpoints and a smoothed returned-ball location density,
@@ -278,6 +402,15 @@ location variable alone cannot distinguish all possession/scoring outcomes at
 the same spot, and the historical frequencies/placements are not current-rule
 parameters. In particular, a KDE must not blur a touchback atom into surrounding
 ordinary field locations.
+
+Urschel and Zhuang (2011), in the companion, review video of all 2009 games and
+compare regular, surprise-onside and expected-onside strategies using observed
+field position and ensuing-possession points. Their fitted risk/loss preferences
+explain historical choices under stated assumptions; they are not current-rule
+kickoff dynamics. The adjacent 2025 dynamic-kickoff injury study uses both
+kickoffs and returns as exposure denominators. Its different year baselines give
+different comparisons, illustrating why a rule-era label and a clearly defined
+risk set matter even when the target is injury rather than next spot.
 
 Our kernel already distinguishes kick mechanisms and uses net enforced movement,
 including returns and possession flips. The remaining task is to validate coherent
@@ -307,6 +440,27 @@ The repository already has a [context study](explainable/presnap_report.md),
 results are evidence to preserve, not omissions to rediscover. Literature
 motivates better measurements and comparators; it does not override their
 matched-cohort decisions.
+
+### Additional implications of the expanded search
+
+The four [value/validation studies](literature/value-and-validation.md) make two
+missing comparisons concrete. First, an average historical play is not
+necessarily a neutral average-team estimand. Audit the implied team and policy
+mixture before interpreting the kernel as league-neutral physics. Second,
+game-clustered intervals for a difference in scores do not establish uncertainty
+in every forecast or in the controller's preferred action. Bootstrap or posterior
+transition draws could be propagated through the controller and evaluated for
+decision stability. These are proposed diagnostics; those papers' EP/WP-specific
+weighting and priors do not automatically apply to one-play outcomes.
+
+Several decision models deliberately simplify transition distributions by using
+mean next spots, average try rewards or historical kickoff placement. Our separate
+mechanisms and phase rules retain information those approximations discard.
+That does not show that our resulting decisions are more accurate: a matched
+downstream comparison would need coherent timing, penalties and rare-event
+handling first. Likewise, new physical detail must improve the chosen estimand
+under a declared validation protocol, rather than merely make the simulator more
+elaborate.
 
 ## Sources and reading scope
 
@@ -369,31 +523,33 @@ copies differed: a failed reader download is not evidence that no copy exists.
   [author full text](https://eml.berkeley.edu/~dromer/papers/JPE_April06.pdf).
   Inspected the framework and targeted passages in §§II–III, especially §III.A
   pp.347–348 and §III.D footnote 13 p.354.
-- **[PC14] — limited access.** R. Drew Pasteur and Kyle Cunningham-Rhoads (2014).
+- **[PC14] — institutional full text.** R. Drew Pasteur and Kyle Cunningham-Rhoads (2014).
   “An expectation-based metric for NFL field goal kickers.” *JQAS* 10(1), 49–66.
   [DOI/publisher](https://www.degruyterbrill.com/document/doi/10.1515/jqas-2013-0039/html).
-  Abstract, citation and available appendix inspected; full methods not verified.
-  Claims above are restricted to the abstract's logistic success/replacement
-  framework, not its exact covariates, seasons or selection adjustment.
+  Full text §§3–7 and 9–10 inspected through BYU on 2026-12-01. The paper
+  acknowledges selection into difficult attempts and long-distance logistic
+  extrapolation; it excludes field-position consequences, kickoffs and PATs from
+  its rating target. This supersedes the earlier abstract-only access note.
 - **[OL17] — limited access.** Jason A. Osborne and Richard A. Levine (2017).
   “Shrinkage estimation of NFL field goal success probabilities.” *Journal of
   Sports Analytics* 3(2), 129–146. [DOI](https://doi.org/10.3233/JSA-16140).
   Reader inspected metadata/abstract, not full methods. Shrinkage/link-function
   descriptions are abstract-level evidence; the target's exact eligibility and
   attempt-selection treatment remain unverified.
-- **[PH18] — limited access.** R. Drew Pasteur, Emily Howerton, Preston Pozderac,
+- **[PH18] — full methods.** R. Drew Pasteur, Emily Howerton, Preston Pozderac,
   Stuart Young and Jonathan Moore (2018). “A flight-based metric for evaluating
   NFL punters.” *Journal of Sports Analytics* 4(3), 201–213.
   [DOI](https://doi.org/10.3233/JSA-180164).
-  Metadata/abstract inspected, including its 2013 sample and listed physical
-  variables; full joint-outcome construction, exclusions and validation unverified.
-- **[GPH26] — limited access.** Amanda K. Glazer, Layla Parast and Mevin B. Hooten
+  Full methods inspected in the expanded reading, including video measurement,
+  blocked-punt exclusion, return-penalty review, conditional landing/next-spot
+  modeling and EPA adjustments. See the companion for the 2010–2014 descriptive
+  cohort versus the 2013 flight sample. This supersedes the abstract-only note.
+- **[GPH26] — institutional full text.** Amanda K. Glazer, Layla Parast and Mevin B. Hooten
   (2026). “Beyond the Yard Line: Accommodating Rounded Sports Data in Statistical
   Models.” *The American Statistician* 80(3), 443–452.
   [DOI](https://doi.org/10.1080/00031305.2025.2604812);
   [author code](https://github.com/akglazer/rounded-sports-data).
-  Publisher abstract/metadata and code README inspected; full text returned 403.
-  The abstract concerns recorded integer yardage and football-specific rounding;
-  do not infer its complete likelihood or end-zone solution from this access.
-  Before adopting any continuous-to-integer model, inspect that measurement model
-  and verify which rounding convention our endpoint labels actually use.
+  Full text §§1–4 and Appendix A inspected through BYU on 2026-12-01, superseding
+  the initial 403/abstract-only record. Inference uses retrospective 2023 rushing
+  data, posterior checks and DIC; it does not demonstrate our chronological
+  predictive performance or supply a complete penalty/kicking transition.
