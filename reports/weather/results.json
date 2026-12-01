@@ -1,0 +1,305 @@
+{
+  "availability": {
+    "fit": {
+      "all": {
+        "action_counts": {
+          "dropback": 63890,
+          "run": 40976
+        },
+        "games": 854,
+        "outcome_counts": {
+          "defense_td_or_safety": 209,
+          "gain_10_plus": 19099,
+          "gain_1_4": 25132,
+          "gain_5_9": 22817,
+          "gain_nonpositive": 9124,
+          "incomplete": 18820,
+          "offense_td": 3963,
+          "sack": 3820,
+          "turnover": 1882
+        },
+        "plays": 104866,
+        "venues": 35
+      },
+      "availability_exposed": {
+        "rain_reported": {
+          "games": 491,
+          "plays": 60121
+        },
+        "snow_reported": {
+          "games": 454,
+          "plays": 55567
+        },
+        "sun_azimuth_deg": {
+          "games": 596,
+          "plays": 72968
+        },
+        "temperature_f": {
+          "games": 595,
+          "plays": 72845
+        },
+        "wind_from_deg": {
+          "games": 528,
+          "plays": 64660
+        },
+        "wind_mph": {
+          "games": 595,
+          "plays": 72845
+        }
+      },
+      "calm_games": 26,
+      "dry_sky_proxy_games": 447,
+      "game_exposure": {
+        "exposed": 596,
+        "sheltered": 255,
+        "unknown": 3
+      },
+      "missing_field": 0,
+      "missing_outcomes": 0,
+      "play_exposure": {
+        "exposed": 72968,
+        "sheltered": 31519,
+        "unknown": 379
+      },
+      "rain_reported_games": 44,
+      "sacks": 4099,
+      "scrambles": 2848,
+      "snow_reported_games": 7,
+      "solar_azimuth_15min_shift_deg": {
+        "different": 72968,
+        "max_absolute": 21.537831530586175,
+        "median_absolute": 3.2751130140235034,
+        "p90_absolute": 5.068495984188411,
+        "pairs": 72968
+      },
+      "solar_elevation_15min_shift_deg": {
+        "different": 72968,
+        "max_absolute": 3.516547295125754,
+        "median_absolute": 2.132890216438412,
+        "p90_absolute": 2.8776926495589805,
+        "pairs": 72968
+      },
+      "temperature_disagreement_f": {
+        "different": 228,
+        "max_absolute": 21.0,
+        "median_absolute": 0.5,
+        "p90_absolute": 4.0,
+        "pairs": 456
+      },
+      "turnover_flags": 2064,
+      "unmapped_solar_venues": [],
+      "wind_speed_disagreement_mph": {
+        "different": 268,
+        "max_absolute": 16.0,
+        "median_absolute": 1.0,
+        "p90_absolute": 5.0,
+        "pairs": 451
+      }
+    },
+    "holdout": {
+      "all": {
+        "action_counts": {
+          "dropback": 20725,
+          "run": 13642
+        },
+        "games": 285,
+        "outcome_counts": {
+          "defense_td_or_safety": 59,
+          "gain_10_plus": 6359,
+          "gain_1_4": 8216,
+          "gain_5_9": 7555,
+          "gain_nonpositive": 3007,
+          "incomplete": 5917,
+          "offense_td": 1368,
+          "sack": 1300,
+          "turnover": 586
+        },
+        "plays": 34367,
+        "venues": 34
+      },
+      "availability_exposed": {
+        "rain_reported": {
+          "games": 149,
+          "plays": 17906
+        },
+        "snow_reported": {
+          "games": 147,
+          "plays": 17669
+        },
+        "sun_azimuth_deg": {
+          "games": 187,
+          "plays": 22471
+        },
+        "temperature_f": {
+          "games": 187,
+          "plays": 22471
+        },
+        "wind_from_deg": {
+          "games": 181,
+          "plays": 21724
+        },
+        "wind_mph": {
+          "games": 187,
+          "plays": 22471
+        }
+      },
+      "calm_games": 1,
+      "dry_sky_proxy_games": 144,
+      "game_exposure": {
+        "exposed": 187,
+        "sheltered": 98
+      },
+      "missing_field": 0,
+      "missing_outcomes": 0,
+      "play_exposure": {
+        "exposed": 22471,
+        "sheltered": 11896
+      },
+      "rain_reported_games": 5,
+      "sacks": 1382,
+      "scrambles": 1079,
+      "snow_reported_games": 3,
+      "solar_azimuth_15min_shift_deg": {
+        "different": 22471,
+        "max_absolute": 12.594045682461001,
+        "median_absolute": 3.285531070298589,
+        "p90_absolute": 5.107606572055204,
+        "pairs": 22471
+      },
+      "solar_elevation_15min_shift_deg": {
+        "different": 22471,
+        "max_absolute": 3.373852202188533,
+        "median_absolute": 2.130665818202755,
+        "p90_absolute": 2.8389869700429955,
+        "pairs": 22471
+      },
+      "temperature_disagreement_f": {
+        "different": 13,
+        "max_absolute": 8.0,
+        "median_absolute": 0.0,
+        "p90_absolute": 0.0,
+        "pairs": 182
+      },
+      "turnover_flags": 631,
+      "unmapped_solar_venues": [],
+      "wind_speed_disagreement_mph": {
+        "different": 9,
+        "max_absolute": 7.0,
+        "median_absolute": 0.0,
+        "p90_absolute": 0.0,
+        "pairs": 182
+      }
+    }
+  },
+  "holdout_year": 2024,
+  "outdoor": {
+    "delta_nll": 0.0006505256891138016,
+    "field_action_nll": 1.5476608874078663,
+    "fit": {
+      "action_counts": {
+        "dropback": 44429,
+        "run": 28416
+      },
+      "games": 595,
+      "outcome_counts": {
+        "defense_td_or_safety": 136,
+        "gain_10_plus": 13153,
+        "gain_1_4": 17590,
+        "gain_5_9": 15727,
+        "gain_nonpositive": 6309,
+        "incomplete": 13175,
+        "offense_td": 2673,
+        "sack": 2723,
+        "turnover": 1359
+      },
+      "plays": 72845,
+      "venues": 30
+    },
+    "game_cluster_ci95": [
+      -0.00037922829226954646,
+      0.0019037995838052896
+    ],
+    "holdout": {
+      "action_counts": {
+        "dropback": 13528,
+        "run": 8943
+      },
+      "games": 187,
+      "outcome_counts": {
+        "defense_td_or_safety": 33,
+        "gain_10_plus": 4060,
+        "gain_1_4": 5431,
+        "gain_5_9": 4957,
+        "gain_nonpositive": 2006,
+        "incomplete": 3870,
+        "offense_td": 889,
+        "sack": 849,
+        "turnover": 376
+      },
+      "plays": 22471,
+      "venues": 24
+    },
+    "with_weather_nll": 1.5483114130969804
+  },
+  "outdoor_venue_adjusted": {
+    "delta_nll": 0.0015985256569077799,
+    "field_action_nll": 1.5481708374766017,
+    "fit": {
+      "action_counts": {
+        "dropback": 44429,
+        "run": 28416
+      },
+      "games": 595,
+      "outcome_counts": {
+        "defense_td_or_safety": 136,
+        "gain_10_plus": 13153,
+        "gain_1_4": 17590,
+        "gain_5_9": 15727,
+        "gain_nonpositive": 6309,
+        "incomplete": 13175,
+        "offense_td": 2673,
+        "sack": 2723,
+        "turnover": 1359
+      },
+      "plays": 72845,
+      "venues": 30
+    },
+    "game_cluster_ci95": [
+      0.0005338938089335264,
+      0.0029159963248739473
+    ],
+    "holdout": {
+      "action_counts": {
+        "dropback": 13455,
+        "run": 8887
+      },
+      "games": 186,
+      "outcome_counts": {
+        "defense_td_or_safety": 33,
+        "gain_10_plus": 4038,
+        "gain_1_4": 5407,
+        "gain_5_9": 4931,
+        "gain_nonpositive": 1991,
+        "incomplete": 3842,
+        "offense_td": 882,
+        "sack": 846,
+        "turnover": 372
+      },
+      "plays": 22342,
+      "venues": 23
+    },
+    "with_weather_nll": 1.549769363133509
+  },
+  "pbp_sha256": {
+    "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+    "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+    "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+  },
+  "train_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "venue_csv_sha256": "5e425737892d284a137ad5572d2b86b30243fff3f0305cd10aecf08b82c261cc"
+}
