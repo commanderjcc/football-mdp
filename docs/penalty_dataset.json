@@ -1,0 +1,160 @@
+{
+  "dataset_id": "a0500ee14d59ca26e9ab0372bb94b8f42de7f5c4318427bd4311a879be64dcc7",
+  "files": [
+    {
+      "bytes": 813110,
+      "path": "data/penalties/clauses.parquet",
+      "sha256": "48b848db67f2342ab0278dbc4e85bd1a5dc7265c4f5d4df6822ba9acc3b7d20e"
+    },
+    {
+      "bytes": 3572224,
+      "path": "data/penalties/records.parquet",
+      "sha256": "3fe0c43a531137fd69a7a7dcf9ac73c7a67018067399e4f907b4b28445e9d75a"
+    },
+    {
+      "bytes": 5749589,
+      "path": "data/processed/transitions.parquet",
+      "sha256": "beddd4ac6b04ebb232dae55cdf359bad3f4f3c53a4fea1241431b245c0ad1e6c"
+    },
+    {
+      "bytes": 20807683,
+      "path": "data/raw/play_by_play_2018.parquet",
+      "sha256": "f7094b6b7e823a7fbd77702200a96596ca8ae838764eb43237df2b4f2f3006dc"
+    },
+    {
+      "bytes": 20903448,
+      "path": "data/raw/play_by_play_2019.parquet",
+      "sha256": "c336c366cdbc64eed18ada671a8dbe916051ea975f87ca2c454827633ed5353d"
+    },
+    {
+      "bytes": 21057106,
+      "path": "data/raw/play_by_play_2020.parquet",
+      "sha256": "05542194fdf3eed4b99d52847bba784bea3bea77448efa3b3acd6b640b5ab554"
+    },
+    {
+      "bytes": 22101641,
+      "path": "data/raw/play_by_play_2021.parquet",
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4"
+    },
+    {
+      "bytes": 22234819,
+      "path": "data/raw/play_by_play_2022.parquet",
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63"
+    },
+    {
+      "bytes": 22380522,
+      "path": "data/raw/play_by_play_2023.parquet",
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053"
+    },
+    {
+      "bytes": 22221617,
+      "path": "data/raw/play_by_play_2024.parquet",
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+    }
+  ],
+  "recipe": {
+    "original_endpoint_dataset_id": "5b836a0f4ef7d5a5315ea22a80539b1895a333ac75f41d58e5dc0bc8699f2a9a",
+    "rules": {
+      "action": "raw broad action or explicit pre-foul realized play narrative; not inferred from foul name, formation or next play",
+      "candidate": "penalty flag1 OR narrative penalty/penalties/offsetting mention; all other raw rows retained for denominators",
+      "clauses": "case-insensitive 'Penalty on' boundaries; separate declined/offsetting/enforced/flagged/unknown evidence",
+      "denominator": "PBP physical-action records, not ready-for-play or latent intended-action exposures",
+      "live_evidence": "raw live play_type, or explicit pre-foul pass/sack/scramble/run-location/kick/aborted-play narrative",
+      "model_features": [
+        "chosen_action",
+        "yardline_100"
+      ],
+      "no_hazard_claim": "Identification audit/allocations only; no unbiased action-conditioned penalty hazard inferred from observed-action subset",
+      "no_snap": "no_play/NoPlay, no live evidence, and explicit before-snap text or FalseStart/Encroachment/NeutralZoneInfraction/DelayOfGame",
+      "nullification": "live evidence plus no_play/NoPlay/NULLIFIED and not declined-only; accepted and offsetting distinguished separately",
+      "outcome_only_fields": [
+        "desc",
+        "penalty_type",
+        "penalty_team",
+        "penalty_yards",
+        "next_state",
+        "raw_play_type",
+        "qb_scramble"
+      ],
+      "unknown": "unresolved timing/actor/disposition/action retained; no narrative evidence is treated as proof of a snap or no-snap",
+      "version": 1
+    },
+    "transform_sha256": "bbb01a67c192ea06237b267332e0eeea04b221c8bda9a93d2b9a3f9a8ccf8774",
+    "version": 1,
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "attribution": "nflverse/nflfastR; narrative and structured records retained unchanged",
+      "http_etag": "\"0x8DF4D833E2FD1F4\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:10:18 GMT",
+      "retrieved_at": "2026-11-29T02:25:56.684140+00:00",
+      "sha256": "f7094b6b7e823a7fbd77702200a96596ca8ae838764eb43237df2b4f2f3006dc",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2018.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR; narrative and structured records retained unchanged",
+      "http_etag": "\"0x8DF4D8353E32DEC\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:10:55 GMT",
+      "retrieved_at": "2026-11-29T02:25:53.360426+00:00",
+      "sha256": "c336c366cdbc64eed18ada671a8dbe916051ea975f87ca2c454827633ed5353d",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2019.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR; narrative and structured records retained unchanged",
+      "http_etag": "\"0x8DF4D83661332A2\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:25 GMT",
+      "retrieved_at": "2026-11-29T02:25:56.357617+00:00",
+      "sha256": "05542194fdf3eed4b99d52847bba784bea3bea77448efa3b3acd6b640b5ab554",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2020.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR; narrative and structured records retained unchanged",
+      "http_etag": "\"0x8DF4D835F2A8C1A\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:14 GMT",
+      "retrieved_at": "2026-11-29T02:25:55.191262+00:00",
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR; narrative and structured records retained unchanged",
+      "http_etag": "\"0x8DF4D836AE05602\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:33 GMT",
+      "retrieved_at": "2026-11-29T02:25:53.379926+00:00",
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR; narrative and structured records retained unchanged",
+      "http_etag": "\"0x8DF4D83679B1CF2\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:28 GMT",
+      "retrieved_at": "2026-11-29T02:25:53.392389+00:00",
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR; narrative and structured records retained unchanged",
+      "http_etag": "\"0x8DF4D836E97CCCF\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:40 GMT",
+      "retrieved_at": "2026-11-29T02:25:55.476020+00:00",
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
+    }
+  ]
+}

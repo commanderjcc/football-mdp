@@ -1,0 +1,3251 @@
+{
+  "additional_data": [
+    "intended broad action before every penalty or snap, including aborted/no-snap and special-team plans",
+    "ready-for-play/decision-opportunity records linked through whistles, repeated fouls and reselected calls",
+    "all foul IDs, teams, timing, final accepted/declined/offsetting dispositions and compound links",
+    "adjudicated net field/possession/score/down-distance/clock and untimed-extension outcomes",
+    "validated source definitions and an audited missing-label mechanism before using complete cases"
+  ],
+  "audit": {
+    "2025": "not opened, joined, fitted or scored",
+    "clause_fields": {
+      "enforcement_spot_text": 23377,
+      "listed_yardage_token": 23502,
+      "type_parsed_against_season_vocabulary": 27472
+    },
+    "clause_status_counts": {
+      "declined": 3330,
+      "explicit_enforcement": 23500,
+      "offsetting": 933,
+      "single_flagged_acceptance_not_independently_verified": 37,
+      "unresolved": 20
+    },
+    "clauses": 27820,
+    "overall": {
+      "action_basis_counts": {
+        "explicit_pre_foul_narrative_broad_action": 11128,
+        "raw_observed_broad_action": 8827,
+        "unidentified": 6763
+      },
+      "candidate_rows": 26718,
+      "conflicting_snap_evidence": 63,
+      "deleted_candidates": 0,
+      "disposition_counts": {
+        "accepted_evidence": 22984,
+        "compound_with_offsetting": 8,
+        "declined_only": 2776,
+        "mention_without_parseable_clause": 5,
+        "mixed_accepted_and_declined": 484,
+        "offsetting_only": 442,
+        "unresolved_or_compound": 19
+      },
+      "identifiability": {
+        "all_clause_actor_sides_known": 19953,
+        "all_clause_teams_parsed": 26712,
+        "full_compound_enforcement_and_clock": null,
+        "multiple_clauses": 1052,
+        "prepared_endpoint_available": 26224,
+        "source_actor_and_field": 26715,
+        "structured_fields_and_single_clause": 22936,
+        "structured_team": 23478,
+        "structured_type": 23478,
+        "structured_yards": 23478,
+        "true_ready_for_play_opportunities": null,
+        "verified_intended_action": null
+      },
+      "known_broad_action_candidates": 19955,
+      "known_no_snap_candidates": 6363,
+      "mention_without_flag_rows": 3240,
+      "not_identified": [
+        "No complete intended run/pass labels before every accepted/offsetting/deadball event",
+        "No ready-for-play opportunity count or risk duration for no-snap/deadball exposure",
+        "One structured foul tuple cannot encode every compound/disposition/clock ruling",
+        "Conflicting no-snap foul types and live narrative are retained outside clean ordinary-record fractions"
+      ],
+      "ordinary_action_record_counts": {
+        "dropback": {
+          "nullified_records": 8374,
+          "records": 156412
+        },
+        "run": {
+          "nullified_records": 2428,
+          "records": 96245
+        }
+      },
+      "penalty_flag_rows": 23478,
+      "potential_unknown_action_pool": 326,
+      "raw_rows": 340587,
+      "raw_type_counts": {
+        "extra_point": 9089,
+        "field_goal": 7476,
+        "kickoff": 19925,
+        "no_play": 32216,
+        "null": 9922,
+        "pass": 142063,
+        "punt": 15509,
+        "qb_kneel": 3023,
+        "qb_spike": 526,
+        "run": 100838
+      },
+      "timing_by_disposition": {
+        "accepted_evidence": {
+          "conflicting_snap_evidence": 63,
+          "live_play_evidence_not_nullified": 5263,
+          "live_play_nullification_evidence": 10557,
+          "postplay_or_deadball_text_evidence": 434,
+          "presnap_no_snap_evidence": 6360,
+          "snap_or_timing_unresolved": 307
+        },
+        "compound_with_offsetting": {
+          "conflicting_snap_evidence": 0,
+          "live_play_evidence_not_nullified": 2,
+          "live_play_nullification_evidence": 4,
+          "postplay_or_deadball_text_evidence": 2,
+          "presnap_no_snap_evidence": 0,
+          "snap_or_timing_unresolved": 0
+        },
+        "declined_only": {
+          "conflicting_snap_evidence": 0,
+          "live_play_evidence_not_nullified": 2703,
+          "live_play_nullification_evidence": 3,
+          "postplay_or_deadball_text_evidence": 0,
+          "presnap_no_snap_evidence": 0,
+          "snap_or_timing_unresolved": 70
+        },
+        "mention_without_parseable_clause": {
+          "conflicting_snap_evidence": 0,
+          "live_play_evidence_not_nullified": 2,
+          "live_play_nullification_evidence": 0,
+          "postplay_or_deadball_text_evidence": 0,
+          "presnap_no_snap_evidence": 0,
+          "snap_or_timing_unresolved": 3
+        },
+        "mixed_accepted_and_declined": {
+          "conflicting_snap_evidence": 0,
+          "live_play_evidence_not_nullified": 154,
+          "live_play_nullification_evidence": 318,
+          "postplay_or_deadball_text_evidence": 7,
+          "presnap_no_snap_evidence": 2,
+          "snap_or_timing_unresolved": 3
+        },
+        "offsetting_only": {
+          "conflicting_snap_evidence": 0,
+          "live_play_evidence_not_nullified": 108,
+          "live_play_nullification_evidence": 333,
+          "postplay_or_deadball_text_evidence": 0,
+          "presnap_no_snap_evidence": 0,
+          "snap_or_timing_unresolved": 1
+        },
+        "unresolved_or_compound": {
+          "conflicting_snap_evidence": 0,
+          "live_play_evidence_not_nullified": 1,
+          "live_play_nullification_evidence": 13,
+          "postplay_or_deadball_text_evidence": 1,
+          "presnap_no_snap_evidence": 1,
+          "snap_or_timing_unresolved": 3
+        }
+      },
+      "timing_counts": {
+        "conflicting_snap_evidence": 63,
+        "live_play_evidence_not_nullified": 8233,
+        "live_play_nullification_evidence": 11228,
+        "postplay_or_deadball_text_evidence": 444,
+        "presnap_no_snap_evidence": 6363,
+        "snap_or_timing_unresolved": 387
+      },
+      "unknown_action_by_penalty_type": {
+        "Defensive Delay of Game": 13,
+        "Defensive Holding": 1,
+        "Defensive Offside": 64,
+        "Defensive Too Many Men on Field": 158,
+        "Delay of Game": 1021,
+        "Encroachment": 255,
+        "Face Mask": 1,
+        "False Start": 4198,
+        "Illegal Formation": 1,
+        "Illegal Kick/Kicking Loose Ball": 1,
+        "Illegal Shift": 6,
+        "Illegal Substitution": 12,
+        "Neutral Zone Infraction": 876,
+        "Offensive Too Many Men on Field": 66,
+        "Taunting": 1,
+        "Unnecessary Roughness": 9,
+        "Unsportsmanlike Conduct": 6,
+        "missing": 74
+      },
+      "unknown_action_candidates": 6763
+    },
+    "rules": {
+      "action": "raw broad action or explicit pre-foul realized play narrative; not inferred from foul name, formation or next play",
+      "candidate": "penalty flag1 OR narrative penalty/penalties/offsetting mention; all other raw rows retained for denominators",
+      "clauses": "case-insensitive 'Penalty on' boundaries; separate declined/offsetting/enforced/flagged/unknown evidence",
+      "denominator": "PBP physical-action records, not ready-for-play or latent intended-action exposures",
+      "live_evidence": "raw live play_type, or explicit pre-foul pass/sack/scramble/run-location/kick/aborted-play narrative",
+      "model_features": [
+        "chosen_action",
+        "yardline_100"
+      ],
+      "no_hazard_claim": "Identification audit/allocations only; no unbiased action-conditioned penalty hazard inferred from observed-action subset",
+      "no_snap": "no_play/NoPlay, no live evidence, and explicit before-snap text or FalseStart/Encroachment/NeutralZoneInfraction/DelayOfGame",
+      "nullification": "live evidence plus no_play/NoPlay/NULLIFIED and not declined-only; accepted and offsetting distinguished separately",
+      "outcome_only_fields": [
+        "desc",
+        "penalty_type",
+        "penalty_team",
+        "penalty_yards",
+        "next_state",
+        "raw_play_type",
+        "qb_scramble"
+      ],
+      "unknown": "unresolved timing/actor/disposition/action retained; no narrative evidence is treated as proof of a snap or no-snap",
+      "version": 1
+    },
+    "seasons": {
+      "2018": {
+        "action_basis_counts": {
+          "explicit_pre_foul_narrative_broad_action": 1646,
+          "raw_observed_broad_action": 1441,
+          "unidentified": 944
+        },
+        "candidate_rows": 4031,
+        "conflicting_snap_evidence": 18,
+        "deleted_candidates": 0,
+        "disposition_counts": {
+          "accepted_evidence": 3481,
+          "compound_with_offsetting": 1,
+          "declined_only": 389,
+          "mention_without_parseable_clause": 3,
+          "mixed_accepted_and_declined": 86,
+          "offsetting_only": 70,
+          "unresolved_or_compound": 1
+        },
+        "identifiability": {
+          "all_clause_actor_sides_known": 3085,
+          "all_clause_teams_parsed": 4028,
+          "full_compound_enforcement_and_clock": null,
+          "multiple_clauses": 173,
+          "prepared_endpoint_available": 3946,
+          "source_actor_and_field": 4030,
+          "structured_fields_and_single_clause": 3473,
+          "structured_team": 3565,
+          "structured_type": 3565,
+          "structured_yards": 3565,
+          "true_ready_for_play_opportunities": null,
+          "verified_intended_action": null
+        },
+        "known_broad_action_candidates": 3087,
+        "known_no_snap_candidates": 882,
+        "mention_without_flag_rows": 466,
+        "not_identified": [
+          "No complete intended run/pass labels before every accepted/offsetting/deadball event",
+          "No ready-for-play opportunity count or risk duration for no-snap/deadball exposure",
+          "One structured foul tuple cannot encode every compound/disposition/clock ruling",
+          "Conflicting no-snap foul types and live narrative are retained outside clean ordinary-record fractions"
+        ],
+        "ordinary_action_record_counts": {
+          "dropback": {
+            "nullified_records": 1203,
+            "records": 21750
+          },
+          "run": {
+            "nullified_records": 384,
+            "records": 12982
+          }
+        },
+        "penalty_flag_rows": 3565,
+        "potential_unknown_action_pool": 50,
+        "raw_rows": 47109,
+        "raw_type_counts": {
+          "extra_point": 1283,
+          "field_goal": 989,
+          "kickoff": 2754,
+          "no_play": 4585,
+          "null": 1391,
+          "pass": 19830,
+          "punt": 2320,
+          "qb_kneel": 412,
+          "qb_spike": 81,
+          "run": 13464
+        },
+        "timing_by_disposition": {
+          "accepted_evidence": {
+            "conflicting_snap_evidence": 18,
+            "live_play_evidence_not_nullified": 905,
+            "live_play_nullification_evidence": 1547,
+            "postplay_or_deadball_text_evidence": 79,
+            "presnap_no_snap_evidence": 882,
+            "snap_or_timing_unresolved": 50
+          },
+          "compound_with_offsetting": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 1,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "declined_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 378,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 11
+          },
+          "mention_without_parseable_clause": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 2,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 1
+          },
+          "mixed_accepted_and_declined": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 31,
+            "live_play_nullification_evidence": 54,
+            "postplay_or_deadball_text_evidence": 1,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "offsetting_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 14,
+            "live_play_nullification_evidence": 56,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "unresolved_or_compound": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 1,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          }
+        },
+        "timing_counts": {
+          "conflicting_snap_evidence": 18,
+          "live_play_evidence_not_nullified": 1331,
+          "live_play_nullification_evidence": 1658,
+          "postplay_or_deadball_text_evidence": 80,
+          "presnap_no_snap_evidence": 882,
+          "snap_or_timing_unresolved": 62
+        },
+        "unknown_action_by_penalty_type": {
+          "Defensive Offside": 5,
+          "Defensive Too Many Men on Field": 28,
+          "Delay of Game": 116,
+          "Encroachment": 41,
+          "False Start": 575,
+          "Illegal Shift": 1,
+          "Illegal Substitution": 7,
+          "Neutral Zone Infraction": 150,
+          "Offensive Too Many Men on Field": 7,
+          "Unnecessary Roughness": 1,
+          "Unsportsmanlike Conduct": 1,
+          "missing": 12
+        },
+        "unknown_action_candidates": 944
+      },
+      "2019": {
+        "action_basis_counts": {
+          "explicit_pre_foul_narrative_broad_action": 1744,
+          "raw_observed_broad_action": 1391,
+          "unidentified": 961
+        },
+        "candidate_rows": 4096,
+        "conflicting_snap_evidence": 9,
+        "deleted_candidates": 0,
+        "disposition_counts": {
+          "accepted_evidence": 3477,
+          "declined_only": 456,
+          "mixed_accepted_and_declined": 94,
+          "offsetting_only": 68,
+          "unresolved_or_compound": 1
+        },
+        "identifiability": {
+          "all_clause_actor_sides_known": 3135,
+          "all_clause_teams_parsed": 4096,
+          "full_compound_enforcement_and_clock": null,
+          "multiple_clauses": 177,
+          "prepared_endpoint_available": 4010,
+          "source_actor_and_field": 4096,
+          "structured_fields_and_single_clause": 3470,
+          "structured_team": 3568,
+          "structured_type": 3568,
+          "structured_yards": 3568,
+          "true_ready_for_play_opportunities": null,
+          "verified_intended_action": null
+        },
+        "known_broad_action_candidates": 3135,
+        "known_no_snap_candidates": 905,
+        "mention_without_flag_rows": 528,
+        "not_identified": [
+          "No complete intended run/pass labels before every accepted/offsetting/deadball event",
+          "No ready-for-play opportunity count or risk duration for no-snap/deadball exposure",
+          "One structured foul tuple cannot encode every compound/disposition/clock ruling",
+          "Conflicting no-snap foul types and live narrative are retained outside clean ordinary-record fractions"
+        ],
+        "ordinary_action_record_counts": {
+          "dropback": {
+            "nullified_records": 1321,
+            "records": 21967
+          },
+          "run": {
+            "nullified_records": 387,
+            "records": 13116
+          }
+        },
+        "penalty_flag_rows": 3568,
+        "potential_unknown_action_pool": 43,
+        "raw_rows": 47260,
+        "raw_type_counts": {
+          "extra_point": 1270,
+          "field_goal": 1018,
+          "kickoff": 2725,
+          "no_play": 4598,
+          "null": 1391,
+          "pass": 19906,
+          "punt": 2244,
+          "qb_kneel": 422,
+          "qb_spike": 78,
+          "run": 13608
+        },
+        "timing_by_disposition": {
+          "accepted_evidence": {
+            "conflicting_snap_evidence": 9,
+            "live_play_evidence_not_nullified": 824,
+            "live_play_nullification_evidence": 1650,
+            "postplay_or_deadball_text_evidence": 50,
+            "presnap_no_snap_evidence": 905,
+            "snap_or_timing_unresolved": 39
+          },
+          "declined_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 441,
+            "live_play_nullification_evidence": 2,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 13
+          },
+          "mixed_accepted_and_declined": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 32,
+            "live_play_nullification_evidence": 62,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "offsetting_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 9,
+            "live_play_nullification_evidence": 59,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "unresolved_or_compound": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 1,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          }
+        },
+        "timing_counts": {
+          "conflicting_snap_evidence": 9,
+          "live_play_evidence_not_nullified": 1306,
+          "live_play_nullification_evidence": 1774,
+          "postplay_or_deadball_text_evidence": 50,
+          "presnap_no_snap_evidence": 905,
+          "snap_or_timing_unresolved": 52
+        },
+        "unknown_action_by_penalty_type": {
+          "Defensive Holding": 1,
+          "Defensive Offside": 8,
+          "Defensive Too Many Men on Field": 19,
+          "Delay of Game": 125,
+          "Encroachment": 35,
+          "False Start": 576,
+          "Illegal Substitution": 3,
+          "Neutral Zone Infraction": 169,
+          "Offensive Too Many Men on Field": 11,
+          "Unsportsmanlike Conduct": 1,
+          "missing": 13
+        },
+        "unknown_action_candidates": 961
+      },
+      "2020": {
+        "action_basis_counts": {
+          "explicit_pre_foul_narrative_broad_action": 1404,
+          "raw_observed_broad_action": 1102,
+          "unidentified": 875
+        },
+        "candidate_rows": 3381,
+        "conflicting_snap_evidence": 9,
+        "deleted_candidates": 0,
+        "disposition_counts": {
+          "accepted_evidence": 2928,
+          "compound_with_offsetting": 2,
+          "declined_only": 343,
+          "mixed_accepted_and_declined": 58,
+          "offsetting_only": 48,
+          "unresolved_or_compound": 2
+        },
+        "identifiability": {
+          "all_clause_actor_sides_known": 2506,
+          "all_clause_teams_parsed": 3381,
+          "full_compound_enforcement_and_clock": null,
+          "multiple_clauses": 118,
+          "prepared_endpoint_available": 3321,
+          "source_actor_and_field": 3381,
+          "structured_fields_and_single_clause": 2921,
+          "structured_team": 2986,
+          "structured_type": 2986,
+          "structured_yards": 2986,
+          "true_ready_for_play_opportunities": null,
+          "verified_intended_action": null
+        },
+        "known_broad_action_candidates": 2506,
+        "known_no_snap_candidates": 831,
+        "mention_without_flag_rows": 395,
+        "not_identified": [
+          "No complete intended run/pass labels before every accepted/offsetting/deadball event",
+          "No ready-for-play opportunity count or risk duration for no-snap/deadball exposure",
+          "One structured foul tuple cannot encode every compound/disposition/clock ruling",
+          "Conflicting no-snap foul types and live narrative are retained outside clean ordinary-record fractions"
+        ],
+        "ordinary_action_record_counts": {
+          "dropback": {
+            "nullified_records": 1082,
+            "records": 22065
+          },
+          "run": {
+            "nullified_records": 291,
+            "records": 13394
+          }
+        },
+        "penalty_flag_rows": 2986,
+        "potential_unknown_action_pool": 37,
+        "raw_rows": 47705,
+        "raw_type_counts": {
+          "extra_point": 1404,
+          "field_goal": 1015,
+          "kickoff": 2898,
+          "no_play": 4261,
+          "null": 1359,
+          "pass": 20185,
+          "punt": 1993,
+          "qb_kneel": 448,
+          "qb_spike": 86,
+          "run": 14056
+        },
+        "timing_by_disposition": {
+          "accepted_evidence": {
+            "conflicting_snap_evidence": 9,
+            "live_play_evidence_not_nullified": 665,
+            "live_play_nullification_evidence": 1336,
+            "postplay_or_deadball_text_evidence": 54,
+            "presnap_no_snap_evidence": 831,
+            "snap_or_timing_unresolved": 33
+          },
+          "compound_with_offsetting": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 1,
+            "live_play_nullification_evidence": 1,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "declined_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 336,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 7
+          },
+          "mixed_accepted_and_declined": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 14,
+            "live_play_nullification_evidence": 41,
+            "postplay_or_deadball_text_evidence": 3,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "offsetting_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 7,
+            "live_play_nullification_evidence": 40,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 1
+          },
+          "unresolved_or_compound": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 2,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          }
+        },
+        "timing_counts": {
+          "conflicting_snap_evidence": 9,
+          "live_play_evidence_not_nullified": 1023,
+          "live_play_nullification_evidence": 1420,
+          "postplay_or_deadball_text_evidence": 57,
+          "presnap_no_snap_evidence": 831,
+          "snap_or_timing_unresolved": 41
+        },
+        "unknown_action_by_penalty_type": {
+          "Defensive Delay of Game": 1,
+          "Defensive Offside": 12,
+          "Defensive Too Many Men on Field": 17,
+          "Delay of Game": 120,
+          "Encroachment": 34,
+          "False Start": 513,
+          "Illegal Shift": 1,
+          "Neutral Zone Infraction": 163,
+          "Offensive Too Many Men on Field": 6,
+          "missing": 8
+        },
+        "unknown_action_candidates": 875
+      },
+      "2021": {
+        "action_basis_counts": {
+          "explicit_pre_foul_narrative_broad_action": 1614,
+          "raw_observed_broad_action": 1196,
+          "unidentified": 964
+        },
+        "candidate_rows": 3774,
+        "conflicting_snap_evidence": 13,
+        "deleted_candidates": 0,
+        "disposition_counts": {
+          "accepted_evidence": 3268,
+          "compound_with_offsetting": 1,
+          "declined_only": 378,
+          "mixed_accepted_and_declined": 60,
+          "offsetting_only": 61,
+          "unresolved_or_compound": 6
+        },
+        "identifiability": {
+          "all_clause_actor_sides_known": 2810,
+          "all_clause_teams_parsed": 3774,
+          "full_compound_enforcement_and_clock": null,
+          "multiple_clauses": 139,
+          "prepared_endpoint_available": 3716,
+          "source_actor_and_field": 3774,
+          "structured_fields_and_single_clause": 3264,
+          "structured_team": 3336,
+          "structured_type": 3336,
+          "structured_yards": 3336,
+          "true_ready_for_play_opportunities": null,
+          "verified_intended_action": null
+        },
+        "known_broad_action_candidates": 2810,
+        "known_no_snap_candidates": 916,
+        "mention_without_flag_rows": 438,
+        "not_identified": [
+          "No complete intended run/pass labels before every accepted/offsetting/deadball event",
+          "No ready-for-play opportunity count or risk duration for no-snap/deadball exposure",
+          "One structured foul tuple cannot encode every compound/disposition/clock ruling",
+          "Conflicting no-snap foul types and live narrative are retained outside clean ordinary-record fractions"
+        ],
+        "ordinary_action_record_counts": {
+          "dropback": {
+            "nullified_records": 1204,
+            "records": 23049
+          },
+          "run": {
+            "nullified_records": 348,
+            "records": 14101
+          }
+        },
+        "penalty_flag_rows": 3336,
+        "potential_unknown_action_pool": 39,
+        "raw_rows": 49922,
+        "raw_type_counts": {
+          "extra_point": 1324,
+          "field_goal": 1076,
+          "kickoff": 2914,
+          "no_play": 4720,
+          "null": 1452,
+          "pass": 21012,
+          "punt": 2187,
+          "qb_kneel": 408,
+          "qb_spike": 74,
+          "run": 14755
+        },
+        "timing_by_disposition": {
+          "accepted_evidence": {
+            "conflicting_snap_evidence": 13,
+            "live_play_evidence_not_nullified": 707,
+            "live_play_nullification_evidence": 1525,
+            "postplay_or_deadball_text_evidence": 68,
+            "presnap_no_snap_evidence": 916,
+            "snap_or_timing_unresolved": 39
+          },
+          "compound_with_offsetting": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 1,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "declined_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 369,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 9
+          },
+          "mixed_accepted_and_declined": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 18,
+            "live_play_nullification_evidence": 42,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "offsetting_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 20,
+            "live_play_nullification_evidence": 41,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "unresolved_or_compound": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 6,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          }
+        },
+        "timing_counts": {
+          "conflicting_snap_evidence": 13,
+          "live_play_evidence_not_nullified": 1114,
+          "live_play_nullification_evidence": 1615,
+          "postplay_or_deadball_text_evidence": 68,
+          "presnap_no_snap_evidence": 916,
+          "snap_or_timing_unresolved": 48
+        },
+        "unknown_action_by_penalty_type": {
+          "Defensive Delay of Game": 3,
+          "Defensive Offside": 6,
+          "Defensive Too Many Men on Field": 19,
+          "Delay of Game": 167,
+          "Encroachment": 37,
+          "False Start": 592,
+          "Illegal Formation": 1,
+          "Illegal Shift": 2,
+          "Illegal Substitution": 1,
+          "Neutral Zone Infraction": 117,
+          "Offensive Too Many Men on Field": 9,
+          "Unsportsmanlike Conduct": 1,
+          "missing": 9
+        },
+        "unknown_action_candidates": 964
+      },
+      "2022": {
+        "action_basis_counts": {
+          "explicit_pre_foul_narrative_broad_action": 1485,
+          "raw_observed_broad_action": 1173,
+          "unidentified": 945
+        },
+        "candidate_rows": 3603,
+        "conflicting_snap_evidence": 7,
+        "deleted_candidates": 0,
+        "disposition_counts": {
+          "accepted_evidence": 3090,
+          "declined_only": 395,
+          "mention_without_parseable_clause": 1,
+          "mixed_accepted_and_declined": 63,
+          "offsetting_only": 54
+        },
+        "identifiability": {
+          "all_clause_actor_sides_known": 2658,
+          "all_clause_teams_parsed": 3602,
+          "full_compound_enforcement_and_clock": null,
+          "multiple_clauses": 132,
+          "prepared_endpoint_available": 3540,
+          "source_actor_and_field": 3602,
+          "structured_fields_and_single_clause": 3085,
+          "structured_team": 3153,
+          "structured_type": 3153,
+          "structured_yards": 3153,
+          "true_ready_for_play_opportunities": null,
+          "verified_intended_action": null
+        },
+        "known_broad_action_candidates": 2658,
+        "known_no_snap_candidates": 879,
+        "mention_without_flag_rows": 450,
+        "not_identified": [
+          "No complete intended run/pass labels before every accepted/offsetting/deadball event",
+          "No ready-for-play opportunity count or risk duration for no-snap/deadball exposure",
+          "One structured foul tuple cannot encode every compound/disposition/clock ruling",
+          "Conflicting no-snap foul types and live narrative are retained outside clean ordinary-record fractions"
+        ],
+        "ordinary_action_record_counts": {
+          "dropback": {
+            "nullified_records": 1111,
+            "records": 22367
+          },
+          "run": {
+            "nullified_records": 334,
+            "records": 14372
+          }
+        },
+        "penalty_flag_rows": 3153,
+        "potential_unknown_action_pool": 56,
+        "raw_rows": 49434,
+        "raw_type_counts": {
+          "extra_point": 1257,
+          "field_goal": 1105,
+          "kickoff": 2841,
+          "no_play": 4563,
+          "null": 1440,
+          "pass": 20395,
+          "punt": 2294,
+          "qb_kneel": 442,
+          "qb_spike": 63,
+          "run": 15034
+        },
+        "timing_by_disposition": {
+          "accepted_evidence": {
+            "conflicting_snap_evidence": 7,
+            "live_play_evidence_not_nullified": 678,
+            "live_play_nullification_evidence": 1415,
+            "postplay_or_deadball_text_evidence": 58,
+            "presnap_no_snap_evidence": 879,
+            "snap_or_timing_unresolved": 53
+          },
+          "declined_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 386,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 9
+          },
+          "mention_without_parseable_clause": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 1
+          },
+          "mixed_accepted_and_declined": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 24,
+            "live_play_nullification_evidence": 38,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 1
+          },
+          "offsetting_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 10,
+            "live_play_nullification_evidence": 44,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          }
+        },
+        "timing_counts": {
+          "conflicting_snap_evidence": 7,
+          "live_play_evidence_not_nullified": 1098,
+          "live_play_nullification_evidence": 1497,
+          "postplay_or_deadball_text_evidence": 58,
+          "presnap_no_snap_evidence": 879,
+          "snap_or_timing_unresolved": 64
+        },
+        "unknown_action_by_penalty_type": {
+          "Defensive Delay of Game": 1,
+          "Defensive Offside": 12,
+          "Defensive Too Many Men on Field": 25,
+          "Delay of Game": 166,
+          "Encroachment": 30,
+          "False Start": 597,
+          "Illegal Kick/Kicking Loose Ball": 1,
+          "Illegal Shift": 1,
+          "Illegal Substitution": 1,
+          "Neutral Zone Infraction": 85,
+          "Offensive Too Many Men on Field": 13,
+          "Unnecessary Roughness": 2,
+          "Unsportsmanlike Conduct": 1,
+          "missing": 10
+        },
+        "unknown_action_candidates": 945
+      },
+      "2023": {
+        "action_basis_counts": {
+          "explicit_pre_foul_narrative_broad_action": 1500,
+          "raw_observed_broad_action": 1194,
+          "unidentified": 999
+        },
+        "candidate_rows": 3693,
+        "conflicting_snap_evidence": 4,
+        "deleted_candidates": 0,
+        "disposition_counts": {
+          "accepted_evidence": 3163,
+          "compound_with_offsetting": 4,
+          "declined_only": 402,
+          "mixed_accepted_and_declined": 63,
+          "offsetting_only": 57,
+          "unresolved_or_compound": 4
+        },
+        "identifiability": {
+          "all_clause_actor_sides_known": 2694,
+          "all_clause_teams_parsed": 3692,
+          "full_compound_enforcement_and_clock": null,
+          "multiple_clauses": 143,
+          "prepared_endpoint_available": 3638,
+          "source_actor_and_field": 3693,
+          "structured_fields_and_single_clause": 3158,
+          "structured_team": 3229,
+          "structured_type": 3229,
+          "structured_yards": 3229,
+          "true_ready_for_play_opportunities": null,
+          "verified_intended_action": null
+        },
+        "known_broad_action_candidates": 2694,
+        "known_no_snap_candidates": 940,
+        "mention_without_flag_rows": 464,
+        "not_identified": [
+          "No complete intended run/pass labels before every accepted/offsetting/deadball event",
+          "No ready-for-play opportunity count or risk duration for no-snap/deadball exposure",
+          "One structured foul tuple cannot encode every compound/disposition/clock ruling",
+          "Conflicting no-snap foul types and live narrative are retained outside clean ordinary-record fractions"
+        ],
+        "ordinary_action_record_counts": {
+          "dropback": {
+            "nullified_records": 1160,
+            "records": 22895
+          },
+          "run": {
+            "nullified_records": 294,
+            "records": 14024
+          }
+        },
+        "penalty_flag_rows": 3229,
+        "potential_unknown_action_pool": 52,
+        "raw_rows": 49665,
+        "raw_type_counts": {
+          "extra_point": 1243,
+          "field_goal": 1107,
+          "kickoff": 2838,
+          "no_play": 4553,
+          "null": 1443,
+          "pass": 20728,
+          "punt": 2352,
+          "qb_kneel": 454,
+          "qb_spike": 69,
+          "run": 14878
+        },
+        "timing_by_disposition": {
+          "accepted_evidence": {
+            "conflicting_snap_evidence": 4,
+            "live_play_evidence_not_nullified": 681,
+            "live_play_nullification_evidence": 1435,
+            "postplay_or_deadball_text_evidence": 57,
+            "presnap_no_snap_evidence": 939,
+            "snap_or_timing_unresolved": 47
+          },
+          "compound_with_offsetting": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 1,
+            "live_play_nullification_evidence": 1,
+            "postplay_or_deadball_text_evidence": 2,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "declined_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 395,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 7
+          },
+          "mixed_accepted_and_declined": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 20,
+            "live_play_nullification_evidence": 39,
+            "postplay_or_deadball_text_evidence": 3,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 1
+          },
+          "offsetting_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 21,
+            "live_play_nullification_evidence": 36,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "unresolved_or_compound": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 1,
+            "postplay_or_deadball_text_evidence": 1,
+            "presnap_no_snap_evidence": 1,
+            "snap_or_timing_unresolved": 1
+          }
+        },
+        "timing_counts": {
+          "conflicting_snap_evidence": 4,
+          "live_play_evidence_not_nullified": 1118,
+          "live_play_nullification_evidence": 1512,
+          "postplay_or_deadball_text_evidence": 63,
+          "presnap_no_snap_evidence": 940,
+          "snap_or_timing_unresolved": 56
+        },
+        "unknown_action_by_penalty_type": {
+          "Defensive Delay of Game": 4,
+          "Defensive Offside": 15,
+          "Defensive Too Many Men on Field": 21,
+          "Delay of Game": 159,
+          "Encroachment": 41,
+          "False Start": 638,
+          "Neutral Zone Infraction": 98,
+          "Offensive Too Many Men on Field": 10,
+          "Taunting": 1,
+          "Unnecessary Roughness": 4,
+          "Unsportsmanlike Conduct": 1,
+          "missing": 7
+        },
+        "unknown_action_candidates": 999
+      },
+      "2024": {
+        "action_basis_counts": {
+          "explicit_pre_foul_narrative_broad_action": 1735,
+          "raw_observed_broad_action": 1330,
+          "unidentified": 1075
+        },
+        "candidate_rows": 4140,
+        "conflicting_snap_evidence": 3,
+        "deleted_candidates": 0,
+        "disposition_counts": {
+          "accepted_evidence": 3577,
+          "declined_only": 413,
+          "mention_without_parseable_clause": 1,
+          "mixed_accepted_and_declined": 60,
+          "offsetting_only": 84,
+          "unresolved_or_compound": 5
+        },
+        "identifiability": {
+          "all_clause_actor_sides_known": 3065,
+          "all_clause_teams_parsed": 4139,
+          "full_compound_enforcement_and_clock": null,
+          "multiple_clauses": 170,
+          "prepared_endpoint_available": 4053,
+          "source_actor_and_field": 4139,
+          "structured_fields_and_single_clause": 3565,
+          "structured_team": 3641,
+          "structured_type": 3641,
+          "structured_yards": 3641,
+          "true_ready_for_play_opportunities": null,
+          "verified_intended_action": null
+        },
+        "known_broad_action_candidates": 3065,
+        "known_no_snap_candidates": 1010,
+        "mention_without_flag_rows": 499,
+        "not_identified": [
+          "No complete intended run/pass labels before every accepted/offsetting/deadball event",
+          "No ready-for-play opportunity count or risk duration for no-snap/deadball exposure",
+          "One structured foul tuple cannot encode every compound/disposition/clock ruling",
+          "Conflicting no-snap foul types and live narrative are retained outside clean ordinary-record fractions"
+        ],
+        "ordinary_action_record_counts": {
+          "dropback": {
+            "nullified_records": 1293,
+            "records": 22319
+          },
+          "run": {
+            "nullified_records": 390,
+            "records": 14256
+          }
+        },
+        "penalty_flag_rows": 3641,
+        "potential_unknown_action_pool": 49,
+        "raw_rows": 49492,
+        "raw_type_counts": {
+          "extra_point": 1308,
+          "field_goal": 1166,
+          "kickoff": 2955,
+          "no_play": 4936,
+          "null": 1446,
+          "pass": 20007,
+          "punt": 2119,
+          "qb_kneel": 437,
+          "qb_spike": 75,
+          "run": 15043
+        },
+        "timing_by_disposition": {
+          "accepted_evidence": {
+            "conflicting_snap_evidence": 3,
+            "live_play_evidence_not_nullified": 803,
+            "live_play_nullification_evidence": 1649,
+            "postplay_or_deadball_text_evidence": 68,
+            "presnap_no_snap_evidence": 1008,
+            "snap_or_timing_unresolved": 46
+          },
+          "declined_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 398,
+            "live_play_nullification_evidence": 1,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 14
+          },
+          "mention_without_parseable_clause": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 0,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 1
+          },
+          "mixed_accepted_and_declined": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 15,
+            "live_play_nullification_evidence": 42,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 2,
+            "snap_or_timing_unresolved": 1
+          },
+          "offsetting_only": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 27,
+            "live_play_nullification_evidence": 57,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 0
+          },
+          "unresolved_or_compound": {
+            "conflicting_snap_evidence": 0,
+            "live_play_evidence_not_nullified": 0,
+            "live_play_nullification_evidence": 3,
+            "postplay_or_deadball_text_evidence": 0,
+            "presnap_no_snap_evidence": 0,
+            "snap_or_timing_unresolved": 2
+          }
+        },
+        "timing_counts": {
+          "conflicting_snap_evidence": 3,
+          "live_play_evidence_not_nullified": 1243,
+          "live_play_nullification_evidence": 1752,
+          "postplay_or_deadball_text_evidence": 68,
+          "presnap_no_snap_evidence": 1010,
+          "snap_or_timing_unresolved": 64
+        },
+        "unknown_action_by_penalty_type": {
+          "Defensive Delay of Game": 4,
+          "Defensive Offside": 6,
+          "Defensive Too Many Men on Field": 29,
+          "Delay of Game": 168,
+          "Encroachment": 37,
+          "Face Mask": 1,
+          "False Start": 707,
+          "Illegal Shift": 1,
+          "Neutral Zone Infraction": 94,
+          "Offensive Too Many Men on Field": 10,
+          "Unnecessary Roughness": 2,
+          "Unsportsmanlike Conduct": 1,
+          "missing": 15
+        },
+        "unknown_action_candidates": 1075
+      }
+    }
+  },
+  "batch": "nullifying-penalty-identification-v1",
+  "controller_contract": "PenaltyCoverage/assess_penalty_support checks missing global hazard even on ordinary outcomes; scenario acknowledgements never clear blockers",
+  "controller_support_on_ordinary_sample": {
+    "blockers": [
+      "INTENDED_ACTION_EXPOSURES_UNIDENTIFIED",
+      "NO_SNAP_OPPORTUNITY_DENOMINATOR_UNIDENTIFIED",
+      "FULL_NULLIFICATION_HAZARD_NOT_IN_KERNEL"
+    ],
+    "complete_for_controller": false,
+    "evidence_reference": "dataset:a0500ee14d59ca26e9ab0372bb94b8f42de7f5c4318427bd4311a879be64dcc7",
+    "note": "Missing probability mass is unknown, not zero; this guard does not supply a hazard or adjudication",
+    "scenario_id": null,
+    "unresolved_probability": null
+  },
+  "dataset_id": "a0500ee14d59ca26e9ab0372bb94b8f42de7f5c4318427bd4311a879be64dcc7",
+  "decision": "No defensible full action-conditioned penalty hazard fit; preserve incumbent and expose unresolved coverage",
+  "interpretation_notes": {
+    "actor": "Clause team tokens often identify team; offensive/defensive role is conditional on observed action/phase",
+    "including_no_snap_one_record_one_opportunity": "assumes every eligible unknown-call no-snap record is one ordinary call opportunity; numerator is nullification OR no-snap interruption, not only live nullification",
+    "parser_validation": "Deterministic label rules with targeted tests, not independently annotated precision/recall or proof of legal timing",
+    "possibly_live_unknown_only": "hypothetical allocation of326potential ordinary live-nullification records; not sharp bounds",
+    "rate_keys": "Legacy run/dropback_nullification_record_fraction keys denote scenario event-record fractions; they are not estimated population hazards",
+    "scope": "No full hazard model, predictive calibration or proper-score target fitted; unknowns remain null rather than0"
+  },
+  "plan": {
+    "2025": "No new2025raw-file read, labels, fitting or predictions; old outcome bytes only hashed for provenance",
+    "allocation_fractions": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      "observed_action_fraction",
+      "not_ordinary"
+    ],
+    "audit_passes": 1,
+    "batch": "nullifying-penalty-identification-v1",
+    "folds": [
+      {
+        "audit_season": [
+          2022
+        ],
+        "history": [
+          2018,
+          2019,
+          2020,
+          2021
+        ]
+      },
+      {
+        "audit_season": [
+          2023
+        ],
+        "history": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022
+        ]
+      },
+      {
+        "audit_season": [
+          2024
+        ],
+        "history": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ]
+      }
+    ],
+    "max_model_fits": 0,
+    "missing_action_sensitivity": "Two pools: uncertain possibly-live records; plus unknown-call no-snap records under one-record-one-opportunity assumption",
+    "no_fit_reason": "No verified intended-action and ready-for-play exposure denominator for the full action-conditioned MDP hazard; recoverable played-record cohort is selected by observability",
+    "nonidentification_not_zero": "Unestimated hazard and unavailable proper/calibration scores remain null, not zero",
+    "one_thread": true,
+    "outcome_only": "Narrative/penalty/outcome labels never feed a pre-snap model",
+    "record_bootstrap_draws": 1000,
+    "rules": {
+      "action": "raw broad action or explicit pre-foul realized play narrative; not inferred from foul name, formation or next play",
+      "candidate": "penalty flag1 OR narrative penalty/penalties/offsetting mention; all other raw rows retained for denominators",
+      "clauses": "case-insensitive 'Penalty on' boundaries; separate declined/offsetting/enforced/flagged/unknown evidence",
+      "denominator": "PBP physical-action records, not ready-for-play or latent intended-action exposures",
+      "live_evidence": "raw live play_type, or explicit pre-foul pass/sack/scramble/run-location/kick/aborted-play narrative",
+      "model_features": [
+        "chosen_action",
+        "yardline_100"
+      ],
+      "no_hazard_claim": "Identification audit/allocations only; no unbiased action-conditioned penalty hazard inferred from observed-action subset",
+      "no_snap": "no_play/NoPlay, no live evidence, and explicit before-snap text or FalseStart/Encroachment/NeutralZoneInfraction/DelayOfGame",
+      "nullification": "live evidence plus no_play/NoPlay/NULLIFIED and not declined-only; accepted and offsetting distinguished separately",
+      "outcome_only_fields": [
+        "desc",
+        "penalty_type",
+        "penalty_team",
+        "penalty_yards",
+        "next_state",
+        "raw_play_type",
+        "qb_scramble"
+      ],
+      "unknown": "unresolved timing/actor/disposition/action retained; no narrative evidence is treated as proof of a snap or no-snap",
+      "version": 1
+    },
+    "seed": 42,
+    "wall_budget_seconds": 600,
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "runs": {
+    "audit": "20261129T044754-2c9d11a377",
+    "sensitivity": "20261129T044754-277565e7b4"
+  },
+  "sensitivity": {
+    "calibration": null,
+    "chronology": {
+      "2022": {
+        "history_seasons": [
+          2018,
+          2019,
+          2020,
+          2021
+        ],
+        "including_no_snap_one_record_one_opportunity": [
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": null,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.030219379517749917,
+                -0.02263813873089243
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.04967139088836232,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.026431758269380965,
+            "run_nullification_record_fraction": 0.023239632618981352,
+            "run_records": 14372,
+            "scenario": "observed_subset_only_not_population_hazard",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 935
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": -1,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.030219379517749917,
+                -0.02263813873089243
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.04967139088836232,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.026431758269380965,
+            "run_nullification_record_fraction": 0.023239632618981352,
+            "run_records": 14372,
+            "scenario": "none_of_pool_are_ordinary_live_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 935
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 935.0,
+            "assumed_pool_run_fraction": 1.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                0.027970411395931764,
+                0.03849572056569884
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.04967139088836232,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": 0.033231855992149874,
+            "run_nullification_record_fraction": 0.08290324688051219,
+            "run_records": 14372,
+            "scenario": "all_pool_assumed_run_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 935
+          },
+          {
+            "allocated_dropback_records": 233.75,
+            "allocated_run_records": 701.25,
+            "assumed_pool_run_fraction": 0.75,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                0.004895051953516984,
+                0.013596290335384226
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05950023782396602,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": 0.009181035292316134,
+            "run_nullification_record_fraction": 0.06868127311628215,
+            "run_records": 14372,
+            "scenario": "pool75percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 935
+          },
+          {
+            "allocated_dropback_records": 467.5,
+            "allocated_run_records": 467.5,
+            "assumed_pool_run_fraction": 0.5,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.018950374983703423,
+                -0.011157482661346344
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.06912785478114257,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.015116601032700912,
+            "run_nullification_record_fraction": 0.05401125374844166,
+            "run_records": 14372,
+            "scenario": "pool50percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 935
+          },
+          {
+            "allocated_dropback_records": 701.25,
+            "allocated_run_records": 233.75,
+            "assumed_pool_run_fraction": 0.25,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.04363290682263483,
+                -0.03574819187616884
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.0785603589348997,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.039688681684501737,
+            "run_nullification_record_fraction": 0.03887167725039796,
+            "run_records": 14372,
+            "scenario": "pool25percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 935
+          },
+          {
+            "allocated_dropback_records": 935.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": 0.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.06912406529211833,
+                -0.05980639359347774
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.0878036220066947,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.06456398938771335,
+            "run_nullification_record_fraction": 0.023239632618981352,
+            "run_records": 14372,
+            "scenario": "all_pool_assumed_dropback_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 935
+          },
+          {
+            "allocated_dropback_records": 569.2355534990065,
+            "allocated_run_records": 365.7644465009935,
+            "assumed_pool_run_fraction": 0.3911919213914369,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.029449573812747657,
+                -0.022083991570660683
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.07325681450994169,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.02577577021443933,
+            "run_nullification_record_fraction": 0.04748104429550236,
+            "run_records": 14372,
+            "scenario": "allocate_by_observed_action_record_fraction",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 935
+          }
+        ],
+        "possibly_live_unknown_only": [
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": null,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.030219379517749917,
+                -0.02263813873089243
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.04967139088836232,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.026431758269380965,
+            "run_nullification_record_fraction": 0.023239632618981352,
+            "run_records": 14372,
+            "scenario": "observed_subset_only_not_population_hazard",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 56
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": -1,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.030219379517749917,
+                -0.02263813873089243
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.04967139088836232,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.026431758269380965,
+            "run_nullification_record_fraction": 0.023239632618981352,
+            "run_records": 14372,
+            "scenario": "none_of_pool_are_ordinary_live_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 56
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 56.0,
+            "assumed_pool_run_fraction": 1.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.02653396826413122,
+                -0.01873082324837022
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.04967139088836232,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.022640617392382278,
+            "run_nullification_record_fraction": 0.02703077349598004,
+            "run_records": 14372,
+            "scenario": "all_pool_assumed_run_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 56
+          },
+          {
+            "allocated_dropback_records": 14.0,
+            "allocated_run_records": 42.0,
+            "assumed_pool_run_fraction": 0.75,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.02798009520678571,
+                -0.020379754257741606
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05026585049819043,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.024180100532878925,
+            "run_nullification_record_fraction": 0.026085749965311503,
+            "run_records": 14372,
+            "scenario": "pool75percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 56
+          },
+          {
+            "allocated_dropback_records": 28.0,
+            "allocated_run_records": 28.0,
+            "assumed_pool_run_fraction": 0.5,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.02957136872093252,
+                -0.021903362325946057
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05085956686760438,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.02572067797871549,
+            "run_nullification_record_fraction": 0.025138888888888888,
+            "run_records": 14372,
+            "scenario": "pool50percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 56
+          },
+          {
+            "allocated_dropback_records": 42.0,
+            "allocated_run_records": 14.0,
+            "assumed_pool_run_fraction": 0.25,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.031011590417928572,
+                -0.023556256613821356
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05145254138962024,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.0272623564876322,
+            "run_nullification_record_fraction": 0.024190184901988043,
+            "run_records": 14372,
+            "scenario": "pool25percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 56
+          },
+          {
+            "allocated_dropback_records": 56.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": 0.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03277534942184254,
+                -0.025035913741585463
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.052044775453775144,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.028805142834793792,
+            "run_nullification_record_fraction": 0.023239632618981352,
+            "run_records": 14372,
+            "scenario": "all_pool_assumed_dropback_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 56
+          },
+          {
+            "allocated_dropback_records": 34.093252402079536,
+            "allocated_run_records": 21.906747597920464,
+            "assumed_pool_run_fraction": 0.3911919213914369,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.030176541257614185,
+                -0.022602169035750953
+              ],
+              "draws": 1000,
+              "games": 284,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.051117739634394435,
+            "dropback_records": 22367,
+            "known_dropback_nullifications": 1111,
+            "known_run_nullifications": 334,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.026391530562815256,
+            "run_nullification_record_fraction": 0.02472620907157918,
+            "run_records": 14372,
+            "scenario": "allocate_by_observed_action_record_fraction",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 56
+          }
+        ]
+      },
+      "2023": {
+        "history_seasons": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022
+        ],
+        "including_no_snap_one_record_one_opportunity": [
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": null,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03374737636397794,
+                -0.02598303323836065
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.050666084297881636,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.029702022689210787,
+            "run_nullification_record_fraction": 0.02096406160867085,
+            "run_records": 14024,
+            "scenario": "observed_subset_only_not_population_hazard",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 992
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": -1,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03374737636397794,
+                -0.02598303323836065
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.050666084297881636,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.029702022689210787,
+            "run_nullification_record_fraction": 0.02096406160867085,
+            "run_records": 14024,
+            "scenario": "none_of_pool_are_ordinary_live_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 992
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 992.0,
+            "assumed_pool_run_fraction": 1.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                0.0293987217527495,
+                0.0404417170711311
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.050666084297881636,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": 0.03497589758810664,
+            "run_nullification_record_fraction": 0.08564198188598827,
+            "run_records": 14024,
+            "scenario": "all_pool_assumed_run_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 992
+          },
+          {
+            "allocated_dropback_records": 248.0,
+            "allocated_run_records": 744.0,
+            "assumed_pool_run_fraction": 0.75,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                0.004978568418843724,
+                0.013992643090041355
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.06083913062265048,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": 0.00944797663628777,
+            "run_nullification_record_fraction": 0.07028710725893825,
+            "run_records": 14024,
+            "scenario": "pool75percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 992
+          },
+          {
+            "allocated_dropback_records": 496.0,
+            "allocated_run_records": 496.0,
+            "assumed_pool_run_fraction": 0.5,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.02031963426266877,
+                -0.012499238926034892
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.07079646017699115,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.01638874667836856,
+            "run_nullification_record_fraction": 0.05440771349862259,
+            "run_records": 14024,
+            "scenario": "pool50percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 992
+          },
+          {
+            "allocated_dropback_records": 744.0,
+            "allocated_run_records": 248.0,
+            "assumed_pool_run_fraction": 0.25,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.046556894482612986,
+                -0.03860586086774764
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.08054486230381996,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.042568404904716826,
+            "run_nullification_record_fraction": 0.03797645739910314,
+            "run_records": 14024,
+            "scenario": "pool25percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 992
+          },
+          {
+            "allocated_dropback_records": 992.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": 0.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.07367199430666306,
+                -0.06455435332718229
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.0900908443923473,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.06912678278367645,
+            "run_nullification_record_fraction": 0.02096406160867085,
+            "run_records": 14024,
+            "scenario": "all_pool_assumed_dropback_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 992
+          },
+          {
+            "allocated_dropback_records": 615.1802594869849,
+            "allocated_run_records": 376.819740513015,
+            "assumed_pool_run_fraction": 0.37985860938811994,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03289686821246056,
+                -0.025317923513479716
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.07550687574037858,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.028924823287778567,
+            "run_nullification_record_fraction": 0.04658205245260001,
+            "run_records": 14024,
+            "scenario": "allocate_by_observed_action_record_fraction",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 992
+          }
+        ],
+        "possibly_live_unknown_only": [
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": null,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03374737636397794,
+                -0.02598303323836065
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.050666084297881636,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.029702022689210787,
+            "run_nullification_record_fraction": 0.02096406160867085,
+            "run_records": 14024,
+            "scenario": "observed_subset_only_not_population_hazard",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 52
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": -1,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03374737636397794,
+                -0.02598303323836065
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.050666084297881636,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.029702022689210787,
+            "run_nullification_record_fraction": 0.02096406160867085,
+            "run_records": 14024,
+            "scenario": "none_of_pool_are_ordinary_live_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 52
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 52.0,
+            "assumed_pool_run_fraction": 1.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03000963248138851,
+                -0.02223370367152031
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.050666084297881636,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.02608523746639542,
+            "run_nullification_record_fraction": 0.024580846831486217,
+            "run_records": 14024,
+            "scenario": "all_pool_assumed_run_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 52
+          },
+          {
+            "allocated_dropback_records": 13.0,
+            "allocated_run_records": 39.0,
+            "assumed_pool_run_fraction": 0.75,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03137825846526356,
+                -0.023790437776351463
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05120481927710843,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.027525661202728854,
+            "run_nullification_record_fraction": 0.023679158074379578,
+            "run_records": 14024,
+            "scenario": "pool75percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 52
+          },
+          {
+            "allocated_dropback_records": 26.0,
+            "allocated_run_records": 26.0,
+            "assumed_pool_run_fraction": 0.5,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03286964980724635,
+                -0.0252384816371786
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.051742943152567514,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.02896714244082374,
+            "run_nullification_record_fraction": 0.022775800711743774,
+            "run_records": 14024,
+            "scenario": "pool50percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 52
+          },
+          {
+            "allocated_dropback_records": 39.0,
+            "allocated_run_records": 13.0,
+            "assumed_pool_run_fraction": 0.25,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03444061033041739,
+                -0.026683327720905852
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05228045696346036,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.03040968685588752,
+            "run_nullification_record_fraction": 0.021870770107572844,
+            "run_records": 14024,
+            "scenario": "pool25percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 52
+          },
+          {
+            "allocated_dropback_records": 52.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": 0.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03592125383998829,
+                -0.02804426639455167
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05281736174663355,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.0318533001379627,
+            "run_nullification_record_fraction": 0.02096406160867085,
+            "run_records": 14024,
+            "scenario": "all_pool_assumed_dropback_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 52
+          },
+          {
+            "allocated_dropback_records": 32.247352311817764,
+            "allocated_run_records": 19.752647688182236,
+            "assumed_pool_run_fraction": 0.37985860938811994,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.033688431191203835,
+                -0.025953905969715692
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05200132985836175,
+            "dropback_records": 22895,
+            "known_dropback_nullifications": 1160,
+            "known_run_nullifications": 294,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.02966024656252125,
+            "run_nullification_record_fraction": 0.0223410832958405,
+            "run_records": 14024,
+            "scenario": "allocate_by_observed_action_record_fraction",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 52
+          }
+        ]
+      },
+      "2024": {
+        "history_seasons": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "including_no_snap_one_record_one_opportunity": [
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": null,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03477542919293703,
+                -0.026734400503897075
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.057932703078094894,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.030575800721192536,
+            "run_nullification_record_fraction": 0.027356902356902357,
+            "run_records": 14256,
+            "scenario": "observed_subset_only_not_population_hazard",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 1059
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": -1,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03477542919293703,
+                -0.026734400503897075
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.057932703078094894,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.030575800721192536,
+            "run_nullification_record_fraction": 0.027356902356902357,
+            "run_records": 14256,
+            "scenario": "none_of_pool_are_ordinary_live_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 1059
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 1059.0,
+            "assumed_pool_run_fraction": 1.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                0.03047897965190122,
+                0.04243511439932595
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.057932703078094894,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": 0.03668042130976015,
+            "run_nullification_record_fraction": 0.09461312438785505,
+            "run_records": 14256,
+            "scenario": "all_pool_assumed_run_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 1059
+          },
+          {
+            "allocated_dropback_records": 264.75,
+            "allocated_run_records": 794.25,
+            "assumed_pool_run_fraction": 0.75,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                0.00471101607913064,
+                0.014442440210349662
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.0689765871478386,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": 0.009709813410291673,
+            "run_nullification_record_fraction": 0.07868640055813027,
+            "run_records": 14256,
+            "scenario": "pool75percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 1059
+          },
+          {
+            "allocated_dropback_records": 529.5,
+            "allocated_run_records": 529.5,
+            "assumed_pool_run_fraction": 0.5,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.021916261916919526,
+                -0.013567586114472601
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.07976453596516182,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.0175752288737547,
+            "run_nullification_record_fraction": 0.062189307091407124,
+            "run_records": 14256,
+            "scenario": "pool50percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 1059
+          },
+          {
+            "allocated_dropback_records": 794.25,
+            "allocated_run_records": 264.75,
+            "assumed_pool_run_fraction": 0.25,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.0493960457647885,
+                -0.041516524241725035
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.09030534433712264,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.04521469819281192,
+            "run_nullification_record_fraction": 0.04509064614431073,
+            "run_records": 14256,
+            "scenario": "pool25percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 1059
+          },
+          {
+            "allocated_dropback_records": 1059.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": 0.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.07785470140819545,
+                -0.0691941717887734
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.10060740867482248,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.07325050631792013,
+            "run_nullification_record_fraction": 0.027356902356902357,
+            "run_records": 14256,
+            "scenario": "all_pool_assumed_dropback_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 1059
+          },
+          {
+            "allocated_dropback_records": 646.2288721804512,
+            "allocated_run_records": 412.77112781954884,
+            "assumed_pool_run_fraction": 0.38977443609022555,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03380626867304062,
+                -0.025986952450005315
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.08444195714198122,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+            "run_minus_dropback": -0.029715414555391867,
+            "run_nullification_record_fraction": 0.05472654258658935,
+            "run_records": 14256,
+            "scenario": "allocate_by_observed_action_record_fraction",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 1059
+          }
+        ],
+        "possibly_live_unknown_only": [
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": null,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03477542919293703,
+                -0.026734400503897075
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.057932703078094894,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.030575800721192536,
+            "run_nullification_record_fraction": 0.027356902356902357,
+            "run_records": 14256,
+            "scenario": "observed_subset_only_not_population_hazard",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 49
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": -1,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03477542919293703,
+                -0.026734400503897075
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.057932703078094894,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.030575800721192536,
+            "run_nullification_record_fraction": 0.027356902356902357,
+            "run_records": 14256,
+            "scenario": "none_of_pool_are_ordinary_live_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 49
+          },
+          {
+            "allocated_dropback_records": 0.0,
+            "allocated_run_records": 49.0,
+            "assumed_pool_run_fraction": 1.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03175427207076603,
+                -0.023073636951732136
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.057932703078094894,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.027244132648175285,
+            "run_nullification_record_fraction": 0.03068857042991961,
+            "run_records": 14256,
+            "scenario": "all_pool_assumed_run_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 49
+          },
+          {
+            "allocated_dropback_records": 12.25,
+            "allocated_run_records": 36.75,
+            "assumed_pool_run_fraction": 0.75,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03301823308009879,
+                -0.024567778527043567
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05844948222781976,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.02859168719187496,
+            "run_nullification_record_fraction": 0.0298577950359448,
+            "run_records": 14256,
+            "scenario": "pool75percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 49
+          },
+          {
+            "allocated_dropback_records": 24.5,
+            "allocated_run_records": 24.5,
+            "assumed_pool_run_fraction": 0.5,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.0341450910421627,
+                -0.02601016381823044
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.058965694721059815,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.02994010037912501,
+            "run_nullification_record_fraction": 0.029025594341934805,
+            "run_records": 14256,
+            "scenario": "pool50percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 49
+          },
+          {
+            "allocated_dropback_records": 36.75,
+            "allocated_run_records": 12.25,
+            "assumed_pool_run_fraction": 0.25,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03556115832769566,
+                -0.027478741909673234
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05948134148932601,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.0312893768125086,
+            "run_nullification_record_fraction": 0.028191964676817408,
+            "run_records": 14256,
+            "scenario": "pool25percent_run",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 49
+          },
+          {
+            "allocated_dropback_records": 49.0,
+            "allocated_run_records": 0.0,
+            "assumed_pool_run_fraction": 0.0,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.03692448061567866,
+                -0.02876972609327059
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.0599964234620887,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.032639521105186343,
+            "run_nullification_record_fraction": 0.027356902356902357,
+            "run_records": 14256,
+            "scenario": "all_pool_assumed_dropback_nullifications",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 49
+          },
+          {
+            "allocated_dropback_records": 29.90105263157895,
+            "allocated_run_records": 19.09894736842105,
+            "assumed_pool_run_fraction": 0.38977443609022555,
+            "conditional_record_bootstrap": {
+              "confidence_interval_95": [
+                -0.034723958853622415,
+                -0.02669979017634048
+              ],
+              "draws": 1000,
+              "games": 285,
+              "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+              "resampling_unit": "game",
+              "seed": 42,
+              "unit": "probability",
+              "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+            },
+            "dropback_nullification_record_fraction": 0.05919311421694301,
+            "dropback_records": 22319,
+            "known_dropback_nullifications": 1293,
+            "known_run_nullifications": 390,
+            "pool_kind": "possibly_live_unknown_action_records",
+            "run_minus_dropback": -0.030534892730931004,
+            "run_nullification_record_fraction": 0.028658221486012006,
+            "run_records": 14256,
+            "scenario": "allocate_by_observed_action_record_fraction",
+            "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+            "unknown_pool": 49
+          }
+        ]
+      }
+    },
+    "field_support": [
+      {
+        "field_interval_left_open_right_closed": [
+          0,
+          20
+        ],
+        "no_snap_evidence": 1038,
+        "ordinary_known_action_records": 37973,
+        "uncertain_action_pool": 100
+      },
+      {
+        "field_interval_left_open_right_closed": [
+          20,
+          40
+        ],
+        "no_snap_evidence": 1240,
+        "ordinary_known_action_records": 47700,
+        "uncertain_action_pool": 69
+      },
+      {
+        "field_interval_left_open_right_closed": [
+          40,
+          60
+        ],
+        "no_snap_evidence": 1648,
+        "ordinary_known_action_records": 63078,
+        "uncertain_action_pool": 72
+      },
+      {
+        "field_interval_left_open_right_closed": [
+          60,
+          80
+        ],
+        "no_snap_evidence": 1917,
+        "ordinary_known_action_records": 83427,
+        "uncertain_action_pool": 74
+      },
+      {
+        "field_interval_left_open_right_closed": [
+          80,
+          100
+        ],
+        "no_snap_evidence": 520,
+        "ordinary_known_action_records": 20479,
+        "uncertain_action_pool": 11
+      }
+    ],
+    "hazard_model": null,
+    "pools": {
+      "including_no_snap_one_record_one_opportunity": [
+        {
+          "allocated_dropback_records": 0.0,
+          "allocated_run_records": 0.0,
+          "assumed_pool_run_fraction": null,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.029755598522619865,
+              -0.02680096175117023
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05353809170651868,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+          "run_minus_dropback": -0.02831080717225716,
+          "run_nullification_record_fraction": 0.02522728453426152,
+          "run_records": 96245,
+          "scenario": "observed_subset_only_not_population_hazard",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 6689
+        },
+        {
+          "allocated_dropback_records": 0.0,
+          "allocated_run_records": 0.0,
+          "assumed_pool_run_fraction": -1,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.029755598522619865,
+              -0.02680096175117023
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05353809170651868,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+          "run_minus_dropback": -0.02831080717225716,
+          "run_nullification_record_fraction": 0.02522728453426152,
+          "run_records": 96245,
+          "scenario": "none_of_pool_are_ordinary_live_nullifications",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 6689
+        },
+        {
+          "allocated_dropback_records": 0.0,
+          "allocated_run_records": 6689.0,
+          "assumed_pool_run_fraction": 1.0,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              0.03307208134928541,
+              0.03717152279839628
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05353809170651868,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+          "run_minus_dropback": 0.035033225836761474,
+          "run_nullification_record_fraction": 0.08857131754328015,
+          "run_records": 96245,
+          "scenario": "all_pool_assumed_run_nullifications",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 6689
+        },
+        {
+          "allocated_dropback_records": 1672.25,
+          "allocated_run_records": 5016.75,
+          "assumed_pool_run_fraction": 0.75,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              0.008293356020507108,
+              0.01171689698419721
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.06354997414353422,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+          "run_minus_dropback": 0.00996988898346092,
+          "run_nullification_record_fraction": 0.07351986312699514,
+          "run_records": 96245,
+          "scenario": "pool75percent_run",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 6689
+        },
+        {
+          "allocated_dropback_records": 3344.5,
+          "allocated_run_records": 3344.5,
+          "assumed_pool_run_fraction": 0.5,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.016854780579916805,
+              -0.013849151852888467
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.07335225796759444,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+          "run_minus_dropback": -0.015389320107679488,
+          "run_nullification_record_fraction": 0.05796293785991495,
+          "run_records": 96245,
+          "scenario": "pool50percent_run",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 6689
+        },
+        {
+          "allocated_dropback_records": 5016.75,
+          "allocated_run_records": 1672.25,
+          "assumed_pool_run_fraction": 0.25,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.0425669911746599,
+              -0.03957843905258245
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.08295145691210519,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+          "run_minus_dropback": -0.04107681276104907,
+          "run_nullification_record_fraction": 0.04187464415105612,
+          "run_records": 96245,
+          "scenario": "pool25percent_run",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 6689
+        },
+        {
+          "allocated_dropback_records": 6689.0,
+          "allocated_run_records": 0.0,
+          "assumed_pool_run_fraction": 0.0,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.06891073472151488,
+              -0.06535811580035841
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.09235381757316019,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+          "run_minus_dropback": -0.06712653303889868,
+          "run_nullification_record_fraction": 0.02522728453426152,
+          "run_records": 96245,
+          "scenario": "all_pool_assumed_dropback_nullifications",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 6689
+        },
+        {
+          "allocated_dropback_records": 4140.949461127141,
+          "allocated_run_records": 2548.0505388728593,
+          "assumed_pool_run_fraction": 0.38093146043846005,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.02899004467912429,
+              -0.02611542046114474
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.07794904735871727,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "no_snap_plus_uncertain_records_one_opportunity_assumption",
+          "run_minus_dropback": -0.027580620513603354,
+          "run_nullification_record_fraction": 0.05036842684511392,
+          "run_records": 96245,
+          "scenario": "allocate_by_observed_action_record_fraction",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 6689
+        }
+      ],
+      "possibly_live_unknown_only": [
+        {
+          "allocated_dropback_records": 0.0,
+          "allocated_run_records": 0.0,
+          "assumed_pool_run_fraction": null,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.029755598522619865,
+              -0.02680096175117023
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05353809170651868,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "possibly_live_unknown_action_records",
+          "run_minus_dropback": -0.02831080717225716,
+          "run_nullification_record_fraction": 0.02522728453426152,
+          "run_records": 96245,
+          "scenario": "observed_subset_only_not_population_hazard",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 326
+        },
+        {
+          "allocated_dropback_records": 0.0,
+          "allocated_run_records": 0.0,
+          "assumed_pool_run_fraction": -1,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.029755598522619865,
+              -0.02680096175117023
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05353809170651868,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "possibly_live_unknown_action_records",
+          "run_minus_dropback": -0.02831080717225716,
+          "run_nullification_record_fraction": 0.02522728453426152,
+          "run_records": 96245,
+          "scenario": "none_of_pool_are_ordinary_live_nullifications",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 326
+        },
+        {
+          "allocated_dropback_records": 0.0,
+          "allocated_run_records": 326.0,
+          "assumed_pool_run_fraction": 1.0,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.026530082517085208,
+              -0.023476770382712557
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05353809170651868,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "possibly_live_unknown_action_records",
+          "run_minus_dropback": -0.025020213668598395,
+          "run_nullification_record_fraction": 0.028517878037920285,
+          "run_records": 96245,
+          "scenario": "all_pool_assumed_run_nullifications",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 326
+        },
+        {
+          "allocated_dropback_records": 81.5,
+          "allocated_run_records": 244.5,
+          "assumed_pool_run_fraction": 0.75,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.027774984773780577,
+              -0.024819526094468608
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05403099809257254,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "possibly_live_unknown_action_records",
+          "run_minus_dropback": -0.02633368387703613,
+          "run_nullification_record_fraction": 0.027697314215536405,
+          "run_records": 96245,
+          "scenario": "pool75percent_run",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 326
+        },
+        {
+          "allocated_dropback_records": 163.0,
+          "allocated_run_records": 163.0,
+          "assumed_pool_run_fraction": 0.5,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.029121445238724442,
+              -0.02615850866444563
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.054523391346000316,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "possibly_live_unknown_action_records",
+          "run_minus_dropback": -0.027648028305588733,
+          "run_nullification_record_fraction": 0.026875363040411583,
+          "run_records": 96245,
+          "scenario": "pool50percent_run",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 326
+        },
+        {
+          "allocated_dropback_records": 244.5,
+          "allocated_run_records": 81.5,
+          "assumed_pool_run_fraction": 0.25,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.030411588655844275,
+              -0.027453426894951692
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05501527226766843,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "possibly_live_unknown_action_records",
+          "run_minus_dropback": -0.02896325127656007,
+          "run_nullification_record_fraction": 0.026052020991108364,
+          "run_records": 96245,
+          "scenario": "pool25percent_run",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 326
+        },
+        {
+          "allocated_dropback_records": 326.0,
+          "allocated_run_records": 0.0,
+          "assumed_pool_run_fraction": 0.0,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.03179455977036608,
+              -0.028754023681954555
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05550664165677755,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "possibly_live_unknown_action_records",
+          "run_minus_dropback": -0.030279357122516032,
+          "run_nullification_record_fraction": 0.02522728453426152,
+          "run_records": 96245,
+          "scenario": "all_pool_assumed_dropback_nullifications",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 326
+        },
+        {
+          "allocated_dropback_records": 201.816343897062,
+          "allocated_run_records": 124.18365610293797,
+          "assumed_pool_run_fraction": 0.38093146043846005,
+          "conditional_record_bootstrap": {
+            "confidence_interval_95": [
+              -0.029716337461812577,
+              -0.026763972209214153
+            ],
+            "draws": 1000,
+            "games": 1942,
+            "quantity": "run_minus_dropback_record_fraction_under_fixed_allocation_assumption",
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "probability",
+            "warning": "Conditional variation of selected recorded units; not identification bounds, causal uncertainty or calibrated population hazard"
+          },
+          "dropback_nullification_record_fraction": 0.05475772536610718,
+          "dropback_records": 156412,
+          "known_dropback_nullifications": 8374,
+          "known_run_nullifications": 2428,
+          "pool_kind": "possibly_live_unknown_action_records",
+          "run_minus_dropback": -0.028274325182802713,
+          "run_nullification_record_fraction": 0.026483400183304466,
+          "run_records": 96245,
+          "scenario": "allocate_by_observed_action_record_fraction",
+          "status": "assumption-dependent record fractions; not identified hazards or sharp bounds",
+          "unknown_pool": 326
+        }
+      ]
+    },
+    "proper_scores": null,
+    "reason": "No verified intended-action and ready-for-play exposure denominator for the full action-conditioned MDP hazard; recoverable played-record cohort is selected by observability",
+    "scope": "assumption-dependent recorded-event fractions, not population hazards"
+  }
+}

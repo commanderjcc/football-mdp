@@ -1,0 +1,151 @@
+{
+  "dataset_id": "367b675cfcf0d45769826ae4c3d787ffdf023a159012cb82b8e2529c3063d2d0",
+  "files": [
+    {
+      "bytes": 81281,
+      "path": "data/field_goal/kicks.parquet",
+      "sha256": "2e08963fcce0b20528d2f9a622cd35ba6d40ecede1a3667ac76a02202e6ba0ec"
+    },
+    {
+      "bytes": 92357,
+      "path": "data/kicker/kicks.parquet",
+      "sha256": "6962601bfc6f2b98cc78b66710e0d41ec3b08e31b2f20b4db1f80ae4a5111547"
+    },
+    {
+      "bytes": 20807683,
+      "path": "data/raw/play_by_play_2018.parquet",
+      "sha256": "f7094b6b7e823a7fbd77702200a96596ca8ae838764eb43237df2b4f2f3006dc"
+    },
+    {
+      "bytes": 20903448,
+      "path": "data/raw/play_by_play_2019.parquet",
+      "sha256": "c336c366cdbc64eed18ada671a8dbe916051ea975f87ca2c454827633ed5353d"
+    },
+    {
+      "bytes": 21057106,
+      "path": "data/raw/play_by_play_2020.parquet",
+      "sha256": "05542194fdf3eed4b99d52847bba784bea3bea77448efa3b3acd6b640b5ab554"
+    },
+    {
+      "bytes": 22101641,
+      "path": "data/raw/play_by_play_2021.parquet",
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4"
+    },
+    {
+      "bytes": 22234819,
+      "path": "data/raw/play_by_play_2022.parquet",
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63"
+    },
+    {
+      "bytes": 22380522,
+      "path": "data/raw/play_by_play_2023.parquet",
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053"
+    },
+    {
+      "bytes": 22221617,
+      "path": "data/raw/play_by_play_2024.parquet",
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+    }
+  ],
+  "recipe": {
+    "previous_dataset_id": "349049c00fa3de5cb10efc05bb553c81f7bd9eb6697441b42f2362d383893c95",
+    "schema": {
+      "actor_contract": "Only apply kicker ability when caller supplies intended_kicker_player_id before attempt; raw realized ID is not automatically known",
+      "distance": "original monotone four-ramp curve of pre-snap yardline_100, fixed within fold, L2=1",
+      "excluded": [
+        "down",
+        "distance_to_gain",
+        "clock",
+        "score",
+        "team",
+        "current_game_outcome",
+        "future_kicker_totals",
+        "weather",
+        "actual_kick_distance",
+        "retrospective_rating_features"
+      ],
+      "history": "only games dated strictly before forecast game_date; same-date games never update each other",
+      "left_censoring": "history starts2018; unseen means no earlier eligible record here, not necessarily NFL debut",
+      "offset": "MAP log-odds offset with Normal(0,1/precision) prior; posterior solved from historical distance logits and outcomes",
+      "population_cutoff": "distance curve fit only on preceding training seasons; never refit within validation",
+      "prior_precisions": [
+        4,
+        16
+      ],
+      "scope": "same prior field-goal cohort plus valid game_date and strict calendar date<2025-01-01; no actor-completeness filter",
+      "target": "P(make|clean unblocked ordinary FG, supplied intended kicker); not unconditional score probability or joint transition",
+      "uncertainty": "Laplace offset standard error, conditional on fixed distance curve and declared prior; not independently calibrated",
+      "unseen_actor": "missing/unsupplied/unseen ID has zero offset and uses population curve; prior uncertainty retained",
+      "update": "forecast every attempt on date using frozen snapshot, then append that date's outcomes for later dates",
+      "version": 1
+    },
+    "transform_sha256": "d652272431d88fca41240b0a9da9105c92e9f6a5ebdd0a716b7b4d14f083b82a",
+    "version": 1
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "attribution": "nflverse/nflfastR, realized kicker IDs and game dates",
+      "http_etag": "\"0x8DF4D833E2FD1F4\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:10:18 GMT",
+      "retrieved_at": "2026-11-29T02:25:56.684140+00:00",
+      "sha256": "f7094b6b7e823a7fbd77702200a96596ca8ae838764eb43237df2b4f2f3006dc",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2018.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR, realized kicker IDs and game dates",
+      "http_etag": "\"0x8DF4D8353E32DEC\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:10:55 GMT",
+      "retrieved_at": "2026-11-29T02:25:53.360426+00:00",
+      "sha256": "c336c366cdbc64eed18ada671a8dbe916051ea975f87ca2c454827633ed5353d",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2019.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR, realized kicker IDs and game dates",
+      "http_etag": "\"0x8DF4D83661332A2\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:25 GMT",
+      "retrieved_at": "2026-11-29T02:25:56.357617+00:00",
+      "sha256": "05542194fdf3eed4b99d52847bba784bea3bea77448efa3b3acd6b640b5ab554",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2020.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR, realized kicker IDs and game dates",
+      "http_etag": "\"0x8DF4D835F2A8C1A\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:14 GMT",
+      "retrieved_at": "2026-11-29T02:25:55.191262+00:00",
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR, realized kicker IDs and game dates",
+      "http_etag": "\"0x8DF4D836AE05602\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:33 GMT",
+      "retrieved_at": "2026-11-29T02:25:53.379926+00:00",
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR, realized kicker IDs and game dates",
+      "http_etag": "\"0x8DF4D83679B1CF2\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:28 GMT",
+      "retrieved_at": "2026-11-29T02:25:53.392389+00:00",
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
+    },
+    {
+      "attribution": "nflverse/nflfastR, realized kicker IDs and game dates",
+      "http_etag": "\"0x8DF4D836E97CCCF\"",
+      "http_last_modified": "Sat, 28 Nov 2026 19:11:40 GMT",
+      "retrieved_at": "2026-11-29T02:25:55.476020+00:00",
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "terms_reference": "https://nflverse.nflverse.com/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
+    }
+  ]
+}

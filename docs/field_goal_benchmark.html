@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;color:var(--foreground);font:13px var(--font-sans)}h2{font-size:18px;margin:0 0 8px}
+p{line-height:1.5;color:var(--muted-foreground)}.row{display:grid;grid-template-columns:245px minmax(40px,1fr) 65px;gap:10px;margin:18px 0;align-items:center}
+.axis{position:relative;height:18px;background:linear-gradient(to right,transparent 49.8%,var(--border) 49.8%,var(--border) 50.2%,transparent 50.2%)}
+i{position:absolute;top:7px;height:4px;background:var(--chart-1)}b{position:absolute;top:3px;width:10px;height:12px;background:var(--chart-1);transform:translateX(-50%);border-radius:2px}
+strong{text-align:right;font-variant-numeric:tabular-nums}.box{padding:16px;background:var(--card);border-radius:var(--radius);margin:20px 0}
+@media(max-width:500px){.row{grid-template-columns:155px minmax(40px,1fr) 55px;font-size:11px;gap:6px}}</style></head><body>
+<h2>Field-goal environment: no clear development gain</h2>
+<p>Environment minus matched distance-only log loss. Left improves; right worsens.
+Points and nominal 95% game-bootstrap intervals. Three pre-2025 rolling folds.</p><div class="row"><span>Roof status · L2=1</span><div class="axis"><i style="left:32.67%;width:26.13%"></i><b style="left:44.93%"></b></div><strong>-0.0003</strong></div><div class="row"><span>Roof status · L2=10</span><div class="axis"><i style="left:34.13%;width:23.25%"></i><b style="left:45.05%"></b></div><strong>-0.0003</strong></div><div class="row"><span>Wind + temperature · L2=1</span><div class="axis"><i style="left:35.58%;width:52.03%"></i><b style="left:62.07%"></b></div><strong>+0.0008</strong></div><div class="row"><span>Wind + temperature + wind × distance · L2=1</span><div class="axis"><i style="left:35.58%;width:52.03%"></i><b style="left:62.07%"></b></div><strong>+0.0008</strong></div><div class="row"><span>Wind + temperature · L2=10</span><div class="axis"><i style="left:37.11%;width:49.22%"></i><b style="left:62.21%"></b></div><strong>+0.0008</strong></div><div class="row"><span>Wind + temperature + wind × distance · L2=10</span><div class="axis"><i style="left:38.60%;width:55.03%"></i><b style="left:66.84%"></b></div><strong>+0.0011</strong></div>
+<div class="box"><strong>Retain the current portfolio</strong><p>Roof: 3,300 validation attempts.
+Weather: 1,681 recorded outdoor attempts. Separate cohorts, identical plays within each comparison.
+Weather is a game-level proxy, not a timestamped kick measurement.</p></div>
+<p>No invented weather, headwind inference or 2025 re-evaluation. Binary make/miss results condition on clean,
+unblocked ordinary kicks and do not replace the joint transition distribution.</p></body></html>

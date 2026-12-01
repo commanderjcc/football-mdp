@@ -1,0 +1,4216 @@
+{
+  "actor_feed_missing": "If intended kicker not supplied before attempt, use distance-only population curve",
+  "batch": "historical-kicker-ability-v1",
+  "cohort_count": 3181,
+  "coverage": {
+    "availability_limit": "retrospective recorded actor benchmark conditional on intended-actor availability, not proof of a live roster feed",
+    "previous_dataset_id": "349049c00fa3de5cb10efc05bb553c81f7bd9eb6697441b42f2362d383893c95",
+    "rows": 7214,
+    "schema": {
+      "actor_contract": "Only apply kicker ability when caller supplies intended_kicker_player_id before attempt; raw realized ID is not automatically known",
+      "distance": "original monotone four-ramp curve of pre-snap yardline_100, fixed within fold, L2=1",
+      "excluded": [
+        "down",
+        "distance_to_gain",
+        "clock",
+        "score",
+        "team",
+        "current_game_outcome",
+        "future_kicker_totals",
+        "weather",
+        "actual_kick_distance",
+        "retrospective_rating_features"
+      ],
+      "history": "only games dated strictly before forecast game_date; same-date games never update each other",
+      "left_censoring": "history starts2018; unseen means no earlier eligible record here, not necessarily NFL debut",
+      "offset": "MAP log-odds offset with Normal(0,1/precision) prior; posterior solved from historical distance logits and outcomes",
+      "population_cutoff": "distance curve fit only on preceding training seasons; never refit within validation",
+      "prior_precisions": [
+        4,
+        16
+      ],
+      "scope": "same prior field-goal cohort plus valid game_date and strict calendar date<2025-01-01; no actor-completeness filter",
+      "target": "P(make|clean unblocked ordinary FG, supplied intended kicker); not unconditional score probability or joint transition",
+      "uncertainty": "Laplace offset standard error, conditional on fixed distance curve and declared prior; not independently calibrated",
+      "unseen_actor": "missing/unsupplied/unseen ID has zero offset and uses population curve; prior uncertainty retained",
+      "update": "forecast every attempt on date using frozen snapshot, then append that date's outcomes for later dates",
+      "version": 1
+    },
+    "seasons": {
+      "2018": {
+        "calendar2025plus_excluded": 0,
+        "first_date": "2018-09-06",
+        "last_date": "2019-02-03",
+        "missing_actor_retained": 0,
+        "missing_date": 0,
+        "previous_clean_cohort": 977,
+        "retained": 977,
+        "unique_observed_kickers": 41
+      },
+      "2019": {
+        "calendar2025plus_excluded": 0,
+        "first_date": "2019-09-05",
+        "last_date": "2020-02-02",
+        "missing_actor_retained": 0,
+        "missing_date": 0,
+        "previous_clean_cohort": 995,
+        "retained": 995,
+        "unique_observed_kickers": 42
+      },
+      "2020": {
+        "calendar2025plus_excluded": 0,
+        "first_date": "2020-09-10",
+        "last_date": "2021-02-07",
+        "missing_actor_retained": 0,
+        "missing_date": 0,
+        "previous_clean_cohort": 1002,
+        "retained": 1002,
+        "unique_observed_kickers": 46
+      },
+      "2021": {
+        "calendar2025plus_excluded": 0,
+        "first_date": "2021-09-09",
+        "last_date": "2022-02-13",
+        "missing_actor_retained": 0,
+        "missing_date": 0,
+        "previous_clean_cohort": 1059,
+        "retained": 1059,
+        "unique_observed_kickers": 47
+      },
+      "2022": {
+        "calendar2025plus_excluded": 0,
+        "first_date": "2022-09-08",
+        "last_date": "2023-02-12",
+        "missing_actor_retained": 0,
+        "missing_date": 0,
+        "previous_clean_cohort": 1075,
+        "retained": 1075,
+        "unique_observed_kickers": 42
+      },
+      "2023": {
+        "calendar2025plus_excluded": 0,
+        "first_date": "2023-09-07",
+        "last_date": "2024-02-11",
+        "missing_actor_retained": 0,
+        "missing_date": 0,
+        "previous_clean_cohort": 1083,
+        "retained": 1083,
+        "unique_observed_kickers": 41
+      },
+      "2024": {
+        "calendar2025plus_excluded": 119,
+        "first_date": "2024-09-05",
+        "last_date": "2024-12-30",
+        "missing_actor_retained": 0,
+        "missing_date": 0,
+        "previous_clean_cohort": 1142,
+        "retained": 1023,
+        "unique_observed_kickers": 44
+      }
+    },
+    "timing_limit": "game_date is a source game-date ordering, not a precise decision-time publication stamp; same-date history excluded conservatively"
+  },
+  "dataset_id": "367b675cfcf0d45769826ae4c3d787ffdf023a159012cb82b8e2529c3063d2d0",
+  "decision": "Actor-conditional research evidence only; retain saved joint portfolio and2025artifacts",
+  "games": 816,
+  "plan": {
+    "actor_availability": "benchmark assumes recorded actor is supplied as intended before attempt; if not supplied or unseen,exact population fallback",
+    "batch": "historical-kicker-ability-v1",
+    "cpu_threads": 1,
+    "dataset_id": "367b675cfcf0d45769826ae4c3d787ffdf023a159012cb82b8e2529c3063d2d0",
+    "distance_model": "MonotoneFieldGoal(environment=none,penalty=1), four fixed distance ramps, no kicker feature in population fit",
+    "interpretation": "Conditional empirical actor proxy; shared units/stadium/weather and selection can confound intrinsic kicker ability",
+    "max_model_specs_per_fold": 3,
+    "max_population_fits": 3,
+    "prior": "Fixed Normal(0,1/precision) kicker offset, precisions4/16; no learned offset coefficient or retrospective player-rating covariate",
+    "schema": {
+      "actor_contract": "Only apply kicker ability when caller supplies intended_kicker_player_id before attempt; raw realized ID is not automatically known",
+      "distance": "original monotone four-ramp curve of pre-snap yardline_100, fixed within fold, L2=1",
+      "excluded": [
+        "down",
+        "distance_to_gain",
+        "clock",
+        "score",
+        "team",
+        "current_game_outcome",
+        "future_kicker_totals",
+        "weather",
+        "actual_kick_distance",
+        "retrospective_rating_features"
+      ],
+      "history": "only games dated strictly before forecast game_date; same-date games never update each other",
+      "left_censoring": "history starts2018; unseen means no earlier eligible record here, not necessarily NFL debut",
+      "offset": "MAP log-odds offset with Normal(0,1/precision) prior; posterior solved from historical distance logits and outcomes",
+      "population_cutoff": "distance curve fit only on preceding training seasons; never refit within validation",
+      "prior_precisions": [
+        4,
+        16
+      ],
+      "scope": "same prior field-goal cohort plus valid game_date and strict calendar date<2025-01-01; no actor-completeness filter",
+      "target": "P(make|clean unblocked ordinary FG, supplied intended kicker); not unconditional score probability or joint transition",
+      "uncertainty": "Laplace offset standard error, conditional on fixed distance curve and declared prior; not independently calibrated",
+      "unseen_actor": "missing/unsupplied/unseen ID has zero offset and uses population curve; prior uncertainty retained",
+      "update": "forecast every attempt on date using frozen snapshot, then append that date's outcomes for later dates",
+      "version": 1
+    },
+    "seed": 42,
+    "selection": "exploratory development only; retain distance unless pooled pairedNLL95%upper<0 and at least2/3fold NLL gains; original joint portfolio never replaced here",
+    "specs": [
+      {
+        "name": "distance-only",
+        "prior_precision": null
+      },
+      {
+        "name": "kicker-prior4",
+        "prior_precision": 4
+      },
+      {
+        "name": "kicker-prior16",
+        "prior_precision": 16
+      }
+    ],
+    "splits": {
+      "2025": "no calendar2025 or season2025 forecasts; original examined artifacts unchanged",
+      "calendar_cutoff_exclusive": "2025-01-01",
+      "cohort": "identical clean-unblocked ordinary attempts per fold/spec, including unknown actors with population fallback",
+      "folds": [
+        {
+          "train": [
+            2018,
+            2019,
+            2020,
+            2021
+          ],
+          "validation": [
+            2022
+          ]
+        },
+        {
+          "train": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
+          ],
+          "validation": [
+            2023
+          ]
+        },
+        {
+          "train": [
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023
+          ],
+          "validation": [
+            2024
+          ]
+        }
+      ],
+      "role": "retrospective chronological development",
+      "update_policy": "fold-population fixed; kicker posterior uses only strict prior game dates and updates after forecasting complete date"
+    },
+    "wall_budget_seconds": 600
+  },
+  "report_audit": {
+    "matched_rows_labels_support_and_population_curves": true,
+    "model_runs": [
+      {
+        "curve": {
+          "coef": [
+            5.5805686960274175,
+            -1.8511221276383119,
+            -1.2212553191862865,
+            -0.7961845742856449,
+            -0.472314110429277
+          ],
+          "converged": true,
+          "iterations": 28,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 0,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 2.8459318859968334,
+          "training_rows": 4033,
+          "validation_brier": 0.10022713471403288,
+          "validation_nll": 0.32654892572617344,
+          "validation_rows": 1075
+        },
+        "model_sha256": "28280a5f7241d99518abf37d32a9a6cbface703c0ef66e1b28062c597042811f",
+        "prediction_ledger_sha256": "7aefaa8038ac776fb9f37783546f28a65135bfc6918a78eb3ec6cb1059c8577d",
+        "run_id": "20261129T052418-aaae6f06c3",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "distance-only",
+          "prior_precision": null
+        }
+      },
+      {
+        "curve": {
+          "coef": [
+            5.5805686960274175,
+            -1.8511221276383119,
+            -1.2212553191862865,
+            -0.7961845742856449,
+            -0.472314110429277
+          ],
+          "converged": true,
+          "iterations": 28,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 0,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 3.146248118020594,
+          "training_rows": 4033,
+          "validation_brier": 0.1000375940415343,
+          "validation_nll": 0.3267582501377681,
+          "validation_rows": 1075
+        },
+        "model_sha256": "6eece27520086b7383ddd9bd4151bdf62d52e93d28a3e9b35e0e2af850c16342",
+        "prediction_ledger_sha256": "99cc45c96e32ac30a78ea3c3d07efa5a21edad594eec6a4d901f870926939245",
+        "run_id": "20261129T052421-95a6cac507",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "kicker-prior4",
+          "prior_precision": 4
+        }
+      },
+      {
+        "curve": {
+          "coef": [
+            5.5805686960274175,
+            -1.8511221276383119,
+            -1.2212553191862865,
+            -0.7961845742856449,
+            -0.472314110429277
+          ],
+          "converged": true,
+          "iterations": 28,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 0,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 3.121384412050247,
+          "training_rows": 4033,
+          "validation_brier": 0.0998219230503807,
+          "validation_nll": 0.3257920564822365,
+          "validation_rows": 1075
+        },
+        "model_sha256": "6def3c9380a547a348072558269a2465b26a33ca6d2e0f73f63a7021f93faafe",
+        "prediction_ledger_sha256": "2b7bac56344377f15af2d9303183362c1f6e233708fdb8cc0e90aa956cbaef28",
+        "run_id": "20261129T052424-097db039d8",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "kicker-prior16",
+          "prior_precision": 16
+        }
+      },
+      {
+        "curve": {
+          "coef": [
+            5.830931541569292,
+            -2.0236186984406106,
+            -1.1690191286860268,
+            -0.7553325623033667,
+            -0.7062354138365274
+          ],
+          "converged": true,
+          "iterations": 29,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 1,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 3.240958737907931,
+          "training_rows": 5108,
+          "validation_brier": 0.09747769125368183,
+          "validation_nll": 0.31782682796076805,
+          "validation_rows": 1083
+        },
+        "model_sha256": "82feb1e2cc995d5e248913ff6b05b2fd5c748cb798e5420b9ac7bd702509f192",
+        "prediction_ledger_sha256": "56be7759ec0d30cef81f8a9058a94606146cdcf69fdd9d7af6e7e4546ac3b438",
+        "run_id": "20261129T052427-b9c7e5e413",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "distance-only",
+          "prior_precision": null
+        }
+      },
+      {
+        "curve": {
+          "coef": [
+            5.830931541569292,
+            -2.0236186984406106,
+            -1.1690191286860268,
+            -0.7553325623033667,
+            -0.7062354138365274
+          ],
+          "converged": true,
+          "iterations": 29,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 1,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 3.725325992098078,
+          "training_rows": 5108,
+          "validation_brier": 0.0963673637036985,
+          "validation_nll": 0.31554357080556256,
+          "validation_rows": 1083
+        },
+        "model_sha256": "a8d56890b83e1aad35a0f3fc0cbc031f488debc33ba8bbd905b4c1594cb48fa2",
+        "prediction_ledger_sha256": "55128f77a3bc8c37692af921ad8599527fea63b11056c5463afbc32c60272f6d",
+        "run_id": "20261129T052430-a0c63a7dd8",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "kicker-prior4",
+          "prior_precision": 4
+        }
+      },
+      {
+        "curve": {
+          "coef": [
+            5.830931541569292,
+            -2.0236186984406106,
+            -1.1690191286860268,
+            -0.7553325623033667,
+            -0.7062354138365274
+          ],
+          "converged": true,
+          "iterations": 29,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 1,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 3.5245895790867507,
+          "training_rows": 5108,
+          "validation_brier": 0.09692887018119949,
+          "validation_nll": 0.31646463311179335,
+          "validation_rows": 1083
+        },
+        "model_sha256": "4266d3a224e1d50968326f033c343da3c2c86c85e3055c136ccafc080177e028",
+        "prediction_ledger_sha256": "3fc3c950d7107f5033bce326a6e00a7f80bbf6a907bbb53564ef236e985d8b35",
+        "run_id": "20261129T052434-fbd2a7e293",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "kicker-prior16",
+          "prior_precision": 16
+        }
+      },
+      {
+        "curve": {
+          "coef": [
+            5.822128403385622,
+            -1.9641619677024635,
+            -1.224768673024015,
+            -0.6578618893072838,
+            -0.7765775460480941
+          ],
+          "converged": true,
+          "iterations": 28,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 2,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 3.117684405995533,
+          "training_rows": 6191,
+          "validation_brier": 0.11297695896830216,
+          "validation_nll": 0.3647277764298858,
+          "validation_rows": 1023
+        },
+        "model_sha256": "a23af847010f1ed6112b33fab4c54c5e8fb2a12888ff25badda8a0f1805984be",
+        "prediction_ledger_sha256": "502ad68b2d8d804ade400dbdbec2305040cf929faee97c69ab74490b6194a70b",
+        "run_id": "20261129T052438-42d38d8cfd",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "distance-only",
+          "prior_precision": null
+        }
+      },
+      {
+        "curve": {
+          "coef": [
+            5.822128403385622,
+            -1.9641619677024635,
+            -1.224768673024015,
+            -0.6578618893072838,
+            -0.7765775460480941
+          ],
+          "converged": true,
+          "iterations": 28,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 2,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 3.3620584681630135,
+          "training_rows": 6191,
+          "validation_brier": 0.11220179180326349,
+          "validation_nll": 0.3628819986499168,
+          "validation_rows": 1023
+        },
+        "model_sha256": "ff261cf2daf90f476e1b955840f132f49188efa54932b9153691bc747a4bd142",
+        "prediction_ledger_sha256": "5743bf948459ff731df4b58a2ad72ecca5b7920a7b339a04373dee295b129e9a",
+        "run_id": "20261129T052441-8609386dc7",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "kicker-prior4",
+          "prior_precision": 4
+        }
+      },
+      {
+        "curve": {
+          "coef": [
+            5.822128403385622,
+            -1.9641619677024635,
+            -1.224768673024015,
+            -0.6578618893072838,
+            -0.7765775460480941
+          ],
+          "converged": true,
+          "iterations": 28,
+          "knots": [
+            0.0,
+            15.0,
+            30.0,
+            45.0,
+            100.0
+          ],
+          "train_support": {
+            "yardline_100": [
+              1.0,
+              50.0
+            ]
+          }
+        },
+        "cutoff_violations": 0,
+        "fold": 2,
+        "metrics": {
+          "cutoff_violations": 0,
+          "seconds": 3.3209356968291104,
+          "training_rows": 6191,
+          "validation_brier": 0.11233934622638403,
+          "validation_nll": 0.3630058732724705,
+          "validation_rows": 1023
+        },
+        "model_sha256": "f3302955f29f2d68cd4d20ee648a4afb293ff54a169b782a78ce7c574b930ee3",
+        "prediction_ledger_sha256": "15cbf66ff22b5cf4b4698fa930eb4d244493a93f5fc72439fbfd294b4efef5ad",
+        "run_id": "20261129T052444-b6aa8d0e03",
+        "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+        "spec": {
+          "name": "kicker-prior16",
+          "prior_precision": 16
+        }
+      }
+    ],
+    "new_predictions": 0,
+    "plan_sha256": "83ef210137931dee63370b69ed263f605999606126c0db89b7cc62b11095ee16",
+    "protected_files": {
+      "data/field_goal/manifest.json": "698b6e26066c9b1c3b0d5de4f30b33f618dc399c091872a078ae0042bfebb3dc",
+      "docs/benchmark.html": "38144a221577a8a75f0037a8894de60c80eea911c8911b90e8b6df47cb0e26dc",
+      "docs/benchmark.json": "4af2dd375ef0440703484412c3ed1f2ff15846628f037a51d6fd2474edee070b",
+      "docs/data_snapshot.json": "710114e4c3a9b7c57ce3c8faaa8871898b88f50eec54c7cf1b69db986cdb349c",
+      "docs/field_goal_benchmark.html": "453387e6c52e911ee4bbaba67aea05d326945fabb16c3c7b94cf5cc52483fb93",
+      "docs/field_goal_benchmark.json": "ff18e3882598b75d94c4a9d354ab2a89778a8faace23590f799903c580955af3",
+      "docs/field_goal_dataset.json": "698b6e26066c9b1c3b0d5de4f30b33f618dc399c091872a078ae0042bfebb3dc",
+      "docs/field_goal_report.md": "48efe985ac639ef9d670ddc6dddc5eface8fd9bf72a24845b12654b800d5e990",
+      "docs/model_report.md": "8fdbb64c55467ee64be33dfe82bb4ba27eff9d3b6fd465398067d74a0169e404",
+      "experiments/20261129T030655-da3f20de6f/model.joblib": "04358832531f1e2edb6609a9077324ef069be5e003d696bf310f17698a11f311"
+    },
+    "same_date_or_future_history_violations": 0,
+    "summary_sha256": "e4184e60dac7ca88a6226fa4563df755da4ad3eaf0d8fffe70ff4c6e396a58e0",
+    "unknown_actor_probability_difference": 0,
+    "verified_model_runs": 9
+  },
+  "research_choice": "distance-only",
+  "results": [
+    {
+      "brier_uncertainty": {
+        "confidence_interval_95": [
+          0.0,
+          0.0
+        ],
+        "games": 816,
+        "point": 0.0,
+        "quantity": "historical_kicker_minus_matched_distance_brier",
+        "replicates": 2000,
+        "resampling_unit": "game",
+        "seed": 42,
+        "unit": "Brier score/attempt"
+      },
+      "fold_metrics": [
+        {
+          "brier": 0.10022713471403288,
+          "cutoff_violations": 0,
+          "expected_misses": 167.2718045877345,
+          "games": 282,
+          "made": 942,
+          "misses": 133,
+          "n": 1075,
+          "nll": 0.32654892572617344,
+          "observed_make_rate": 0.8762790697674419,
+          "predicted_make_rate": 0.8443983213137353,
+          "reliability": [
+            {
+              "brier": 0.21666601469002011,
+              "expected_misses": 3.290799950579723,
+              "games": 6,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 1,
+              "misses": 5,
+              "n": 6,
+              "nll": 0.6259036392269458,
+              "observed_make_rate": 0.16666666666666666,
+              "predicted_make_rate": 0.45153334157004615
+            },
+            {
+              "brier": 0.21977774746681927,
+              "expected_misses": 42.50787556239863,
+              "games": 85,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 75,
+              "misses": 30,
+              "n": 105,
+              "nll": 0.6318120105241793,
+              "observed_make_rate": 0.7142857142857143,
+              "predicted_make_rate": 0.5951630898819178
+            },
+            {
+              "brier": 0.1730177871426486,
+              "expected_misses": 58.757504632553356,
+              "games": 141,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 156,
+              "misses": 41,
+              "n": 197,
+              "nll": 0.5323347956513943,
+              "observed_make_rate": 0.7918781725888325,
+              "predicted_make_rate": 0.7017385551647036
+            },
+            {
+              "brier": 0.13974999350212247,
+              "expected_misses": 30.484467281735093,
+              "games": 122,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 133,
+              "misses": 27,
+              "n": 160,
+              "nll": 0.45217913834260975,
+              "observed_make_rate": 0.83125,
+              "predicted_make_rate": 0.8094720794891556
+            },
+            {
+              "brier": 0.14117341965996352,
+              "expected_misses": 13.538508427739323,
+              "games": 100,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 95,
+              "misses": 19,
+              "n": 114,
+              "nll": 0.46102782296175754,
+              "observed_make_rate": 0.8333333333333334,
+              "predicted_make_rate": 0.8812411541426374
+            },
+            {
+              "brier": 0.0375189120475488,
+              "expected_misses": 11.60725842185166,
+              "games": 111,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 153,
+              "misses": 6,
+              "n": 159,
+              "nll": 0.17094597031881756,
+              "observed_make_rate": 0.9622641509433962,
+              "predicted_make_rate": 0.9269983747053352
+            },
+            {
+              "brier": 0.03428355481425215,
+              "expected_misses": 4.857572535423114,
+              "games": 115,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 136,
+              "misses": 5,
+              "n": 141,
+              "nll": 0.15422249964723894,
+              "observed_make_rate": 0.9645390070921985,
+              "predicted_make_rate": 0.9655491309544462
+            },
+            {
+              "brier": 0.0001541405822910403,
+              "expected_misses": 2.2278177754535697,
+              "games": 136,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 193,
+              "misses": 0,
+              "n": 193,
+              "nll": 0.011620941909329705,
+              "observed_make_rate": 1.0,
+              "predicted_make_rate": 0.988456902717857
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.21960954569510044,
+              "expected_misses": 45.79867551297836,
+              "games": 88,
+              "made": 76,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 0,
+              "misses": 35,
+              "n": 111,
+              "nll": 0.6314926391027073,
+              "observed_make_rate": 0.6846846846846847,
+              "predicted_make_rate": 0.5873993197028975,
+              "unique_kickers": 31
+            },
+            "distance45plus": {
+              "brier": 0.1813789174969763,
+              "expected_misses": 1.7236880630875246,
+              "games": 3,
+              "made": 0,
+              "max_prior_attempts": 163,
+              "min_prior_attempts": 120,
+              "misses": 3,
+              "n": 3,
+              "nll": 0.5547182757863959,
+              "observed_make_rate": 0.0,
+              "predicted_make_rate": 0.4254373123041586,
+              "unique_kickers": 2
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.09812474850812229,
+              "expected_misses": 156.3151911829724,
+              "games": 275,
+              "made": 862,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 30,
+              "misses": 119,
+              "n": 981,
+              "nll": 0.32105087874709526,
+              "observed_make_rate": 0.8786952089704383,
+              "predicted_make_rate": 0.8406572974689374,
+              "unique_kickers": 34
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.1005798539096424,
+              "expected_misses": 166.06993897969267,
+              "games": 281,
+              "made": 928,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 2,
+              "misses": 132,
+              "n": 1060,
+              "nll": 0.32744392699920005,
+              "observed_make_rate": 0.8754716981132076,
+              "predicted_make_rate": 0.843330246245573,
+              "unique_kickers": 39
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.07530164489095963,
+              "expected_misses": 1.2018656080418149,
+              "games": 5,
+              "made": 14,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 1,
+              "n": 15,
+              "nll": 0.2633021690989587,
+              "observed_make_rate": 0.9333333333333333,
+              "predicted_make_rate": 0.9198756261305456,
+              "unique_kickers": 5
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.09795278639934335,
+              "expected_misses": 7.85273027649935,
+              "games": 28,
+              "made": 39,
+              "max_prior_attempts": 163,
+              "min_prior_attempts": 0,
+              "misses": 8,
+              "n": 47,
+              "nll": 0.31347033511772976,
+              "observed_make_rate": 0.8297872340425532,
+              "predicted_make_rate": 0.8329206324149075,
+              "unique_kickers": 9
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.08035133470553453,
+              "expected_misses": 2.2332445344015683,
+              "games": 10,
+              "made": 15,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 2,
+              "misses": 2,
+              "n": 17,
+              "nll": 0.2619423070540688,
+              "observed_make_rate": 0.8823529411764706,
+              "predicted_make_rate": 0.8686326744469666,
+              "unique_kickers": 4
+            }
+          }
+        },
+        {
+          "brier": 0.09747769125368183,
+          "cutoff_violations": 0,
+          "expected_misses": 159.3896070005861,
+          "games": 281,
+          "made": 948,
+          "misses": 135,
+          "n": 1083,
+          "nll": 0.31782682796076805,
+          "observed_make_rate": 0.8753462603878116,
+          "predicted_make_rate": 0.8528258476448881,
+          "reliability": [
+            {
+              "brier": 0.24083221314885173,
+              "expected_misses": 1.026612930953959,
+              "games": 2,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 1,
+              "misses": 1,
+              "n": 2,
+              "nll": 0.6747965214809378,
+              "observed_make_rate": 0.5,
+              "predicted_make_rate": 0.48669353452302055
+            },
+            {
+              "brier": 0.21885778559478258,
+              "expected_misses": 38.93381003697615,
+              "games": 87,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 68,
+              "misses": 32,
+              "n": 100,
+              "nll": 0.6296171866602076,
+              "observed_make_rate": 0.68,
+              "predicted_make_rate": 0.6106618996302385
+            },
+            {
+              "brier": 0.1948966561061416,
+              "expected_misses": 56.275963175658035,
+              "games": 140,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 140,
+              "misses": 48,
+              "n": 188,
+              "nll": 0.5795564085474357,
+              "observed_make_rate": 0.7446808510638298,
+              "predicted_make_rate": 0.7006597703422445
+            },
+            {
+              "brier": 0.15052235563551195,
+              "expected_misses": 25.74421766257737,
+              "games": 109,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 107,
+              "misses": 25,
+              "n": 132,
+              "nll": 0.4760195350927807,
+              "observed_make_rate": 0.8106060606060606,
+              "predicted_make_rate": 0.8049680480107776
+            },
+            {
+              "brier": 0.1040178388911572,
+              "expected_misses": 15.121996732706707,
+              "games": 98,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 103,
+              "misses": 14,
+              "n": 117,
+              "nll": 0.36014561347214,
+              "observed_make_rate": 0.8803418803418803,
+              "predicted_make_rate": 0.8707521646777204
+            },
+            {
+              "brier": 0.047146955660631304,
+              "expected_misses": 15.577853870566202,
+              "games": 143,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 193,
+              "misses": 10,
+              "n": 203,
+              "nll": 0.19866314306074886,
+              "observed_make_rate": 0.9507389162561576,
+              "predicted_make_rate": 0.9232618035932699
+            },
+            {
+              "brier": 0.021050231651863274,
+              "expected_misses": 4.590288261163954,
+              "games": 114,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 139,
+              "misses": 3,
+              "n": 142,
+              "nll": 0.10763753889163602,
+              "observed_make_rate": 0.9788732394366197,
+              "predicted_make_rate": 0.9676740263298313
+            },
+            {
+              "brier": 0.009855890985834816,
+              "expected_misses": 2.118864329983712,
+              "games": 144,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 197,
+              "misses": 2,
+              "n": 199,
+              "nll": 0.05202901604612816,
+              "observed_make_rate": 0.9899497487437185,
+              "predicted_make_rate": 0.9893524405528454
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.21025403735267184,
+              "expected_misses": 50.15359579328582,
+              "games": 107,
+              "made": 93,
+              "max_prior_attempts": 215,
+              "min_prior_attempts": 1,
+              "misses": 39,
+              "n": 132,
+              "nll": 0.6117597251905919,
+              "observed_make_rate": 0.7045454545454546,
+              "predicted_make_rate": 0.6200485167175318,
+              "unique_kickers": 35
+            },
+            "distance45plus": {
+              "brier": 0.2277768099729158,
+              "expected_misses": 0.5227403118082192,
+              "games": 1,
+              "made": 0,
+              "max_prior_attempts": 17,
+              "min_prior_attempts": 17,
+              "misses": 1,
+              "n": 1,
+              "nll": 0.6486704739714488,
+              "observed_make_rate": 0.0,
+              "predicted_make_rate": 0.4772596881917808,
+              "unique_kickers": 1
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.09283469952357158,
+              "expected_misses": 134.26986427423114,
+              "games": 268,
+              "made": 800,
+              "max_prior_attempts": 221,
+              "min_prior_attempts": 30,
+              "misses": 106,
+              "n": 906,
+              "nll": 0.3074250726017357,
+              "observed_make_rate": 0.8830022075055187,
+              "predicted_make_rate": 0.8517992668054843,
+              "unique_kickers": 36
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.09829523486020905,
+              "expected_misses": 157.68431533363267,
+              "games": 280,
+              "made": 935,
+              "max_prior_attempts": 221,
+              "min_prior_attempts": 1,
+              "misses": 135,
+              "n": 1070,
+              "nll": 0.31986790945077354,
+              "observed_make_rate": 0.8738317757009346,
+              "predicted_make_rate": 0.852631480996605,
+              "unique_kickers": 40
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.030187563639517072,
+              "expected_misses": 1.7052916669534086,
+              "games": 7,
+              "made": 13,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 0,
+              "n": 13,
+              "nll": 0.14983012070647098,
+              "observed_make_rate": 1.0,
+              "predicted_make_rate": 0.8688237179266609,
+              "unique_kickers": 7
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.12418425295409256,
+              "expected_misses": 14.961138203225982,
+              "games": 52,
+              "made": 80,
+              "max_prior_attempts": 31,
+              "min_prior_attempts": 0,
+              "misses": 18,
+              "n": 98,
+              "nll": 0.37167377299161075,
+              "observed_make_rate": 0.8163265306122449,
+              "predicted_make_rate": 0.8473353244568779,
+              "unique_kickers": 9
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.12178357741342259,
+              "expected_misses": 6.747729154526421,
+              "games": 23,
+              "made": 42,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 1,
+              "misses": 10,
+              "n": 52,
+              "nll": 0.3490441316374279,
+              "observed_make_rate": 0.8076923076923077,
+              "predicted_make_rate": 0.8702359777975689,
+              "unique_kickers": 7
+            }
+          }
+        },
+        {
+          "brier": 0.11297695896830216,
+          "cutoff_violations": 0,
+          "expected_misses": 159.98535851902574,
+          "games": 253,
+          "made": 870,
+          "misses": 153,
+          "n": 1023,
+          "nll": 0.3647277764298858,
+          "observed_make_rate": 0.8504398826979472,
+          "predicted_make_rate": 0.8436115752502191,
+          "reliability": [
+            {
+              "brier": 0.20476388323596284,
+              "expected_misses": 2.761873079375369,
+              "games": 5,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 1,
+              "misses": 4,
+              "n": 5,
+              "nll": 0.6015915411204762,
+              "observed_make_rate": 0.2,
+              "predicted_make_rate": 0.44762538412492614
+            },
+            {
+              "brier": 0.23894869786643463,
+              "expected_misses": 31.24130594013973,
+              "games": 67,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 48,
+              "misses": 32,
+              "n": 80,
+              "nll": 0.6709320714067447,
+              "observed_make_rate": 0.6,
+              "predicted_make_rate": 0.6094836757482534
+            },
+            {
+              "brier": 0.18093964014746539,
+              "expected_misses": 67.28162421376922,
+              "games": 152,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 172,
+              "misses": 50,
+              "n": 222,
+              "nll": 0.5492584320651428,
+              "observed_make_rate": 0.7747747747747747,
+              "predicted_make_rate": 0.6969296206586973
+            },
+            {
+              "brier": 0.21058022386221556,
+              "expected_misses": 28.507007937773242,
+              "games": 119,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 104,
+              "misses": 41,
+              "n": 145,
+              "nll": 0.6188059706854082,
+              "observed_make_rate": 0.7172413793103448,
+              "predicted_make_rate": 0.8033999452567362
+            },
+            {
+              "brier": 0.08149735406380273,
+              "expected_misses": 12.493226792322924,
+              "games": 88,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 92,
+              "misses": 9,
+              "n": 101,
+              "nll": 0.30233487521201896,
+              "observed_make_rate": 0.9108910891089109,
+              "predicted_make_rate": 0.8763046852245258
+            },
+            {
+              "brier": 0.04772782791300284,
+              "expected_misses": 11.643453772859194,
+              "games": 123,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 154,
+              "misses": 8,
+              "n": 162,
+              "nll": 0.20237987993954537,
+              "observed_make_rate": 0.9506172839506173,
+              "predicted_make_rate": 0.9281268285625976
+            },
+            {
+              "brier": 0.02836489530129679,
+              "expected_misses": 4.248103477150966,
+              "games": 100,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 133,
+              "misses": 4,
+              "n": 137,
+              "nll": 0.13270021258032372,
+              "observed_make_rate": 0.9708029197080292,
+              "predicted_make_rate": 0.9689919454222559
+            },
+            {
+              "brier": 0.028560524372466454,
+              "expected_misses": 1.8087633056351122,
+              "games": 130,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 166,
+              "misses": 5,
+              "n": 171,
+              "nll": 0.13608457386936085,
+              "observed_make_rate": 0.9707602339181286,
+              "predicted_make_rate": 0.9894224368091513
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.21989865250828647,
+              "expected_misses": 56.17110602117651,
+              "games": 107,
+              "made": 98,
+              "max_prior_attempts": 245,
+              "min_prior_attempts": 3,
+              "misses": 53,
+              "n": 151,
+              "nll": 0.6315990581734254,
+              "observed_make_rate": 0.6490066225165563,
+              "predicted_make_rate": 0.6280059203895595,
+              "unique_kickers": 38
+            },
+            "distance45plus": {
+              "brier": 0.21016766072489854,
+              "expected_misses": 3.248891095643327,
+              "games": 6,
+              "made": 2,
+              "max_prior_attempts": 219,
+              "min_prior_attempts": 23,
+              "misses": 4,
+              "n": 6,
+              "nll": 0.6125787099101946,
+              "observed_make_rate": 0.3333333333333333,
+              "predicted_make_rate": 0.4585181507261121,
+              "unique_kickers": 4
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.11164921684215857,
+              "expected_misses": 138.02114316889745,
+              "games": 239,
+              "made": 740,
+              "max_prior_attempts": 251,
+              "min_prior_attempts": 30,
+              "misses": 129,
+              "n": 869,
+              "nll": 0.36077003459474316,
+              "observed_make_rate": 0.8515535097813579,
+              "predicted_make_rate": 0.8411724474466082,
+              "unique_kickers": 35
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.11419786740678482,
+              "expected_misses": 158.5533215141096,
+              "games": 251,
+              "made": 852,
+              "max_prior_attempts": 251,
+              "min_prior_attempts": 1,
+              "misses": 152,
+              "n": 1004,
+              "nll": 0.3684156110401789,
+              "observed_make_rate": 0.848605577689243,
+              "predicted_make_rate": 0.8420783650257873,
+              "unique_kickers": 43
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.048461586745323394,
+              "expected_misses": 1.432037004916159,
+              "games": 7,
+              "made": 18,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 1,
+              "n": 19,
+              "nll": 0.1698548317596622,
+              "observed_make_rate": 0.9473684210526315,
+              "predicted_make_rate": 0.9246296313202023,
+              "unique_kickers": 8
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.1019826695785494,
+              "expected_misses": 15.964021925023529,
+              "games": 47,
+              "made": 85,
+              "max_prior_attempts": 219,
+              "min_prior_attempts": 0,
+              "misses": 14,
+              "n": 99,
+              "nll": 0.3290961298927738,
+              "observed_make_rate": 0.8585858585858586,
+              "predicted_make_rate": 0.8387472532825905,
+              "unique_kickers": 12
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.08054841866790356,
+              "expected_misses": 6.930799196040288,
+              "games": 20,
+              "made": 49,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 1,
+              "misses": 4,
+              "n": 53,
+              "nll": 0.27184617750604767,
+              "observed_make_rate": 0.9245283018867925,
+              "predicted_make_rate": 0.8692302038482965,
+              "unique_kickers": 8
+            }
+          }
+        }
+      ],
+      "fold_nll_differences": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "high_confidence_98plus": {
+        "brier": 0.012211227542193717,
+        "expected_misses": 6.155445411072394,
+        "games": 410,
+        "made": 556,
+        "misses": 7,
+        "n": 563,
+        "nll": 0.06370706592067645,
+        "observed_make_rate": 0.9875666074600356,
+        "predicted_make_rate": 0.9890667044208306
+      },
+      "nll_uncertainty": {
+        "confidence_interval_95": [
+          0.0,
+          0.0
+        ],
+        "games": 816,
+        "point": 0.0,
+        "quantity": "historical_kicker_minus_matched_distance_nll",
+        "replicates": 2000,
+        "resampling_unit": "game",
+        "seed": 42,
+        "unit": "nats/attempt"
+      },
+      "pooled": {
+        "brier": 0.10339136701348502,
+        "expected_misses": 486.64677010734636,
+        "games": 816,
+        "made": 2760,
+        "misses": 421,
+        "n": 3181,
+        "nll": 0.3358576124253133,
+        "observed_make_rate": 0.86765168186105,
+        "predicted_make_rate": 0.847014533131925
+      },
+      "pooled_reliability": [
+        {
+          "brier": 0.21580614850904908,
+          "expected_misses": 7.0792859609090515,
+          "games": 13,
+          "interval": [
+            0.25,
+            0.5
+          ],
+          "made": 3,
+          "misses": 10,
+          "n": 13,
+          "nll": 0.6240748141481487,
+          "observed_make_rate": 0.23076923076923078,
+          "predicted_make_rate": 0.4554395414685345
+        },
+        {
+          "brier": 0.22483627323792651,
+          "expected_misses": 112.68299153951449,
+          "games": 239,
+          "interval": [
+            0.5,
+            0.65
+          ],
+          "made": 191,
+          "misses": 94,
+          "n": 285,
+          "nll": 0.6420229666091198,
+          "observed_make_rate": 0.6701754385964912,
+          "predicted_make_rate": 0.6046210823174929
+        },
+        {
+          "brier": 0.18269139296176887,
+          "expected_misses": 182.3150920219806,
+          "games": 433,
+          "interval": [
+            0.65,
+            0.75
+          ],
+          "made": 468,
+          "misses": 139,
+          "n": 607,
+          "nll": 0.5531498047260367,
+          "observed_make_rate": 0.771004942339374,
+          "predicted_make_rate": 0.6996456474102462
+        },
+        {
+          "brier": 0.16650590930033968,
+          "expected_misses": 84.73569288208571,
+          "games": 350,
+          "interval": [
+            0.75,
+            0.85
+          ],
+          "made": 344,
+          "misses": 93,
+          "n": 437,
+          "nll": 0.5146684359644138,
+          "observed_make_rate": 0.7871853546910755,
+          "predicted_make_rate": 0.8060968126268062
+        },
+        {
+          "brier": 0.10992496913236541,
+          "expected_misses": 41.15373195276895,
+          "games": 286,
+          "interval": [
+            0.85,
+            0.9
+          ],
+          "made": 290,
+          "misses": 42,
+          "n": 332,
+          "nll": 0.3771988885249839,
+          "observed_make_rate": 0.8734939759036144,
+          "predicted_make_rate": 0.8760429760458768
+        },
+        {
+          "brier": 0.04440505178735663,
+          "expected_misses": 38.82856606527706,
+          "games": 377,
+          "interval": [
+            0.9,
+            0.95
+          ],
+          "made": 500,
+          "misses": 24,
+          "n": 524,
+          "nll": 0.19140184708440908,
+          "observed_make_rate": 0.9541984732824428,
+          "predicted_make_rate": 0.9258996830815323
+        },
+        {
+          "brier": 0.027878820903932854,
+          "expected_misses": 13.695964273738035,
+          "games": 329,
+          "interval": [
+            0.95,
+            0.98
+          ],
+          "made": 408,
+          "misses": 12,
+          "n": 420,
+          "nll": 0.13145198118185084,
+          "observed_make_rate": 0.9714285714285714,
+          "predicted_make_rate": 0.9673905612530047
+        },
+        {
+          "brier": 0.012211227542193717,
+          "expected_misses": 6.155445411072394,
+          "games": 410,
+          "interval": [
+            0.98,
+            1.0000001
+          ],
+          "made": 556,
+          "misses": 7,
+          "n": 563,
+          "nll": 0.06370706592067645,
+          "observed_make_rate": 0.9875666074600356,
+          "predicted_make_rate": 0.9890667044208306
+        }
+      ],
+      "qualifies_development": false,
+      "spec": {
+        "name": "distance-only",
+        "prior_precision": null
+      },
+      "subgroups": {
+        "distance35plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 302,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.21658601277020326,
+            "expected_misses": 152.12337732744072,
+            "games": 302,
+            "made": 267,
+            "misses": 127,
+            "n": 394,
+            "nll": 0.6249223970805733,
+            "observed_make_rate": 0.6776649746192893,
+            "predicted_make_rate": 0.6139000575445667
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 302,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "distance45plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 10,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.20329195268132358,
+            "expected_misses": 5.49531947053907,
+            "games": 10,
+            "made": 2,
+            "misses": 8,
+            "n": 10,
+            "nll": 0.5988297560791805,
+            "observed_make_rate": 0.2,
+            "predicted_make_rate": 0.4504680529460929
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 10,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "established_kicker_prior30plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 782,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.1006501398732437,
+            "expected_misses": 428.606198626101,
+            "games": 782,
+            "made": 2402,
+            "misses": 354,
+            "n": 2756,
+            "nll": 0.32909549633196833,
+            "observed_make_rate": 0.8715529753265603,
+            "predicted_make_rate": 0.844482511383853
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 782,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "known_kicker_prior1plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 812,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.1041624777667698,
+            "expected_misses": 482.30757582743496,
+            "games": 812,
+            "made": 2715,
+            "misses": 419,
+            "n": 3134,
+            "nll": 0.3379829289137905,
+            "observed_make_rate": 0.8663050414805361,
+            "predicted_make_rate": 0.8461047939287062
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 812,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "new_unseen_or_missing": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 19,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.05197304571998427,
+            "expected_misses": 4.339194279911383,
+            "games": 19,
+            "made": 45,
+            "misses": 2,
+            "n": 47,
+            "nll": 0.19413970019366145,
+            "observed_make_rate": 0.9574468085106383,
+            "predicted_make_rate": 0.907676717448694
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 19,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "sparse_current_distance_bin_under5": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 127,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.11012345097764999,
+            "expected_misses": 38.77789040474886,
+            "games": 127,
+            "made": 204,
+            "misses": 40,
+            "n": 244,
+            "nll": 0.3431870998487531,
+            "observed_make_rate": 0.8360655737704918,
+            "predicted_make_rate": 0.8410742196526686
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 127,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "sparse_kicker_prior1to9": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 53,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.09809659758107339,
+            "expected_misses": 15.911772884968276,
+            "games": 53,
+            "made": 106,
+            "misses": 16,
+            "n": 122,
+            "nll": 0.30337017600726185,
+            "observed_make_rate": 0.8688524590163934,
+            "predicted_make_rate": 0.8695756320904239
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 53,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        }
+      }
+    },
+    {
+      "brier_uncertainty": {
+        "confidence_interval_95": [
+          -0.0016616958515851636,
+          0.000334094244068286
+        ],
+        "games": 816,
+        "point": -0.0006913665417800901,
+        "quantity": "historical_kicker_minus_matched_distance_brier",
+        "replicates": 2000,
+        "resampling_unit": "game",
+        "seed": 42,
+        "unit": "Brier score/attempt"
+      },
+      "fold_metrics": [
+        {
+          "brier": 0.1000375940415343,
+          "cutoff_violations": 0,
+          "expected_misses": 155.77289253756925,
+          "games": 282,
+          "made": 942,
+          "misses": 133,
+          "n": 1075,
+          "nll": 0.3267582501377681,
+          "observed_make_rate": 0.8762790697674419,
+          "predicted_make_rate": 0.8550949836859821,
+          "reliability": [
+            {
+              "brier": 0.24675179896046592,
+              "expected_misses": 3.1784097455078246,
+              "games": 6,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 2,
+              "misses": 4,
+              "n": 6,
+              "nll": 0.6866963136737888,
+              "observed_make_rate": 0.3333333333333333,
+              "predicted_make_rate": 0.4702650424153625
+            },
+            {
+              "brier": 0.21687489137107446,
+              "expected_misses": 36.8370337968255,
+              "games": 75,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 66,
+              "misses": 27,
+              "n": 93,
+              "nll": 0.6258742606101989,
+              "observed_make_rate": 0.7096774193548387,
+              "predicted_make_rate": 0.6039028623997258
+            },
+            {
+              "brier": 0.18664409851139876,
+              "expected_misses": 45.15166157626376,
+              "games": 121,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 117,
+              "misses": 37,
+              "n": 154,
+              "nll": 0.5614434392104892,
+              "observed_make_rate": 0.7597402597402597,
+              "predicted_make_rate": 0.7068073923619236
+            },
+            {
+              "brier": 0.1289003765642976,
+              "expected_misses": 37.57036204729691,
+              "games": 139,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 161,
+              "misses": 28,
+              "n": 189,
+              "nll": 0.4279053468115621,
+              "observed_make_rate": 0.8518518518518519,
+              "predicted_make_rate": 0.8012150156227676
+            },
+            {
+              "brier": 0.15915296703027113,
+              "expected_misses": 13.250680666400472,
+              "games": 92,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 90,
+              "misses": 21,
+              "n": 111,
+              "nll": 0.5097750379575087,
+              "observed_make_rate": 0.8108108108108109,
+              "predicted_make_rate": 0.8806244985008966
+            },
+            {
+              "brier": 0.050085711946068014,
+              "expected_misses": 12.473997816902173,
+              "games": 122,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 159,
+              "misses": 9,
+              "n": 168,
+              "nll": 0.2041822408069459,
+              "observed_make_rate": 0.9464285714285714,
+              "predicted_make_rate": 0.9257500129946299
+            },
+            {
+              "brier": 0.03666182903594891,
+              "expected_misses": 5.256095529745056,
+              "games": 119,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 150,
+              "misses": 6,
+              "n": 156,
+              "nll": 0.15862527788429234,
+              "observed_make_rate": 0.9615384615384616,
+              "predicted_make_rate": 0.9663070799375316
+            },
+            {
+              "brier": 0.004977531742734519,
+              "expected_misses": 2.05465135862753,
+              "games": 138,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 197,
+              "misses": 1,
+              "n": 198,
+              "nll": 0.030146694821762025,
+              "observed_make_rate": 0.9949494949494949,
+              "predicted_make_rate": 0.9896229729362245
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.21431175143411246,
+              "expected_misses": 42.62739337086774,
+              "games": 88,
+              "made": 76,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 0,
+              "misses": 35,
+              "n": 111,
+              "nll": 0.6193933254692287,
+              "observed_make_rate": 0.6846846846846847,
+              "predicted_make_rate": 0.6159694290912814,
+              "unique_kickers": 31
+            },
+            "distance45plus": {
+              "brier": 0.26745728223644266,
+              "expected_misses": 1.4506622030386007,
+              "games": 3,
+              "made": 0,
+              "max_prior_attempts": 163,
+              "min_prior_attempts": 120,
+              "misses": 3,
+              "n": 3,
+              "nll": 0.7282135392174244,
+              "observed_make_rate": 0.0,
+              "predicted_make_rate": 0.5164459323204664,
+              "unique_kickers": 2
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.09796784657793914,
+              "expected_misses": 145.34209901163553,
+              "games": 275,
+              "made": 862,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 30,
+              "misses": 119,
+              "n": 981,
+              "nll": 0.3214873540694188,
+              "observed_make_rate": 0.8786952089704383,
+              "predicted_make_rate": 0.8518429163999637,
+              "unique_kickers": 34
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.100387631057816,
+              "expected_misses": 154.57102692952742,
+              "games": 281,
+              "made": 928,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 2,
+              "misses": 132,
+              "n": 1060,
+              "nll": 0.3276562135486946,
+              "observed_make_rate": 0.8754716981132076,
+              "predicted_make_rate": 0.8541782764815778,
+              "unique_kickers": 39
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.07530164489095963,
+              "expected_misses": 1.2018656080418149,
+              "games": 5,
+              "made": 14,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 1,
+              "n": 15,
+              "nll": 0.2633021690989587,
+              "observed_make_rate": 0.9333333333333333,
+              "predicted_make_rate": 0.9198756261305456,
+              "unique_kickers": 5
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.10533782516109164,
+              "expected_misses": 7.214850396956543,
+              "games": 28,
+              "made": 39,
+              "max_prior_attempts": 163,
+              "min_prior_attempts": 0,
+              "misses": 8,
+              "n": 47,
+              "nll": 0.3285017440416261,
+              "observed_make_rate": 0.8297872340425532,
+              "predicted_make_rate": 0.8464925447456056,
+              "unique_kickers": 9
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.08474990569826045,
+              "expected_misses": 2.042289463919789,
+              "games": 10,
+              "made": 15,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 2,
+              "misses": 2,
+              "n": 17,
+              "nll": 0.27123224756587766,
+              "observed_make_rate": 0.8823529411764706,
+              "predicted_make_rate": 0.8798653256517771,
+              "unique_kickers": 4
+            }
+          }
+        },
+        {
+          "brier": 0.0963673637036985,
+          "cutoff_violations": 0,
+          "expected_misses": 147.67082568550205,
+          "games": 281,
+          "made": 948,
+          "misses": 135,
+          "n": 1083,
+          "nll": 0.31554357080556256,
+          "observed_make_rate": 0.8753462603878116,
+          "predicted_make_rate": 0.8636465136791301,
+          "reliability": [
+            {
+              "brier": 0.21081812213268153,
+              "expected_misses": 2.1784262084047734,
+              "games": 4,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 2,
+              "misses": 2,
+              "n": 4,
+              "nll": 0.6139197040891337,
+              "observed_make_rate": 0.5,
+              "predicted_make_rate": 0.45539344789880665
+            },
+            {
+              "brier": 0.22550269841317444,
+              "expected_misses": 25.070779170207977,
+              "games": 59,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 43,
+              "misses": 22,
+              "n": 65,
+              "nll": 0.6434029532472086,
+              "observed_make_rate": 0.6615384615384615,
+              "predicted_make_rate": 0.6142957050737234
+            },
+            {
+              "brier": 0.19845106330379844,
+              "expected_misses": 52.34645349159665,
+              "games": 131,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 127,
+              "misses": 47,
+              "n": 174,
+              "nll": 0.5862679793289142,
+              "observed_make_rate": 0.7298850574712644,
+              "predicted_make_rate": 0.699158313266686
+            },
+            {
+              "brier": 0.16210374500751282,
+              "expected_misses": 32.17168446220841,
+              "games": 122,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 129,
+              "misses": 34,
+              "n": 163,
+              "nll": 0.5031543604692414,
+              "observed_make_rate": 0.7914110429447853,
+              "predicted_make_rate": 0.802627702685838
+            },
+            {
+              "brier": 0.10481246231164874,
+              "expected_misses": 13.60055398021017,
+              "games": 93,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 96,
+              "misses": 13,
+              "n": 109,
+              "nll": 0.3644160440562207,
+              "observed_make_rate": 0.8807339449541285,
+              "predicted_make_rate": 0.875224275410916
+            },
+            {
+              "brier": 0.04141443717598268,
+              "expected_misses": 15.504994214031388,
+              "games": 150,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 203,
+              "misses": 9,
+              "n": 212,
+              "nll": 0.18143337419639058,
+              "observed_make_rate": 0.9575471698113207,
+              "predicted_make_rate": 0.9268632348394746
+            },
+            {
+              "brier": 0.04192257523275589,
+              "expected_misses": 4.52887452638177,
+              "games": 106,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 131,
+              "misses": 6,
+              "n": 137,
+              "nll": 0.1804746023071576,
+              "observed_make_rate": 0.9562043795620438,
+              "predicted_make_rate": 0.9669425217052425
+            },
+            {
+              "brier": 0.008966665180215938,
+              "expected_misses": 2.269059632460909,
+              "games": 149,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 217,
+              "misses": 2,
+              "n": 219,
+              "nll": 0.04804466939469522,
+              "observed_make_rate": 0.9908675799086758,
+              "predicted_make_rate": 0.9896389971120505
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.21018747694234577,
+              "expected_misses": 46.803219880513886,
+              "games": 107,
+              "made": 93,
+              "max_prior_attempts": 215,
+              "min_prior_attempts": 1,
+              "misses": 39,
+              "n": 132,
+              "nll": 0.6117069410532012,
+              "observed_make_rate": 0.7045454545454546,
+              "predicted_make_rate": 0.6454301524203493,
+              "unique_kickers": 35
+            },
+            "distance45plus": {
+              "brier": 0.1829830976768779,
+              "expected_misses": 0.5722347633609319,
+              "games": 1,
+              "made": 0,
+              "max_prior_attempts": 17,
+              "min_prior_attempts": 17,
+              "misses": 1,
+              "n": 1,
+              "nll": 0.5582059463476539,
+              "observed_make_rate": 0.0,
+              "predicted_make_rate": 0.42776523663906807,
+              "unique_kickers": 1
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.09232899316375935,
+              "expected_misses": 121.68978189297772,
+              "games": 268,
+              "made": 800,
+              "max_prior_attempts": 221,
+              "min_prior_attempts": 30,
+              "misses": 106,
+              "n": 906,
+              "nll": 0.3066030476344149,
+              "observed_make_rate": 0.8830022075055187,
+              "predicted_make_rate": 0.8656845674470446,
+              "unique_kickers": 36
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.09717141734933808,
+              "expected_misses": 145.96553401854862,
+              "games": 280,
+              "made": 935,
+              "max_prior_attempts": 221,
+              "min_prior_attempts": 1,
+              "misses": 135,
+              "n": 1070,
+              "nll": 0.3175569117880749,
+              "observed_make_rate": 0.8738317757009346,
+              "predicted_make_rate": 0.863583613066777,
+              "unique_kickers": 40
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.030187563639517072,
+              "expected_misses": 1.7052916669534086,
+              "games": 7,
+              "made": 13,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 0,
+              "n": 13,
+              "nll": 0.14983012070647098,
+              "observed_make_rate": 1.0,
+              "predicted_make_rate": 0.8688237179266609,
+              "unique_kickers": 7
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.1240582139575982,
+              "expected_misses": 14.806215232637646,
+              "games": 52,
+              "made": 80,
+              "max_prior_attempts": 31,
+              "min_prior_attempts": 0,
+              "misses": 18,
+              "n": 98,
+              "nll": 0.3712242700344225,
+              "observed_make_rate": 0.8163265306122449,
+              "predicted_make_rate": 0.8489161710955342,
+              "unique_kickers": 9
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.12264780668096903,
+              "expected_misses": 6.736830900031739,
+              "games": 23,
+              "made": 42,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 1,
+              "misses": 10,
+              "n": 52,
+              "nll": 0.35183450022348894,
+              "observed_make_rate": 0.8076923076923077,
+              "predicted_make_rate": 0.8704455596147743,
+              "unique_kickers": 7
+            }
+          }
+        },
+        {
+          "brier": 0.11220179180326349,
+          "cutoff_violations": 0,
+          "expected_misses": 145.87231260417013,
+          "games": 253,
+          "made": 870,
+          "misses": 153,
+          "n": 1023,
+          "nll": 0.3628819986499168,
+          "observed_make_rate": 0.8504398826979472,
+          "predicted_make_rate": 0.8574073190575072,
+          "reliability": [
+            {
+              "brier": 0.21429526042822467,
+              "expected_misses": 1.0780923993353675,
+              "games": 2,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 1,
+              "misses": 1,
+              "n": 2,
+              "nll": 0.62117552972788,
+              "observed_make_rate": 0.5,
+              "predicted_make_rate": 0.46095380033231625
+            },
+            {
+              "brier": 0.2560350530596027,
+              "expected_misses": 21.22208271468371,
+              "games": 45,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 28,
+              "misses": 25,
+              "n": 53,
+              "nll": 0.7055852607268761,
+              "observed_make_rate": 0.5283018867924528,
+              "predicted_make_rate": 0.5995833450059677
+            },
+            {
+              "brier": 0.20224803470790867,
+              "expected_misses": 57.35961198481725,
+              "games": 141,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 140,
+              "misses": 54,
+              "n": 194,
+              "nll": 0.5945551742174139,
+              "observed_make_rate": 0.7216494845360825,
+              "predicted_make_rate": 0.704331896985478
+            },
+            {
+              "brier": 0.19392295560216885,
+              "expected_misses": 34.77279777803966,
+              "games": 126,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 131,
+              "misses": 44,
+              "n": 175,
+              "nll": 0.5824034117035045,
+              "observed_make_rate": 0.7485714285714286,
+              "predicted_make_rate": 0.8012982984112019
+            },
+            {
+              "brier": 0.07761287116343943,
+              "expected_misses": 13.703134924284202,
+              "games": 91,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 101,
+              "misses": 9,
+              "n": 110,
+              "nll": 0.2953307464459645,
+              "observed_make_rate": 0.9181818181818182,
+              "predicted_make_rate": 0.8754260461428708
+            },
+            {
+              "brier": 0.0629508104518701,
+              "expected_misses": 10.672105524784623,
+              "games": 115,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 138,
+              "misses": 10,
+              "n": 148,
+              "nll": 0.24694403167058862,
+              "observed_make_rate": 0.9324324324324325,
+              "predicted_make_rate": 0.9278911788865903
+            },
+            {
+              "brier": 0.01910753092116539,
+              "expected_misses": 5.132325389741906,
+              "games": 112,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 151,
+              "misses": 3,
+              "n": 154,
+              "nll": 0.09672388171940961,
+              "observed_make_rate": 0.9805194805194806,
+              "predicted_make_rate": 0.9666732117549228
+            },
+            {
+              "brier": 0.03644199562189711,
+              "expected_misses": 1.9321618884833933,
+              "games": 143,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 180,
+              "misses": 7,
+              "n": 187,
+              "nll": 0.16789324766577987,
+              "observed_make_rate": 0.9625668449197861,
+              "predicted_make_rate": 0.989667583484046
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.22141181509438365,
+              "expected_misses": 50.75702537038602,
+              "games": 107,
+              "made": 98,
+              "max_prior_attempts": 245,
+              "min_prior_attempts": 3,
+              "misses": 53,
+              "n": 151,
+              "nll": 0.6338419729464442,
+              "observed_make_rate": 0.6490066225165563,
+              "predicted_make_rate": 0.6638607591365163,
+              "unique_kickers": 38
+            },
+            "distance45plus": {
+              "brier": 0.23527552279939756,
+              "expected_misses": 2.7393048290577813,
+              "games": 6,
+              "made": 2,
+              "max_prior_attempts": 219,
+              "min_prior_attempts": 23,
+              "misses": 4,
+              "n": 6,
+              "nll": 0.6619708162825445,
+              "observed_make_rate": 0.3333333333333333,
+              "predicted_make_rate": 0.5434491951570365,
+              "unique_kickers": 4
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.11087929840095845,
+              "expected_misses": 124.19337018387054,
+              "games": 239,
+              "made": 740,
+              "max_prior_attempts": 251,
+              "min_prior_attempts": 30,
+              "misses": 129,
+              "n": 869,
+              "nll": 0.3584081560258797,
+              "observed_make_rate": 0.8515535097813579,
+              "predicted_make_rate": 0.8570847293626347,
+              "unique_kickers": 35
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.11340803074360299,
+              "expected_misses": 144.44027559925394,
+              "games": 251,
+              "made": 852,
+              "max_prior_attempts": 251,
+              "min_prior_attempts": 1,
+              "misses": 152,
+              "n": 1004,
+              "nll": 0.36653490320262083,
+              "observed_make_rate": 0.848605577689243,
+              "predicted_make_rate": 0.8561351836660817,
+              "unique_kickers": 43
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.048461586745323394,
+              "expected_misses": 1.432037004916159,
+              "games": 7,
+              "made": 18,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 1,
+              "n": 19,
+              "nll": 0.1698548317596622,
+              "observed_make_rate": 0.9473684210526315,
+              "predicted_make_rate": 0.9246296313202023,
+              "unique_kickers": 8
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.09977694121759002,
+              "expected_misses": 15.16643623630257,
+              "games": 47,
+              "made": 85,
+              "max_prior_attempts": 219,
+              "min_prior_attempts": 0,
+              "misses": 14,
+              "n": 99,
+              "nll": 0.32728145320965313,
+              "observed_make_rate": 0.8585858585858586,
+              "predicted_make_rate": 0.846803674380782,
+              "unique_kickers": 12
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.07843397204705307,
+              "expected_misses": 6.678941734464356,
+              "games": 20,
+              "made": 49,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 1,
+              "misses": 4,
+              "n": 53,
+              "nll": 0.26710954414267585,
+              "observed_make_rate": 0.9245283018867925,
+              "predicted_make_rate": 0.8739822314252009,
+              "unique_kickers": 8
+            }
+          }
+        }
+      ],
+      "fold_nll_differences": [
+        0.00020932441159465798,
+        -0.002283257155205498,
+        -0.0018457777799689712
+      ],
+      "high_confidence_98plus": {
+        "brier": 0.016165404206661398,
+        "expected_misses": 6.255872879571832,
+        "games": 430,
+        "made": 594,
+        "misses": 10,
+        "n": 604,
+        "nll": 0.0792828898769006,
+        "observed_make_rate": 0.9834437086092715,
+        "predicted_make_rate": 0.9896425945702453
+      },
+      "nll_uncertainty": {
+        "confidence_interval_95": [
+          -0.004210950864847688,
+          0.0016657471669728242
+        ],
+        "games": 816,
+        "point": -0.001300212016828545,
+        "quantity": "historical_kicker_minus_matched_distance_nll",
+        "replicates": 2000,
+        "resampling_unit": "game",
+        "seed": 42,
+        "unit": "nats/attempt"
+      },
+      "pooled": {
+        "brier": 0.10270000047170492,
+        "expected_misses": 449.31603082724143,
+        "games": 816,
+        "made": 2760,
+        "misses": 421,
+        "n": 3181,
+        "nll": 0.33455740040848475,
+        "observed_make_rate": 0.86765168186105,
+        "predicted_make_rate": 0.8587500689005841
+      },
+      "pooled_reliability": [
+        {
+          "brier": 0.22936448359583092,
+          "expected_misses": 6.434928353247965,
+          "games": 12,
+          "interval": [
+            0.25,
+            0.5
+          ],
+          "made": 5,
+          "misses": 7,
+          "n": 12,
+          "nll": 0.6515173131545856,
+          "observed_make_rate": 0.4166666666666667,
+          "predicted_make_rate": 0.46375597056266954
+        },
+        {
+          "brier": 0.22936918533898207,
+          "expected_misses": 83.12989568171719,
+          "games": 179,
+          "interval": [
+            0.5,
+            0.65
+          ],
+          "made": 137,
+          "misses": 74,
+          "n": 211,
+          "nll": 0.6512962891769739,
+          "observed_make_rate": 0.6492890995260664,
+          "predicted_make_rate": 0.6060194517454162
+        },
+        {
+          "brier": 0.19637891746925404,
+          "expected_misses": 154.85772705267766,
+          "games": 393,
+          "interval": [
+            0.65,
+            0.75
+          ],
+          "made": 384,
+          "misses": 138,
+          "n": 522,
+          "nll": 0.5820241797697792,
+          "observed_make_rate": 0.735632183908046,
+          "predicted_make_rate": 0.7033376876385485
+        },
+        {
+          "brier": 0.16076204712951875,
+          "expected_misses": 104.51484428754497,
+          "games": 387,
+          "interval": [
+            0.75,
+            0.85
+          ],
+          "made": 421,
+          "misses": 106,
+          "n": 527,
+          "nll": 0.5024836211612617,
+          "observed_make_rate": 0.7988614800759013,
+          "predicted_make_rate": 0.8016796123575997
+        },
+        {
+          "brier": 0.11402410169790346,
+          "expected_misses": 40.55436957089484,
+          "games": 276,
+          "interval": [
+            0.85,
+            0.9
+          ],
+          "made": 287,
+          "misses": 43,
+          "n": 330,
+          "nll": 0.39028109128626554,
+          "observed_make_rate": 0.8696969696969697,
+          "predicted_make_rate": 0.8771079709972884
+        },
+        {
+          "brier": 0.050210189839251,
+          "expected_misses": 38.65109755571818,
+          "games": 387,
+          "interval": [
+            0.9,
+            0.95
+          ],
+          "made": 500,
+          "misses": 28,
+          "n": 528,
+          "nll": 0.2070344857432743,
+          "observed_make_rate": 0.946969696969697,
+          "predicted_make_rate": 0.9267971637202307
+        },
+        {
+          "brier": 0.03222639350862429,
+          "expected_misses": 14.917295445868731,
+          "games": 337,
+          "interval": [
+            0.95,
+            0.98
+          ],
+          "made": 432,
+          "misses": 15,
+          "n": 447,
+          "nll": 0.14399561890563597,
+          "observed_make_rate": 0.9664429530201343,
+          "predicted_make_rate": 0.9666279743940297
+        },
+        {
+          "brier": 0.016165404206661398,
+          "expected_misses": 6.255872879571832,
+          "games": 430,
+          "interval": [
+            0.98,
+            1.0000001
+          ],
+          "made": 594,
+          "misses": 10,
+          "n": 604,
+          "nll": 0.0792828898769006,
+          "observed_make_rate": 0.9834437086092715,
+          "predicted_make_rate": 0.9896425945702453
+        }
+      ],
+      "qualifies_development": false,
+      "spec": {
+        "name": "kicker-prior4",
+        "prior_precision": 4
+      },
+      "subgroups": {
+        "distance35plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.005853977886543472,
+              0.004113106847993502
+            ],
+            "games": 302,
+            "point": -0.000934907580284303,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.21565110518991892,
+            "expected_misses": 140.18763862176766,
+            "games": 302,
+            "made": 267,
+            "misses": 127,
+            "n": 394,
+            "nll": 0.6223556174137564,
+            "observed_make_rate": 0.6776649746192893,
+            "predicted_make_rate": 0.6441938106046506
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.013436633055484723,
+              0.008472787376859494
+            ],
+            "games": 302,
+            "point": -0.002566779666816927,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "distance45plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.021682902881867926,
+              0.0865293201587234
+            ],
+            "games": 10,
+            "point": 0.03640885543693554,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.23970080811825908,
+            "expected_misses": 4.7622017954573135,
+            "games": 10,
+            "made": 2,
+            "misses": 8,
+            "n": 10,
+            "nll": 0.6714671461695194,
+            "observed_make_rate": 0.2,
+            "predicted_make_rate": 0.5237798204542686
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.045903832181856875,
+              0.1747304199724585
+            ],
+            "games": 10,
+            "point": 0.07263739009033897,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "established_kicker_prior30plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.0014730301702106788,
+              0.0006255045823997233
+            ],
+            "games": 782,
+            "point": -0.0004648584473521261,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.10018528142589159,
+            "expected_misses": 391.2252510884838,
+            "games": 782,
+            "made": 2402,
+            "misses": 354,
+            "n": 2756,
+            "nll": 0.328235900974372,
+            "observed_make_rate": 0.8715529753265603,
+            "predicted_make_rate": 0.8580459901710872
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.003805159844511036,
+              0.0021883074737228305
+            ],
+            "games": 782,
+            "point": -0.000859595357596335,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "known_kicker_prior1plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.00168241152142898,
+              0.00031835141758925633
+            ],
+            "games": 812,
+            "point": -0.0007017348338871941,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.10346074293288263,
+            "expected_misses": 444.97683654733,
+            "games": 812,
+            "made": 2715,
+            "misses": 419,
+            "n": 3134,
+            "nll": 0.3366632178654396,
+            "observed_make_rate": 0.8663050414805361,
+            "predicted_make_rate": 0.8580163252880249
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.004168258047089138,
+              0.001677645427422447
+            ],
+            "games": 812,
+            "point": -0.0013197110483508618,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "new_unseen_or_missing": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 19,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.05197304571998427,
+            "expected_misses": 4.339194279911383,
+            "games": 19,
+            "made": 45,
+            "misses": 2,
+            "n": 47,
+            "nll": 0.19413970019366145,
+            "observed_make_rate": 0.9574468085106383,
+            "predicted_make_rate": 0.907676717448694
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 19,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "sparse_current_distance_bin_under5": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.0028643582512653154,
+              0.003952170074667974
+            ],
+            "games": 127,
+            "point": 0.0004769585754538535,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.11060040955310385,
+            "expected_misses": 37.18750186589676,
+            "games": 127,
+            "made": 204,
+            "misses": 40,
+            "n": 244,
+            "nll": 0.3451656733651044,
+            "observed_make_rate": 0.8360655737704918,
+            "predicted_make_rate": 0.8475922054676363
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.006385505406011694,
+              0.010466242371436257
+            ],
+            "games": 127,
+            "point": 0.0019785735163513345,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "sparse_kicker_prior1to9": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.003090388644751786,
+              0.003554557784774906
+            ],
+            "games": 53,
+            "point": 6.270457281703225e-05,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.09815930215389042,
+            "expected_misses": 15.458062098415883,
+            "games": 53,
+            "made": 106,
+            "misses": 16,
+            "n": 122,
+            "nll": 0.30379629557215704,
+            "observed_make_rate": 0.8688524590163934,
+            "predicted_make_rate": 0.8732945729638042
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.0080092819842568,
+              0.009793346344559207
+            ],
+            "games": 53,
+            "point": 0.00042611956489524156,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        }
+      }
+    },
+    {
+      "brier_uncertainty": {
+        "confidence_interval_95": [
+          -0.0010524188894889168,
+          3.6174641048261616e-05
+        ],
+        "games": 816,
+        "point": -0.0005288442612092709,
+        "quantity": "historical_kicker_minus_matched_distance_brier",
+        "replicates": 2000,
+        "resampling_unit": "game",
+        "seed": 42,
+        "unit": "Brier score/attempt"
+      },
+      "fold_metrics": [
+        {
+          "brier": 0.0998219230503807,
+          "cutoff_violations": 0,
+          "expected_misses": 160.50501079314571,
+          "games": 282,
+          "made": 942,
+          "misses": 133,
+          "n": 1075,
+          "nll": 0.3257920564822365,
+          "observed_make_rate": 0.8762790697674419,
+          "predicted_make_rate": 0.8506930132156785,
+          "reliability": [
+            {
+              "brier": 0.24352176672642478,
+              "expected_misses": 4.137596397413597,
+              "games": 8,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 2,
+              "misses": 6,
+              "n": 8,
+              "nll": 0.6801902265474383,
+              "observed_make_rate": 0.25,
+              "predicted_make_rate": 0.4828004503233004
+            },
+            {
+              "brier": 0.22129391462374975,
+              "expected_misses": 36.10214439737628,
+              "games": 75,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 64,
+              "misses": 27,
+              "n": 91,
+              "nll": 0.634902196412388,
+              "observed_make_rate": 0.7032967032967034,
+              "predicted_make_rate": 0.6032731384903706
+            },
+            {
+              "brier": 0.17489765476213293,
+              "expected_misses": 52.97508899870341,
+              "games": 135,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 141,
+              "misses": 38,
+              "n": 179,
+              "nll": 0.5362938994346166,
+              "observed_make_rate": 0.7877094972067039,
+              "predicted_make_rate": 0.7040497821301486
+            },
+            {
+              "brier": 0.13824409430190976,
+              "expected_misses": 33.844088392975394,
+              "games": 127,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 143,
+              "misses": 28,
+              "n": 171,
+              "nll": 0.44973555368900875,
+              "observed_make_rate": 0.8362573099415205,
+              "predicted_make_rate": 0.8020813544270445
+            },
+            {
+              "brier": 0.12687851478626394,
+              "expected_misses": 13.872093217683686,
+              "games": 92,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 97,
+              "misses": 17,
+              "n": 114,
+              "nll": 0.42112909659034625,
+              "observed_make_rate": 0.8508771929824561,
+              "predicted_make_rate": 0.8783149717747045
+            },
+            {
+              "brier": 0.06505863565230763,
+              "expected_misses": 12.406724921031513,
+              "games": 118,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 156,
+              "misses": 12,
+              "n": 168,
+              "nll": 0.24849574625530987,
+              "observed_make_rate": 0.9285714285714286,
+              "predicted_make_rate": 0.9261504468986219
+            },
+            {
+              "brier": 0.031953310813217485,
+              "expected_misses": 5.118255279646309,
+              "games": 119,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 147,
+              "misses": 5,
+              "n": 152,
+              "nll": 0.14664244142723795,
+              "observed_make_rate": 0.9671052631578947,
+              "predicted_make_rate": 0.9663272678970639
+            },
+            {
+              "brier": 0.00013188472764293942,
+              "expected_misses": 2.0490191883155235,
+              "games": 137,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 192,
+              "misses": 0,
+              "n": 192,
+              "nll": 0.010738530592442128,
+              "observed_make_rate": 1.0,
+              "predicted_make_rate": 0.9893280250608566
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.21577871354828604,
+              "expected_misses": 43.982885846444944,
+              "games": 88,
+              "made": 76,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 0,
+              "misses": 35,
+              "n": 111,
+              "nll": 0.6230873285399134,
+              "observed_make_rate": 0.6846846846846847,
+              "predicted_make_rate": 0.6037577851671627,
+              "unique_kickers": 31
+            },
+            "distance45plus": {
+              "brier": 0.23092756077321244,
+              "expected_misses": 1.558646565081868,
+              "games": 3,
+              "made": 0,
+              "max_prior_attempts": 163,
+              "min_prior_attempts": 120,
+              "misses": 3,
+              "n": 3,
+              "nll": 0.6549682400451281,
+              "observed_make_rate": 0.0,
+              "predicted_make_rate": 0.4804511449727107,
+              "unique_kickers": 2
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.09770256425374207,
+              "expected_misses": 149.72306029875875,
+              "games": 275,
+              "made": 862,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 30,
+              "misses": 119,
+              "n": 981,
+              "nll": 0.32034438612023847,
+              "observed_make_rate": 0.8786952089704383,
+              "predicted_make_rate": 0.847377104690358,
+              "unique_kickers": 34
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.10016890811867442,
+              "expected_misses": 159.3031451851039,
+              "games": 281,
+              "made": 928,
+              "max_prior_attempts": 184,
+              "min_prior_attempts": 2,
+              "misses": 132,
+              "n": 1060,
+              "nll": 0.3266763473414338,
+              "observed_make_rate": 0.8754716981132076,
+              "predicted_make_rate": 0.8497140139763171,
+              "unique_kickers": 39
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.07530164489095963,
+              "expected_misses": 1.2018656080418149,
+              "games": 5,
+              "made": 14,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 1,
+              "n": 15,
+              "nll": 0.2633021690989587,
+              "observed_make_rate": 0.9333333333333333,
+              "predicted_make_rate": 0.9198756261305456,
+              "unique_kickers": 5
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.10155373719999271,
+              "expected_misses": 7.5741687106127165,
+              "games": 28,
+              "made": 39,
+              "max_prior_attempts": 163,
+              "min_prior_attempts": 0,
+              "misses": 8,
+              "n": 47,
+              "nll": 0.32071092644145605,
+              "observed_make_rate": 0.8297872340425532,
+              "predicted_make_rate": 0.8388474742422828,
+              "unique_kickers": 9
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.0815527367211605,
+              "expected_misses": 2.179004436010221,
+              "games": 10,
+              "made": 15,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 2,
+              "misses": 2,
+              "n": 17,
+              "nll": 0.26436853984958475,
+              "observed_make_rate": 0.8823529411764706,
+              "predicted_make_rate": 0.871823268469987,
+              "unique_kickers": 4
+            }
+          }
+        },
+        {
+          "brier": 0.09692887018119949,
+          "cutoff_violations": 0,
+          "expected_misses": 151.9022975156443,
+          "games": 281,
+          "made": 948,
+          "misses": 135,
+          "n": 1083,
+          "nll": 0.31646463311179335,
+          "observed_make_rate": 0.8753462603878116,
+          "predicted_make_rate": 0.8597393374740125,
+          "reliability": [
+            {
+              "brier": 0.23306399201887157,
+              "expected_misses": 1.0417352535232145,
+              "games": 2,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 1,
+              "misses": 1,
+              "n": 2,
+              "nll": 0.6592029730686976,
+              "observed_make_rate": 0.5,
+              "predicted_make_rate": 0.47913237323839286
+            },
+            {
+              "brier": 0.22336446169376412,
+              "expected_misses": 30.481515493486288,
+              "games": 72,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 53,
+              "misses": 26,
+              "n": 79,
+              "nll": 0.6390325915692807,
+              "observed_make_rate": 0.6708860759493671,
+              "predicted_make_rate": 0.6141580317280216
+            },
+            {
+              "brier": 0.20310197270723288,
+              "expected_misses": 54.86959681869666,
+              "games": 133,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 133,
+              "misses": 51,
+              "n": 184,
+              "nll": 0.5969422868364628,
+              "observed_make_rate": 0.7228260869565217,
+              "predicted_make_rate": 0.701795669463605
+            },
+            {
+              "brier": 0.14457898876912736,
+              "expected_misses": 28.751648054979043,
+              "games": 113,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 120,
+              "misses": 26,
+              "n": 146,
+              "nll": 0.46262656020111337,
+              "observed_make_rate": 0.821917808219178,
+              "predicted_make_rate": 0.8030709037330204
+            },
+            {
+              "brier": 0.09605337816261629,
+              "expected_misses": 15.740237311744304,
+              "games": 104,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 113,
+              "misses": 14,
+              "n": 127,
+              "nll": 0.33766437091077856,
+              "observed_make_rate": 0.889763779527559,
+              "predicted_make_rate": 0.8760611235295724
+            },
+            {
+              "brier": 0.05617750048009162,
+              "expected_misses": 14.46746153839177,
+              "games": 144,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 188,
+              "misses": 12,
+              "n": 200,
+              "nll": 0.22543799983740026,
+              "observed_make_rate": 0.94,
+              "predicted_make_rate": 0.9276626923080411
+            },
+            {
+              "brier": 0.022781043088864167,
+              "expected_misses": 4.271274759759289,
+              "games": 105,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 128,
+              "misses": 3,
+              "n": 131,
+              "nll": 0.11491573897588586,
+              "observed_make_rate": 0.9770992366412213,
+              "predicted_make_rate": 0.9673948491621428
+            },
+            {
+              "brier": 0.009178293657283563,
+              "expected_misses": 2.27882828506373,
+              "games": 149,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 212,
+              "misses": 2,
+              "n": 214,
+              "nll": 0.04917486697990646,
+              "observed_make_rate": 0.9906542056074766,
+              "predicted_make_rate": 0.9893512696959638
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.21033653173511835,
+              "expected_misses": 48.14022051800966,
+              "games": 107,
+              "made": 93,
+              "max_prior_attempts": 215,
+              "min_prior_attempts": 1,
+              "misses": 39,
+              "n": 132,
+              "nll": 0.611884179197731,
+              "observed_make_rate": 0.7045454545454546,
+              "predicted_make_rate": 0.6353013597120479,
+              "unique_kickers": 35
+            },
+            "distance45plus": {
+              "brier": 0.21293441968732824,
+              "expected_misses": 0.538551823400148,
+              "games": 1,
+              "made": 0,
+              "max_prior_attempts": 17,
+              "min_prior_attempts": 17,
+              "misses": 1,
+              "n": 1,
+              "nll": 0.6188715504327608,
+              "observed_make_rate": 0.0,
+              "predicted_make_rate": 0.46144817659985204,
+              "unique_kickers": 1
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.09250059738212706,
+              "expected_misses": 126.49280234601734,
+              "games": 268,
+              "made": 800,
+              "max_prior_attempts": 221,
+              "min_prior_attempts": 30,
+              "misses": 106,
+              "n": 906,
+              "nll": 0.3065797545887638,
+              "observed_make_rate": 0.8830022075055187,
+              "predicted_make_rate": 0.8603832203686342,
+              "unique_kickers": 36
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.0977397458681545,
+              "expected_misses": 150.19700584869088,
+              "games": 280,
+              "made": 935,
+              "max_prior_attempts": 221,
+              "min_prior_attempts": 1,
+              "misses": 135,
+              "n": 1070,
+              "nll": 0.3184891645709235,
+              "observed_make_rate": 0.8738317757009346,
+              "predicted_make_rate": 0.8596289664965506,
+              "unique_kickers": 40
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.030187563639517072,
+              "expected_misses": 1.7052916669534086,
+              "games": 7,
+              "made": 13,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 0,
+              "n": 13,
+              "nll": 0.14983012070647098,
+              "observed_make_rate": 1.0,
+              "predicted_make_rate": 0.8688237179266609,
+              "unique_kickers": 7
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.12404916680631937,
+              "expected_misses": 14.917675992394154,
+              "games": 52,
+              "made": 80,
+              "max_prior_attempts": 31,
+              "min_prior_attempts": 0,
+              "misses": 18,
+              "n": 98,
+              "nll": 0.37124384274709094,
+              "observed_make_rate": 0.8163265306122449,
+              "predicted_make_rate": 0.8477788164041412,
+              "unique_kickers": 9
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.12196277557181259,
+              "expected_misses": 6.749683073823904,
+              "games": 23,
+              "made": 42,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 1,
+              "misses": 10,
+              "n": 52,
+              "nll": 0.3496001695528477,
+              "observed_make_rate": 0.8076923076923077,
+              "predicted_make_rate": 0.8701984024264635,
+              "unique_kickers": 7
+            }
+          }
+        },
+        {
+          "brier": 0.11233934622638403,
+          "cutoff_violations": 0,
+          "expected_misses": 151.24514535274574,
+          "games": 253,
+          "made": 870,
+          "misses": 153,
+          "n": 1023,
+          "nll": 0.3630058732724705,
+          "observed_make_rate": 0.8504398826979472,
+          "predicted_make_rate": 0.852155283135146,
+          "reliability": [
+            {
+              "brier": 0.2110208418931371,
+              "expected_misses": 1.625068199367476,
+              "games": 3,
+              "interval": [
+                0.25,
+                0.5
+              ],
+              "made": 0,
+              "misses": 3,
+              "n": 3,
+              "nll": 0.6147241526017533,
+              "observed_make_rate": 0.0,
+              "predicted_make_rate": 0.45831060021084125
+            },
+            {
+              "brier": 0.23834511518988502,
+              "expected_misses": 23.42999965800731,
+              "games": 51,
+              "interval": [
+                0.5,
+                0.65
+              ],
+              "made": 36,
+              "misses": 24,
+              "n": 60,
+              "nll": 0.6694312084485002,
+              "observed_make_rate": 0.6,
+              "predicted_make_rate": 0.609500005699878
+            },
+            {
+              "brier": 0.19438592944420602,
+              "expected_misses": 63.30049313527894,
+              "games": 149,
+              "interval": [
+                0.65,
+                0.75
+              ],
+              "made": 157,
+              "misses": 56,
+              "n": 213,
+              "nll": 0.5774522019020849,
+              "observed_make_rate": 0.7370892018779343,
+              "predicted_make_rate": 0.7028145862193477
+            },
+            {
+              "brier": 0.19489775872223875,
+              "expected_misses": 32.687559309206705,
+              "games": 123,
+              "interval": [
+                0.75,
+                0.85
+              ],
+              "made": 123,
+              "misses": 42,
+              "n": 165,
+              "nll": 0.5830743739699321,
+              "observed_make_rate": 0.7454545454545455,
+              "predicted_make_rate": 0.801893579944202
+            },
+            {
+              "brier": 0.09388689569934006,
+              "expected_misses": 11.929927687660456,
+              "games": 83,
+              "interval": [
+                0.85,
+                0.9
+              ],
+              "made": 86,
+              "misses": 10,
+              "n": 96,
+              "nll": 0.3366813840567717,
+              "observed_make_rate": 0.8958333333333334,
+              "predicted_make_rate": 0.8757299199202037
+            },
+            {
+              "brier": 0.05374147045646729,
+              "expected_misses": 11.668229044203722,
+              "games": 126,
+              "interval": [
+                0.9,
+                0.95
+              ],
+              "made": 151,
+              "misses": 9,
+              "n": 160,
+              "nll": 0.22102670483547232,
+              "observed_make_rate": 0.94375,
+              "predicted_make_rate": 0.9270735684737266
+            },
+            {
+              "brier": 0.02130982364377694,
+              "expected_misses": 4.593579807770778,
+              "games": 106,
+              "interval": [
+                0.95,
+                0.98
+              ],
+              "made": 136,
+              "misses": 3,
+              "n": 139,
+              "nll": 0.10753049495486228,
+              "observed_make_rate": 0.9784172661870504,
+              "predicted_make_rate": 0.9669526632534475
+            },
+            {
+              "brier": 0.03130056601645276,
+              "expected_misses": 2.0102885112503364,
+              "games": 140,
+              "interval": [
+                0.98,
+                1.0000001
+              ],
+              "made": 181,
+              "misses": 6,
+              "n": 187,
+              "nll": 0.14710132749191268,
+              "observed_make_rate": 0.9679144385026738,
+              "predicted_make_rate": 0.9892497940574848
+            }
+          ],
+          "subgroups": {
+            "distance35plus": {
+              "brier": 0.22033191788907475,
+              "expected_misses": 53.010883345760135,
+              "games": 107,
+              "made": 98,
+              "max_prior_attempts": 245,
+              "min_prior_attempts": 3,
+              "misses": 53,
+              "n": 151,
+              "nll": 0.6322288064370359,
+              "observed_make_rate": 0.6490066225165563,
+              "predicted_make_rate": 0.648934547379072,
+              "unique_kickers": 38
+            },
+            "distance45plus": {
+              "brier": 0.2212547941995815,
+              "expected_misses": 3.0129674814617653,
+              "games": 6,
+              "made": 2,
+              "max_prior_attempts": 219,
+              "min_prior_attempts": 23,
+              "misses": 4,
+              "n": 6,
+              "nll": 0.6353185004464171,
+              "observed_make_rate": 0.3333333333333333,
+              "predicted_make_rate": 0.49783875308970577,
+              "unique_kickers": 4
+            },
+            "established_kicker_prior30plus": {
+              "brier": 0.11096003398723071,
+              "expected_misses": 129.3944537044789,
+              "games": 239,
+              "made": 740,
+              "max_prior_attempts": 251,
+              "min_prior_attempts": 30,
+              "misses": 129,
+              "n": 869,
+              "nll": 0.3587473878450239,
+              "observed_make_rate": 0.8515535097813579,
+              "predicted_make_rate": 0.8510995929752831,
+              "unique_kickers": 35
+            },
+            "known_kicker_prior1plus": {
+              "brier": 0.11354818828827659,
+              "expected_misses": 149.81310834782957,
+              "games": 251,
+              "made": 852,
+              "max_prior_attempts": 251,
+              "min_prior_attempts": 1,
+              "misses": 152,
+              "n": 1004,
+              "nll": 0.3666611220660396,
+              "observed_make_rate": 0.848605577689243,
+              "predicted_make_rate": 0.8507837566256677,
+              "unique_kickers": 43
+            },
+            "new_unseen_or_missing": {
+              "brier": 0.048461586745323394,
+              "expected_misses": 1.432037004916159,
+              "games": 7,
+              "made": 18,
+              "max_prior_attempts": 0,
+              "min_prior_attempts": 0,
+              "misses": 1,
+              "n": 19,
+              "nll": 0.1698548317596622,
+              "observed_make_rate": 0.9473684210526315,
+              "predicted_make_rate": 0.9246296313202023,
+              "unique_kickers": 8
+            },
+            "sparse_current_distance_bin_under5": {
+              "brier": 0.10143956542110272,
+              "expected_misses": 15.642414553229585,
+              "games": 47,
+              "made": 85,
+              "max_prior_attempts": 219,
+              "min_prior_attempts": 0,
+              "misses": 14,
+              "n": 99,
+              "nll": 0.32882090626296867,
+              "observed_make_rate": 0.8585858585858586,
+              "predicted_make_rate": 0.8419958125936405,
+              "unique_kickers": 12
+            },
+            "sparse_kicker_prior1to9": {
+              "brier": 0.07985811964714255,
+              "expected_misses": 6.8540175156363,
+              "games": 20,
+              "made": 49,
+              "max_prior_attempts": 9,
+              "min_prior_attempts": 1,
+              "misses": 4,
+              "n": 53,
+              "nll": 0.2702978870361792,
+              "observed_make_rate": 0.9245283018867925,
+              "predicted_make_rate": 0.870678914799315,
+              "unique_kickers": 8
+            }
+          }
+        }
+      ],
+      "fold_nll_differences": [
+        -0.0007568692439369196,
+        -0.001362194848974707,
+        -0.0017219031574152721
+      ],
+      "high_confidence_98plus": {
+        "brier": 0.013225434326210444,
+        "expected_misses": 6.338135984629591,
+        "games": 426,
+        "made": 585,
+        "misses": 8,
+        "n": 593,
+        "nll": 0.06761073802434493,
+        "observed_make_rate": 0.9865092748735245,
+        "predicted_make_rate": 0.9893117437021423
+      },
+      "nll_uncertainty": {
+        "confidence_interval_95": [
+          -0.0027481796410439466,
+          0.0003275421393698442
+        ],
+        "games": 816,
+        "point": -0.001273309773249797,
+        "quantity": "historical_kicker_minus_matched_distance_nll",
+        "replicates": 2000,
+        "resampling_unit": "game",
+        "seed": 42,
+        "unit": "nats/attempt"
+      },
+      "pooled": {
+        "brier": 0.10286252275227575,
+        "expected_misses": 463.65245366153573,
+        "games": 816,
+        "made": 2760,
+        "misses": 421,
+        "n": 3181,
+        "nll": 0.33458430265206346,
+        "observed_make_rate": 0.86765168186105,
+        "predicted_make_rate": 0.8542431770947703
+      },
+      "pooled_reliability": [
+        {
+          "brier": 0.23441266488681173,
+          "expected_misses": 6.8043998503042875,
+          "games": 13,
+          "interval": [
+            0.25,
+            0.5
+          ],
+          "made": 3,
+          "misses": 10,
+          "n": 13,
+          "nll": 0.6618538627940125,
+          "observed_make_rate": 0.23076923076923078,
+          "predicted_make_rate": 0.4765846268996702
+        },
+        {
+          "brier": 0.22645324180852916,
+          "expected_misses": 90.01365954886988,
+          "games": 198,
+          "interval": [
+            0.5,
+            0.65
+          ],
+          "made": 153,
+          "misses": 77,
+          "n": 230,
+          "nll": 0.6453284657148282,
+          "observed_make_rate": 0.6652173913043479,
+          "predicted_make_rate": 0.6086362628310006
+        },
+        {
+          "brier": 0.19111396901418148,
+          "expected_misses": 171.14517895267898,
+          "games": 417,
+          "interval": [
+            0.65,
+            0.75
+          ],
+          "made": 431,
+          "misses": 145,
+          "n": 576,
+          "nll": 0.5708876871212667,
+          "observed_make_rate": 0.7482638888888888,
+          "predicted_make_rate": 0.7028729532071545
+        },
+        {
+          "brier": 0.15955685202300532,
+          "expected_misses": 95.28329575716113,
+          "games": 363,
+          "interval": [
+            0.75,
+            0.85
+          ],
+          "made": 386,
+          "misses": 96,
+          "n": 482,
+          "nll": 0.4992853302390495,
+          "observed_make_rate": 0.8008298755186722,
+          "predicted_make_rate": 0.8023168137818234
+        },
+        {
+          "brier": 0.1058637142416113,
+          "expected_misses": 41.542258217088445,
+          "games": 279,
+          "interval": [
+            0.85,
+            0.9
+          ],
+          "made": 296,
+          "misses": 41,
+          "n": 337,
+          "nll": 0.36561870915851163,
+          "observed_make_rate": 0.8783382789317508,
+          "predicted_make_rate": 0.8767292041035953
+        },
+        {
+          "brier": 0.058265125300456015,
+          "expected_misses": 38.542415503627005,
+          "games": 388,
+          "interval": [
+            0.9,
+            0.95
+          ],
+          "made": 495,
+          "misses": 33,
+          "n": 528,
+          "nll": 0.2314377994546358,
+          "observed_make_rate": 0.9375,
+          "predicted_make_rate": 0.9270030009401004
+        },
+        {
+          "brier": 0.025600202309799185,
+          "expected_misses": 13.983109847176376,
+          "games": 330,
+          "interval": [
+            0.95,
+            0.98
+          ],
+          "made": 411,
+          "misses": 11,
+          "n": 422,
+          "nll": 0.12391078602252863,
+          "observed_make_rate": 0.9739336492890995,
+          "predicted_make_rate": 0.9668646686085868
+        },
+        {
+          "brier": 0.013225434326210444,
+          "expected_misses": 6.338135984629591,
+          "games": 426,
+          "interval": [
+            0.98,
+            1.0000001
+          ],
+          "made": 585,
+          "misses": 8,
+          "n": 593,
+          "nll": 0.06761073802434493,
+          "observed_make_rate": 0.9865092748735245,
+          "predicted_make_rate": 0.9893117437021423
+        }
+      ],
+      "qualifies_development": false,
+      "spec": {
+        "name": "kicker-prior16",
+        "prior_precision": 16
+      },
+      "subgroups": {
+        "distance35plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.003515460444700945,
+              0.001950441211043407
+            ],
+            "games": 302,
+            "point": -0.0008855584703411687,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.21570045429986207,
+            "expected_misses": 145.13398971021476,
+            "games": 302,
+            "made": 267,
+            "misses": 127,
+            "n": 394,
+            "nll": 0.6228374489696024,
+            "observed_make_rate": 0.6776649746192893,
+            "predicted_make_rate": 0.6316396200248356
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.007823829265312401,
+              0.004041800623646107
+            ],
+            "games": 302,
+            "point": -0.0020849481109710094,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "distance45plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.007496974130515492,
+              0.04388938596830011
+            ],
+            "games": 10,
+            "point": 0.020032634039121897,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.22332458672044547,
+            "expected_misses": 5.110165869943781,
+            "games": 10,
+            "made": 2,
+            "misses": 8,
+            "n": 10,
+            "nll": 0.6395687273246649,
+            "observed_make_rate": 0.2,
+            "predicted_make_rate": 0.48898341300562187
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.014870229500152075,
+              0.08911133098284435
+            ],
+            "games": 10,
+            "point": 0.040738971245484354,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "established_kicker_prior30plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.0010608528595602567,
+              0.0001355665121228333
+            ],
+            "games": 782,
+            "point": -0.00047741625349348584,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.1001727236197502,
+            "expected_misses": 405.61031634925496,
+            "games": 782,
+            "made": 2402,
+            "misses": 354,
+            "n": 2756,
+            "nll": 0.32792836737253256,
+            "observed_make_rate": 0.8715529753265603,
+            "predicted_make_rate": 0.8528264454465692
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.0027690756053880706,
+              0.00045978043500294037
+            ],
+            "games": 782,
+            "point": -0.0011671289594357985,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "known_kicker_prior1plus": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.0010789361705451353,
+              4.157822794333635e-05
+            ],
+            "games": 812,
+            "point": -0.0005367752376856064,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.10362570252908422,
+            "expected_misses": 459.31325938162433,
+            "games": 812,
+            "made": 2715,
+            "misses": 419,
+            "n": 3134,
+            "nll": 0.33669052355683204,
+            "observed_make_rate": 0.8663050414805361,
+            "predicted_make_rate": 0.8534418444857612
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.002740390396678624,
+              0.00033344282781705957
+            ],
+            "games": 812,
+            "point": -0.001292405356958393,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "new_unseen_or_missing": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 19,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.05197304571998427,
+            "expected_misses": 4.339194279911383,
+            "games": 19,
+            "made": 45,
+            "misses": 2,
+            "n": 47,
+            "nll": 0.19413970019366145,
+            "observed_make_rate": 0.9574468085106383,
+            "predicted_make_rate": 0.907676717448694
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              0.0,
+              0.0
+            ],
+            "games": 19,
+            "point": 0.0,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "sparse_current_distance_bin_under5": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.000892524921376931,
+              0.0019145834560572743
+            ],
+            "games": 127,
+            "point": 0.0004190120227931333,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.11054246300044314,
+            "expected_misses": 38.134259256236454,
+            "games": 127,
+            "made": 204,
+            "misses": 40,
+            "n": 244,
+            "nll": 0.34429745840982473,
+            "observed_make_rate": 0.8360655737704918,
+            "predicted_make_rate": 0.8437120522285391
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.0020266634909921004,
+              0.004426155540054374
+            ],
+            "games": 127,
+            "point": 0.001110358561071605,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        },
+        "sparse_kicker_prior1to9": {
+          "brier_uncertainty": {
+            "confidence_interval_95": [
+              -0.0009852811692121874,
+              0.000933016953999828
+            ],
+            "games": 53,
+            "point": -5.609598031486284e-05,
+            "quantity": "kicker_minus_distance_subgroup_brier",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "Brier score/attempt"
+          },
+          "metrics": {
+            "brier": 0.09804050160075851,
+            "expected_misses": 15.782705025470424,
+            "games": 53,
+            "made": 106,
+            "misses": 16,
+            "n": 122,
+            "nll": 0.3032726394025288,
+            "observed_make_rate": 0.8688524590163934,
+            "predicted_make_rate": 0.8706335653649965
+          },
+          "nll_uncertainty": {
+            "confidence_interval_95": [
+              -0.0025179915602206396,
+              0.0025990993419945426
+            ],
+            "games": 53,
+            "point": -9.753660473303876e-05,
+            "quantity": "kicker_minus_distance_subgroup_nll",
+            "replicates": 2000,
+            "resampling_unit": "game",
+            "seed": 42,
+            "unit": "nats/attempt"
+          }
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "fold": 0,
+      "model_sha256": "28280a5f7241d99518abf37d32a9a6cbface703c0ef66e1b28062c597042811f",
+      "run_id": "20261129T052418-aaae6f06c3",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "distance-only",
+        "prior_precision": null
+      }
+    },
+    {
+      "fold": 0,
+      "model_sha256": "6eece27520086b7383ddd9bd4151bdf62d52e93d28a3e9b35e0e2af850c16342",
+      "run_id": "20261129T052421-95a6cac507",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "kicker-prior4",
+        "prior_precision": 4
+      }
+    },
+    {
+      "fold": 0,
+      "model_sha256": "6def3c9380a547a348072558269a2465b26a33ca6d2e0f73f63a7021f93faafe",
+      "run_id": "20261129T052424-097db039d8",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "kicker-prior16",
+        "prior_precision": 16
+      }
+    },
+    {
+      "fold": 1,
+      "model_sha256": "82feb1e2cc995d5e248913ff6b05b2fd5c748cb798e5420b9ac7bd702509f192",
+      "run_id": "20261129T052427-b9c7e5e413",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "distance-only",
+        "prior_precision": null
+      }
+    },
+    {
+      "fold": 1,
+      "model_sha256": "a8d56890b83e1aad35a0f3fc0cbc031f488debc33ba8bbd905b4c1594cb48fa2",
+      "run_id": "20261129T052430-a0c63a7dd8",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "kicker-prior4",
+        "prior_precision": 4
+      }
+    },
+    {
+      "fold": 1,
+      "model_sha256": "4266d3a224e1d50968326f033c343da3c2c86c85e3055c136ccafc080177e028",
+      "run_id": "20261129T052434-fbd2a7e293",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "kicker-prior16",
+        "prior_precision": 16
+      }
+    },
+    {
+      "fold": 2,
+      "model_sha256": "a23af847010f1ed6112b33fab4c54c5e8fb2a12888ff25badda8a0f1805984be",
+      "run_id": "20261129T052438-42d38d8cfd",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "distance-only",
+        "prior_precision": null
+      }
+    },
+    {
+      "fold": 2,
+      "model_sha256": "ff261cf2daf90f476e1b955840f132f49188efa54932b9153691bc747a4bd142",
+      "run_id": "20261129T052441-8609386dc7",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "kicker-prior4",
+        "prior_precision": 4
+      }
+    },
+    {
+      "fold": 2,
+      "model_sha256": "f3302955f29f2d68cd4d20ee648a4afb293ff54a169b782a78ce7c574b930ee3",
+      "run_id": "20261129T052444-b6aa8d0e03",
+      "source_sha256": "6fbaad3e72d660602082c2b0ffc6dd1ec9381813402531c4eb2667c7191b0831",
+      "spec": {
+        "name": "kicker-prior16",
+        "prior_precision": 16
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;color:var(--foreground);font:14px var(--font-sans)}h2{font-size:18px;margin:0 0 8px}
+p{line-height:1.5;color:var(--muted-foreground)}
+.row{display:grid;grid-template-columns:190px minmax(60px,1fr) 72px;gap:10px;margin:24px 0;align-items:center}
+.scale{display:grid;grid-template-columns:190px minmax(60px,1fr) 72px;gap:10px}
+.axis{position:relative;height:24px;background:linear-gradient(to right,transparent 49.8%,var(--border) 49.8%,var(--border) 50.2%,transparent 50.2%)}
+i{position:absolute;top:10px;height:4px;background:var(--chart-1)}
+b{position:absolute;top:6px;width:9px;height:12px;background:var(--chart-1);transform:translateX(-50%)}
+strong{font-variant-numeric:tabular-nums}.ends{display:flex;justify-content:space-between;font-size:12px}
+.note{background:var(--card);padding:16px;border-radius:var(--radius);margin:20px 0}
+@media(max-width:500px){.row,.scale{grid-template-columns:115px minmax(50px,1fr) 63px;font-size:11px;gap:6px}.ends{font-size:10px}}
+</style></head><body><h2>Historical kicker offsets: small, uncertain gains</h2>
+<p>Log-loss change versus the identical distance curve. Points and nominal 95% paired game-bootstrap
+intervals; 3,181 attempts across 816 games in pre-calendar-2025 rolling development.</p><div class="row"><span>Kicker offset, precision 4</span><div class="axis"><i style="left:7.890%;width:58.767%"></i><b style="left:36.998%"></b></div><strong>-0.00130</strong></div><div class="row"><span>Kicker offset, precision 16</span><div class="axis"><i style="left:22.518%;width:30.757%"></i><b style="left:37.267%"></b></div><strong>-0.00127</strong></div><div class="scale"><span></span><div class="ends"><span>−.005</span><span>0</span><span>+.005</span></div><span></span></div>
+<p>Negative improves log loss; positive worsens it.</p>
+<div class="note"><strong>Retain the simpler distance model</strong><p>Both intervals cross zero.
+Offsets use only earlier game dates and require caller-supplied intended kicker identity.
+All 47 unseen-actor attempts fall back exactly to the population curve.</p></div>
+<p>Conditional on clean, unblocked ordinary kicks. Saved joint kernel and examined 2025 artifacts
+are unchanged. Extreme-distance support remains sparse.</p></body></html>

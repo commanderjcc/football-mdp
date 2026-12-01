@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;color:var(--foreground);font-family:var(--font-sans);font-size:13px}
+h2{font-size:18px;margin:0 0 8px}p{color:var(--muted-foreground);line-height:1.5}
+.row{display:grid;grid-template-columns:190px minmax(50px,1fr) 68px;gap:10px;align-items:center;margin:12px 0}
+.axis{position:relative;height:16px;background:linear-gradient(to right,transparent 49.8%,var(--border) 49.8%,var(--border) 50.2%,transparent 50.2%)}
+.bar{position:absolute;height:16px;border-radius:3px}b{text-align:right;font-variant-numeric:tabular-nums}
+.box{background:var(--card);padding:16px;border-radius:var(--radius);margin:20px 0}
+@media(max-width:450px){.row{grid-template-columns:136px 1fr 58px;gap:6px;font-size:11px}}
+</style></head><body><h2>Do pre-snap features improve the kernel?</h2>
+<p>Contextual tree minus matched field-only estimator joint NLL. Left of zero improves; right worsens.
+Same 103,870 covered plays; rolling 2022–2024 development, one CPU thread.</p><div class="row"><span>tree-all</span><div class="axis"><div class="bar" style="left:5.455%;width:44.545%;background:var(--chart-1)"></div></div><b>-0.0007</b></div><div class="row"><span>tree-interactions</span><div class="axis"><div class="bar" style="left:5.455%;width:44.545%;background:var(--chart-1)"></div></div><b>-0.0007</b></div><div class="row"><span>tree-box</span><div class="axis"><div class="bar" style="left:14.174%;width:35.826%;background:var(--chart-1)"></div></div><b>-0.0005</b></div><div class="row"><span>tree-personnel</span><div class="axis"><div class="bar" style="left:35.872%;width:14.128%;background:var(--chart-1)"></div></div><b>-0.0002</b></div><div class="row"><span>tree-formation</span><div class="axis"><div class="bar" style="left:46.339%;width:3.661%;background:var(--chart-1)"></div></div><b>-0.0001</b></div>
+<div class="box"><strong>Development choice: tree-all</strong>
+<p>Original deployment portfolio retained. 2025 was not re-scored.
+Feature gains are small; engineered interactions add no measurable value.
+The batch includes formation, normalized personnel, box density and explicit interactions.</p></div>
+<p>Counts are normalized across NGS/FTN source changes. These are retrospective development results;
+no new independent final-test claim. Calibration, per-action scores and game-bootstrap intervals are saved.</p>
+</body></html>

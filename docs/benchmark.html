@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root { color-scheme:light dark; }
+body { margin:0; color:var(--foreground); font-family:var(--font-sans); font-size:14px; }
+h2 { font-size:18px; margin:0 0 8px; } p { line-height:1.5; color:var(--muted-foreground); }
+.row { display:grid; grid-template-columns:135px minmax(40px,1fr) 64px; align-items:center; gap:10px; margin:13px 0; }
+.label { font-size:12px; overflow-wrap:anywhere; } .value { text-align:right; font-variant-numeric:tabular-nums; }
+.track { height:20px; background:var(--secondary); border-radius:3px; }
+.bar { height:20px; background:var(--chart-1); border-radius:3px; }
+.box { background:var(--card); padding:16px; border-radius:var(--radius); margin-top:22px; }
+.results { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.number { display:block; font-size:25px; color:var(--foreground); font-variant-numeric:tabular-nums; }
+small { color:var(--muted-foreground); } @media(max-width:450px) { .row { grid-template-columns:106px 1fr 58px; gap:6px; } }
+</style></head><body>
+<h2>Validation improvement over the action prior</h2>
+<p>Best configuration in each family. Longer bars mean lower joint negative log-likelihood (nats/play).
+2024 selects the model; 2025 evaluates it after the frozen refit.</p><div class="row"><div class="label">action_portfolio</div><div class="track"><div class="bar" style="width:90.909%"></div></div><div class="value">+0.0802</div></div><div class="row"><div class="label">tree</div><div class="track"><div class="bar" style="width:88.433%"></div></div><div class="value">+0.0780</div></div><div class="row"><div class="label">spline</div><div class="track"><div class="bar" style="width:86.967%"></div></div><div class="value">+0.0767</div></div><div class="row"><div class="label">factorized_spline</div><div class="track"><div class="bar" style="width:85.815%"></div></div><div class="value">+0.0757</div></div><div class="row"><div class="label">factorized_zones</div><div class="track"><div class="bar" style="width:81.645%"></div></div><div class="value">+0.0720</div></div><div class="row"><div class="label">zones</div><div class="track"><div class="bar" style="width:80.981%"></div></div><div class="value">+0.0714</div></div><div class="row"><div class="label">prior</div><div class="track"><div class="bar" style="width:0.000%"></div></div><div class="value">+0.0000</div></div>
+<div class="box"><h2>Independent 2025 holdout · 42,524 plays</h2>
+<div class="results"><div><small>Selected model NLL</small><span class="number">2.2550</span></div>
+<div><small>Action-prior NLL</small><span class="number">2.3349</span></div></div>
+<p>8.3% more geometric-mean probability on observed outcomes.<br>
+Paired difference: -0.0798 nats/play; game-bootstrap 95% CI
+[-0.0849, -0.0752].</p></div>
+<p><small>Inputs: broad action and field position. No down, distance, score or clock. This evaluates mechanism × gain-bin outcomes;
+live-play timing, complete penalty hazard, changing kickoff rules and detailed play-call effects remain deployment gaps.</small></p>
+</body></html>

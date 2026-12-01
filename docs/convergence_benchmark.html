@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;color:var(--foreground);font:13px var(--font-sans)}h2{font-size:18px;margin:0 0 8px}
+p{color:var(--muted-foreground);line-height:1.5}.row{display:grid;grid-template-columns:60px minmax(60px,1fr) 90px;gap:10px;align-items:center;margin:20px 0}
+.axis{position:relative;height:18px;background:linear-gradient(to right,transparent 49.8%,var(--border) 49.8%,var(--border) 50.2%,transparent 50.2%)}
+i{position:absolute;top:7px;height:4px;background:var(--chart-1)}b{position:absolute;top:3px;width:10px;height:12px;background:var(--chart-1);transform:translateX(-50%);border-radius:2px}
+strong{text-align:right;font-variant-numeric:tabular-nums}.box{background:var(--card);padding:16px;border-radius:var(--radius);margin:20px 0}
+</style></head><body><h2>Dropback spline: larger budget, same model</h2>
+<p>Continued minus 300-iteration joint NLL. Left improves; right worsens.
+Nominal 95% game-bootstrap intervals on pre-2025 rolling development folds.</p><div class="row"><span>2022</span><div class="axis"><i style="left:36.54%;width:15.40%"></i><b style="left:44.33%"></b></div><strong>-0.000159</strong></div><div class="row"><span>2023</span><div class="axis"><i style="left:18.09%;width:18.11%"></i><b style="left:27.38%"></b></div><strong>-0.000633</strong></div><div class="row"><span>2024</span><div class="axis"><i style="left:6.36%;width:27.05%"></i><b style="left:19.37%"></b></div><strong>-0.000857</strong></div><div class="row"><span>Pooled</span><div class="axis"><i style="left:24.43%;width:11.68%"></i><b style="left:30.38%"></b></div><strong>-0.000549</strong></div>
+<div class="box"><strong>Numerical residual reduced; incumbent preserved</strong>
+<p>Saved component gradient∞: 0.000134 → 9.53e-06; target 1e-5.
+Same spline basis, C=10, prior mixture and geometry. No new features or 2025 predictions.</p></div>
+<p>Small predictive gains do not fix missing penalty hazard, live-play timing or all calibration gaps.
+Seven bounded optimization calls, one CPU thread; source/model/data hashes and probability-stability diagnostics retained.</p>
+</body></html>
