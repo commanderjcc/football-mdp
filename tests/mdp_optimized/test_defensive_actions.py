@@ -23,6 +23,7 @@ def test_exclusive_actions_require_evidence_for_skipping_earlier_rules():
         ("Cover-3", "Other", 11, 4, 6),
         ("Miscellaneous", "Other", 11, 4, 6),
         ("Cover-3", "Zone", 11, 4, None),
+        ("Cover-3", "Zone", 11, 5, None),
     ], columns=columns).assign(
         offense_personnel="1 RB, 1 TE, 3 WR",
         defense_personnel="4 DL, 2 LB, 5 DB",
@@ -35,8 +36,8 @@ def test_exclusive_actions_require_evidence_for_skipping_earlier_rules():
     evidence = defensive_evidence(plays)
 
     assert evidence.defensive_action.fillna("unknown").tolist() == [
-        "prevent", "pressure", "run_focused", "balanced_man", "balanced_zone",
-        "unknown", "unknown", "unknown", "unknown", "unknown", "unknown",
+        "prevent", "aggressive", "aggressive", "balanced_man", "balanced_zone",
+        "aggressive", "unknown", "unknown", "unknown", "unknown", "unknown", "aggressive",
     ]
     assert evidence.loc[0, ["bdb_prevent", "bdb_extra_rushers", "heavy_box"]].all()
     assert evidence.loc[1, "bdb_extra_rushers"]
@@ -44,6 +45,9 @@ def test_exclusive_actions_require_evidence_for_skipping_earlier_rules():
     assert pd.isna(evidence.loc[5, "bdb_extra_rushers"])
     assert pd.isna(evidence.loc[6, "bdb_extra_rushers"])
     assert evidence.loc[5, "heavy_box"]
+    # Each part alone settles a positive; a negative needs both parts known negative.
+    assert evidence.aggressive.tolist()[1:7] == [True, True, False, False, True, pd.NA]
+    assert evidence.aggressive.tolist()[10:] == [pd.NA, True]
     assert evidence.loc[5, "bdb_family"] == "zone"
     assert evidence.loc[5, "ngs_family"] == "man"
     assert evidence.ftn_blitz.isna().all()

@@ -1,4 +1,4 @@
-"""Retrospective evidence for five reduced defensive actions."""
+"""Retrospective evidence for four reduced defensive actions."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ PFF_NON_PREVENT = frozenset({
     "Cover-3 Cloud Left", "Cover-3 Cloud Right", "Cover-3 Double Cloud", "Cover-3 Seam",
     "Cover 6-Left", "Cover-6 Right", "Goal Line", "Quarters", "Red Zone",
 })
-ACTIONS = ("prevent", "pressure", "run_focused", "balanced_man", "balanced_zone")
+ACTIONS = ("prevent", "aggressive", "balanced_man", "balanced_zone")
 
 
 def observed_stratum(plays: pd.DataFrame) -> pd.Series:
@@ -98,16 +98,16 @@ def defensive_evidence(plays: pd.DataFrame) -> pd.DataFrame:
     blitzers = _count(evidence.n_blitzers, minimum=0)
     evidence["ftn_blitz"] = blitzers.gt(0).where(~evidence.stratum.eq("run") | blitzers.gt(0))
 
+    # Aggressive merges extra rushers and a heavy box. Kleene OR: one known positive part
+    # suffices, while a negative needs both parts known negative.
+    evidence["aggressive"] = evidence.bdb_extra_rushers | evidence.heavy_box
     prevent = evidence.bdb_prevent
-    pressure = evidence.bdb_extra_rushers
-    heavy = evidence.heavy_box
+    aggressive = evidence.aggressive
     family = evidence.bdb_family
-    eligible_for_box = ~prevent & ~pressure
-    eligible_for_balanced = eligible_for_box & ~heavy
+    eligible_for_balanced = ~prevent & ~aggressive
     evidence["defensive_action"] = pd.Series(pd.NA, index=evidence.index, dtype="string")
     evidence.loc[prevent, "defensive_action"] = "prevent"
-    evidence.loc[~prevent & pressure, "defensive_action"] = "pressure"
-    evidence.loc[eligible_for_box & heavy, "defensive_action"] = "run_focused"
+    evidence.loc[~prevent & aggressive, "defensive_action"] = "aggressive"
     evidence.loc[eligible_for_balanced & family.eq("man").fillna(False), "defensive_action"] = "balanced_man"
     evidence.loc[eligible_for_balanced & family.eq("zone").fillna(False), "defensive_action"] = "balanced_zone"
     return evidence

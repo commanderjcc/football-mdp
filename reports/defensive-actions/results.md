@@ -1,6 +1,6 @@
 # Defensive actions from NFL charting
 
-Big Data Bowl (BDB) charting gives enough evidence to assign one of five defensive proxy actions on 2,810 of 4,823 held-out snaps (58.3%). Most missing actions are on runs, where PFF usually charts coverage but rarely records initial rushers. Keep the individual attributes for analysis. Support is too uneven to estimate a complete intended-action transition kernel from these labels.
+Big Data Bowl (BDB) charting gives enough evidence to assign one of four defensive proxy actions on 3,547 of 4,823 held-out snaps (73.5%). Most missing actions are on runs, where PFF usually charts coverage but rarely records initial rushers. A heavy box settles 758 of 1,945 held-out runs. The other 1,187 have a box no larger than the blockers and no rush flags, so they stay unknown. Keep the individual attributes for analysis. Support is too uneven to estimate a complete intended-action transition kernel from these labels.
 
 ## Cohort
 
@@ -15,15 +15,17 @@ All 16,124 BDB play keys matched the archived 2022 play-by-play one-to-one. The 
 | Scramble | 132 | 130 | 0 | 128 | 24 | 1 |
 | Run | 1,945 | 1,832 | 0 | 24 | 747 | 0 |
 
-The mapper uses PFF's explicit Prevent, then BDB's five-or-more initial rushers, then a participation box larger than the offense's OL plus TE count, then PFF's Man or Zone family. Passing over a rule requires observed negative evidence for that rule. A supported action can coexist with other positive attributes. On the holdout, 274 plays had both extra rushers and a heavy box. One PFF Prevent call had extra rushers. Those facts survive the exclusive mapping.
+The mapper uses PFF's explicit Prevent, then aggressive, then PFF's Man or Zone family. Aggressive means BDB's five-or-more initial rushers or a participation box larger than the offense's OL plus TE count. Either known part is enough. Passing over aggressive requires both parts known to be negative. Passing over any rule requires observed negative evidence for that rule. A supported action can coexist with other positive attributes. On the holdout, 762 plays had extra rushers, 1,336 had a heavy box, and 274 had both. One PFF Prevent call had extra rushers. Those facts survive the exclusive mapping.
 
-| Observed outcome | Prevent | Pressure | Run-focused | Balanced man | Balanced zone | Unknown |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Throw | 16 | 655 | 294 | 253 | 1,261 | 79 |
-| Sack | 1 | 63 | 13 | 19 | 85 | 7 |
-| Scramble | 1 | 27 | 13 | 22 | 65 | 4 |
-| Run | 0 | 11 | 1 | 2 | 8 | 1,923 |
-| **Total** | **18** | **756** | **321** | **296** | **1,419** | **2,013** |
+| Observed outcome | Prevent | Aggressive | Balanced man | Balanced zone | Unknown |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Throw | 16 | 949 | 253 | 1,261 | 79 |
+| Sack | 1 | 76 | 19 | 85 | 7 |
+| Scramble | 1 | 41 | 22 | 65 | 3 |
+| Run | 0 | 748 | 2 | 8 | 1,187 |
+| **Total** | **18** | **1,814** | **296** | **1,419** | **1,276** |
+
+An earlier version split aggressive into pressure (extra rushers) and run-focused (heavy box), ranked in that order. A heavy-box play then still needed complete rush flags to rule out pressure, so it labeled only 22 held-out runs. Merging the two lets a heavy box settle a run without rush flags. Balanced runs still need both parts known negative, so only 10 runs are balanced.
 
 PFF charted 43 Prevent plays across both splits, including five sacks and one scramble. The absence of a charted Prevent on runs leaves that matchup without observed support.
 
@@ -43,7 +45,7 @@ PFF charted 43 Prevent plays across both splits, including five sacks and one sc
 
 The sack and scramble each have only one positive game. Many bootstrap draws therefore omit the only positive, and the intervals in the JSON are conditional on draws containing both classes. On runs, recall and balanced accuracy are undefined. The feature rule is useful for screening candidate clips, with held-out false positives and misses that preclude substituting it for chart labels.
 
-**Pressure.** FTN's charted blitz and BDB's extra rushers overlap on 490 of 2,871 jointly classified plays across 42 games. FTN alone is positive on 173 and BDB alone on 261. FTN reports zero blitzers on all 1,945 eligible holdout runs. These zeros provide no evidence of a non-blitz on runs, and no runs have paired pressure decisions. Exact rusher counts agree on 2,424 of 2,895 BDB/NGS pairs and 2,365 of 2,861 BDB/FTN pairs. Differences can reflect definitions or annotation, and the matcher retains both sources.
+**Extra rushers vs. FTN blitz.** FTN's charted blitz and BDB's extra rushers overlap on 490 of 2,871 jointly classified plays across 42 games. FTN alone is positive on 173 and BDB alone on 261. FTN reports zero blitzers on all 1,945 eligible holdout runs. These zeros provide no evidence of a non-blitz on runs, and no runs have paired extra-rusher decisions. Exact rusher counts agree on 2,424 of 2,895 BDB/NGS pairs and 2,365 of 2,861 BDB/FTN pairs. Differences can reflect definitions or annotation, and the matcher retains both sources.
 
 These are retrospective measurements on one selected release. The box rule measures alignment relative to potential blockers. Initial rushers describe player assignments after the snap. The labels may reflect disguise, checks, and offensive execution. Source agreement cannot recover the coordinator's intended call. The holdout comparisons condition on matched label and input availability.
 

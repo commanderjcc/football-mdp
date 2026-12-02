@@ -154,6 +154,8 @@ def support(frame: pd.DataFrame) -> dict:
         "heavy_box_known": int(frame.heavy_box.notna().sum()),
         "heavy_box_positive": int(frame.heavy_box.sum()),
         "heavy_box_and_extra_rushers": int((frame.heavy_box & frame.bdb_extra_rushers).sum()),
+        "aggressive_known": int(frame.aggressive.notna().sum()),
+        "aggressive_positive": int(frame.aggressive.sum()),
         "prevent_and_extra_rushers": int((frame.bdb_prevent & frame.bdb_extra_rushers).sum()),
         "prevent_and_heavy_box": int((frame.bdb_prevent & frame.heavy_box).sum()),
         "ftn_raw_run_blitz_zero": int((frame.stratum.eq("run") & frame.n_blitzers.eq(0)).sum()),
@@ -171,9 +173,9 @@ def compare(frame: pd.DataFrame, majority: str) -> dict:
     low_rush = prevent.bdb_initial_rushers.le(3)
     narrow = low_rush & prevent.ngs_box.le(4) & prevent.ngs_db.ge(6)
     chart = prevent.bdb_prevent
-    pressure = frame.dropna(subset=["bdb_extra_rushers", "ftn_blitz"])
-    extra = pressure.bdb_extra_rushers
-    blitz = pressure.ftn_blitz
+    rush_pairs = frame.dropna(subset=["bdb_extra_rushers", "ftn_blitz"])
+    extra = rush_pairs.bdb_extra_rushers
+    blitz = rush_pairs.ftn_blitz
     chart_overlap = frame.dropna(subset=["bdb_prevent", "defense_coverage_type"])
     rush_agreement = {}
     for left, right in combinations(("bdb_initial_rushers", "ngs_rushers", "ftn_rushers"), 2):
@@ -197,8 +199,8 @@ def compare(frame: pd.DataFrame, majority: str) -> dict:
                 chart_overlap.bdb_prevent, chart_overlap.defense_coverage_type.eq("PREVENT"),
             ),
         },
-        "pressure": {
-            "n": len(pressure), "games": int(pressure.game_id.nunique()),
+        "extra_rushers_vs_ftn_blitz": {
+            "n": len(rush_pairs), "games": int(rush_pairs.game_id.nunique()),
             "both_positive": int((extra & blitz).sum()),
             "bdb_extra_only": int((extra & ~blitz).sum()),
             "ftn_blitz_only": int((~extra & blitz).sum()),
