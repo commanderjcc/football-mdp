@@ -12,9 +12,10 @@ from football_transition.explainable.evaluation import paired_game_bootstrap
 from football_transition.explainable.tracking import digest, write_json
 from football_transition.mdp_optimized.weather.nflverse_game_weather import game_weather
 from football_transition.predictive.chronology import order_plays
+from football_transition.predictive.timing_v4_data import evidence
 
-from .model import weather_terms
-from .punt import PuntModel, PuntTransition
+from .model import clock_terms, weather_terms
+from .punt import PuntModel, PuntTransition, _clamp_clock
 from .train import PBP_RELEASE
 
 COLUMNS = [
@@ -23,6 +24,9 @@ COLUMNS = [
     "touchback", "punt_blocked", "punt_fair_catch", "punt_downed", "punt_out_of_bounds",
     "touchdown", "td_team", "safety", "posteam_score", "defteam_score",
     "posteam_score_post", "defteam_score_post", "roof", "temp", "wind", "weather",
+    "qtr", "quarter_seconds_remaining", "kick_distance", "replay_or_challenge", "aborted_play",
+    "extra_point_attempt", "two_point_attempt", "incomplete_pass", "interception", "fumble_lost",
+    "field_goal_result", "time_of_day", "end_clock_time",
 ]
 
 
@@ -34,6 +38,13 @@ def prepare_punts(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     game boundary. Penalty plays are outside this model's conditional cohort.
     """
     ordered, chronology = order_plays(raw)
+    prepared = ordered[["game_id", "play_id", "yardline_100"]].assign(
+        action=np.where(ordered.play_type.eq("punt"), "punt", None),
+        event="punt", kickoff_touchback_spot=np.nan, yard_bin=0,
+    )
+    timing = evidence(ordered, prepared)
+    ordered = ordered.merge(timing[["game_id", "play_id", "game_clock_seconds", "clock_label_status"]],
+                            on=["game_id", "play_id"], validate="one_to_one", sort=False)
     # no_play can be the next pre-snap state; a timeout cannot change possession.
     states = ordered.loc[
         ordered.posteam.notna() & ordered.yardline_100.between(1, 99)
@@ -76,6 +87,8 @@ def prepare_punts(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "penalty_free_punts_with_start": len(punts),
         "unresolved_or_half_ending": int((~keep).sum()),
         "included": int(keep.sum()),
+        "qualified_clock_labels": int(punts.loc[keep, "game_clock_seconds"].notna().sum()),
+        "clock_label_status": punts.loc[keep, "clock_label_status"].value_counts().to_dict(),
     }
     punts = punts.loc[keep].copy()
     if punts.game_date.isna().any():
@@ -92,6 +105,12 @@ def prepare_punts(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     retained = np.where(scoring, point_delta.gt(0), punts.next_posteam.eq(punts.posteam))
     punts["possession"] = np.where(retained, "kicking", "receiving")
     punts["points"] = np.where(scoring, point_delta, 0).astype(int)
+    # Preserve unknown crossing status on same-team recoveries; support in a
+    # neighboring clock cell does not establish that this kick crossed the line.
+    punts["clock_stopped"] = np.where(
+        punts.points.ne(0) | punts.possession.eq("receiving")
+        | (punts.kick_distance.gt(0) & ~punts.punt_blocked.eq(1)), True, None,
+    )
     punts["spot"] = np.where(punts.outcome.eq("touchback"), 80, punts.next_yardline_100)
     endpoint = np.where(retained, punts.spot, 100 - punts.spot)
     punts["net"] = punts.yardline_100 - endpoint
@@ -102,7 +121,9 @@ def prepare_punts(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     return punts, audit
 
 
-def fit(frame: pd.DataFrame, *, use_weather: bool = True, use_history: bool = True) -> PuntModel:
+def fit(
+    frame: pd.DataFrame, *, use_weather: bool = True, use_history: bool = True, use_clock_context: bool = True,
+) -> PuntModel:
     donors = []
     for row in frame.itertuples():
         donors.append({
@@ -110,10 +131,15 @@ def fit(frame: pd.DataFrame, *, use_weather: bool = True, use_history: bool = Tr
             "punter": str(row.punter_player_id) if pd.notna(row.punter_player_id) else None,
             "outcome": row.outcome, "possession": row.possession, "points": int(row.points),
             "net": float(row.net) if row.points == 0 else 0.0,
+            "clock_stopped": row.clock_stopped, "blocked": bool(row.punt_blocked == 1),
+            "clock_context": list(clock_terms(row.qtr, row.quarter_seconds_remaining))
+            if pd.notna(row.qtr) and row.qtr >= 1 and row.qtr % 1 == 0
+            and pd.notna(row.quarter_seconds_remaining) and 0 <= row.quarter_seconds_remaining <= 900 else None,
+            "game_clock_seconds": int(row.game_clock_seconds) if pd.notna(row.game_clock_seconds) else None,
         })
     if not donors:
         raise ValueError("No eligible training punts")
-    return PuntModel(frame.game_date.max(), donors, use_weather, use_history)
+    return PuntModel(frame.game_date.max(), donors, use_weather, use_history, use_clock_context)
 
 
 def bucket(state: PuntTransition) -> tuple:
@@ -123,17 +149,38 @@ def bucket(state: PuntTransition) -> tuple:
 
 
 def evaluate(model: PuntModel, holdout: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
+    timing_scores = []
     losses, predictions = [], {event: [] for event in ("touchback", "muff", "blocked")}
     for row in holdout.itertuples():
         weather = game_weather(roof=row.roof, temp=row.temp, wind=row.wind, weather=row.weather)
         law = model.predict_proba(row.yardline_100, game_date=row.game_date, weather=weather,
-                                  intended_punter_id=row.punter_player_id)
+                                  intended_punter_id=row.punter_player_id, include_clock=False,
+                                  quarter=int(row.qtr), quarter_seconds_remaining=int(row.quarter_seconds_remaining))
         target = PuntTransition(row.outcome, row.possession, None if row.points else int(row.spot), row.points)
         probability = sum(p for state, p in law.items() if bucket(state) == bucket(target))
         losses.append(-np.log(max(probability, 1e-12)))
+        if pd.notna(row.game_clock_seconds):
+            weights = model._weights(row.yardline_100, row.game_date, weather, row.punter_player_id,
+                                     int(row.qtr), int(row.quarter_seconds_remaining))
+            key = (row.outcome, row.possession, row.points, row.clock_stopped, bool(row.punt_blocked == 1))
+            clock_law = model._timing_law(key, weights) if key in model._arrays[4] else {None: 1.0}
+            clock_law = _clamp_clock(clock_law, int(row.quarter_seconds_remaining))
+            if None not in clock_law:
+                timing_scores.append((row.game_clock_seconds,
+                                      -np.log(max(clock_law.get(int(row.game_clock_seconds), 0), 1e-12)),
+                                      sum(t * p for t, p in clock_law.items()),
+                                      sum(t * p for t, p in clock_law.items()) - row.game_clock_seconds))
         for event, values in predictions.items():
             values.append(sum(p for state, p in law.items() if state.outcome == event))
     metrics = {"joint_10yard_log_loss": float(np.mean(losses)), "floor": 1e-12}
+    metrics["timing"] = {
+        "qualified_holdout_labels": int(holdout.game_clock_seconds.notna().sum()),
+        "supported_holdout_labels": len(timing_scores),
+        "integer_log_loss": float(np.mean([v[1] for v in timing_scores])) if timing_scores else None,
+        "mean_observed_seconds": float(np.mean([v[0] for v in timing_scores])) if timing_scores else None,
+        "mean_predicted_seconds": float(np.mean([v[2] for v in timing_scores])) if timing_scores else None,
+        "mean_absolute_error_seconds": float(np.mean([abs(v[3]) for v in timing_scores])) if timing_scores else None,
+    }
     for event, values in predictions.items():
         observed = holdout.outcome.eq(event).to_numpy()
         metrics[event] = {"observed": float(observed.mean()), "predicted": float(np.mean(values)),
@@ -159,20 +206,31 @@ def train(raw_root: Path, output: Path, first_season: int = 2021, last_season: i
     if training.game_date.max() >= holdout.game_date.min() or set(training.game_id) & set(holdout.game_id):
         raise ValueError("Holdout games must follow all fitting games")
     scores, losses = {}, {}
-    for name, weather, history in (("position", False, False), ("position_weather", True, False),
-                                    ("position_weather_history", True, True)):
-        scores[name], losses[name] = evaluate(fit(training, use_weather=weather, use_history=history), holdout)
-    comparison = paired_game_bootstrap(losses["position_weather_history"], losses["position"])
+    for name, weather, history, context in (
+        ("position", False, False, False), ("position_weather", True, False, False),
+        ("position_weather_history", True, True, False), ("position_weather_history_clock", True, True, True),
+    ):
+        fitted = fit(training, use_weather=weather, use_history=history, use_clock_context=context)
+        scores[name], losses[name] = evaluate(fitted, holdout)
+    comparison = paired_game_bootstrap(losses["position_weather_history_clock"], losses["position"])
+    clock_comparison = paired_game_bootstrap(losses["position_weather_history_clock"],
+                                            losses["position_weather_history"])
     full = fit(pd.concat(parts, ignore_index=True))
     write_json(output, {
-        "schema_version": 1, "history_through": full.history_through.isoformat(),
+        "schema_version": 2, "history_through": full.history_through.isoformat(),
         "parameters": {"position_bandwidth_yards": 12, "spot_smoothing_yards": 2,
-                       "punter_prior_punts": 80, "selection": "fixed before holdout scoring"},
+                       "punter_prior_punts": 80, "clock_smoothing_seconds": 1, "minimum_clock_cell_labels": 10,
+                       "clock_label_recipe": "predictive.timing_v4_data.evidence: qualified rule-stop clock observations",
+                       "clock_context": "shared clock_terms; Gaussian bandwidth 1 per normalized context term",
+                       "clock_support": "0..900; Gaussian smoothing on observed labels; no wall-time fallback", "selection": "fixed before holdout scoring"},
         "sources": sources, "cohort_audits": audits,
         "holdout": {"season": last_season, "training_punts": len(training), "punts": len(holdout),
                     "games": int(holdout.game_id.nunique()), "scores": scores,
                     "full_minus_position": {"difference": comparison["point"],
-                                            "game_bootstrap_95_interval": comparison["confidence_interval_95"]}},
+                                            "game_bootstrap_95_interval": comparison["confidence_interval_95"]},
+                    "with_context_minus_without_context": {
+                        "difference": clock_comparison["point"],
+                        "game_bootstrap_95_interval": clock_comparison["confidence_interval_95"]}},
         "donors": full.donors,
     })
 
