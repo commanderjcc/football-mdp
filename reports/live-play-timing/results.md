@@ -18,11 +18,12 @@ or field goals, and they show the largest gap to the game clock.
   on these plays. The next-row game-clock difference is the wrong label here: it overshoots tracking
   by a median of 32–34 s of between-play runoff.
 - **Calibration to game-clock seconds.** The game clock runs a median of about 0.25 s longer than
-  the timestamp on clock-stopping plays, and 0.3 s longer than tracking. Truncating two readings
-  is symmetric, so the likely cause is clock-operator lag; whole-second quantization only adds
-  spread. If the model must reproduce scoreboard
-  seconds exactly, add a constant of about +0.25 s, or learn a venue offset (range −0.06 to
-  −0.53 s). For the strategic agent the raw label is the better quantity.
+  the timestamp on clock-stopping plays, and 0.3 s longer than tracking. Because tracking shares
+  the NGS marks, this measures scoreboard against NGS time. It cannot tell clock-operator lag apart
+  from an NGS end mark that comes before the legal clock stop. Whole-second quantization only adds
+  spread. To reproduce scoreboard seconds, apply an empirical calibration of about +0.25 s. It is
+  estimated on clock-stopping plays, or by venue (−0.06 to −0.53 s), and is not a measured operator
+  lag. For the strategic agent the raw label is the better quantity.
 - **Fall back** to the game-clock difference (`clock_evidence`) on clock-stopping plays where the
   timestamp is missing. Missing timestamps are mainly 2021, 2022 (some venues), punts and field goals.
 - **Exclude or model separately:**
@@ -76,9 +77,10 @@ The status is the first matching reason:
 | 8 | Duration unknown near a clock boundary | none (unknown) |
 | 9 | Dead ball at 0:00 | `snap` (period expired) |
 | 10 | Crosses 2:00 in Q2, Q4 or OT | `snap` (two-minute warning) |
-| 11 | Out of bounds inside the last 2:00 of Q2 or the last 5:00 of Q4/OT | `snap` |
-| 12 | Out of bounds otherwise | `ready` (restarts on the ready-for-play signal) |
-| 13 | Otherwise | `running` |
+| 11 | Fumble out of bounds | `ready`, even inside the windows (Rule 4-3) |
+| 12 | Runner out of bounds inside the last 2:00 of Q2 or the last 5:00 of Q4/OT | `snap` |
+| 13 | Runner out of bounds otherwise | `ready` (restarts on the ready-for-play signal) |
+| 14 | Otherwise | `running` |
 
 The dead-ball clock is the snap clock minus the timestamp duration. The snap clock has
 whole-second resolution, so a play ending within about 1 s of a boundary can fall on either side.
@@ -109,14 +111,15 @@ The two independent checks are the game clock and the timeouts.
 | All clock-stopping plays | about −0.25 s | 81–83% |
 
 - MAE is 0.6–0.7 s. Some of that is unavoidable: the game-clock difference is two whole-second
-  readings, and on incompletions the median difference swings from +0.17 to −0.65 s with the
-  timestamp's fractional part, from +0.20 to −0.61 s.
-- The game clock runs 0.30 s longer than tracking, so the bias belongs to the clock (operator
-  lag), not the timestamp.
+  readings, and on incompletions the median difference swings from +0.20 to −0.61 s with the
+  timestamp's fractional part.
+- The game clock runs 0.30 s longer than tracking. The gap is scoreboard against NGS. Operator lag
+  is one explanation; an NGS end mark that precedes the legal stop is another, and this data cannot
+  separate them.
 - Stable across seasons (−0.25 to −0.27), quarters and referees (−0.20 to −0.34).
 - By home team the median runs from −0.06 (MIN) to −0.53 s (JAX). In BDB, every venue's
-  timestamp-minus-tracking median is 0.00 ± 0.01. That is only 2022 weeks 1–9, but it points to the
-  stadium clock operator, not the timestamps, as the source of the venue spread. 169 of 1,118 games
+  timestamp-minus-tracking median is 0.00 ± 0.01. That is only 2022 weeks 1–9, but it points to
+  the stadium's clock stop, not the NGS marks, as the source of the venue spread. 169 of 1,118 games
   have a per-game median beyond ±0.5 s; 2 are beyond ±1 s.
 
 **Running-clock plays (the plays the game clock cannot label).**
@@ -140,7 +143,8 @@ The two independent checks are the game clock and the timeouts.
 agrees on about 99.5% of plays pooled. Some cells are lower, at 96–98%.
 
 - With no timeout between, `running` and `ready` plays are followed by a median of 29–35 s of runoff
-  before the next snap, and 99.3–100% have more than 3 s.
+  before the next snap, and 99.3–100% have more than 3 s. Fumbles out of bounds: 95–100%,
+  n = 25–39 per quarter.
 - Scrimmage `snap` plays are followed by a median of 0.2–0.6 s, and 0–4% exceed 3 s. Kickoffs and
   tries are negative by design, because the clock starts on the touch or is not running.
 - The out-of-bounds switch is visible exactly at 2:00 in Q2 and 5:00 in Q4.
