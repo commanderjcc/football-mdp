@@ -14,8 +14,8 @@ follow-up feature studies did not justify replacing it. See the [review
 guide](explainable/review_guide.md) for detailed recommendations.
 
 New runs and prepared datasets use `experiments/explainable/` and
-`data/explainable/`, including separate raw acquisition. All `--root` arguments
-refer to the repository root. Report scripts live in `scripts/explainable/` and
+`data/explainable/`, including separate raw acquisition. Report scripts take
+the integrated workspace as `--root`. They live in `scripts/explainable/` and
 write to `docs/explainable/`. Both trackers omit the other family's runs.
 
 ```python
@@ -55,11 +55,11 @@ Python; hashes establish integrity, not trust in an unknown publisher.
 [The original artifact index](explainable/artifact_index.json) retains paths and
 hashes relative to the **original** explainable workspace, as do archived JSON and
 HTML reports. Those references are evidence, not paths to new integrated runs.
-Their bytes and all predictive reports are preserved. New explainable dataset
-identities change with their path/recipe provenance; do not mix new and old runs
-as if they were identical experiments. Original studies can be reproduced with
-their recorded source archives; running updated report scripts requires a
-matching new-layout set of runs, rather than an old report's bare run ID.
+The original Markdown reports also retain their historical paths and loader
+examples. Use the `load_legacy` example above in the integrated installation.
+The updated report scripts can verify protected historical inputs with
+`--legacy-root /path/to/original-explainable-workspace`. See the
+[report commands](explainable/README.md#report-provenance) for workspace requirements.
 
 ## Predictive
 
@@ -114,7 +114,7 @@ no old experiment result is reinterpreted as a new comparison. See the
 ## Integration verification
 
 Both existing regression suites and the cross-family checks pass in one process
-(155 tests). The actual original saved explainable model loads after verifying
+(163 tests). The actual original saved explainable model loads after verifying
 its original registered hashes. Its probabilities and labels are exactly equal
 to the original implementation at five actions × three field positions. The
 legacy decoder is also exercised with compressed and uncompressed numpy-backed
@@ -122,7 +122,6 @@ fixtures while predictive imports remain loaded. The original predictive kernel
 also loads with its recorded model hash intact, producing 27 exactly matching
 seeded outcomes across nine action/field contexts after the move.
 
-The 94 committed predictive report files and 19 explainable JSON/HTML evidence
-files match their source branches byte for byte. Markdown guides and executable
-examples have been updated for the integrated layout. No models were refitted and
-no new season predictions were produced for this integration.
+The 94 committed predictive report files, 19 explainable JSON/HTML evidence
+files and six explainable Markdown reports match their source branches byte for
+byte. This integration produced no refits or new season predictions.

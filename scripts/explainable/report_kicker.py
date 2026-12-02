@@ -13,6 +13,7 @@ from scipy.special import expit
 
 from football_transition.explainable.field_goal_experiments import _summary
 from football_transition.explainable.kicker_experiments import score_forecasts
+from football_transition.explainable.report_provenance import BENCHMARK_AUDIT, ReportReferences
 from football_transition.explainable.tracking import Run, digest, verify, write_json
 
 
@@ -21,35 +22,30 @@ def interval(value: dict) -> str:
     return f"{value['point']:+.6f} [{lo:+.6f}, {hi:+.6f}]"
 
 
-def report(root: Path) -> None:
+def report(root: Path, legacy_root: Path | None = None) -> None:
     root = root.resolve()
+    references = ReportReferences(root, legacy_root)
     summary = json.loads((root/"experiments/explainable/kicker_summary.json").read_text())
     dataset = json.loads((root/"data/explainable/kicker/manifest.json").read_text())
     if summary["dataset_id"] != dataset["dataset_id"]:
         raise ValueError("Summary and dataset differ")
-    protected = {}
-    for run_id, prefix in [("20261129T031158-9bebaf7a4d", ""),
-                           ("20261129T040547-b2de1a45cb", "field_goal_")]:
-        path = root/ "experiments/explainable"/run_id
-        if verify(root, path):
-            raise ValueError("Previous audit artifacts changed")
-        old = json.loads((path/"run.json").read_text())
-        for name, info in old["artifacts"].items():
-            target = root/ "docs/explainable"/name
-            if name.startswith(prefix) and target.is_file():
-                if digest(target) != info["sha256"]:
-                    raise ValueError(f"Protected report changed: {name}")
-                protected[str(target.relative_to(root))] = info["sha256"]
-    deployment = root/"experiments/explainable/20261129T030655-da3f20de6f"
-    if verify(root, deployment):
-        raise ValueError("Saved deployment changed")
-    protected[str((deployment/"model.joblib").relative_to(root))] = digest(deployment/"model.joblib")
-    if digest(root/"data/explainable/field_goal/manifest.json") != digest(root/"docs/explainable/field_goal_dataset.json"):
+    protected = references.verify_reports(
+        BENCHMARK_AUDIT, ("model_report.md", "benchmark.json", "benchmark.html", "data_snapshot.json"),
+    )
+    protected.update(references.verify_reports(
+        "20261129T040547-b2de1a45cb",
+        ("field_goal_report.md", "field_goal_benchmark.json", "field_goal_benchmark.html", "field_goal_dataset.json"),
+    ))
+    deployment = references.verified_run("20261129T030655-da3f20de6f") / "model.joblib"
+    protected[str(deployment.relative_to(references.workspace))] = digest(deployment)
+    manifest_path = references.data / "field_goal/manifest.json"
+    manifest_hash = digest(manifest_path)
+    if manifest_hash != digest(root / "docs/explainable/field_goal_dataset.json"):
         raise ValueError("Previous field-goal manifest changed")
-    protected["data/explainable/field_goal/manifest.json"] = digest(root/"data/explainable/field_goal/manifest.json")
+    protected[str(manifest_path.relative_to(references.workspace))] = manifest_hash
 
     frames, diagnostics, curves = {}, [], {}
-    references = {}
+    score_references = {}
     for entry in summary["runs"]:
         path = root/ "experiments/explainable"/entry["run_id"]
         errors = verify(root, path)
@@ -82,11 +78,11 @@ def report(root: Path) -> None:
         shared = scores[["game_id", "play_id", "game_date", "yardline_100", "made",
                          "kicker_player_id", "prior_kicker_attempts", "prior_kicker_distance_bin_attempts"]]
         curve = json.loads((path/"population_curve.json").read_text())
-        if fold not in references:
-            references[fold] = shared
+        if fold not in score_references:
+            score_references[fold] = shared
             curves[fold] = curve
         else:
-            pd.testing.assert_frame_equal(shared, references[fold])
+            pd.testing.assert_frame_equal(shared, score_references[fold])
             if curve != curves[fold]:
                 raise ValueError("Capacity-matched population curve changed")
         frames.setdefault(name, []).append(scores)
@@ -320,4 +316,6 @@ are unchanged. Extreme-distance support remains sparse.</p></body></html>'''
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    report(parser.parse_args().root)
+    parser.add_argument("--legacy-root", type=Path, help="Original workspace containing data/ and experiments/")
+    args = parser.parse_args()
+    report(args.root, args.legacy_root)

@@ -135,7 +135,7 @@ Intervals resample complete games, 1,000 draws, seed 42, **conditional on the se
 The existing kernel is untouched. The new `penalty_contract` module lets a future controller check **global missing hazard**, even when an individual sampled play looks ordinary. A sample's `requires_external_rules` flag alone cannot detect penalty mass that was omitted from the fitted action distribution.
 
 ```python
-from football_transition.explainable.penalty_contract import PenaltyCoverage, assess_penalty_support
+from football_transition.penalty_contract import PenaltyCoverage, assess_penalty_support
 
 coverage = PenaltyCoverage("dataset:a0500ee14d59ca26e9ab0372bb94b8f42de7f5c4318427bd4311a879be64dcc7")
 status = assess_penalty_support(coverage, outcome_event="normal")
@@ -165,10 +165,10 @@ Retain the current portfolio, keep penalty coverage marked incomplete, and preve
 ## Reproduce and preserve
 
 ```sh
-timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.explainable.penalty_experiments
-uv run python scripts/explainable/report_penalties.py
+timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.penalty_experiments
+uv run python scripts/report_penalties.py
 uv run pytest -q
 uv run ruff check .
 ```
 
-Dataset ID: `a0500ee14d59ca26e9ab0372bb94b8f42de7f5c4318427bd4311a879be64dcc7`. The [snapshot manifest](penalty_dataset.json) retains exact raw/prepared/derived hashes and source attribution/retrieval URLs. Plans, source snapshots, outcome-only attribution rules, chronological definitions, seed, retained candidate/clause tables, unavailable-model reasons, sensitivity artifacts and example support reports are registered in the existing tracker. The all-row table is `data/explainable/penalties/records.parquet`; foul clauses are `data/explainable/penalties/clauses.parquet`; plan/summary are `experiments/explainable/penalty_plan.json` and `experiments/explainable/penalty_summary.json`. Preserve input bytes and experiments together. The [original benchmark](model_report.md) remains the historical evaluated model, with its limitations intact.
+Dataset ID: `a0500ee14d59ca26e9ab0372bb94b8f42de7f5c4318427bd4311a879be64dcc7`. The [snapshot manifest](penalty_dataset.json) retains exact raw/prepared/derived hashes and source attribution/retrieval URLs. Plans, source snapshots, outcome-only attribution rules, chronological definitions, seed, retained candidate/clause tables, unavailable-model reasons, sensitivity artifacts and example support reports are registered in the existing tracker. The all-row table is `data/penalties/records.parquet`; foul clauses are `data/penalties/clauses.parquet`; plan/summary are `experiments/penalty_plan.json` and `experiments/penalty_summary.json`. Preserve input bytes and experiments together. The [original benchmark](model_report.md) remains the historical evaluated model, with its limitations intact.

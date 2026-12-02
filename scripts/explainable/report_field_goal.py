@@ -11,13 +11,21 @@ import numpy as np
 import pandas as pd
 
 from football_transition.explainable.artifacts import load_model
-from football_transition.explainable.tracking import Run, digest, verify, write_json
+from football_transition.explainable.report_provenance import (
+    BENCHMARK_AUDIT,
+    BENCHMARK_REPORTS,
+    ReportReferences,
+)
+from football_transition.explainable.tracking import Run, verify, write_json
 
 
-def report(root: Path) -> None:
+def report(root: Path, legacy_root: Path | None = None) -> None:
     root = root.resolve()
+    references = ReportReferences(root, legacy_root)
     summary = json.loads((root/"experiments/explainable/field_goal_summary.json").read_text())
     dataset = json.loads((root/"data/explainable/field_goal/manifest.json").read_text())
+    references.verify_reports(BENCHMARK_AUDIT, BENCHMARK_REPORTS)
+    references.verified_deployment()
     diagnostics = []
     for record in summary["runs"]:
         run_path = root/ "experiments/explainable"/record["run_id"]
@@ -38,15 +46,6 @@ def report(root: Path) -> None:
     summary["verification"] = {"fit_runs": len(diagnostics), "all_converged": all(r["converged"] for r in diagnostics),
                                "distance_monotonicity": "all30models at0/10/25/60mph,1000field positions each",
                                "new_2025_predictions": 0}
-    # Check the previous test report and final-model bytes, rather than re-evaluating them.
-    old_audit = root/"experiments/explainable/20261129T031158-9bebaf7a4d/run.json"
-    old = json.loads(old_audit.read_text())
-    for filename in ["model_report.md", "benchmark.json"]:
-        if digest(root/ "docs/explainable"/filename) != old["artifacts"][filename]["sha256"]:
-            raise ValueError(f"Original2025report changed: {filename}")
-    original = json.loads((root/"experiments/explainable/summary.json").read_text())
-    if verify(root, root/ "experiments/explainable"/original["holdout_run_id"]):
-        raise ValueError("Original final model changed")
     docs = root/ "docs/explainable"
     write_json(docs/"field_goal_benchmark.json", summary)
     write_json(docs/"field_goal_dataset.json", dataset)
@@ -244,4 +243,6 @@ unblocked ordinary kicks and do not replace the joint transition distribution.</
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    report(parser.parse_args().root)
+    parser.add_argument("--legacy-root", type=Path, help="Original workspace containing data/ and experiments/")
+    args = parser.parse_args()
+    report(args.root, args.legacy_root)

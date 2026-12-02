@@ -115,10 +115,10 @@ Targeted tests cover probability normalization, unseen-label smoothing, predicto
 
 ## Use and remaining boundaries
 
-Final run: `20261129T030655-da3f20de6f`. Model: `experiments/explainable/20261129T030655-da3f20de6f/model.joblib`; the adjacent `donors.parquet`, `selection.json`, `test_metrics.json`, `test_prior_metrics.json`, `uncertainty.json`, `explanations.json`, `data_audit.json`, `source.zip`, and `run.json` are the retained local artifacts. Load through `TransitionKernel.load(root, run_id)`.
+Final run: `20261129T030655-da3f20de6f`. Model: `experiments/20261129T030655-da3f20de6f/model.joblib`; the adjacent `donors.parquet`, `selection.json`, `test_metrics.json`, `test_prior_metrics.json`, `uncertainty.json`, `explanations.json`, `data_audit.json`, `source.zip`, and `run.json` are the retained local artifacts. Load through `TransitionKernel.load(root, run_id)`.
 
 The train-only exact-yard sampler chooses an empirical donor within the sampled joint bin and prefers the nearest physical field position. It enforces exact scoring endpoints and reports a uniform feasible-integer fallback for smoothed labels with no donor. It never copies down-based first-down/possession decisions. Penalty metadata and source keys are retained, and outcomes needing adjudication are flagged.
 
 Deployment gaps remain material: live-play timing is not identifiable from consecutive snap clocks; unattributed nullifying penalties mean selectable actions omit the full penalty hazard; full enforcement, rare kick rules and overtime need external administration. Actual defensive calls and detailed intended offensive designs are not identified by realized FTN coverage/target-route annotations. Team strength is averaged over. The model is conditional on historical action choices and defenses, not a causally identified response to arbitrary coaching policies. See [MDP integration details](mdp.md).
 
-The dataset and experiment artifacts are Git-ignored. Preserve `data/explainable/` and `experiments/explainable/` together; versioned summaries and hashes alone cannot recreate mutable upstream bytes. Reproduce with the README commands and the retained snapshots. Repeatedly tuning on 2025 would require a new external holdout.
+The dataset and experiment artifacts are Git-ignored. Preserve `data/` and `experiments/` together; versioned summaries and hashes alone cannot recreate mutable upstream bytes. Reproduce with the README commands and the retained snapshots. Repeatedly tuning on 2025 would require a new external holdout.

@@ -14,17 +14,30 @@ from football_transition.explainable.artifacts import load_model
 from football_transition.explainable.context_experiments import tail_calibration
 from football_transition.explainable.convergence import diagnostics, probability_stability
 from football_transition.explainable.evaluation import evaluate, paired_game_bootstrap
+from football_transition.explainable.report_provenance import (
+    BENCHMARK_AUDIT,
+    BENCHMARK_REPORTS,
+    ReportReferences,
+)
 from football_transition.explainable.tracking import Run, digest, verify, write_json
 
 
-def report(root: Path) -> None:
+def report(root: Path, legacy_root: Path | None = None) -> None:
     root = root.resolve()
+    references = ReportReferences(root, legacy_root)
     summary = json.loads((root/"experiments/explainable/convergence_summary.json").read_text())
     dataset = json.loads((root/"data/explainable/convergence/manifest.json").read_text())
     frame = pd.read_parquet(root/"data/explainable/convergence/dropbacks.parquet")
     val = frame.loc[frame.season.eq(2024)].reset_index(drop=True)
     train = frame.loc[frame.season.lt(2024)].reset_index(drop=True)
-    ref_path = root/ "experiments/explainable"/summary["provenance"]["reference_run"]
+    references.verify_reports(BENCHMARK_AUDIT, BENCHMARK_REPORTS)
+    reference_id = summary["provenance"]["reference_run"]
+    deployment_id = summary["provenance"]["original_final_run"]
+    # A newly prepared batch registers its own input models in the integrated store.
+    if any(f["path"] == f"experiments/explainable/{reference_id}/model.joblib" for f in dataset["files"]):
+        references = ReportReferences(root, legacy_root=None)
+    ref_path = references.verified_run(reference_id)
+    deployment_path = references.verified_run(deployment_id)
     reference = load_model(ref_path/"model.joblib")
     last = summary["folds"][-1]
     finite = load_model(root/ "experiments/explainable"/last["fits"]["cold300"]["run_id"]/"model.joblib")
@@ -55,13 +68,6 @@ def report(root: Path) -> None:
         check.artifact(check.path/"reference_diagnostics.json")
         check.artifact(check.path/"original_tail_calibration.json")
     summary["original_finite_reference_check"] = {"run_id": check.path.name, **info}
-    old_audit = json.loads((root/"experiments/explainable/20261129T031158-9bebaf7a4d/run.json").read_text())
-    for name in ["model_report.md", "benchmark.json"]:
-        if digest(root/ "docs/explainable"/name) != old_audit["artifacts"][name]["sha256"]:
-            raise ValueError(f"Examined2025artifact changed: {name}")
-    deployment_path = root/ "experiments/explainable"/summary["provenance"]["original_final_run"]
-    if verify(root, deployment_path):
-        raise ValueError("Deployment inputs/model changed")
     original = load_model(deployment_path/"model.joblib").models["dropback"]
     probe_path = root/ "experiments/explainable"/summary["original_component_probe_run"]
     continued = load_model(probe_path/"model.joblib")
@@ -293,5 +299,7 @@ Seven bounded optimization calls, one CPU thread; source/model/data hashes and p
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--legacy-root", type=Path, help="Original workspace containing data/ and experiments/")
+    args = parser.parse_args()
     with threadpool_limits(limits=1):
-        report(parser.parse_args().root)
+        report(args.root, args.legacy_root)

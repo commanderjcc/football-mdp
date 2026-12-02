@@ -7,21 +7,22 @@ import shutil
 from pathlib import Path
 
 from football_transition.explainable.penalty_contract import PenaltyCoverage, assess_penalty_support
-from football_transition.explainable.tracking import Run, digest, verify, write_json
+from football_transition.explainable.report_provenance import (
+    BENCHMARK_AUDIT,
+    BENCHMARK_REPORTS,
+    ReportReferences,
+)
+from football_transition.explainable.tracking import Run, verify, write_json
 
 
-def report(root: Path) -> None:
+def report(root: Path, legacy_root: Path | None = None) -> None:
     root = root.resolve()
+    references = ReportReferences(root, legacy_root)
     summary = json.loads((root/"experiments/explainable/penalty_summary.json").read_text())
     dataset = json.loads((root/"data/explainable/penalties/manifest.json").read_text())
     counts = summary["audit"]["overall"]
-    old = json.loads((root/"experiments/explainable/20261129T031158-9bebaf7a4d/run.json").read_text())
-    for name in ["model_report.md", "benchmark.json"]:
-        if digest(root/ "docs/explainable"/name) != old["artifacts"][name]["sha256"]:
-            raise ValueError(f"Examined benchmark artifact changed: {name}")
-    incumbent = json.loads((root/"experiments/explainable/summary.json").read_text())
-    if verify(root, root/ "experiments/explainable"/incumbent["holdout_run_id"]):
-        raise ValueError("Original deployment artifact changed")
+    references.verify_reports(BENCHMARK_AUDIT, BENCHMARK_REPORTS)
+    references.verified_deployment()
     for run_id in summary["runs"].values():
         if verify(root, root/ "experiments/explainable"/run_id):
             raise ValueError("Penalty evidence artifact changed")
@@ -335,4 +336,6 @@ The saved portfolio and examined 2025 artifacts are unchanged.</p></body></html>
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    report(parser.parse_args().root)
+    parser.add_argument("--legacy-root", type=Path, help="Original workspace containing data/ and experiments/")
+    args = parser.parse_args()
+    report(args.root, args.legacy_root)

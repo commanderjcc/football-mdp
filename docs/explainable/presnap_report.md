@@ -118,11 +118,11 @@ The saved original validation portfolio (`20261129T030118-36824f2d9e`, trained 2
 The declared development rule chooses **tree-all**. The previously saved deployment portfolio is retained; no richer model automatically replaces it. A further feature/schema revision would be a new declared development batch, with a genuinely new external evaluation needed before claiming independent improvement. Timing, complete penalty hazard/enforcement, defensive-call identification and rare-rule gaps from the [first benchmark](model_report.md) remain.
 
 ```sh
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.explainable.context_experiments
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python scripts/explainable/control_presnap.py
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python scripts/explainable/report_presnap.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.context_experiments
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python scripts/control_presnap.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python scripts/report_presnap.py
 uv run pytest -q
 uv run ruff check .
 ```
 
-The runner resumes completed exact-dataset/configuration/fold runs after hash verification; it preserves failures. Its declared plan is `experiments/explainable/presnap_plan.json`, and the summary is `experiments/explainable/presnap_summary.json`. Every fit has a source.zip, dataset hashes, feature schema, configuration, seed, covered row counts, fitted model, proper scores, tail calibration and inspectable explanations in the existing tracker. Preserve raw data and experiments together. The versioned manifest contains hashes and provenance, not the source bytes themselves.
+The runner resumes completed exact-dataset/configuration/fold runs after hash verification; it preserves failures. Its declared plan is `experiments/presnap_plan.json`, and the summary is `experiments/presnap_summary.json`. Every fit has a source.zip, dataset hashes, feature schema, configuration, seed, covered row counts, fitted model, proper scores, tail calibration and inspectable explanations in the existing tracker. Preserve raw data and experiments together. The versioned manifest contains hashes and provenance, not the source bytes themselves.

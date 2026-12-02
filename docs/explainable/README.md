@@ -164,6 +164,21 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python scripts/explainable/contr
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python scripts/explainable/report_presnap.py
 ```
 
+## Report provenance
+
+The field-goal, kicker, convergence, and penalty report scripts accept
+`--legacy-root /path/to/original-explainable-workspace`. Keep archived runs
+under that workspace's `experiments/<run_id>/` and keep its recorded input
+paths, such as `data/raw/`. The scripts verify archived manifests against that
+root and compare the preserved reports under `docs/explainable/` with the hashes
+recorded by the original audits.
+
+`--root` points to the integrated workspace containing the report batch in
+`experiments/explainable/` and `data/explainable/`. Report commands write to
+`docs/explainable/`, so use a disposable integrated checkout with the
+committed report copies in place when verifying historical inputs. To query
+the measured model, use [the legacy kernel loader](../model-families.md#explainable).
+
 ## Field-goal environment research
 
 The [field-goal report](field_goal_report.md) compares monotone distance curves
@@ -176,7 +191,7 @@ make/miss target does not replace the richer transition distribution.
 ```sh
 uv run python scripts/explainable/download_fg_dictionary.py
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.explainable.field_goal_experiments
-uv run python scripts/explainable/report_field_goal.py
+uv run python scripts/explainable/report_field_goal.py --legacy-root /path/to/original-explainable-workspace
 ```
 
 ## Dropback spline convergence study
@@ -191,7 +206,7 @@ examined 2025 artifacts remain unchanged.
 
 ```sh
 timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.explainable.convergence_experiments
-uv run python scripts/explainable/report_convergence.py
+uv run python scripts/explainable/report_convergence.py --legacy-root /path/to/original-explainable-workspace
 ```
 
 ## Nullifying-penalty completeness audit
@@ -211,7 +226,7 @@ also need adjudication. The saved kernel and examined 2025 artifacts are retaine
 
 ```sh
 timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.explainable.penalty_experiments
-uv run python scripts/explainable/report_penalties.py
+uv run python scripts/explainable/report_penalties.py --legacy-root /path/to/original-explainable-workspace
 ```
 
 ## Historical kicker ability research
@@ -226,5 +241,5 @@ joint portfolio are retained. No new 2025 forecasts are made.
 
 ```sh
 timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.explainable.kicker_experiments
-uv run python scripts/explainable/report_kicker.py
+uv run python scripts/explainable/report_kicker.py --legacy-root /path/to/original-explainable-workspace
 ```

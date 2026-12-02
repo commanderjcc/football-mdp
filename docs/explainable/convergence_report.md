@@ -96,10 +96,10 @@ The numerical improvement is real and preserves coach-readable probability curve
 ## Reproduce and preserve
 
 ```sh
-timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.explainable.convergence_experiments
-uv run python scripts/explainable/report_convergence.py
+timeout --signal=INT 600s env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.convergence_experiments
+uv run python scripts/report_convergence.py
 uv run pytest -q
 uv run ruff check .
 ```
 
-Dataset ID: `71363e3592423f4bbdd9f244fa6522eaf43be9f7d5df6686e7102fe318a6391b`; source/input hashes and original artifact references are in [convergence_dataset.json](convergence_dataset.json). Plan: `experiments/explainable/convergence_plan.json`; summary: `experiments/explainable/convergence_summary.json`. Each fit retains code snapshot, exact input identity, aggregation/solver settings, seed, model, warning outcomes, objective/gradient diagnostics, proper scores and calibration. The [original benchmark](model_report.md), [context](presnap_report.md) and [field-goal](field_goal_report.md) studies remain separate and unchanged.
+Dataset ID: `71363e3592423f4bbdd9f244fa6522eaf43be9f7d5df6686e7102fe318a6391b`; source/input hashes and original artifact references are in [convergence_dataset.json](convergence_dataset.json). Plan: `experiments/convergence_plan.json`; summary: `experiments/convergence_summary.json`. Each fit retains code snapshot, exact input identity, aggregation/solver settings, seed, model, warning outcomes, objective/gradient diagnostics, proper scores and calibration. The [original benchmark](model_report.md), [context](presnap_report.md) and [field-goal](field_goal_report.md) studies remain separate and unchanged.

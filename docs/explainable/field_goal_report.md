@@ -85,11 +85,11 @@ Retain the incumbent. Roof offers an uncertain tiny gain, weather proxies slight
 ## Reproduce and inspect
 
 ```sh
-uv run python scripts/explainable/download_fg_dictionary.py
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.explainable.field_goal_experiments
-uv run python scripts/explainable/report_field_goal.py
+uv run python scripts/download_fg_dictionary.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.field_goal_experiments
+uv run python scripts/report_field_goal.py
 uv run pytest -q
 uv run ruff check .
 ```
 
-Dataset ID: `349049c00fa3de5cb10efc05bb553c81f7bd9eb6697441b42f2362d383893c95`. The declared plan is `experiments/explainable/field_goal_plan.json`; the summary is `experiments/explainable/field_goal_summary.json`. The runner resumes completed exact-dataset/configuration/fold runs after hash verification. Each fit retains a source snapshot, source/dataset hashes, feature schema, configuration, seed, model, convergence diagnostics, exact additive explanations, scores and calibration. Preserve the recorded raw bytes and experiment directories; mutable URLs alone cannot recreate this snapshot. The [first benchmark](model_report.md) and [context study](presnap_report.md) remain separate.
+Dataset ID: `349049c00fa3de5cb10efc05bb553c81f7bd9eb6697441b42f2362d383893c95`. The declared plan is `experiments/field_goal_plan.json`; the summary is `experiments/field_goal_summary.json`. The runner resumes completed exact-dataset/configuration/fold runs after hash verification. Each fit retains a source snapshot, source/dataset hashes, feature schema, configuration, seed, model, convergence diagnostics, exact additive explanations, scores and calibration. Preserve the recorded raw bytes and experiment directories; mutable URLs alone cannot recreate this snapshot. The [first benchmark](model_report.md) and [context study](presnap_report.md) remain separate.
