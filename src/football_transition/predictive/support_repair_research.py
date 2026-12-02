@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .archive_identity import implementation_digest
 from .artifacts import load_model
 from .chronology_research import FOLDS
 from .data import FEATURES
@@ -27,7 +28,7 @@ def implementation():
     names = ['support_repair.py', 'support_repair_research.py', 'exact_yards.py', 'exact_yards_data.py',
              'exact_yards_portfolio.py', 'sampling.py', 'models.py', 'v2_candidate.py', 'v2_models.py',
              'chronology_research.py', 'chronology.py', 'timing.py', 'data.py']
-    return {name: digest(folder / name) for name in names}
+    return {name: implementation_digest(folder / name) for name in names}
 
 
 def preserved(root):

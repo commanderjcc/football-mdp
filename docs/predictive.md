@@ -5,8 +5,8 @@
 **Chronology correction:** the original v1/v2 transition labels are superseded.
 See [the correction guide](chronology-correction.md) and
 [corrected results](../reports/chronology-v3/results.md). Original artifacts remain
-preserved; the instructions for the original study below require its archived
-source. Live preparation writes a separately registered corrected dataset.
+preserved with the source needed to replay them. Current preparation writes a
+separately registered corrected dataset.
 
 See also [the separate timing-feasibility study](timing-v4.md): it validates
 conditional clock-stop observations, not full live duration or controller runoff.
@@ -93,44 +93,32 @@ long-term retention. Reproduction requires the recorded input bytes, not just a
 mutable source URL. Retrieve times and attribution are retained as provenance but
 only file content and transformation recipes determine dataset identity.
 
-## Train and use the physical transition model
+## Sample the corrected physical transition model
+
+Restore the original local run, kernel and registered data for the [corrected
+candidate](../reports/chronology-v3/candidate.json) at the paths recorded in
+its metadata. Then verify the run and pass the kernel path explicitly.
 
 ```sh
-uv sync --locked
-uv run football-predictive-data
-uv run football-predictive-train search
-uv run football-predictive-train test
-uv run football-predictive-train deploy
-uv run football-predictive-sample --context '{"action":"dropback","yardline_100":65,"shotgun":1}' --n 3
+uv sync --locked --python 3.12
+candidate_field() {
+  uv run python -c 'import json, sys; print(json.load(open("reports/chronology-v3/candidate.json"))[sys.argv[1]])' "$1"
+}
+uv run football-predictive-exp verify "$(candidate_field run_id)" &&
+  uv run football-predictive-sample --model "$(candidate_field kernel_path)" \
+    --context '{"action":"dropback","yardline_100":65,"shotgun":1}' --n 3
 ```
 
-The committed reports preserve this completed study. To reproduce in a fresh
-checkout, first archive those reference reports with `mkdir -p experiments` and
-`mv reports experiments/reference-reports`; then run the commands above.
-
-Search trains on 2021–2023, compares candidates and blends on 2024, and freezes a
-selection before the 2025 holdout is evaluated. Completed candidates can be reused
-only when dataset, protocol, configuration, artifact hashes, and prediction keys
-match. `search --extend-validation` archives a previous selection and adds
-candidates **only before** any holdout evaluation. `test` refits the selection on
-2021–2024 and refuses to overwrite a holdout report. `deploy` optionally refits on
-2021–2025 and clearly labels the resulting artifact as lacking an independent test.
-
-```python
-import json
-from pathlib import Path
-from football_transition.predictive import load_model
-import numpy as np
-
-metadata = json.loads(Path('reports/deployment.json').read_text())
-kernel = load_model(metadata['kernel_path'])  # trusted local artifacts only
-rng = np.random.default_rng(7)
-outcome = kernel.sample({'action': 'run', 'yardline_100': 55}, rng=rng)[0]
-```
+For reproduction, follow the [chronology-v3 workflow](chronology-correction.md).
+`football-predictive-data` prepares the versioned dataset in
+`data/processed/chronology-v3/`, and the study uses
+`football_transition.predictive.chronology_research`. The `search`, `test`, and
+`deploy` commands belong to the original v1 workflow. To replay them, use the
+archived source and its registered dataset.
 
 The output is a joint physical event sample with source provenance, support
 information, and explicit unresolved cases. The MDP applies down/clock/penalty and
 scoring-phase rules. Inputs such as `down`, `ydstogo`, or clock/score fields raise an
 error. See [the model contract](model.md) for the action space, output
 semantics, timing limits, rule integration, and observational-data limitations.
-Results are in [the experiment report](../reports/results.md).
+Results are in [the corrected experiment report](../reports/chronology-v3/results.md).

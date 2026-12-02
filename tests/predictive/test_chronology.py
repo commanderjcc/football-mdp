@@ -64,7 +64,7 @@ def test_numeric_strings_are_sorted_numerically_not_lexically():
 
 
 def test_known_superseded_default_inference_is_blocked(tmp_path, monkeypatch, capsys):
-    from football_transition.predictive.sampling import main
+    from football_transition.predictive.sample_cli import main
     status = tmp_path / 'reports/chronology-v3/supersession.json'
     status.parent.mkdir(parents=True)
     status.write_text('{}')

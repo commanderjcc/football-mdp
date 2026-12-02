@@ -1,3 +1,10 @@
+import json
+import subprocess
+import sys
+import types
+from pathlib import Path
+
+import joblib
 import numpy as np
 import pandas as pd
 import pytest
@@ -58,6 +65,43 @@ def test_distribution_and_sampling_physical_boundaries():
         kernel.sample({'action': 'run', 'yardline_100': 50, 'down': 4})
     with pytest.raises(ValueError, match='yardline'):
         kernel.sample({'action': 'run', 'yardline_100': 0})
+
+
+def test_corrected_candidate_quickstart_reads_legacy_kernel(tmp_path, monkeypatch):
+    from football_transition.predictive.tracking import digest
+
+    train = prepared()
+    kernel = Kernel(Empirical(['action', 'yardline_100']).fit(train), train, 'synthetic')
+    run = tmp_path / 'experiments/corrected'
+    run.mkdir(parents=True)
+    path = run / 'kernel.joblib'
+    old_module = types.ModuleType('football_transition.sampling')
+    old_module.Kernel = Kernel
+    with monkeypatch.context() as patch:
+        patch.setitem(sys.modules, old_module.__name__, old_module)
+        patch.setattr(Kernel, '__module__', old_module.__name__)
+        joblib.dump(kernel, path, compress=3)
+    (run / 'source.zip').write_bytes(b'synthetic source archive')
+    (run / 'run.json').write_text(json.dumps({
+        'dataset': {'files': []}, 'code': {'snapshot_sha256': digest(run / 'source.zip')},
+        'artifacts': {'kernel.joblib': {'sha256': digest(path)}},
+    }))
+    reports = tmp_path / 'reports/chronology-v3'
+    reports.mkdir(parents=True)
+    (reports / 'supersession.json').write_text('{}')
+    candidate = reports / 'candidate.json'
+    candidate.write_text(json.dumps({'run_id': run.name, 'kernel_path': str(path.relative_to(tmp_path))}))
+    metadata = json.loads(candidate.read_text())
+    bin_dir = Path(sys.executable).parent
+    subprocess.run([bin_dir / 'football-predictive-exp', 'verify', metadata['run_id']],
+                   cwd=tmp_path, check=True, capture_output=True)
+    context = {'action': 'dropback', 'yardline_100': 65, 'shotgun': 1}
+    for command in ('football-sample', 'football-predictive-sample'):
+        output = subprocess.check_output(
+            [bin_dir / command, '--model', metadata['kernel_path'], '--context', json.dumps(context), '--n', '3'],
+            cwd=tmp_path,
+        )
+        assert json.loads(output) == kernel.sample(context, n=3, seed=42)
 
 
 def test_missing_displacement_does_not_become_zero_in_empirical():
