@@ -63,6 +63,17 @@ Encoding of `φ(z)`, fit on training rows only:
 - A term `a:b` is the elementwise product of the encoded columns of `a` and `b`.
   Columns may come from different feature tables, and `yardline_100` from the
   base may be used in interactions.
+- Every final encoded column, including one-hot levels, missing indicators and
+  interaction products, is centered on its training mean. Without this, a full
+  one-hot block or an uncentered indicator spans a constant and acts as a class
+  intercept, which would let a feature recalibrate the base kernel. A feature
+  that is constant in training therefore encodes as zero and leaves the kernel
+  unchanged.
+
+**Amendment after review.** The first scored run (harness commit `5517841`) left
+one-hot blocks and missing indicators uncentered, contrary to the "no class
+intercepts" statement above. Sol review round 1 found this. Centering was added
+and every variant was rescored. Nothing else in the protocol changed.
 
 ## Variants
 

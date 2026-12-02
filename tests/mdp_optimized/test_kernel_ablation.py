@@ -79,8 +79,10 @@ def test_encoder_uses_training_statistics_and_builds_interactions():
     train = pd.DataFrame({"wind": [0.0, 10.0, np.nan], "roof": ["outdoors", "dome", None]})
     encoder = TermEncoder(["wind", "roof", "roof:wind"]).fit(train)
     assert "wind__missing" in encoder.names_ and "roof=__missing__" in encoder.names_
+    np.testing.assert_allclose(encoder.transform(train).mean(axis=0), 0, atol=1e-12)
     test = pd.DataFrame({"wind": [20.0, np.nan], "roof": ["retractable_open", "outdoors"]})
-    x = pd.DataFrame(encoder.transform(test), columns=encoder.names_)
+    # Undo the training-mean centering to check the raw encoding.
+    x = pd.DataFrame(encoder.transform(test) + encoder.means_, columns=encoder.names_)
     assert x.wind.tolist() == [3.0, 0.0]  # (20 - 5) / 5, then missing at the training mean.
     assert x["wind__missing"].tolist() == [0.0, 1.0]
     assert x.filter(like="roof=").iloc[0].eq(0).all()  # Unseen level encodes as zeros.
@@ -88,6 +90,16 @@ def test_encoder_uses_training_statistics_and_builds_interactions():
     assert x["roof=outdoors:wind__missing"].tolist() == [0.0, 1.0]
     with pytest.raises(ValueError, match="unknown columns"):
         TermEncoder(["missing"]).fit(train)
+
+
+def test_constant_categorical_cannot_recalibrate_the_base():
+    n = 2000
+    base = np.tile(np.log([0.5, 0.5]), (n, 1))
+    y = (np.arange(n) % 5 == 0).astype(int)  # Base is miscalibrated: outcome 1 has rate 0.2.
+    frame = pd.DataFrame({"roof": ["outdoors"] * n})
+    encoder = TermEncoder(["roof"]).fit(frame)
+    weights, _ = fit_offset_multinomial(base, encoder.transform(frame), y, c=1.0, max_iter=200)
+    np.testing.assert_allclose(offset_softmax(base[:1], encoder.transform(frame.iloc[:1]), weights), [[0.5, 0.5]])
 
 
 def test_offset_model_keeps_base_without_signal_and_respects_impossible_outcomes():

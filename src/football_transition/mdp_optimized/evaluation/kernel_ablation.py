@@ -142,7 +142,11 @@ class TermEncoder:
             else:
                 levels = sorted(values.astype("string").fillna("__missing__").unique())
                 self.specs_[column] = {"kind": "categorical", "levels": levels}
-        self.names_ = list(self._encode(frame.iloc[:0]))
+        encoded = self._encode(frame)
+        self.names_ = list(encoded)
+        # Center every encoded column on its training mean. Without intercepts, a full one-hot block or
+        # an uncentered indicator would span a constant and let β recalibrate the base kernel.
+        self.means_ = np.array([encoded[name].mean() for name in self.names_]) if self.names_ else np.zeros(0)
         return self
 
     def _block(self, frame: pd.DataFrame, column: str) -> dict[str, np.ndarray]:
@@ -168,7 +172,9 @@ class TermEncoder:
 
     def transform(self, frame: pd.DataFrame) -> np.ndarray:
         encoded = self._encode(frame)
-        return np.column_stack([encoded[name] for name in self.names_]) if self.names_ else np.zeros((len(frame), 0))
+        if not self.names_:
+            return np.zeros((len(frame), 0))
+        return np.column_stack([encoded[name] for name in self.names_]) - self.means_
 
 
 def _log(p: np.ndarray) -> np.ndarray:
