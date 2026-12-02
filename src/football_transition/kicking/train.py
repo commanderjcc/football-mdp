@@ -17,14 +17,21 @@ from football_transition.explainable.field_goal import MonotoneFieldGoal
 from football_transition.explainable.tracking import digest, write_json
 from football_transition.mdp_optimized.weather.nflverse_game_weather import game_weather
 
-from .model import DEFAULT_DISTANCE_ADD_YARDS, WEATHER_TERMS, WeatherCurve, weather_terms
+from .model import (
+    CLOCK_TERMS,
+    DEFAULT_DISTANCE_ADD_YARDS,
+    WEATHER_TERMS,
+    FieldGoalCurve,
+    clock_terms,
+    weather_terms,
+)
 
 PBP_RELEASE = "https://github.com/nflverse/nflverse-data/releases/download/pbp/"
 KICKER_PRECISION = 16
 COLUMNS = [
     "season", "game_date", "game_id", "play_id", "play_type", "field_goal_result",
     "yardline_100", "play_deleted", "desc", "kicker_player_id",
-    "roof", "temp", "wind", "weather",
+    "roof", "temp", "wind", "weather", "qtr", "quarter_seconds_remaining",
 ]
 
 
@@ -52,11 +59,16 @@ def prepare_attempts(raw: pd.DataFrame) -> pd.DataFrame:
         )
     ]
     attempts[list(WEATHER_TERMS)] = pd.DataFrame(encoded, columns=WEATHER_TERMS, index=attempts.index)
+    clock_values = [
+        clock_terms(quarter, seconds) if pd.notna(quarter) and pd.notna(seconds) else clock_terms(None, None)
+        for quarter, seconds in attempts[["qtr", "quarter_seconds_remaining"]].itertuples(index=False, name=None)
+    ]
+    attempts[list(CLOCK_TERMS)] = pd.DataFrame(clock_values, columns=CLOCK_TERMS, index=attempts.index)
     return attempts
 
 
 def fit_offsets(training: pd.DataFrame, logits: np.ndarray) -> dict[str, float]:
-    """Estimate the existing kicker study's precision-16 MAP offset on weather-adjusted log odds."""
+    """Estimate the existing kicker study's precision-16 MAP offset on context-adjusted log odds."""
     def gradient(offset: float, eta: np.ndarray, made: np.ndarray) -> float:
         return float((expit(eta + offset) - made).sum() + KICKER_PRECISION * offset)
 
@@ -104,14 +116,17 @@ def train(raw_root: Path, output: Path, first_season: int, last_season: int) -> 
         raise ValueError("Holdout games must follow all fitting games")
 
     distance = MonotoneFieldGoal().fit(training)
-    weather = WeatherCurve().fit(training)
+    weather = FieldGoalCurve(include_clock=False).fit(training)
     offsets = fit_offsets(training, weather.design(training) @ weather.coef_)
-    historical = holdout.kicker_player_id.map(offsets)
     weather_logits = weather.design(holdout) @ weather.coef_
+    clock = FieldGoalCurve().fit(training)
+    clock_offsets = fit_offsets(training, clock.design(training) @ clock.coef_)
+    historical = holdout.kicker_player_id.map(clock_offsets)
     controls = {
         "distance": distance.design(holdout) @ distance.coef_,
         "distance_weather": weather_logits,
-        "distance_weather_history": weather_logits + historical.fillna(0).to_numpy(float),
+        "distance_weather_history": weather_logits + holdout.kicker_player_id.map(offsets).fillna(0).to_numpy(float),
+        "distance_weather_history_clock": clock.design(holdout) @ clock.coef_ + historical.fillna(0).to_numpy(float),
     }
     benchmark = {}
     scores = {}
@@ -121,7 +136,9 @@ def train(raw_root: Path, output: Path, first_season: int, last_season: int) -> 
     comparisons = {}
     for candidate, control in (("distance_weather", "distance"),
                                ("distance_weather_history", "distance"),
-                               ("distance_weather_history", "distance_weather")):
+                               ("distance_weather_history", "distance_weather"),
+                               ("distance_weather_history_clock", "distance_weather_history"),
+                               ("distance_weather_history_clock", "distance")):
         comparison = paired_game_bootstrap(scores[candidate], scores[control])
         comparisons[f"{candidate}_minus_{control}"] = {
             "log_loss_difference": comparison["point"],
@@ -131,10 +148,10 @@ def train(raw_root: Path, output: Path, first_season: int, last_season: int) -> 
     # Refit only after recording the chronological comparison. The shipped snapshot
     # uses every included season, and its date guard matches the new cutoff.
     full = pd.concat(seasons, ignore_index=True)
-    fitted = WeatherCurve().fit(full)
+    fitted = FieldGoalCurve().fit(full)
     observed_distance = full.yardline_100 + DEFAULT_DISTANCE_ADD_YARDS
     write_json(output, {
-        "schema_version": 1,
+        "schema_version": 2,
         "history_through": full.game_date.max().isoformat(),
         "fit_attempts": len(full),
         "fit_distance_support_yards": [float(observed_distance.min()), float(observed_distance.max())],
