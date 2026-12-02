@@ -172,14 +172,19 @@ def clock_restart(p: pd.DataFrame, seconds: pd.Series, remaining: pd.Series, *, 
     possession = (_flag(p, 'interception') | _flag(p, 'fumble_lost') | _flag(p, 'fourth_down_failed') |
                   play_type.isin(['punt', 'field_goal']))
     incomplete = _flag(p, 'incomplete_pass') | play_type.eq('qb_spike')
-    out_of_bounds = _flag(p, 'out_of_bounds') | _flag(p, 'fumble_out_of_bounds')
-    window = ((qtr.eq(2) & dead_clock.le(120)) | (qtr.isin([4, 5]) & dead_clock.le(300)))
+    # A loose ball out of bounds restarts on the ready signal even inside the windows (Rule 4-3);
+    # only a runner out of bounds stops the clock until the snap there.
+    fumble_out = _flag(p, 'fumble_out_of_bounds')
+    out_of_bounds = _flag(p, 'out_of_bounds') & ~fumble_out
+    limit = pd.Series(np.select([qtr.eq(2), qtr.isin([4, 5])], [120, 300], default=np.nan), index=p.index)
+    window = dead_clock.le(limit) | remaining.le(limit)  # dead-ball clock <= snap clock
     warning_quarter = qtr.isin([2, 4, 5])
     crosses_warning = warning_quarter & remaining.gt(120) & dead_clock.le(120)
     # Without a duration, the 2:00 crossing / window / expiry is unknown near those boundaries.
     unknown = seconds.isna() & ((warning_quarter & remaining.between(120, 120 + MAX_LIVE_SECONDS,
                                                                     inclusive='right')) |
-                                (out_of_bounds & qtr.isin([2, 4, 5]) & remaining.le(300 + MAX_LIVE_SECONDS)) |
+                                (out_of_bounds & remaining.gt(limit) &
+                                 remaining.le(limit + MAX_LIVE_SECONDS)) |
                                 remaining.le(MAX_LIVE_SECONDS))
     rules = [
         (~snap, '', 'not_a_snap'),
@@ -192,6 +197,7 @@ def clock_restart(p: pd.DataFrame, seconds: pd.Series, remaining: pd.Series, *, 
         (unknown, '', 'unknown_dead_ball_clock'),
         (dead_clock.le(0), 'snap', 'period_expired'),
         (crosses_warning, 'snap', 'two_minute_warning'),
+        (fumble_out, 'ready', 'fumble_out_of_bounds_restart_on_ready'),
         (out_of_bounds & window, 'snap', 'out_of_bounds_in_window'),
         (out_of_bounds, 'ready', 'out_of_bounds_restart_on_ready'),
     ]

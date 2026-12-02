@@ -4,7 +4,7 @@ import pytest
 
 from football_transition.core.live_time import STATUS_ORDER, live_time_labels
 
-FLAGS = ('penalty', 'replay_or_challenge', 'play_deleted', 'aborted_play', 'incomplete_pass', 'interception',
+FLAGS = ('fumble', 'penalty', 'replay_or_challenge', 'play_deleted', 'aborted_play', 'incomplete_pass', 'interception',
          'fumble_lost', 'touchdown', 'safety', 'out_of_bounds', 'fumble_out_of_bounds', 'fourth_down_failed',
          'two_point_attempt', 'timeout')
 
@@ -122,6 +122,19 @@ def test_clock_stopping_outcomes(row, reason):
     assert out.clock_stop_reason.iloc[0] == reason
     assert out.clock_restart.iloc[0] == 'snap'
     assert not out.clock_running_at_dead.iloc[0]
+
+
+def test_fumble_out_of_bounds_restarts_on_ready_inside_window():
+    out = label([{'qtr': 4, 'clock': 100, 'start': 0, 'end': 5, 'fumble': 1, 'fumble_out_of_bounds': 1,
+                  'out_of_bounds': 1}])
+    assert out.clock_restart.iloc[0] == 'ready'
+    assert out.clock_stop_reason.iloc[0] == 'fumble_out_of_bounds_restart_on_ready'
+
+
+@pytest.mark.parametrize('qtr, clock, restart', [(2, 200, 'ready'), (2, 100, 'snap'), (4, 320, None)])
+def test_missing_duration_out_of_bounds_unknown_only_near_window_edge(qtr, clock, restart):
+    out = label([{'qtr': qtr, 'clock': clock, 'end': None, 'out_of_bounds': 1}])
+    assert out.clock_restart.iloc[0] == restart
 
 
 def test_running_kneel_and_unknown_penalty_or_missing_duration_near_boundaries():

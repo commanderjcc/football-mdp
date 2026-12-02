@@ -327,7 +327,7 @@ def tracking(p: pd.DataFrame, b: pd.DataFrame) -> pd.DataFrame:
                         'matched_ok_label': [int(m.live_label_status.eq('ok').sum())]})
     table('bdb_coverage', 'BDB 2025 (2022 weeks 1-9) coverage', cov.T.rename(columns={0: 'plays'}),
           f'Snap = first of {BDB_SNAP_EVENTS}. Dead ball = last of {BDB_END_EVENTS} after the snap, else '
-          f'last of {BDB_FALLBACK_END_EVENTS}. 7 BDB plays carry only an auto-detected snap and are omitted. '
+          f'last of {BDB_FALLBACK_END_EVENTS}. `bdb_plays` counts tracked plays with a recognised snap event. '
           'BDB `playNullifiedByPenalty` is N on every play; penalties are excluded via the pbp status. '
           f'Cells with n < {BDB_MIN_CELL} are suppressed in all BDB tables.')
     ok = m[m.live_label_status.eq('ok') & m.end_time.notna()].copy()
@@ -483,7 +483,7 @@ def main() -> None:
         (DATA / 'live-play-timing/tables.md').write_text(analyse())
         return
     files = [DATA / f'raw/play_by_play_{s}.parquet' for s in SEASONS]
-    files += [DATA / 'external/nflverse_games.csv', DATA / 'bdb2025/plays.csv']
+    files += [DATA / 'external/nflverse_games.csv']
     files += [DATA / f'bdb2025/tracking_week_{w}.parquet' for w in BDB_WEEKS]
     sources = [json.loads((DATA / f'raw/play_by_play_{s}.source.json').read_text()) for s in SEASONS]
     sources += [{'url': 'https://github.com/nflverse/nfldata/blob/master/data/games.csv',
