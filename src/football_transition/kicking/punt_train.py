@@ -8,11 +8,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_transition.explainable.evaluation import paired_game_bootstrap
-from football_transition.explainable.tracking import digest, write_json
+from football_transition.core.chronology import order_plays
+from football_transition.core.clock_evidence import evidence
+from football_transition.core.evaluation import paired_game_bootstrap
 from football_transition.mdp_optimized.weather.nflverse_game_weather import game_weather
-from football_transition.predictive.chronology import order_plays
-from football_transition.predictive.timing_v4_data import evidence
+from football_transition.tracking import digest, write_json
 
 from .model import clock_terms, weather_terms
 from .punt import PuntModel, PuntTransition, _clamp_clock

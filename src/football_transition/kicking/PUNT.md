@@ -100,7 +100,7 @@ that cell and the input features; timing is not drawn independently of outcome.
 Summing over clock states reproduces the physical law. Use `include_clock=False`
 for that marginal alone.
 
-Labels reuse [the existing timing evidence recipe](../predictive/timing_v4_data.py):
+Labels reuse [the existing timing evidence recipe](../core/clock_evidence.py):
 corrected NFL ordering, immediate next raw-row quarter clock, clean rule-stop
 plays, valid integer clock readings, same quarter, and a strictly positive next
 clock. Reviews, penalties, deleted/aborted plays, blocked kicks, unverified kick
