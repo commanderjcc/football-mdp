@@ -1,0 +1,347 @@
+{
+  "development_fits": {
+    "classifier": {
+      "development_auc": 0.692601316686742,
+      "development_balanced_accuracy": 0.63871734572268,
+      "threshold_p_long": 0.2
+    },
+    "typical_max": {
+      "development_balanced_accuracy": 0.5594918073533066,
+      "threshold_yards": 9.1
+    },
+    "typical_mean": {
+      "development_balanced_accuracy": 0.5836395617842189,
+      "threshold_yards": 11.6
+    }
+  },
+  "holdout_rpos": {
+    "flag_kept": 597,
+    "non_screen_throws_vs_nflverse": {
+      "deep": 14,
+      "throws": 134,
+      "tracked": {
+        "assigned": 131,
+        "balanced_accuracy_on_assigned": 0.7072649572649572,
+        "correct": 114,
+        "deep_called_long": 7,
+        "short_called_short": 107
+      }
+    },
+    "plays": 597,
+    "post_snap": {
+      "interior_run": 238,
+      "long_pass": 18,
+      "outside_run": 140,
+      "screen": 71,
+      "short_pass": 120,
+      "unknown": 10
+    },
+    "post_snap_by_outcome": {
+      "run": {
+        "interior_run": 238,
+        "outside_run": 140
+      },
+      "sack": {
+        "long_pass": 1,
+        "short_pass": 6,
+        "unknown": 1
+      },
+      "scramble": {
+        "unknown": 6
+      },
+      "throw": {
+        "long_pass": 17,
+        "screen": 71,
+        "short_pass": 114,
+        "unknown": 3
+      }
+    },
+    "post_snap_evidence": {
+      "charted_run_location": 378,
+      "ftn_screen": 71,
+      "missing_tracked_depth": 10,
+      "tracked_depth": 138
+    }
+  },
+  "holdout_runs": {
+    "concept_labels": {
+      "interior_run": 616,
+      "outside_run": 509,
+      "unknown": 430
+    },
+    "concept_vs_bdb_location": {
+      "agree": 639,
+      "agree_95ci": [
+        0.5275385352625932,
+        0.607861681942964
+      ],
+      "plays": 1125
+    },
+    "concept_vs_nflverse_gap": {
+      "agree": 825,
+      "agree_95ci": [
+        0.7006306499319988,
+        0.7677970008666373
+      ],
+      "plays": 1124
+    },
+    "location_by_pff_concept": {
+      "COUNTER": {
+        "interior_run": 79,
+        "outside_run": 29
+      },
+      "DRAW": {
+        "interior_run": 42,
+        "outside_run": 5
+      },
+      "FB RUN": {
+        "interior_run": 2,
+        "outside_run": 6
+      },
+      "INSIDE ZONE": {
+        "interior_run": 130,
+        "outside_run": 108
+      },
+      "MAN": {
+        "interior_run": 104,
+        "outside_run": 172
+      },
+      "OUTSIDE ZONE": {
+        "interior_run": 279,
+        "outside_run": 168
+      },
+      "POWER": {
+        "interior_run": 102,
+        "outside_run": 46
+      },
+      "PULL LEAD": {
+        "interior_run": 82,
+        "outside_run": 65
+      },
+      "SNEAK": {
+        "interior_run": 33,
+        "outside_run": 8
+      },
+      "TRAP": {
+        "interior_run": 24,
+        "outside_run": 2
+      },
+      "TRICK": {
+        "interior_run": 3,
+        "outside_run": 59
+      },
+      "UNDEFINED": {
+        "interior_run": 2,
+        "outside_run": 1
+      },
+      "missing": {
+        "interior_run": 1,
+        "outside_run": 3
+      }
+    },
+    "location_labels": {
+      "interior_run": 883,
+      "outside_run": 672
+    },
+    "location_vs_nflverse_gap": {
+      "agree": 921,
+      "plays": 1553
+    },
+    "runs": 1555
+  },
+  "holdout_sacks": {
+    "agreement_with_tracked": {
+      "classifier": {
+        "agree": 108,
+        "both_assigned": 170
+      },
+      "concept": {
+        "agree": 71,
+        "both_assigned": 101
+      },
+      "typical_max": {
+        "agree": 105,
+        "both_assigned": 170
+      },
+      "typical_mean": {
+        "agree": 117,
+        "both_assigned": 170
+      }
+    },
+    "classifier_expected_long": 35.90373788583122,
+    "classifier_mean_p_long": 0.1994652104768401,
+    "classifier_mean_p_long_by_tracked": {
+      "long_pass": 0.2408477970761468,
+      "short_pass": 0.16201513259155267
+    },
+    "labels": {
+      "classifier": {
+        "long_pass": 79,
+        "short_pass": 101
+      },
+      "concept": {
+        "long_pass": 49,
+        "short_pass": 58,
+        "unknown": 73
+      },
+      "typical_max": {
+        "long_pass": 149,
+        "short_pass": 31
+      },
+      "typical_mean": {
+        "long_pass": 50,
+        "short_pass": 130
+      }
+    },
+    "sacks": 180,
+    "tracked": {
+      "long_pass": 85,
+      "short_pass": 85,
+      "unknown": 10
+    }
+  },
+  "holdout_throws": {
+    "agreement_with_tracked": {
+      "always_short": {
+        "agree": 1148,
+        "both_assigned": 2093
+      },
+      "classifier": {
+        "agree": 1389,
+        "both_assigned": 2093
+      },
+      "concept": {
+        "agree": 926,
+        "both_assigned": 1320
+      },
+      "typical_max": {
+        "agree": 1133,
+        "both_assigned": 2093
+      },
+      "typical_mean": {
+        "agree": 1323,
+        "both_assigned": 2093
+      }
+    },
+    "auc_vs_nflverse": {
+      "classifier": 0.657755482149289,
+      "tracked_mean_depth": 0.6996447307736654,
+      "typical_max": 0.5730431033443889,
+      "typical_mean": 0.618523150423187
+    },
+    "classifier_mean_p_long": 0.18865747843123204,
+    "deep": 437,
+    "deep_share": 0.20363466915191053,
+    "games": 42,
+    "minus_tracked_95ci": {
+      "always_short_minus_tracked": [
+        0.16551956641709792,
+        0.21915965131005247
+      ],
+      "classifier_minus_tracked": [
+        -0.011628201205159588,
+        0.04284475835233448
+      ],
+      "concept_minus_tracked": [
+        -0.2264981535812594,
+        -0.16280142858715152
+      ],
+      "typical_max_minus_tracked": [
+        -0.28433061094353224,
+        -0.22668483504676123
+      ],
+      "typical_mean_minus_tracked": [
+        0.07984701619093522,
+        0.14546346612652514
+      ]
+    },
+    "throws": 2146,
+    "vs_nflverse": {
+      "always_short": {
+        "assigned": 2146,
+        "balanced_accuracy_on_assigned": 0.5,
+        "correct": 1709,
+        "deep_called_long": 0,
+        "short_called_short": 1709
+      },
+      "classifier": {
+        "assigned": 2146,
+        "balanced_accuracy_on_assigned": 0.6136452192123273,
+        "correct": 1329,
+        "deep_called_long": 264,
+        "short_called_short": 1065
+      },
+      "concept": {
+        "assigned": 1353,
+        "balanced_accuracy_on_assigned": 0.6049196174196174,
+        "correct": 878,
+        "deep_called_long": 145,
+        "short_called_short": 733
+      },
+      "tracked": {
+        "assigned": 2093,
+        "balanced_accuracy_on_assigned": 0.6410663841807909,
+        "correct": 1295,
+        "deep_called_long": 280,
+        "short_called_short": 1015
+      },
+      "typical_max": {
+        "assigned": 2146,
+        "balanced_accuracy_on_assigned": 0.5583356654031089,
+        "correct": 747,
+        "deep_called_long": 399,
+        "short_called_short": 348
+      },
+      "typical_mean": {
+        "assigned": 2146,
+        "balanced_accuracy_on_assigned": 0.5674909919620584,
+        "correct": 1538,
+        "deep_called_long": 138,
+        "short_called_short": 1400
+      }
+    }
+  },
+  "scrambles": {
+    "development_proxy_vs_route_runners": {
+      "agree": 5170,
+      "plays": 5837,
+      "sack_agree": 310,
+      "sacks": 364
+    },
+    "holdout_labels": {
+      "long_pass": 31,
+      "short_pass": 95
+    },
+    "holdout_labels_by_source": {
+      "cap": {
+        "long_pass": 28,
+        "short_pass": 67
+      },
+      "event_before_cap": {
+        "long_pass": 3,
+        "short_pass": 28
+      }
+    },
+    "holdout_proxy_vs_route_runners": {
+      "agree": 2203,
+      "plays": 2466,
+      "sack_agree": 145,
+      "sacks": 170
+    },
+    "holdout_scrambles": 126
+  },
+  "typical_route_depths": {
+    "ANGLE": 3.0,
+    "CORNER": 19.0,
+    "CROSS": 5.0,
+    "FLAT": 0.0,
+    "GO": 22.0,
+    "HITCH": 6.0,
+    "IN": 9.0,
+    "OUT": 5.0,
+    "POST": 17.0,
+    "SCREEN": -3.0,
+    "SLANT": 6.0,
+    "WHEEL": 16.0
+  }
+}

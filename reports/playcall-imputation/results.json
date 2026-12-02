@@ -1,0 +1,2162 @@
+{
+  "inputs_sha256": {
+    "defense.parquet": "76175c58c31d29c5c1be3e79e4c6521546d0aa6897bcc575d9e41417574007fb",
+    "ftn_charting_2022.parquet": "2846ef9bcc5f7298a5c783fb9a5edc85b3820c0b4943bf60a1217398e412985b",
+    "ftn_charting_2023.parquet": "162f0f48a8fca23f86a334c78e27f8daa7443e6b383beada0416b65c593b2c0e",
+    "ftn_charting_2024.parquet": "9396c95effac1a81cc30efcf9c4c87ab89855548ae605404318ae949d4356119",
+    "offense.parquet": "0179f883cae1a8c662502461952f7d909215b2df5e82b7f766b05d4420bdf214",
+    "pbp_participation_2021.parquet": "bc16b14c7043e780f995f914331e2f7ebd6661d024e61a2c892d560af04d9af1",
+    "pbp_participation_2022.parquet": "5f8d349316bf68de487ee0eb926706e65f5a8e37078c1faa37cb07cda2bf9e5e",
+    "pbp_participation_2023.parquet": "b157736972248e6f71e0c5ad6c1010b71375a500a63944dc4956c65de263e5a6",
+    "pbp_participation_2024.parquet": "5e8cf1f6a11bb2be573c3db1533c28a5658907302d1ad45ca769a4ca35890d7c",
+    "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+    "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+    "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+  },
+  "label_exports": {
+    "defense": {
+      "actions": {
+        "aggressive": 6969,
+        "balanced_man": 1494,
+        "balanced_zone": 6597,
+        "prevent": 43,
+        "unknown": 470
+      },
+      "checkout_sha": "6efea521c979e55c338df1efc67d5f3200dbbb52",
+      "games": 136,
+      "plays": 15573,
+      "side": "defense"
+    },
+    "offense": {
+      "actions": {
+        "interior_run": 3545,
+        "long_pass": 3501,
+        "outside_run": 2521,
+        "screen": 862,
+        "short_pass": 4990,
+        "unknown": 104
+      },
+      "checkout_sha": "fd81feb217808c95a2482853cd31ba199a9b0d32",
+      "games": 136,
+      "plays": 15523,
+      "side": "offense"
+    }
+  },
+  "season_inputs": {
+    "2021": {
+      "availability": {
+        "dropback": {
+          "box": 0.9993024877935364,
+          "box_surplus": 0.9957219251336898,
+          "coverage_type": 0.895559172285515,
+          "def_db": 0.9973494536154383,
+          "down": 1.0,
+          "ftn_backfield": 0.0,
+          "ftn_blitzers": 0.0,
+          "ftn_box": 0.0,
+          "ftn_motion": 0.0,
+          "ftn_play_action": 0.0,
+          "ftn_qb_location": 0.0,
+          "ftn_qb_sneak": 0.0,
+          "ftn_rpo": 0.0,
+          "ftn_rushers": 0.0,
+          "ftn_screen": 0.0,
+          "goal_to_go": 1.0,
+          "half_seconds_remaining": 1.0,
+          "man_zone": 0.895559172285515,
+          "ngs_rushers": 0.9985119739595443,
+          "no_huddle": 1.0,
+          "off_ol": 0.9957684259474541,
+          "off_rb": 0.9957684259474541,
+          "off_te": 0.9957684259474541,
+          "off_wr": 0.9957684259474541,
+          "offense_formation": 0.9929318763078354,
+          "qb_dropback": 1.0,
+          "qtr": 1.0,
+          "score_differential": 1.0,
+          "shotgun": 1.0,
+          "yardline_100": 1.0,
+          "ydstogo": 1.0
+        },
+        "other": {
+          "box": 0.9992572235014484,
+          "box_surplus": 0.9914580702666568,
+          "coverage_type": 0.0,
+          "def_db": 0.9954690633588353,
+          "down": 1.0,
+          "ftn_backfield": 0.0,
+          "ftn_blitzers": 0.0,
+          "ftn_box": 0.0,
+          "ftn_motion": 0.0,
+          "ftn_play_action": 0.0,
+          "ftn_qb_location": 0.0,
+          "ftn_qb_sneak": 0.0,
+          "ftn_rpo": 0.0,
+          "ftn_rushers": 0.0,
+          "ftn_screen": 0.0,
+          "goal_to_go": 1.0,
+          "half_seconds_remaining": 1.0,
+          "man_zone": 0.0,
+          "ngs_rushers": 0.0,
+          "no_huddle": 1.0,
+          "off_ol": 0.9914580702666568,
+          "off_rb": 0.9914580702666568,
+          "off_te": 0.9914580702666568,
+          "off_wr": 0.9914580702666568,
+          "offense_formation": 0.9946520092104286,
+          "qb_dropback": 1.0,
+          "qtr": 1.0,
+          "score_differential": 1.0,
+          "shotgun": 1.0,
+          "yardline_100": 1.0,
+          "ydstogo": 1.0
+        }
+      },
+      "games": 285,
+      "ngs_coverage": {
+        "coverage_types": {
+          "2_MAN": 359,
+          "COVER_0": 895,
+          "COVER_1": 4566,
+          "COVER_2": 2610,
+          "COVER_3": 6314,
+          "COVER_4": 2792,
+          "COVER_6": 1643,
+          "PREVENT": 80
+        },
+        "man_share_of_charted": 0.3021963757204424,
+        "mean_box": 6.345734481870474,
+        "ngs_rushers_five_plus_share": 0.2616774554091184
+      },
+      "plays": 34968,
+      "regular_season_games": 272
+    },
+    "2022": {
+      "availability": {
+        "dropback": {
+          "box": 0.9995228779999046,
+          "box_surplus": 0.9959444629991889,
+          "coverage_type": 0.8912161839782432,
+          "def_db": 0.9981869363996374,
+          "down": 1.0,
+          "ftn_backfield": 1.0,
+          "ftn_blitzers": 1.0,
+          "ftn_box": 1.0,
+          "ftn_motion": 1.0,
+          "ftn_play_action": 1.0,
+          "ftn_qb_location": 0.9970418435994084,
+          "ftn_qb_sneak": 1.0,
+          "ftn_rpo": 1.0,
+          "ftn_rushers": 1.0,
+          "ftn_screen": 1.0,
+          "goal_to_go": 1.0,
+          "half_seconds_remaining": 1.0,
+          "man_zone": 0.8912161839782432,
+          "ngs_rushers": 0.9987594827997519,
+          "no_huddle": 1.0,
+          "off_ol": 0.9959444629991889,
+          "off_rb": 0.9959444629991889,
+          "off_te": 0.9959444629991889,
+          "off_wr": 0.9959444629991889,
+          "offense_formation": 0.999475165799895,
+          "qb_dropback": 1.0,
+          "qtr": 1.0,
+          "score_differential": 1.0,
+          "shotgun": 1.0,
+          "yardline_100": 1.0,
+          "ydstogo": 1.0
+        },
+        "other": {
+          "box": 0.9990547516905403,
+          "box_surplus": 0.9879299062022832,
+          "coverage_type": 0.0,
+          "def_db": 0.996364429579001,
+          "down": 1.0,
+          "ftn_backfield": 1.0,
+          "ftn_blitzers": 1.0,
+          "ftn_box": 1.0,
+          "ftn_motion": 1.0,
+          "ftn_play_action": 1.0,
+          "ftn_qb_location": 0.995928161128481,
+          "ftn_qb_sneak": 1.0,
+          "ftn_rpo": 1.0,
+          "ftn_rushers": 1.0,
+          "ftn_screen": 1.0,
+          "goal_to_go": 1.0,
+          "half_seconds_remaining": 1.0,
+          "man_zone": 0.0,
+          "ngs_rushers": 0.0,
+          "no_huddle": 1.0,
+          "off_ol": 0.9879299062022832,
+          "off_rb": 0.9879299062022832,
+          "off_te": 0.9879299062022832,
+          "off_wr": 0.9879299062022832,
+          "offense_formation": 0.9989093288737003,
+          "qb_dropback": 1.0,
+          "qtr": 1.0,
+          "score_differential": 1.0,
+          "shotgun": 1.0,
+          "yardline_100": 1.0,
+          "ydstogo": 1.0
+        }
+      },
+      "games": 284,
+      "ngs_coverage": {
+        "coverage_types": {
+          "2_MAN": 333,
+          "COVER_0": 790,
+          "COVER_1": 4243,
+          "COVER_2": 2648,
+          "COVER_3": 5952,
+          "COVER_4": 3018,
+          "COVER_6": 1611,
+          "PREVENT": 84
+        },
+        "man_share_of_charted": 0.2872744793618502,
+        "mean_box": 6.360460088212402,
+        "ngs_rushers_five_plus_share": 0.2687144699756365
+      },
+      "plays": 34712,
+      "regular_season_games": 271
+    },
+    "2023": {
+      "availability": {
+        "dropback": {
+          "box": 0.9981794416954533,
+          "box_surplus": 0.9864625151713192,
+          "coverage_type": 0.9960321165157315,
+          "def_db": 0.9984128466062926,
+          "down": 1.0,
+          "ftn_backfield": 0.9892633741013911,
+          "ftn_blitzers": 1.0,
+          "ftn_box": 1.0,
+          "ftn_motion": 1.0,
+          "ftn_play_action": 1.0,
+          "ftn_qb_location": 1.0,
+          "ftn_qb_sneak": 1.0,
+          "ftn_rpo": 1.0,
+          "ftn_rushers": 0.9997199141069928,
+          "ftn_screen": 1.0,
+          "goal_to_go": 1.0,
+          "half_seconds_remaining": 1.0,
+          "man_zone": 0.9960321165157315,
+          "ngs_rushers": 0.9997199141069928,
+          "no_huddle": 1.0,
+          "off_ol": 0.9881430305293624,
+          "off_rb": 0.9881430305293624,
+          "off_te": 0.9881430305293624,
+          "off_wr": 0.9881430305293624,
+          "offense_formation": 0.9981794416954533,
+          "qb_dropback": 1.0,
+          "qtr": 1.0,
+          "score_differential": 1.0,
+          "shotgun": 1.0,
+          "yardline_100": 1.0,
+          "ydstogo": 1.0
+        },
+        "other": {
+          "box": 0.997398156407969,
+          "box_surplus": 0.9889235801367826,
+          "coverage_type": 0.0011894142134998512,
+          "def_db": 0.9956883734760631,
+          "down": 1.0,
+          "ftn_backfield": 0.9437258400237882,
+          "ftn_blitzers": 1.0,
+          "ftn_box": 1.0,
+          "ftn_motion": 1.0,
+          "ftn_play_action": 1.0,
+          "ftn_qb_location": 1.0,
+          "ftn_qb_sneak": 1.0,
+          "ftn_rpo": 1.0,
+          "ftn_rushers": 0.944692239072257,
+          "ftn_screen": 1.0,
+          "goal_to_go": 1.0,
+          "half_seconds_remaining": 1.0,
+          "man_zone": 0.0011894142134998512,
+          "ngs_rushers": 0.0,
+          "no_huddle": 1.0,
+          "off_ol": 0.9910793933987511,
+          "off_rb": 0.9910793933987511,
+          "off_te": 0.9910793933987511,
+          "off_wr": 0.9910793933987511,
+          "offense_formation": 0.9963574189711567,
+          "qb_dropback": 1.0,
+          "qtr": 1.0,
+          "score_differential": 1.0,
+          "shotgun": 1.0,
+          "yardline_100": 1.0,
+          "ydstogo": 1.0
+        }
+      },
+      "games": 285,
+      "ngs_coverage": {
+        "coverage_types": {
+          "2_MAN": 1304,
+          "BLOWN": 32,
+          "COMBO": 1138,
+          "COVER_0": 692,
+          "COVER_1": 6849,
+          "COVER_2": 3354,
+          "COVER_3": 3865,
+          "COVER_4": 2580,
+          "COVER_6": 1095,
+          "COVER_9": 428
+        },
+        "man_share_of_charted": 0.41453812625954917,
+        "mean_box": 6.273477011494253,
+        "ngs_rushers_five_plus_share": 0.2527082555098991
+      },
+      "plays": 34874,
+      "regular_season_games": 272
+    },
+    "2024": {
+      "availability": {
+        "dropback": {
+          "box": 0.9992279110167447,
+          "box_surplus": 0.998214544226222,
+          "coverage_type": 0.9978767552960479,
+          "def_db": 0.9768855860637938,
+          "down": 1.0,
+          "ftn_backfield": 1.0,
+          "ftn_blitzers": 1.0,
+          "ftn_box": 1.0,
+          "ftn_motion": 1.0,
+          "ftn_play_action": 1.0,
+          "ftn_qb_location": 1.0,
+          "ftn_qb_sneak": 1.0,
+          "ftn_rpo": 1.0,
+          "ftn_rushers": 1.0,
+          "ftn_screen": 1.0,
+          "goal_to_go": 1.0,
+          "half_seconds_remaining": 1.0,
+          "man_zone": 0.9978767552960479,
+          "ngs_rushers": 1.0,
+          "no_huddle": 1.0,
+          "off_ol": 0.9986488442793032,
+          "off_rb": 0.9986488442793032,
+          "off_te": 0.9986488442793032,
+          "off_wr": 0.9986488442793032,
+          "offense_formation": 0.9992279110167447,
+          "qb_dropback": 1.0,
+          "qtr": 1.0,
+          "score_differential": 1.0,
+          "shotgun": 1.0,
+          "yardline_100": 1.0,
+          "ydstogo": 1.0
+        },
+        "other": {
+          "box": 0.999482669425763,
+          "box_surplus": 0.9948266942576306,
+          "coverage_type": 0.001625896090458946,
+          "def_db": 0.9743551843913976,
+          "down": 1.0,
+          "ftn_backfield": 1.0,
+          "ftn_blitzers": 1.0,
+          "ftn_box": 1.0,
+          "ftn_motion": 1.0,
+          "ftn_play_action": 1.0,
+          "ftn_qb_location": 1.0,
+          "ftn_qb_sneak": 1.0,
+          "ftn_rpo": 1.0,
+          "ftn_rushers": 1.0,
+          "ftn_screen": 1.0,
+          "goal_to_go": 1.0,
+          "half_seconds_remaining": 1.0,
+          "man_zone": 0.001625896090458946,
+          "ngs_rushers": 0.0,
+          "no_huddle": 1.0,
+          "off_ol": 0.9950484073608751,
+          "off_rb": 0.9950484073608751,
+          "off_te": 0.9950484073608751,
+          "off_wr": 0.9950484073608751,
+          "offense_formation": 0.9991870519547705,
+          "qb_dropback": 1.0,
+          "qtr": 1.0,
+          "score_differential": 1.0,
+          "shotgun": 1.0,
+          "yardline_100": 1.0,
+          "ydstogo": 1.0
+        }
+      },
+      "games": 285,
+      "ngs_coverage": {
+        "coverage_types": {
+          "2_MAN": 1540,
+          "BLOWN": 34,
+          "COMBO": 403,
+          "COVER_0": 888,
+          "COVER_1": 7559,
+          "COVER_2": 4270,
+          "COVER_3": 3655,
+          "COVER_4": 1284,
+          "COVER_6": 725,
+          "COVER_9": 321
+        },
+        "man_share_of_charted": 0.4829537211664007,
+        "mean_box": 6.0990914667991,
+        "ngs_rushers_five_plus_share": 0.26468175457221443
+      },
+      "plays": 34254,
+      "regular_season_games": 272
+    }
+  },
+  "sides": {
+    "defense": {
+      "base_rate": {
+        "aggressive": 0.45701619121048576,
+        "balanced_man": 0.10215882806476484,
+        "balanced_zone": 0.43841557440246726,
+        "prevent": 0.00240940632228219
+      },
+      "bdb_labeled_mix": {
+        "aggressive": 0.4612778958554729,
+        "balanced_man": 0.09869819341126461,
+        "balanced_zone": 0.43716790648246545,
+        "prevent": 0.0028560042507970243
+      },
+      "rows": {
+        "bdb_plays": 15573,
+        "development": 10376,
+        "development_games": 94,
+        "holdout": 4680,
+        "holdout_games": 42,
+        "known_but_not_clean_in_nflverse": 47,
+        "rows": 15056,
+        "unknown_label": 470
+      },
+      "seasons": {
+        "2021": {
+          "dropback_share": 0.6149908487760238,
+          "games": 285,
+          "mean_share_minus_bdb": {
+            "aggressive": 0.006612694083852455,
+            "balanced_man": 0.0053169963125300895,
+            "balanced_zone": -0.010868525346502456,
+            "prevent": -0.0010611650498801042
+          },
+          "mix": {
+            "aggressive": {
+              "mean_probability": 0.46789058993932536,
+              "most_likely_share": 0.44260466712422786
+            },
+            "balanced_man": {
+              "mean_probability": 0.1040151897237947,
+              "most_likely_share": 0.07366735300846489
+            },
+            "balanced_zone": {
+              "mean_probability": 0.426299381135963,
+              "most_likely_share": 0.48195493022191715
+            },
+            "prevent": {
+              "mean_probability": 0.0017948392009169202,
+              "most_likely_share": 0.0017730496453900709
+            }
+          },
+          "mix_dropbacks": {
+            "aggressive": {
+              "mean_probability": 0.3894402469741343,
+              "most_likely_share": 0.38460823064403626
+            },
+            "balanced_man": {
+              "mean_probability": 0.1273165947968281,
+              "most_likely_share": 0.11220646361311323
+            },
+            "balanced_zone": {
+              "mean_probability": 0.4804120071173312,
+              "most_likely_share": 0.5003022552894676
+            },
+            "prevent": {
+              "mean_probability": 0.002831151111706383,
+              "most_likely_share": 0.0028830504533829343
+            }
+          },
+          "mix_other": {
+            "aggressive": {
+              "mean_probability": 0.593202528249244,
+              "most_likely_share": 0.5352447448562727
+            },
+            "balanced_man": {
+              "mean_probability": 0.06679490330207714,
+              "most_likely_share": 0.01210725692639085
+            },
+            "balanced_zone": {
+              "mean_probability": 0.3398630726067107,
+              "most_likely_share": 0.4526479982173364
+            },
+            "prevent": {
+              "mean_probability": 0.00013949584196814218,
+              "most_likely_share": 0.0
+            }
+          },
+          "plays": 34968,
+          "shift_flag": false,
+          "tier": "design"
+        },
+        "2022": {
+          "dropback_share": 0.6037969578243835,
+          "games": 284,
+          "mean_share_minus_bdb": {
+            "aggressive": 0.002634564240431181,
+            "balanced_man": 0.0025260249635048054,
+            "balanced_zone": -0.004618874823283825,
+            "prevent": -0.0005417143806521439
+          },
+          "mix": {
+            "aggressive": {
+              "mean_probability": 0.4639124600959041,
+              "most_likely_share": 0.44131712376123533
+            },
+            "balanced_man": {
+              "mean_probability": 0.10122421837476941,
+              "most_likely_share": 0.07354805254666974
+            },
+            "balanced_zone": {
+              "mean_probability": 0.4325490316591816,
+              "most_likely_share": 0.4828301451947453
+            },
+            "prevent": {
+              "mean_probability": 0.0023142898701448804,
+              "most_likely_share": 0.00230467849734962
+            }
+          },
+          "mix_dropbacks": {
+            "aggressive": {
+              "mean_probability": 0.3824527818483507,
+              "most_likely_share": 0.3816976000763395
+            },
+            "balanced_man": {
+              "mean_probability": 0.12324142066808308,
+              "most_likely_share": 0.11336418722267284
+            },
+            "balanced_zone": {
+              "mean_probability": 0.49055197095792963,
+              "most_likely_share": 0.5011212367002242
+            },
+            "prevent": {
+              "mean_probability": 0.003753826525636705,
+              "most_likely_share": 0.003816976000763395
+            }
+          },
+          "mix_other": {
+            "aggressive": {
+              "mean_probability": 0.5880536217617568,
+              "most_likely_share": 0.5321747982258417
+            },
+            "balanced_man": {
+              "mean_probability": 0.06767091779558225,
+              "most_likely_share": 0.012869919290336655
+            },
+            "balanced_zone": {
+              "mean_probability": 0.3441549645638237,
+              "most_likely_share": 0.4549552824838217
+            },
+            "prevent": {
+              "mean_probability": 0.0001204958788372989,
+              "most_likely_share": 0.0
+            }
+          },
+          "plays": 34712,
+          "shift_flag": false,
+          "tier": "design_ftn"
+        },
+        "2023": {
+          "dropback_share": 0.6142685094913116,
+          "games": 285,
+          "mean_share_minus_bdb": {
+            "aggressive": -0.016661400064174048,
+            "balanced_man": 0.05415003255512739,
+            "balanced_zone": -0.03561442383182439,
+            "prevent": -0.0018742086591288754
+          },
+          "mix": {
+            "aggressive": {
+              "mean_probability": 0.44461649579129886,
+              "most_likely_share": 0.41153868211274874
+            },
+            "balanced_man": {
+              "mean_probability": 0.152848225966392,
+              "most_likely_share": 0.1445489476400757
+            },
+            "balanced_zone": {
+              "mean_probability": 0.40155348265064106,
+              "most_likely_share": 0.44308080518437803
+            },
+            "prevent": {
+              "mean_probability": 0.0009817955916681489,
+              "most_likely_share": 0.0008315650627974996
+            }
+          },
+          "mix_dropbacks": {
+            "aggressive": {
+              "mean_probability": 0.36645450255730894,
+              "most_likely_share": 0.3572962375128373
+            },
+            "balanced_man": {
+              "mean_probability": 0.20148528667442372,
+              "most_likely_share": 0.22318177574456166
+            },
+            "balanced_zone": {
+              "mean_probability": 0.43054767035811053,
+              "most_likely_share": 0.418168238259733
+            },
+            "prevent": {
+              "mean_probability": 0.0015125404101568778,
+              "most_likely_share": 0.0013537484828680796
+            }
+          },
+          "mix_other": {
+            "aggressive": {
+              "mean_probability": 0.5690876687810796,
+              "most_likely_share": 0.49791852512637524
+            },
+            "balanced_man": {
+              "mean_probability": 0.07539482762507062,
+              "most_likely_share": 0.019327980969372584
+            },
+            "balanced_zone": {
+              "mean_probability": 0.35538090689466334,
+              "most_likely_share": 0.48275349390425215
+            },
+            "prevent": {
+              "mean_probability": 0.00013659669918632088,
+              "most_likely_share": 0.0
+            }
+          },
+          "plays": 34874,
+          "shift_flag": false,
+          "tier": "design_ftn"
+        },
+        "2024": {
+          "dropback_share": 0.6049804402405559,
+          "games": 285,
+          "mean_share_minus_bdb": {
+            "aggressive": -0.06746857397079159,
+            "balanced_man": 0.07837141576435212,
+            "balanced_zone": -0.00899691383089124,
+            "prevent": -0.0019059279626692973
+          },
+          "mix": {
+            "aggressive": {
+              "mean_probability": 0.3938093218846813,
+              "most_likely_share": 0.3519297016406843
+            },
+            "balanced_man": {
+              "mean_probability": 0.17706960917561673,
+              "most_likely_share": 0.1699071641268173
+            },
+            "balanced_zone": {
+              "mean_probability": 0.4281709926515742,
+              "most_likely_share": 0.477404098791382
+            },
+            "prevent": {
+              "mean_probability": 0.000950076288127727,
+              "most_likely_share": 0.000759035441116366
+            }
+          },
+          "mix_dropbacks": {
+            "aggressive": {
+              "mean_probability": 0.3438214000269755,
+              "most_likely_share": 0.33190175167688074
+            },
+            "balanced_man": {
+              "mean_probability": 0.23796291216393078,
+              "most_likely_share": 0.26772185494378226
+            },
+            "balanced_zone": {
+              "mean_probability": 0.41673628658475836,
+              "most_likely_share": 0.39912174878154705
+            },
+            "prevent": {
+              "mean_probability": 0.0014794012243353515,
+              "most_likely_share": 0.0012546445977898953
+            }
+          },
+          "mix_other": {
+            "aggressive": {
+              "mean_probability": 0.4703668346078532,
+              "most_likely_share": 0.3826029118320893
+            },
+            "balanced_man": {
+              "mean_probability": 0.08381028482214448,
+              "most_likely_share": 0.020101988027492426
+            },
+            "balanced_zone": {
+              "mean_probability": 0.44568347612083925,
+              "most_likely_share": 0.5972951001404183
+            },
+            "prevent": {
+              "mean_probability": 0.00013940444916308214,
+              "most_likely_share": 0.0
+            }
+          },
+          "plays": 34254,
+          "shift_flag": false,
+          "tier": "design_ftn"
+        }
+      },
+      "tiers": {
+        "design": {
+          "applied_to": [
+            2021
+          ],
+          "bdb_2022_weeks_1_9_predicted_mix": {
+            "aggressive": {
+              "mean_probability": 0.4559331048357362,
+              "most_likely_share": 0.42997938675599073
+            },
+            "balanced_man": {
+              "mean_probability": 0.10427055006043479,
+              "most_likely_share": 0.07407884565833547
+            },
+            "balanced_zone": {
+              "mean_probability": 0.43751180601565115,
+              "most_likely_share": 0.49362277763463025
+            },
+            "prevent": {
+              "mean_probability": 0.002284539088177896,
+              "most_likely_share": 0.0023189899510435456
+            }
+          },
+          "cv_log_loss": {
+            "100": 0.3752796590185422,
+            "200": 0.38399512036117756,
+            "400": 0.4019576813603172,
+            "50": 0.3754073139045616
+          },
+          "holdout": {
+            "accepted": true,
+            "accuracy": 0.8585470085470085,
+            "base_accuracy": 0.4707264957264957,
+            "base_brier": 0.5817413565256507,
+            "base_log_loss": 0.9576346186415154,
+            "base_top_label_ece": 0.013710304516009852,
+            "bootstrap": {
+              "accuracy_gain_ci95": [
+                0.35587671682934524,
+                0.418706216793865
+              ],
+              "games": 42,
+              "log_loss_improvement_ci95": [
+                0.555069074488737,
+                0.6090314623245208
+              ],
+              "replicates": 2000,
+              "seed": 22
+            },
+            "brier": 0.21039240182200977,
+            "by_stratum": {
+              "run": {
+                "accuracy": 0.7771883289124668,
+                "base_log_loss": 0.8999826523861574,
+                "family_base_accuracy": 0.6031830238726791,
+                "family_base_log_loss": 0.8595388176785043,
+                "log_loss": 0.5160257824443618,
+                "plays": 1885
+              },
+              "sack": {
+                "accuracy": 0.8351648351648352,
+                "base_log_loss": 0.9958992206448102,
+                "family_base_accuracy": 0.46703296703296704,
+                "family_base_log_loss": 0.993873280999783,
+                "log_loss": 0.5137629058932283,
+                "plays": 182
+              },
+              "scramble": {
+                "accuracy": 0.8333333333333334,
+                "base_log_loss": 1.104912707305837,
+                "family_base_accuracy": 0.5075757575757576,
+                "family_base_log_loss": 1.068144845459192,
+                "log_loss": 0.45346728507043316,
+                "plays": 132
+              },
+              "throw": {
+                "accuracy": 0.9234179766223297,
+                "base_log_loss": 0.9907942684291251,
+                "family_base_accuracy": 0.5090689238210399,
+                "family_base_log_loss": 0.9806513502809876,
+                "log_loss": 0.2556652454434078,
+                "plays": 2481
+              }
+            },
+            "family_base": {
+              "accuracy": 0.5452991452991452,
+              "bootstrap": {
+                "accuracy_gain_ci95": [
+                  0.294396249722662,
+                  0.33235795325233547
+                ],
+                "games": 42,
+                "log_loss_improvement_ci95": [
+                  0.5327426198453488,
+                  0.5858836310878496
+                ],
+                "replicates": 2000,
+                "seed": 22
+              },
+              "log_loss": 0.9348518649815566
+            },
+            "games": 42,
+            "log_loss": 0.3761488470843123,
+            "log_loss_improvement": 0.5814857715572032,
+            "mix": {
+              "aggressive": {
+                "observed": 0.4707264957264957,
+                "predicted": 0.4666200862668936
+              },
+              "balanced_man": {
+                "observed": 0.09102564102564102,
+                "predicted": 0.09236259736933636
+              },
+              "balanced_zone": {
+                "observed": 0.4344017094017094,
+                "predicted": 0.43896094536603436
+              },
+              "prevent": {
+                "observed": 0.0038461538461538464,
+                "predicted": 0.002056370997735729
+              }
+            },
+            "plays": 4680,
+            "reliability": [
+              {
+                "accuracy": 0.38461538461538464,
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "mean_confidence": 0.3756857111901815,
+                "plays": 13
+              },
+              {
+                "accuracy": 0.5675675675675675,
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "mean_confidence": 0.46581325092501624,
+                "plays": 111
+              },
+              {
+                "accuracy": 0.5357142857142857,
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "mean_confidence": 0.5527371340850408,
+                "plays": 308
+              },
+              {
+                "accuracy": 0.5986842105263158,
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "mean_confidence": 0.6539035743901214,
+                "plays": 304
+              },
+              {
+                "accuracy": 0.7348993288590604,
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "mean_confidence": 0.7505381929080336,
+                "plays": 596
+              },
+              {
+                "accuracy": 0.8082408874801902,
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "mean_confidence": 0.8537736044959865,
+                "plays": 631
+              },
+              {
+                "accuracy": 0.9771807140228193,
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "mean_confidence": 0.9765706109122386,
+                "plays": 2717
+              }
+            ],
+            "top_label_ece": 0.015630362473556272
+          },
+          "iterations": 100
+        },
+        "design_ftn": {
+          "applied_to": [
+            2022,
+            2023,
+            2024
+          ],
+          "bdb_2022_weeks_1_9_predicted_mix": {
+            "aggressive": {
+              "mean_probability": 0.4549727002689142,
+              "most_likely_share": 0.4299149703684617
+            },
+            "balanced_man": {
+              "mean_probability": 0.10421698458623886,
+              "most_likely_share": 0.07723524864725587
+            },
+            "balanced_zone": {
+              "mean_probability": 0.43859515124197906,
+              "most_likely_share": 0.4906596238082968
+            },
+            "prevent": {
+              "mean_probability": 0.002215163902867903,
+              "most_likely_share": 0.0021901571759855706
+            }
+          },
+          "cv_log_loss": {
+            "100": 0.3550942078149359,
+            "200": 0.36246164490469324,
+            "400": 0.37921715350479973,
+            "50": 0.35582575596630456
+          },
+          "holdout": {
+            "accepted": true,
+            "accuracy": 0.8576923076923076,
+            "base_accuracy": 0.4707264957264957,
+            "base_brier": 0.5817413565256507,
+            "base_log_loss": 0.9576346186415154,
+            "base_top_label_ece": 0.013710304516009852,
+            "bootstrap": {
+              "accuracy_gain_ci95": [
+                0.3534035715941223,
+                0.41994873101142177
+              ],
+              "games": 42,
+              "log_loss_improvement_ci95": [
+                0.5784060397796105,
+                0.6323710297317265
+              ],
+              "replicates": 2000,
+              "seed": 22
+            },
+            "brier": 0.19890616897358057,
+            "by_stratum": {
+              "run": {
+                "accuracy": 0.7687002652519894,
+                "base_log_loss": 0.8999826523861574,
+                "family_base_accuracy": 0.6031830238726791,
+                "family_base_log_loss": 0.8595388176785043,
+                "log_loss": 0.51729148675223,
+                "plays": 1885
+              },
+              "sack": {
+                "accuracy": 0.8406593406593407,
+                "base_log_loss": 0.9958992206448102,
+                "family_base_accuracy": 0.46703296703296704,
+                "family_base_log_loss": 0.993873280999783,
+                "log_loss": 0.4357622208143038,
+                "plays": 182
+              },
+              "scramble": {
+                "accuracy": 0.8181818181818182,
+                "base_log_loss": 1.104912707305837,
+                "family_base_accuracy": 0.5075757575757576,
+                "family_base_log_loss": 1.068144845459192,
+                "log_loss": 0.43398101233694825,
+                "plays": 132
+              },
+              "throw": {
+                "accuracy": 0.9286577992744861,
+                "base_log_loss": 0.9907942684291251,
+                "family_base_accuracy": 0.5090689238210399,
+                "family_base_log_loss": 0.9806513502809876,
+                "log_loss": 0.2177788093653093,
+                "plays": 2481
+              }
+            },
+            "family_base": {
+              "accuracy": 0.5452991452991452,
+              "bootstrap": {
+                "accuracy_gain_ci95": [
+                  0.293297869697955,
+                  0.33110405430179035
+                ],
+                "games": 42,
+                "log_loss_improvement_ci95": [
+                  0.5564988995402059,
+                  0.6081682174657691
+                ],
+                "replicates": 2000,
+                "seed": 22
+              },
+              "log_loss": 0.9348518649815566
+            },
+            "games": 42,
+            "log_loss": 0.3529910034999928,
+            "log_loss_improvement": 0.6046436151415227,
+            "mix": {
+              "aggressive": {
+                "observed": 0.4707264957264957,
+                "predicted": 0.4662256637259017
+              },
+              "balanced_man": {
+                "observed": 0.09102564102564102,
+                "predicted": 0.09160395349496969
+              },
+              "balanced_zone": {
+                "observed": 0.4344017094017094,
+                "predicted": 0.4403093924017684
+              },
+              "prevent": {
+                "observed": 0.0038461538461538464,
+                "predicted": 0.0018609903773601343
+              }
+            },
+            "plays": 4680,
+            "reliability": [
+              {
+                "accuracy": 0.3333333333333333,
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "mean_confidence": 0.37668166947543924,
+                "plays": 15
+              },
+              {
+                "accuracy": 0.4129032258064516,
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "mean_confidence": 0.4670424412050895,
+                "plays": 155
+              },
+              {
+                "accuracy": 0.5114754098360655,
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "mean_confidence": 0.5534844614460912,
+                "plays": 305
+              },
+              {
+                "accuracy": 0.6295264623955432,
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "mean_confidence": 0.656996816155271,
+                "plays": 359
+              },
+              {
+                "accuracy": 0.7142857142857143,
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "mean_confidence": 0.7484665240996423,
+                "plays": 532
+              },
+              {
+                "accuracy": 0.8212435233160622,
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "mean_confidence": 0.8497318311422004,
+                "plays": 386
+              },
+              {
+                "accuracy": 0.9788251366120219,
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "mean_confidence": 0.9787374374265506,
+                "plays": 2928
+              }
+            ],
+            "top_label_ece": 0.01306706880911953
+          },
+          "iterations": 100
+        },
+        "outcome_ftn": {
+          "cv_log_loss": {
+            "100": 0.3555634153117465,
+            "200": 0.3630747735044217,
+            "400": 0.38158411164067096,
+            "50": 0.35647304588341866
+          },
+          "holdout": {
+            "accepted": true,
+            "accuracy": 0.8553418803418803,
+            "base_accuracy": 0.4707264957264957,
+            "base_brier": 0.5817413565256507,
+            "base_log_loss": 0.9576346186415154,
+            "base_top_label_ece": 0.013710304516009852,
+            "bootstrap": {
+              "accuracy_gain_ci95": [
+                0.35140745642634114,
+                0.41699993824918835
+              ],
+              "games": 42,
+              "log_loss_improvement_ci95": [
+                0.577452115650099,
+                0.6294531570288059
+              ],
+              "replicates": 2000,
+              "seed": 22
+            },
+            "brier": 0.2001007381659588,
+            "by_stratum": {
+              "run": {
+                "accuracy": 0.7687002652519894,
+                "base_log_loss": 0.8999826523861574,
+                "family_base_accuracy": 0.6031830238726791,
+                "family_base_log_loss": 0.8595388176785043,
+                "log_loss": 0.516806984890224,
+                "plays": 1885
+              },
+              "sack": {
+                "accuracy": 0.8296703296703297,
+                "base_log_loss": 0.9958992206448102,
+                "family_base_accuracy": 0.46703296703296704,
+                "family_base_log_loss": 0.993873280999783,
+                "log_loss": 0.42602581257428396,
+                "plays": 182
+              },
+              "scramble": {
+                "accuracy": 0.8257575757575758,
+                "base_log_loss": 1.104912707305837,
+                "family_base_accuracy": 0.5075757575757576,
+                "family_base_log_loss": 1.068144845459192,
+                "log_loss": 0.4433032094792367,
+                "plays": 132
+              },
+              "throw": {
+                "accuracy": 0.924627166465135,
+                "base_log_loss": 0.9907942684291251,
+                "family_base_accuracy": 0.5090689238210399,
+                "family_base_log_loss": 0.9806513502809876,
+                "log_loss": 0.22155345753404004,
+                "plays": 2481
+              }
+            },
+            "family_base": {
+              "accuracy": 0.5452991452991452,
+              "bootstrap": {
+                "accuracy_gain_ci95": [
+                  0.2915036043037226,
+                  0.32805629854101487
+                ],
+                "games": 42,
+                "log_loss_improvement_ci95": [
+                  0.5544991315553917,
+                  0.6057278426792972
+                ],
+                "replicates": 2000,
+                "seed": 22
+              },
+              "log_loss": 0.9348518649815566
+            },
+            "games": 42,
+            "log_loss": 0.3546812000426933,
+            "log_loss_improvement": 0.6029534185988221,
+            "mix": {
+              "aggressive": {
+                "observed": 0.4707264957264957,
+                "predicted": 0.4669011811603231
+              },
+              "balanced_man": {
+                "observed": 0.09102564102564102,
+                "predicted": 0.09113010271449072
+              },
+              "balanced_zone": {
+                "observed": 0.4344017094017094,
+                "predicted": 0.4404557109413394
+              },
+              "prevent": {
+                "observed": 0.0038461538461538464,
+                "predicted": 0.001513005183846823
+              }
+            },
+            "plays": 4680,
+            "reliability": [
+              {
+                "accuracy": 0.375,
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "mean_confidence": 0.3744214873745321,
+                "plays": 8
+              },
+              {
+                "accuracy": 0.3783783783783784,
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "mean_confidence": 0.46841673734613537,
+                "plays": 148
+              },
+              {
+                "accuracy": 0.49517684887459806,
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "mean_confidence": 0.5509251690806346,
+                "plays": 311
+              },
+              {
+                "accuracy": 0.6323529411764706,
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "mean_confidence": 0.6553597942824192,
+                "plays": 340
+              },
+              {
+                "accuracy": 0.71280276816609,
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "mean_confidence": 0.748743991850729,
+                "plays": 578
+              },
+              {
+                "accuracy": 0.8288770053475936,
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "mean_confidence": 0.8516511885745982,
+                "plays": 374
+              },
+              {
+                "accuracy": 0.9767203012666895,
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "mean_confidence": 0.9789587433300775,
+                "plays": 2921
+              }
+            ],
+            "top_label_ece": 0.015880432468399364
+          },
+          "iterations": 100
+        }
+      }
+    },
+    "offense": {
+      "base_rate": {
+        "interior_run": 0.22707259953161593,
+        "long_pass": 0.22688524590163933,
+        "outside_run": 0.1600936768149883,
+        "screen": 0.05470725995316159,
+        "short_pass": 0.33124121779859483
+      },
+      "bdb_labeled_mix": {
+        "interior_run": 0.22991114858291717,
+        "long_pass": 0.22705752642843247,
+        "outside_run": 0.16349957844218171,
+        "screen": 0.05590505220831442,
+        "short_pass": 0.3236266943381542
+      },
+      "rows": {
+        "bdb_plays": 15523,
+        "development": 10675,
+        "development_games": 94,
+        "holdout": 4744,
+        "holdout_games": 42,
+        "known_but_not_clean_in_nflverse": 0,
+        "rows": 15419,
+        "unknown_label": 104
+      },
+      "seasons": {
+        "2021": {
+          "dropback_share": 0.6149908487760238,
+          "games": 285,
+          "mean_share_minus_bdb": {
+            "interior_run": -0.0036636418344188626,
+            "long_pass": 0.00487637948748626,
+            "outside_run": -0.004665352064907868,
+            "screen": -0.0015062402819320184,
+            "short_pass": 0.004958854693772552
+          },
+          "mix": {
+            "interior_run": {
+              "mean_probability": 0.2262475067484983,
+              "most_likely_share": 0.30853923587279797
+            },
+            "long_pass": {
+              "mean_probability": 0.23193390591591873,
+              "most_likely_share": 0.19329100892244339
+            },
+            "outside_run": {
+              "mean_probability": 0.15883422637727385,
+              "most_likely_share": 0.07646991535117822
+            },
+            "screen": {
+              "mean_probability": 0.0543988119263824,
+              "most_likely_share": 0.004003660489590483
+            },
+            "short_pass": {
+              "mean_probability": 0.32858554903192677,
+              "most_likely_share": 0.41769617936398995
+            }
+          },
+          "mix_dropbacks": {
+            "interior_run": {
+              "mean_probability": 0.0011366604997135531,
+              "most_likely_share": 0.0
+            },
+            "long_pass": {
+              "mean_probability": 0.37641090106783776,
+              "most_likely_share": 0.31429900023250407
+            },
+            "outside_run": {
+              "mean_probability": 0.0008866719327549185,
+              "most_likely_share": 0.0
+            },
+            "screen": {
+              "mean_probability": 0.08819029096969458,
+              "most_likely_share": 0.006510113926993723
+            },
+            "short_pass": {
+              "mean_probability": 0.5333754755299992,
+              "most_likely_share": 0.6791908858405022
+            }
+          },
+          "mix_other": {
+            "interior_run": {
+              "mean_probability": 0.5858262595212915,
+              "most_likely_share": 0.801381564287306
+            },
+            "long_pass": {
+              "mean_probability": 0.0011548982102053298,
+              "most_likely_share": 0.0
+            },
+            "outside_run": {
+              "mean_probability": 0.4111303088499308,
+              "most_likely_share": 0.19861843571269405
+            },
+            "screen": {
+              "mean_probability": 0.0004223017260980267,
+              "most_likely_share": 0.0
+            },
+            "short_pass": {
+              "mean_probability": 0.001466231692474375,
+              "most_likely_share": 0.0
+            }
+          },
+          "plays": 34968,
+          "shift_flag": false,
+          "tier": "design"
+        },
+        "2022": {
+          "dropback_share": 0.6037969578243835,
+          "games": 284,
+          "mean_share_minus_bdb": {
+            "interior_run": 0.003321859993480253,
+            "long_pass": -0.00021376527023353464,
+            "outside_run": -0.0006549152600074104,
+            "screen": -0.003801991623463563,
+            "short_pass": 0.0013488121602242553
+          },
+          "mix": {
+            "interior_run": {
+              "mean_probability": 0.23323300857639742,
+              "most_likely_share": 0.31124683106706613
+            },
+            "long_pass": {
+              "mean_probability": 0.22684376115819893,
+              "most_likely_share": 0.17567411846047476
+            },
+            "outside_run": {
+              "mean_probability": 0.1628446631821743,
+              "most_likely_share": 0.08495621110855035
+            },
+            "screen": {
+              "mean_probability": 0.052103060584850855,
+              "most_likely_share": 0.05185526619036644
+            },
+            "short_pass": {
+              "mean_probability": 0.3249755064983785,
+              "most_likely_share": 0.3762675731735423
+            }
+          },
+          "mix_dropbacks": {
+            "interior_run": {
+              "mean_probability": 0.000975705978054901,
+              "most_likely_share": 0.0
+            },
+            "long_pass": {
+              "mean_probability": 0.3749395208104432,
+              "most_likely_share": 0.2909489956581898
+            },
+            "outside_run": {
+              "mean_probability": 0.0007633170155603233,
+              "most_likely_share": 0.0
+            },
+            "screen": {
+              "mean_probability": 0.08606217129476323,
+              "most_likely_share": 0.08588196001717639
+            },
+            "short_pass": {
+              "mean_probability": 0.5372592849011782,
+              "most_likely_share": 0.6231690443246338
+            }
+          },
+          "mix_other": {
+            "interior_run": {
+              "mean_probability": 0.5871834779400752,
+              "most_likely_share": 0.7855740565694758
+            },
+            "long_pass": {
+              "mean_probability": 0.0011519828879024935,
+              "most_likely_share": 0.0
+            },
+            "outside_run": {
+              "mean_probability": 0.4098498936268818,
+              "most_likely_share": 0.21442594343052426
+            },
+            "screen": {
+              "mean_probability": 0.0003507882537919186,
+              "most_likely_share": 0.0
+            },
+            "short_pass": {
+              "mean_probability": 0.001463857291348593,
+              "most_likely_share": 0.0
+            }
+          },
+          "plays": 34712,
+          "shift_flag": false,
+          "tier": "design_ftn"
+        },
+        "2023": {
+          "dropback_share": 0.6142685094913116,
+          "games": 285,
+          "mean_share_minus_bdb": {
+            "interior_run": -0.0007371013686493233,
+            "long_pass": -0.012587126257187414,
+            "outside_run": -0.006993377002942863,
+            "screen": 0.004865621379418955,
+            "short_pass": 0.015451983249360646
+          },
+          "mix": {
+            "interior_run": {
+              "mean_probability": 0.22917404721426785,
+              "most_likely_share": 0.3074210013190342
+            },
+            "long_pass": {
+              "mean_probability": 0.21447040017124505,
+              "most_likely_share": 0.13855594425646614
+            },
+            "outside_run": {
+              "mean_probability": 0.15650620143923885,
+              "most_likely_share": 0.07831048918965418
+            },
+            "screen": {
+              "mean_probability": 0.06077067358773337,
+              "most_likely_share": 0.0605322016401904
+            },
+            "short_pass": {
+              "mean_probability": 0.33907867758751487,
+              "most_likely_share": 0.41518036359465504
+            }
+          },
+          "mix_dropbacks": {
+            "interior_run": {
+              "mean_probability": 0.0009918654144294053,
+              "most_likely_share": 0.0
+            },
+            "long_pass": {
+              "mean_probability": 0.3484287500226386,
+              "most_likely_share": 0.22556250583512277
+            },
+            "outside_run": {
+              "mean_probability": 0.0007759589107869094,
+              "most_likely_share": 0.0
+            },
+            "screen": {
+              "mean_probability": 0.09871287956134765,
+              "most_likely_share": 0.09854355335636261
+            },
+            "short_pass": {
+              "mean_probability": 0.5510905460907974,
+              "most_likely_share": 0.6758939408085146
+            }
+          },
+          "mix_other": {
+            "interior_run": {
+              "mean_probability": 0.592548913294861,
+              "most_likely_share": 0.7969818614332441
+            },
+            "long_pass": {
+              "mean_probability": 0.0011448150897289595,
+              "most_likely_share": 0.0
+            },
+            "outside_run": {
+              "mean_probability": 0.4045030238778723,
+              "most_likely_share": 0.20301813856675588
+            },
+            "screen": {
+              "mean_probability": 0.00034858494910976293,
+              "most_likely_share": 0.0
+            },
+            "short_pass": {
+              "mean_probability": 0.001454662788427896,
+              "most_likely_share": 0.0
+            }
+          },
+          "plays": 34874,
+          "shift_flag": false,
+          "tier": "design_ftn"
+        },
+        "2024": {
+          "dropback_share": 0.6049804402405559,
+          "games": 285,
+          "mean_share_minus_bdb": {
+            "interior_run": 0.004635607040057804,
+            "long_pass": -0.010188963926116429,
+            "outside_run": -0.003083732405376599,
+            "screen": -0.0019303425065971824,
+            "short_pass": 0.010567431798032434
+          },
+          "mix": {
+            "interior_run": {
+              "mean_probability": 0.23454675562297497,
+              "most_likely_share": 0.31254743971506976
+            },
+            "long_pass": {
+              "mean_probability": 0.21686856250231604,
+              "most_likely_share": 0.1447130262159164
+            },
+            "outside_run": {
+              "mean_probability": 0.16041584603680512,
+              "most_likely_share": 0.08247212004437438
+            },
+            "screen": {
+              "mean_probability": 0.053974709701717236,
+              "most_likely_share": 0.05371635429438898
+            },
+            "short_pass": {
+              "mean_probability": 0.33419412613618665,
+              "most_likely_share": 0.40655105973025046
+            }
+          },
+          "mix_dropbacks": {
+            "interior_run": {
+              "mean_probability": 0.0010337206618197374,
+              "most_likely_share": 0.0
+            },
+            "long_pass": {
+              "mean_probability": 0.3577199920527801,
+              "most_likely_share": 0.23920281812478889
+            },
+            "outside_run": {
+              "mean_probability": 0.0008087032243835299,
+              "most_likely_share": 0.0
+            },
+            "screen": {
+              "mean_probability": 0.0889882975154128,
+              "most_likely_share": 0.08879023307436182
+            },
+            "short_pass": {
+              "mean_probability": 0.5514492865456038,
+              "most_likely_share": 0.6720069488008493
+            }
+          },
+          "mix_other": {
+            "interior_run": {
+              "mean_probability": 0.592176688628667,
+              "most_likely_share": 0.7912201611115217
+            },
+            "long_pass": {
+              "mean_probability": 0.0011517511377261071,
+              "most_likely_share": 0.0
+            },
+            "outside_run": {
+              "mean_probability": 0.40485741136840026,
+              "most_likely_share": 0.20877983888847831
+            },
+            "screen": {
+              "mean_probability": 0.0003506922408338282,
+              "most_likely_share": 0.0
+            },
+            "short_pass": {
+              "mean_probability": 0.0014634566243728736,
+              "most_likely_share": 0.0
+            }
+          },
+          "plays": 34254,
+          "shift_flag": false,
+          "tier": "design_ftn"
+        }
+      },
+      "tiers": {
+        "design": {
+          "applied_to": [
+            2021
+          ],
+          "bdb_2022_weeks_1_9_predicted_mix": {
+            "interior_run": {
+              "mean_probability": 0.22970810356593413,
+              "most_likely_share": 0.30954068156928427
+            },
+            "long_pass": {
+              "mean_probability": 0.22605623083210866,
+              "most_likely_share": 0.1833408490626812
+            },
+            "outside_run": {
+              "mean_probability": 0.1611103888686885,
+              "most_likely_share": 0.0812342974940411
+            },
+            "screen": {
+              "mean_probability": 0.05401314288528014,
+              "most_likely_share": 0.005282484055917027
+            },
+            "short_pass": {
+              "mean_probability": 0.3291121338479886,
+              "most_likely_share": 0.4206016878180764
+            }
+          },
+          "cv_log_loss": {
+            "100": 0.7943196239111303,
+            "200": 0.8061097515622678,
+            "400": 0.8373688974735563,
+            "50": 0.8111818370595895
+          },
+          "holdout": {
+            "accepted": true,
+            "accuracy": 0.5769392917369308,
+            "base_accuracy": 0.30649241146711637,
+            "base_brier": 0.7665987763553676,
+            "base_log_loss": 1.5101765146616173,
+            "base_top_label_ece": 0.024748806331478468,
+            "bootstrap": {
+              "accuracy_gain_ci95": [
+                0.24899788992338762,
+                0.2903408582782791
+              ],
+              "games": 42,
+              "log_loss_improvement_ci95": [
+                0.7021956614639772,
+                0.7298529334084541
+              ],
+              "replicates": 2000,
+              "seed": 22
+            },
+            "brier": 0.515762814639214,
+            "by_stratum": {
+              "run": {
+                "accuracy": 0.5680289705121573,
+                "base_log_loss": 1.629305283575895,
+                "family_base_accuracy": 0.5799275737196068,
+                "family_base_log_loss": 0.6804042599908019,
+                "log_loss": 0.6981363385585068,
+                "plays": 1933
+              },
+              "sack": {
+                "accuracy": 0.6497175141242938,
+                "base_log_loss": 1.2887649960874648,
+                "family_base_accuracy": 0.5141242937853108,
+                "family_base_log_loss": 0.7991033660889686,
+                "log_loss": 0.6747349576459865,
+                "plays": 177
+              },
+              "scramble": {
+                "accuracy": 0.7045454545454546,
+                "base_log_loss": 1.193775668043681,
+                "family_base_accuracy": 0.7651515151515151,
+                "family_base_log_loss": 0.7041140380451847,
+                "log_loss": 0.5609307538195498,
+                "plays": 132
+              },
+              "throw": {
+                "accuracy": 0.5719424460431655,
+                "base_log_loss": 1.450495795329041,
+                "family_base_accuracy": 0.504396482813749,
+                "family_base_log_loss": 0.9608341653305446,
+                "log_loss": 0.8887510930976165,
+                "plays": 2502
+              }
+            },
+            "family_base": {
+              "accuracy": 0.5427908937605397,
+              "bootstrap": {
+                "accuracy_gain_ci95": [
+                  0.019356470459430095,
+                  0.0505768192921661
+                ],
+                "games": 42,
+                "log_loss_improvement_ci95": [
+                  0.02849454706326613,
+                  0.05052912463497532
+                ],
+                "replicates": 2000,
+                "seed": 22
+              },
+              "log_loss": 0.8333922565427814
+            },
+            "games": 42,
+            "log_loss": 0.7939763331305546,
+            "log_loss_improvement": 0.7162001815310627,
+            "mix": {
+              "interior_run": {
+                "observed": 0.23629848229342326,
+                "predicted": 0.24028078532608083
+              },
+              "long_pass": {
+                "observed": 0.2274451939291737,
+                "predicted": 0.22152925363714066
+              },
+              "outside_run": {
+                "observed": 0.1711635750421585,
+                "predicted": 0.16714735048404072
+              },
+              "screen": {
+                "observed": 0.05860033726812816,
+                "predicted": 0.052618752215527254
+              },
+              "short_pass": {
+                "observed": 0.30649241146711637,
+                "predicted": 0.31842385833721065
+              }
+            },
+            "plays": 4744,
+            "reliability": [
+              {
+                "accuracy": 0.38095238095238093,
+                "bin": [
+                  0.3,
+                  0.4
+                ],
+                "mean_confidence": 0.37275188370425094,
+                "plays": 21
+              },
+              {
+                "accuracy": 0.4975369458128079,
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "mean_confidence": 0.46974404379070867,
+                "plays": 609
+              },
+              {
+                "accuracy": 0.5408320493066255,
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "mean_confidence": 0.5494435285900768,
+                "plays": 1947
+              },
+              {
+                "accuracy": 0.5900439238653001,
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "mean_confidence": 0.6431496754706295,
+                "plays": 1366
+              },
+              {
+                "accuracy": 0.6625874125874126,
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "mean_confidence": 0.7413550889915193,
+                "plays": 572
+              },
+              {
+                "accuracy": 0.7831325301204819,
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "mean_confidence": 0.8378924485649631,
+                "plays": 166
+              },
+              {
+                "accuracy": 0.9206349206349206,
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "mean_confidence": 0.9429996685351871,
+                "plays": 63
+              }
+            ],
+            "top_label_ece": 0.03414024686215819
+          },
+          "iterations": 100
+        },
+        "design_ftn": {
+          "applied_to": [
+            2022,
+            2023,
+            2024
+          ],
+          "bdb_2022_weeks_1_9_predicted_mix": {
+            "interior_run": {
+              "mean_probability": 0.22996199268151166,
+              "most_likely_share": 0.30702828061586035
+            },
+            "long_pass": {
+              "mean_probability": 0.22504924351180144,
+              "most_likely_share": 0.1722605166527089
+            },
+            "outside_run": {
+              "mean_probability": 0.1607053968837135,
+              "most_likely_share": 0.08374669844746505
+            },
+            "screen": {
+              "mean_probability": 0.05577000042871097,
+              "most_likely_share": 0.05553050312439606
+            },
+            "short_pass": {
+              "mean_probability": 0.3285133664942624,
+              "most_likely_share": 0.38143400115956966
+            }
+          },
+          "cv_log_loss": {
+            "100": 0.6162393785748778,
+            "200": 0.625629313002968,
+            "400": 0.6488919388262641,
+            "50": 0.6351472840396268
+          },
+          "holdout": {
+            "accepted": true,
+            "accuracy": 0.6363827993254637,
+            "base_accuracy": 0.30649241146711637,
+            "base_brier": 0.7665987763553676,
+            "base_log_loss": 1.5101765146616173,
+            "base_top_label_ece": 0.024748806331478468,
+            "bootstrap": {
+              "accuracy_gain_ci95": [
+                0.3087162772635482,
+                0.3501733592852059
+              ],
+              "games": 42,
+              "log_loss_improvement_ci95": [
+                0.8715929540203258,
+                0.9100688106574112
+              ],
+              "replicates": 2000,
+              "seed": 22
+            },
+            "brier": 0.43719742954903307,
+            "by_stratum": {
+              "run": {
+                "accuracy": 0.5519917227108122,
+                "base_log_loss": 1.629305283575895,
+                "family_base_accuracy": 0.5799275737196068,
+                "family_base_log_loss": 0.6804042599908019,
+                "log_loss": 0.6973616923996667,
+                "plays": 1933
+              },
+              "sack": {
+                "accuracy": 0.655367231638418,
+                "base_log_loss": 1.2887649960874648,
+                "family_base_accuracy": 0.5141242937853108,
+                "family_base_log_loss": 0.7991033660889686,
+                "log_loss": 0.6645364270885215,
+                "plays": 177
+              },
+              "scramble": {
+                "accuracy": 0.696969696969697,
+                "base_log_loss": 1.193775668043681,
+                "family_base_accuracy": 0.7651515151515151,
+                "family_base_log_loss": 0.7041140380451847,
+                "log_loss": 0.5691678565467732,
+                "plays": 132
+              },
+              "throw": {
+                "accuracy": 0.6970423661071143,
+                "base_log_loss": 1.450495795329041,
+                "family_base_accuracy": 0.504396482813749,
+                "family_base_log_loss": 0.9608341653305446,
+                "log_loss": 0.5587510232419094,
+                "plays": 2502
+              }
+            },
+            "family_base": {
+              "accuracy": 0.5427908937605397,
+              "bootstrap": {
+                "accuracy_gain_ci95": [
+                  0.07616422384200924,
+                  0.11197806832560102
+                ],
+                "games": 42,
+                "log_loss_improvement_ci95": [
+                  0.19503199977189292,
+                  0.23292340204773682
+                ],
+                "replicates": 2000,
+                "seed": 22
+              },
+              "log_loss": 0.8333922565427814
+            },
+            "games": 42,
+            "log_loss": 0.6194663398437301,
+            "log_loss_improvement": 0.8907101748178872,
+            "mix": {
+              "interior_run": {
+                "observed": 0.23629848229342326,
+                "predicted": 0.24129520910500796
+              },
+              "long_pass": {
+                "observed": 0.2274451939291737,
+                "predicted": 0.21799927663493418
+              },
+              "outside_run": {
+                "observed": 0.1711635750421585,
+                "predicted": 0.16598160363360734
+              },
+              "screen": {
+                "observed": 0.05860033726812816,
+                "predicted": 0.05883638523827104
+              },
+              "short_pass": {
+                "observed": 0.30649241146711637,
+                "predicted": 0.3158875253881795
+              }
+            },
+            "plays": 4744,
+            "reliability": [
+              {
+                "accuracy": 0.6571428571428571,
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "mean_confidence": 0.4993349600177381,
+                "plays": 35
+              },
+              {
+                "accuracy": 0.5575266092245311,
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "mean_confidence": 0.5502713908670032,
+                "plays": 1973
+              },
+              {
+                "accuracy": 0.6030188679245283,
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "mean_confidence": 0.6455053728712975,
+                "plays": 1325
+              },
+              {
+                "accuracy": 0.6745810055865922,
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "mean_confidence": 0.7441956722154219,
+                "plays": 716
+              },
+              {
+                "accuracy": 0.7473684210526316,
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "mean_confidence": 0.8392893745762944,
+                "plays": 285
+              },
+              {
+                "accuracy": 0.9780487804878049,
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "mean_confidence": 0.9819835708673844,
+                "plays": 410
+              }
+            ],
+            "top_label_ece": 0.03241721719843268
+          },
+          "iterations": 100
+        },
+        "outcome_ftn": {
+          "cv_log_loss": {
+            "100": 0.5601455059136954,
+            "200": 0.5682149677758136,
+            "400": 0.5925734979071681,
+            "50": 0.5799764961683874
+          },
+          "holdout": {
+            "accepted": true,
+            "accuracy": 0.7057335581787522,
+            "base_accuracy": 0.30649241146711637,
+            "base_brier": 0.7665987763553676,
+            "base_log_loss": 1.5101765146616173,
+            "base_top_label_ece": 0.024748806331478468,
+            "bootstrap": {
+              "accuracy_gain_ci95": [
+                0.37707139054316735,
+                0.4200044509057198
+              ],
+              "games": 42,
+              "log_loss_improvement_ci95": [
+                0.9254057497071649,
+                0.9649561955711183
+              ],
+              "replicates": 2000,
+              "seed": 22
+            },
+            "brier": 0.3888295492912088,
+            "by_stratum": {
+              "run": {
+                "accuracy": 0.6559751681324366,
+                "base_log_loss": 1.629305283575895,
+                "family_base_accuracy": 0.5799275737196068,
+                "family_base_log_loss": 0.6804042599908019,
+                "log_loss": 0.6545039271576197,
+                "plays": 1933
+              },
+              "sack": {
+                "accuracy": 0.6384180790960452,
+                "base_log_loss": 1.2887649960874648,
+                "family_base_accuracy": 0.5141242937853108,
+                "family_base_log_loss": 0.7991033660889686,
+                "log_loss": 0.6575833779135041,
+                "plays": 177
+              },
+              "scramble": {
+                "accuracy": 0.7424242424242424,
+                "base_log_loss": 1.193775668043681,
+                "family_base_accuracy": 0.7651515151515151,
+                "family_base_log_loss": 0.7041140380451847,
+                "log_loss": 0.5356336514225004,
+                "plays": 132
+              },
+              "throw": {
+                "accuracy": 0.7470023980815348,
+                "base_log_loss": 1.450495795329041,
+                "family_base_accuracy": 0.504396482813749,
+                "family_base_log_loss": 0.9608341653305446,
+                "log_loss": 0.4911509456168377,
+                "plays": 2502
+              }
+            },
+            "family_base": {
+              "accuracy": 0.5427908937605397,
+              "bootstrap": {
+                "accuracy_gain_ci95": [
+                  0.14480214749977915,
+                  0.18183757646950607
+                ],
+                "games": 42,
+                "log_loss_improvement_ci95": [
+                  0.2476256446293003,
+                  0.288989108681807
+                ],
+                "replicates": 2000,
+                "seed": 22
+              },
+              "log_loss": 0.8333922565427814
+            },
+            "games": 42,
+            "log_loss": 0.5651584437199552,
+            "log_loss_improvement": 0.9450180709416621,
+            "mix": {
+              "interior_run": {
+                "observed": 0.23629848229342326,
+                "predicted": 0.23980046055826137
+              },
+              "long_pass": {
+                "observed": 0.2274451939291737,
+                "predicted": 0.21767541753270517
+              },
+              "outside_run": {
+                "observed": 0.1711635750421585,
+                "predicted": 0.16747132600833586
+              },
+              "screen": {
+                "observed": 0.05860033726812816,
+                "predicted": 0.05880944950298541
+              },
+              "short_pass": {
+                "observed": 0.30649241146711637,
+                "predicted": 0.3162433463977122
+              }
+            },
+            "plays": 4744,
+            "reliability": [
+              {
+                "accuracy": 0.6190476190476191,
+                "bin": [
+                  0.4,
+                  0.5
+                ],
+                "mean_confidence": 0.49925486595531965,
+                "plays": 21
+              },
+              {
+                "accuracy": 0.5937202664129401,
+                "bin": [
+                  0.5,
+                  0.6
+                ],
+                "mean_confidence": 0.5529834244610164,
+                "plays": 1051
+              },
+              {
+                "accuracy": 0.6395437262357414,
+                "bin": [
+                  0.6,
+                  0.7
+                ],
+                "mean_confidence": 0.6513348250020347,
+                "plays": 1315
+              },
+              {
+                "accuracy": 0.6970837253057385,
+                "bin": [
+                  0.7,
+                  0.8
+                ],
+                "mean_confidence": 0.7468539184593,
+                "plays": 1063
+              },
+              {
+                "accuracy": 0.7879656160458453,
+                "bin": [
+                  0.8,
+                  0.9
+                ],
+                "mean_confidence": 0.8453582355857318,
+                "plays": 698
+              },
+              {
+                "accuracy": 0.9714765100671141,
+                "bin": [
+                  0.9,
+                  1.0
+                ],
+                "mean_confidence": 0.9668180711431107,
+                "plays": 596
+              }
+            ],
+            "top_label_ece": 0.03300538721413752
+          },
+          "iterations": 100
+        }
+      }
+    }
+  }
+}
