@@ -1,8 +1,83 @@
 # Weather feature evidence
 
-The weather contract supports temperature, wind speed and compass direction, reported rain and snow, and geometric sun position. The fixed 2024 comparison fails the declared integration criterion. Retain the field/action baseline for the next model phase.
+Neither weather block passes the declared integration rule on the 2024 holdout. Round 2 replaces one weather string per game with snap-time station observations and measures wind against the field and the offense. It is worse than the field/action control, not better. Retain the field/action baseline for the next model phase.
 
-## Retrospective holdout
+## Round 2: snap-time, field-relative weather
+
+The [protocol](protocol.md) (round 2 section) was written before the holdout was scored. Splits, cohort, outcome, control, classifier and bootstrap are unchanged from round 1.
+
+| Comparison (2024 holdout) | Fit plays / games | 2024 plays / games | Control NLL | Block NLL | Block − control | Game-cluster 95% interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Exposed, snap field-relative block | 72,845 / 595 | 22,471 / 187 | 1.547661 | 1.549540 | +0.001880 | [+0.000932, +0.002848] |
+| Exposed, round 1 game-level compass block (reference) | 72,845 / 595 | 22,471 / 187 | 1.547661 | 1.548311 | +0.000651 | [−0.000379, +0.001904] |
+| Exposed + stadium indicators, snap block | 72,845 / 595 | 22,342 / 186 | 1.548171 | 1.550469 | +0.002299 | [+0.001183, +0.003445] |
+| Exposed + stadium indicators, round 1 block (reference) | 72,845 / 595 | 22,342 / 186 | 1.548171 | 1.549769 | +0.001599 | [+0.000534, +0.002916] |
+| Roof switch: exposed + sheltered, snap block gated by exposure | 104,487 / 851 | 34,367 / 285 | 1.547563 | 1.548604 | +0.001040 | [+0.000365, +0.001712] |
+
+NLL is nats/play, lower is better. Intervals come from 2,000 paired game-cluster bootstrap draws (seed 20241201). Integration required the snap block's upper limit below zero in both exposed comparisons. Both intervals lie entirely above zero, so the added block hurts held-out likelihood. The roof-switch arm, which multiplies the block by an exposed indicator so that domes and closed roofs carry no outdoor weather, also loses.
+
+The snap block has nine inputs, each crossed with run/dropback and given a knownness flag:
+- Station temperature and wind speed.
+- Sign-free |along-field| and |cross-field| wind.
+- Signed headwind along the offense's attack bearing.
+- Rain now, snow now, and 15-minute precipitation.
+- Glare: sun up but at most 20° high, and within 30° of either end of the field axis.
+
+One reading of the result is that a nine-category endpoint over all runs and dropbacks is a weak target for weather. Wind should mostly affect deep passes and kicks, which this target doesn't separate. Weather × offensive action (#18 item 5) waits for PR #16 and is not tested here.
+
+### Coverage by season (exposed plays)
+
+| Season | Plays / games | Wind: 1-min / METAR / unknown | Precip type: 1-min / METAR / unknown | 15-min precip known | Field axis known | Attack bearing known | Headwind known | Rain-now plays (games) | Snow-now plays (games) | Glare plays |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2021 | 24,824 / 202 | 18,162 / 5,385 / 1,277 | 20,378 / 3,299 / 1,147 | 21,051 | 23,948 | 23,730 | 22,503 | 1,040 (24) | 476 (14) | 400 |
+| 2022 | 24,221 / 198 | 18,362 / 4,914 / 945 | 17,840 / 6,186 / 195 | 18,621 | 23,497 | 23,305 | 22,360 | 1,408 (30) | 651 (9) | 353 |
+| 2023 | 23,923 / 196 | 17,549 / 5,006 / 1,368 | 16,848 / 7,075 / 0 | 18,921 | 23,158 | 23,020 | 21,678 | 2,009 (37) | 381 (11) | 424 |
+| 2024 | 22,471 / 187 | 13,623 / 7,558 / 1,290 | 12,778 / 9,541 / 152 | 14,520 | 22,471 | 22,334 | 21,048 | 953 (28) | 535 (11) | 298 |
+
+- *Time matching.* 1-minute matches lie a median 0.25 minutes (maximum 2) from the play's `time_of_day`. METAR fallbacks lie a median 12–14 minutes (maximum 60) away.
+- *Unknown wind.* Plays where neither source reports within tolerance stay unknown. This covers sensor gaps and empty windows.
+- *Rain and snow support.* Snap-level observation finds rain at 24–37 games and snow at 9–14 games per season. The game-level text found 5 rain and 3 snow games in 2024.
+- *Headwind.* It is unknown where the attack bearing is unknown: overtime, and venues without a field axis. Calm wind gives zero headwind regardless of direction.
+
+### Sources and checks
+
+**Minute weather.**
+- *Source.* [IEM ASOS 1-minute archive](https://mesonet.agron.iastate.edu/request/asos/1min.phtml), with [IEM ASOS/METAR](https://mesonet.agron.iastate.edu/request/download.phtml) as fallback. These are NOAA/NCEI observations, free and with no key.
+- *Station mapping.* Each US venue maps to the nearest station with a 1-minute archive covering 2021–2025, within 40 km. The distance is in `venues.csv` and ranges from 1.2 km (BAL→DMH) to 24.4 km (PHO→DVT). International venues use the nearest METAR station: EDDF, EDDM, EGWU, EGLC, MMMX, SBGR.
+- *Fetching and pinning.* Each exposed game's play-time window ±60 minutes was fetched once per source on 2026-12-02. That is 1,549 files; 130 1-minute and 11 METAR windows came back empty, and those plays fall back to METAR or stay unknown. [iem_manifest.csv](iem_manifest.csv) pins each file's station, row count, SHA-256 and retrieval date. [field_relative_results.json](field_relative_results.json) has the URL patterns and a combined hash. Raw downloads stay in the ignored `data/` directory.
+- *Precipitation codes.* The 1-minute precipitation identifier codes NP/R/S. Unidentified (P), sensor-state (?n) and missing codes stay unknown. A METAR with no present-weather group reports no rain or snow, and UP (unknown precipitation) stays unknown.
+- *Caveat.* Airport stations sit 1–24 km from the field, outside the bowl, so they do not measure in-stadium wind.
+
+**Field orientation.**
+- *Method.* Each field's long axis is the long side of the minimum-area rectangle around its [OpenStreetMap](https://www.openstreetmap.org/copyright) `leisure=pitch` outline (ODbL), fetched via Overpass. American football pitches come first. International venues use the soccer pitch, which shares the axis. `venues.csv` records each OSM way ID.
+- *Buffalo.* The 2021–2024 Bills stadium is no longer in current OSM, and the venue coordinate now holds its replacement. Its axis uses OSM as mapped on 2024-06-01 at the old site (121.9°).
+- *Imagery checks.* Satellite imagery (Esri World Imagery) matches BAL 110°, MIA 122°, CIN 141°, BUF 122°, PIT 155°, WAS 119°, JAX 16° and PHO 148°. The known north–south fields also match: Soldier Field, Lambeau, Mile High, Lincoln Financial, Raymond James, Tottenham and Azteca. Wembley matches east–west.
+- *Unverified.* DAL (68.8°, 3 open-roof games) could not be checked because the imagery shows the roof closed.
+- *Unknown.* ATL, HOU and IND have no pitch outline in OSM, only building outlines. Their 21 open-roof games keep an unknown axis rather than a building-shape guess.
+
+**Offense direction.**
+- *Absent sources.* nflverse play-by-play has no attack direction. BDB `playDirection` covers only sampled seasons: 2022 weeks 1–9 locally, and the BDB 2026 Kaggle release has 2023 pass plays behind competition terms.
+- *Gamebooks.* The public [NFL GSIS gamebooks](https://www.nflgsis.com/) state "X elects to defend the <compass> goal" at the start of each half. The gamebooks for all 786 outdoor or open-roof games downloaded and parsed with both halves, and every named team matched the game. Each venue's crews use one consistent label pair, north/south or east/west.
+- *From labels to bearings.* A label selects the nearer end of the measured axis. Across 1,530 labels with an axis, it lies a median 20° and at most 50° from that end. Teams switch ends after quarters 1 and 3, and overtime stays unknown.
+- *BDB check.* Against BDB 2025 `playDirection` on 10,302 matched 2022 plays (90 games, 24 venues), a single left/right mapping per venue reproduces 10,194 plays (98.95%). The misses come from two Carolina games whose second-half gamebook statement disagrees with tracking in Q3–Q4. That puts the observed second-half error rate in this sample at about 2% of games. BDB was used only as this check.
+- *Licensing.* Gamebook PDFs and BDB data stay outside Git. The parsed labels are hashed in the results JSON.
+
+### Reproduce
+
+```sh
+uv sync --locked --python 3.12
+uv run --locked python -m football_transition.mdp_optimized.weather.osm_field_orientation   # field axes (Overpass)
+uv run --locked python -m football_transition.mdp_optimized.weather.asos_minute_weather     # station mapping
+uv run --locked python -m football_transition.mdp_optimized.weather.gamebook_attack_direction --game-ids <ids.txt>
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python -m \
+  football_transition.mdp_optimized.weather.field_relative_wind_study --raw-root data/raw --fetch --bdb <bdb2025 dir>
+```
+
+Before running the study, place the pinned nflverse `games.csv` (nfldata commit 4791dad) at `data/weather/nflverse_games.csv`.
+
+## Round 1: game-level compass weather
+
+### Retrospective holdout
 
 The protocol was written before fitting. Fit 2021–2023 complete games and score 2024 complete games, including postseason. The comparison covers ordinary runs and dropbacks, excludes penalty-flagged and nullified records, deleted plays, kneels/spikes, tries, kickoffs, actual punts and kicks. Broad action comes from source action/dropback flags. Intended interior/outside, screen and pass-depth calls remain unresolved in this input contract. Outcome labels describe observed results.
 
@@ -15,7 +90,7 @@ The control uses action-specific linear field-position hinges. One fixed L2 mult
 
 NLL is nats/play, lower is better. Paired percentile intervals use 2,000 game-cluster bootstrap draws, seed 20241201. The venue comparison includes stadium indicators in both models and restricts holdout venues to those observed in training, removing the São Paulo game (129 plays). It accounts for persistent venue differences while weather may still track season, teams, opponents and scheduling. Both upper interval limits had to be below zero for integration. Neither clears that rule.
 
-## Availability and measurement
+### Availability and measurement
 
 The full physical cohort has 104,866 plays / 854 games in fit and 34,367 plays / 285 games in holdout. All have field and coarse outcome labels. The 2024 cohort retains 1,382 sacks, 1,079 scrambles and 631 interception/lost-fumble records. Its 187 exposed games have 22,471 plays, while 98 sheltered games have 11,896 plays.
 
@@ -36,7 +111,7 @@ Roof statuses dome/closed suppress all outdoor field measurements, retaining she
 
 Wind bearing is meteorological **from**, degrees clockwise from true north with 16 compass sectors (22.5° steps and a nominal quantization half-width of 11.25°). Sun bearing points **toward** the sun. Compass components have global east/north axes. Field-relative bearings require a separately verified offense heading at that snap. The contract supplies a conversion helper, and this archive supplies no such verified heading. End-zone choice, quarter switches, local stadium channeling, partial-roof shade and roof openings remain unresolved.
 
-## Sun inputs and provenance
+### Sun inputs and provenance
 
 The coordinate lookup covers 31 historical exposed venues, keyed by stadium ID, including neutral and international sites. Coordinates were read from Wikidata P625 and checked against each matching Wikipedia article's coordinate display to within 0.001° per axis on 2026-12-01. Venue names, the 2021–2024 archive's stadium IDs and the article identities were checked together. The lookup keeps the historical Nashville and Buffalo sites, using their historical venue identity. Coordinates are rounded to five decimals, without claiming survey precision. Wikidata structured data is CC0. The curated lookup is checked in with each entity ID. Full third-party responses remain outside Git. [Wikidata data access and licensing](https://www.wikidata.org/wiki/Wikidata:Data_access)
 
@@ -48,7 +123,7 @@ nflreadr documents weather as a string that stays constant during a game, PFR ro
 
 The four no-cost nflverse PBP archive SHA-256 values and coordinate-lookup hash are in results.json. Existing archive sidecars identify their release URLs and mark actual original retrieval time unknown. PBP owners' terms apply. nflverse's MIT software license does not license NFL data. Raw PBP and downloaded third-party responses stay outside Git. [PBP releases](https://github.com/nflverse/nflverse-data/releases/tag/pbp) · [nflverse data notice](https://nflverse.nflverse.com/)
 
-## Reproduce
+### Reproduce
 
 From the repository root with the archived PBP files available locally.
 

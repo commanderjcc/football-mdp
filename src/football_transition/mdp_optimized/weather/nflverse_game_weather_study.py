@@ -91,6 +91,7 @@ def attach_weather(plays: pd.DataFrame, venues: pd.DataFrame) -> tuple[pd.DataFr
     utc = pd.to_datetime(plays.time_of_day.where(iso), format="ISO8601", errors="coerce", utc=True)
     date = pd.to_datetime(plays.game_date, format="%Y-%m-%d", errors="coerce", utc=True)
     utc = utc.where((utc.dt.normalize() - date).abs().le(pd.Timedelta(days=1)))
+    plays["utc"] = utc
     solar_columns = ["sun_azimuth_deg", "sun_elevation_deg", "sun_azimuth_shift_deg", "sun_elevation_shift_deg"]
     plays[solar_columns] = np.nan
     exposed = plays.exposure.eq("exposed") & utc.notna()
