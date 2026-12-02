@@ -1,5 +1,7 @@
 # Protocol: probabilistic play-call labels for seasons without BDB charting (issue #22, option 2)
 
+> **2026-12-02** · The [run-action PR](https://github.com/commanderjcc/test-football-model/pulls?q=is%3Apr+head%3At3%2Fmerge-run-actions) collapsed the five offensive actions to `run`, `screen`, `short_pass`, and `long_pass` (deep pass). Legacy five-class models yield `p_run` by summing `p_interior_run` and `p_outside_run`. Current BDB exports use `run` for fitting and retain nullable `run_direction` and `run_design` as research attributes. The recorded design and results below use the original five classes.
+
 Written before any model was fit or any holdout play was scored.
 
 ## Question

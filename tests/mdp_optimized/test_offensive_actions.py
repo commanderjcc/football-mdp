@@ -10,17 +10,18 @@ from football_transition.mdp_optimized.offensive_actions.bdb_route_rules import 
 @pytest.mark.parametrize(
     ("location", "expected"),
     [
-        ("INSIDE_LEFT", "interior_run"),
-        ("INSIDE_RIGHT", "interior_run"),
-        ("OUTSIDE_LEFT", "outside_run"),
-        ("OUTSIDE_RIGHT", "outside_run"),
+        ("INSIDE_LEFT", "interior"),
+        ("INSIDE_RIGHT", "interior"),
+        ("OUTSIDE_LEFT", "outside"),
+        ("OUTSIDE_RIGHT", "outside"),
         ("UNKNOWN", None),
         (None, None),
     ],
 )
-def test_run_label_uses_charted_location(location, expected):
+def test_run_label_keeps_charted_location_as_metadata(location, expected):
     label = label_offensive_action("run", run_location=location)
-    assert label.baseline == label.concept == expected
+    assert label.baseline == label.concept == "run"
+    assert label.run_direction == expected
 
 
 def test_screen_requires_confirmation_and_conditional_call_is_unknown():
@@ -28,7 +29,8 @@ def test_screen_requires_confirmation_and_conditional_call_is_unknown():
     assert label_offensive_action("dropback", routes=routes, screen_charted=True).concept == "screen"
     assert label_offensive_action("dropback", routes=routes).evidence == "unconfirmed_screen"
     assert label_offensive_action("dropback", screen_charted=True, run_pass_option=True).concept is None
-    assert label_offensive_action("run", run_location="INSIDE_LEFT", run_pass_option=True).concept is None
+    conditional = label_offensive_action("run", run_location="INSIDE_LEFT", run_pass_option=True)
+    assert (conditional.concept, conditional.run_direction) == (None, "interior")
 
 
 @pytest.mark.parametrize(
@@ -61,6 +63,7 @@ def test_audit_label_projection_ignores_outcomes_and_target(audit_script):
         "is_rpo": [False, False, False],
         "is_screen_pass": [False, False, False],
         "rushLocationType": [None, None, None],
+        "pff_runConceptPrimary": ["INSIDE ZONE", None, None],
         "routes": [("GO", "FLAT", "SLANT")] * 3,
         "passResult": ["C", "S", "R"],
         "qb_scramble": [0, 0, 1],
@@ -74,7 +77,27 @@ def test_audit_label_projection_ignores_outcomes_and_target(audit_script):
     labeled = audit_script["apply_labels"](plays)
     assert labeled.concept.tolist() == ["short_pass"] * 3
     assert labeled.baseline.tolist() == ["long_pass"] * 3
+    assert labeled.run_direction.isna().all()
+    assert labeled.run_design.iloc[0] == "interior"
+    assert labeled.run_design.iloc[1:].isna().all()
     assert audit_script["outcome_strata"](labeled).tolist() == ["throw", "sack", "scramble"]
+
+
+def test_audit_compares_run_direction_separately_from_the_action(audit_script):
+    plays = pd.DataFrame({
+        "gameId": [1, 2, 3], "isDropback": False, "pff_runPassOption": 0,
+        "is_rpo": False, "is_screen_pass": False, "routes": [()] * 3,
+        "rushLocationType": ["INSIDE_LEFT", "OUTSIDE_LEFT", None],
+        "pff_runConceptPrimary": ["OUTSIDE ZONE", "INSIDE ZONE", "MAN"],
+        "run_location": ["middle", "right", "middle"], "run_gap": [None, "guard", None],
+    })
+    labeled = audit_script["apply_labels"](plays)
+    assert labeled.concept.tolist() == ["run"] * 3
+    assert labeled.run_direction.iloc[:2].tolist() == ["interior", "outside"]
+    assert labeled.run_design.iloc[:2].tolist() == ["outside", "interior"]
+    assert labeled.loc[2, ["run_direction", "run_design"]].isna().all()
+    comparison = audit_script["run_comparison"](labeled)
+    assert (comparison["matched_plays"], comparison["agreement"]) == (2, 1)
 
 
 def test_tracking_reference_excludes_windows_at_or_after_terminal_event(tmp_path, audit_script):

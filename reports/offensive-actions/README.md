@@ -1,6 +1,8 @@
 # Offensive action audit input contract
 
-The audit runs from the repository root with Python 3.12+ and the locked project environment. The reusable labeler lives in `football_transition.mdp_optimized.offensive_actions.bdb_route_rules`. Its input family is run or dropback, with optional BDB charted run location, receiver-route multiset, positive FTN screen evidence and conditional/RPO evidence. Its output contains the baseline label, concept label and evidence status. Absent labels use `None`. Each route entry represents one offensive player marked `wasRunningRoute=1`. Duplicate player/play keys fail validation.
+> **2026-12-02** · The [run-action PR](https://github.com/commanderjcc/test-football-model/pulls?q=is%3Apr+head%3At3%2Fmerge-run-actions) collapsed the five-action vocabulary to four. The MDP actions are `run`, `screen`, `short_pass`, and `long_pass` (deep pass). BDB run direction and design remain available as research attributes.
+
+The audit runs from the repository root with Python 3.12+ and the locked project environment. The reusable labeler lives in `football_transition.mdp_optimized.offensive_actions.bdb_route_rules`. Its input family is run or dropback, with optional BDB charted run location, receiver-route multiset, positive FTN screen evidence and conditional/RPO evidence. Its output contains the baseline label, concept label, evidence status and nullable `run_direction`. The optional per-play parquet also contains nullable `run_design` from the PFF concept. Both research fields use `interior` and `outside` when charted. Absent labels use `None`. Each route entry represents one offensive player marked `wasRunningRoute=1`. Duplicate player/play keys fail validation.
 
 The tracked receiver-depth labeler lives in `football_transition.mdp_optimized.offensive_actions.bdb_tracking_receiver_depth`. It keeps the same run, screen and RPO handling and labels other dropbacks long when the mean depth of `wasRunningRoute=1` players past the line of scrimmage, at the frame the ball crosses the line, is at least 8.6 yards. Sacks and scrambles use the earlier of their event and 3.2 seconds after the snap. Both constants were fixed on weeks 1–6, and the audit fails if a refit on those weeks differs.
 
@@ -31,15 +33,15 @@ for name, source in manifest.items():
 PY
 ```
 
-The issue #19 alternatives are sibling modules: `bdb_route_typical_depth`, `bdb_route_formation_classifier`, `bdb_run_concept`, `post_snap_rpo` and `bdb_tracking_skill_player_depth`. Reproduce their aggregate results with `uv run python scripts/mdp_optimized/audit_offensive_action_alternatives.py --raw-root data/offensive-actions/raw --pbp data/offensive-actions/raw/play_by_play_2022.parquet --output reports/offensive-actions/alternatives-metrics.json`. [Results](alternatives.md)
+The issue #19 alternatives are sibling modules: `bdb_route_typical_depth`, `bdb_route_formation_classifier`, `bdb_run_concept`, `post_snap_rpo` and `bdb_tracking_skill_player_depth`. Reproduce their aggregate results with `uv run python scripts/mdp_optimized/audit_offensive_action_alternatives.py --raw-root data/offensive-actions/raw --pbp data/offensive-actions/raw/play_by_play_2022.parquet --output data/offensive-actions/alternatives-metrics.json`. [Results](alternatives.md)
 
-Reproduce aggregate results and optionally save local per-play labels and masked review coordinates.
+Generate current aggregate results and optionally save local per-play labels and masked review coordinates. Use the PR #24 snapshot to reproduce the original five-action counts.
 
 ```sh
 uv run python scripts/mdp_optimized/audit_offensive_actions.py \
   --raw-root data/offensive-actions/raw \
   --pbp data/offensive-actions/raw/play_by_play_2022.parquet \
-  --output reports/offensive-actions/metrics.json \
+  --output data/offensive-actions/metrics.json \
   --labels data/offensive-actions/labels.parquet \
   --blind-packet data/offensive-actions/blind-packet.csv \
   --blind-votes reports/offensive-actions/blind-votes.csv

@@ -1,14 +1,13 @@
-"""Export per-play BDB play-call labels by running a labeler branch from a temporary checkout.
+"""Export per-play BDB play-call labels from a local labeler checkout.
 
-The labelers live on open PR branches, not on this branch. Run this script with the checkout's own
-environment so its ``football_transition.mdp_optimized`` modules import, for example::
+Use the same checkout for the environment and labeler, for example::
 
-    git worktree add --detach /tmp/label-off <PR #24 head>
-    uv run --locked --project /tmp/label-off python scripts/mdp_optimized/export_bdb_playcall_labels.py \
-        offense --checkout /tmp/label-off --bdb-root data/playcall-imputation/raw/bdb \
+    uv run --locked python scripts/mdp_optimized/export_bdb_playcall_labels.py \
+        offense --checkout . --bdb-root data/playcall-imputation/raw/bdb \
         --output data/playcall-imputation/labels/offense.parquet
 
 The output keeps play keys, the week and the action, plus a JSON sidecar with the checkout SHA.
+Offense also keeps nullable BDB run direction and design for research.
 """
 
 from __future__ import annotations
@@ -48,9 +47,9 @@ def export_defense(checkout: Path, bdb_root: Path, nflverse_root: Path) -> pd.Da
 
 
 def export_offense(checkout: Path, bdb_root: Path) -> pd.DataFrame:
-    """Compose PR #24's per-play offensive action from its stated decisions.
+    """Compose the per-play offensive action from the BDB labelers.
 
-    Throws, sacks, runs and screens use tracked receiver depth (PR #16). RPOs take their post-snap
+    Throws, sacks and screens use the tracked labeler. RPOs take their post-snap
     label with the RPO flag kept. Non-screen scrambles use skill-player depth. Anything else stays unknown.
     """
     alternatives = run_path(str(checkout / "scripts/mdp_optimized/audit_offensive_action_alternatives.py"))
@@ -71,6 +70,15 @@ def export_offense(checkout: Path, bdb_root: Path) -> pd.DataFrame:
     ]
     action = pd.Series([label.action for label in labels], index=plays.index, dtype="string")
     evidence = pd.Series([label.evidence for label in labels], index=plays.index, dtype="string")
+    # Older labeler checkouts can still supply the same BDB metadata.
+    if "run_direction" in plays:
+        direction, design = plays.run_direction, plays.run_design
+    else:
+        direction = action.map({"interior_run": "interior", "outside_run": "outside"})
+        concept = run_path(str(checkout / "src/football_transition/mdp_optimized/offensive_actions/bdb_run_concept.py"))
+        design = plays.pff_runConceptPrimary.map(concept["label_run_concept"])
+        design = design.replace({"interior_run": "interior", "outside_run": "outside"})
+    action = action.mask(plays.family.eq("run"), "run")
     scramble = plays.outcome.eq("scramble") & action.ne("screen").fillna(True)
     depth = plays.skill_mean_depth.astype(float)
     skill = pd.Series(
@@ -82,13 +90,14 @@ def export_offense(checkout: Path, bdb_root: Path) -> pd.DataFrame:
         "game_id": plays.game_id, "play_id": plays.playId.astype("int64"), "week": plays.week,
         "stratum": plays.outcome.astype("string"), "offensive_action": action,
         "offensive_evidence": evidence, "rpo_flag": plays.conditional.astype(bool),
+        "run_direction": direction.astype("string"), "run_design": design.astype("string"),
     })
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("side", choices=["offense", "defense"])
-    parser.add_argument("--checkout", type=Path, required=True, help="Temporary worktree at the labeler PR head")
+    parser.add_argument("--checkout", type=Path, required=True, help="Worktree containing the labelers")
     parser.add_argument("--bdb-root", type=Path, required=True, help="BDB CSVs, tracking and pinned PR #16 inputs")
     parser.add_argument("--nflverse-root", type=Path, help="Directory with 2022 PBP and participation (defense)")
     parser.add_argument("--output", type=Path, required=True)

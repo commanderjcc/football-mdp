@@ -1,16 +1,18 @@
-"""Retrospective evidence for the five reduced offensive actions."""
+"""Retrospective evidence for the four reduced offensive actions."""
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, get_args
 
-OffensiveAction = Literal["interior_run", "outside_run", "screen", "short_pass", "long_pass"]
+OffensiveAction = Literal["run", "screen", "short_pass", "long_pass"]
+OFFENSIVE_ACTIONS: tuple[OffensiveAction, ...] = get_args(OffensiveAction)
+RunDirection = Literal["interior", "outside"]
 
-_RUN_LOCATIONS: dict[str, OffensiveAction] = {
-    "INSIDE_LEFT": "interior_run",
-    "INSIDE_RIGHT": "interior_run",
-    "OUTSIDE_LEFT": "outside_run",
-    "OUTSIDE_RIGHT": "outside_run",
+_RUN_LOCATIONS: dict[str, RunDirection] = {
+    "INSIDE_LEFT": "interior",
+    "INSIDE_RIGHT": "interior",
+    "OUTSIDE_LEFT": "outside",
+    "OUTSIDE_RIGHT": "outside",
 }
 _VERTICAL = {"CORNER", "GO", "POST", "WHEEL"}
 _QUICK = {"ANGLE", "FLAT", "HITCH", "SLANT"}
@@ -22,6 +24,12 @@ class OffensiveLabels:
     baseline: OffensiveAction | None
     concept: OffensiveAction | None
     evidence: str
+    run_direction: RunDirection | None = None
+
+
+def charted_run_direction(run_location: str | None) -> RunDirection | None:
+    """Return research-only direction from BDB run-location charting."""
+    return _RUN_LOCATIONS.get(run_location) if isinstance(run_location, str) else None
 
 
 def label_offensive_action(
@@ -37,11 +45,14 @@ def label_offensive_action(
     Routes are a multiset with at most one route per offensive player. An
     unresolved concept remains absent even when the baseline makes a call.
     """
+    if family == "run":
+        direction = charted_run_direction(run_location)
+        if run_pass_option:
+            return OffensiveLabels(None, None, "conditional_call", direction)
+        evidence = "charted_run_location" if direction else "missing_run_location"
+        return OffensiveLabels("run", "run", evidence, direction)
     if run_pass_option:
         return OffensiveLabels(None, None, "conditional_call")
-    if family == "run":
-        action = _RUN_LOCATIONS.get(run_location) if run_location is not None else None
-        return OffensiveLabels(action, action, "charted_run_location" if action else "missing_run_location")
     if family != "dropback":
         raise ValueError(f"Unsupported offensive family: {family!r}")
     if screen_charted:

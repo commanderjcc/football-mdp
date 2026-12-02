@@ -174,6 +174,13 @@ def main() -> None:
         results["label_exports"][side] = json.loads((args.labels / f"{side}.json").read_text())
         inputs[f"{side}.parquet"] = digest(args.labels / f"{side}.parquet")
         rows, counts = labeled_rows(seasons[2022], labels, column)
+        rows["training_action"] = rows[column]
+        training_classes = classes
+        if side == "offense":
+            # Preserve PR #30's iteration selection when replaying a five-class export.
+            if rows[column].isin(imputer.LEGACY_RUN_ACTIONS).any() and not rows[column].eq("run").any():
+                training_classes = (*imputer.LEGACY_RUN_ACTIONS, *classes[1:])
+            rows[column] = rows[column].replace(imputer.LEGACY_RUN_ACTIONS)
         development = rows.loc[rows.week.isin(DEVELOPMENT)].reset_index(drop=True)
         holdout = rows.loc[rows.week.isin(HOLDOUT)].reset_index(drop=True)
         base = development[column].value_counts(normalize=True).reindex(classes, fill_value=0).to_numpy()
@@ -188,8 +195,10 @@ def main() -> None:
         for tier in imputer.TIERS:
             categories = imputer.vocabulary(development, tier)
             train = imputer.encode(development, tier, categories)
-            iterations, cv = imputer.choose_iterations(train, development[column], development.game_id, classes)
-            model = imputer.fit_imputer(train, development[column], iterations)
+            iterations, cv = imputer.choose_iterations(
+                train, development.training_action, development.game_id, training_classes,
+            )
+            model = imputer.fit_imputer(train, development.training_action, iterations)
             tier_result = {"iterations": iterations, "cv_log_loss": {str(k): v for k, v in cv.items()}}
             if not args.development_only:
                 probs = imputer.probabilities(model, imputer.encode(holdout, tier, categories), classes)

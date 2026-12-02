@@ -7,8 +7,9 @@ import numpy as np
 import pandas as pd
 
 from football_transition.mdp_optimized.offensive_actions.bdb_route_rules import (
-    _RUN_LOCATIONS,
     OffensiveAction,
+    RunDirection,
+    charted_run_direction,
 )
 
 KEYS = ["gameId", "playId"]
@@ -28,6 +29,7 @@ NO_THROW_EVENTS = {"sack": frozenset({"qb_sack", "qb_strip_sack"}), "scramble": 
 class TrackedLabel:
     action: OffensiveAction | None
     evidence: str
+    run_direction: RunDirection | None = None
 
 
 def depth_time_points(ball: pd.DataFrame, outcomes: pd.DataFrame, cap_frames: int = NO_THROW_CAP_FRAMES) -> pd.DataFrame:
@@ -101,15 +103,18 @@ def label_offensive_action(
     mean_depth: float | None = None,
     threshold: float = LONG_DEPTH_YARDS,
 ) -> TrackedLabel:
-    """Label runs by charted location, screens by FTN and other dropbacks by tracked route-runner depth.
+    """Use the run family, FTN screens or tracked route-runner depth to label an action.
 
     Conditional (RPO) calls stay unknown. A dropback without a measured mean depth stays unknown.
     """
+    if family == "run":
+        direction = charted_run_direction(run_location)
+        if run_pass_option:
+            return TrackedLabel(None, "conditional_call", direction)
+        evidence = "charted_run_location" if direction else "missing_run_location"
+        return TrackedLabel("run", evidence, direction)
     if run_pass_option:
         return TrackedLabel(None, "conditional_call")
-    if family == "run":
-        action = _RUN_LOCATIONS.get(run_location) if run_location is not None else None
-        return TrackedLabel(action, "charted_run_location" if action else "missing_run_location")
     if family != "dropback":
         raise ValueError(f"Unsupported offensive family: {family!r}")
     if screen_charted:

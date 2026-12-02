@@ -33,8 +33,8 @@ def test_classifier_features_and_probability():
 
 @pytest.mark.parametrize(
     ("concept", "expected"),
-    [("INSIDE ZONE", "interior_run"), ("COUNTER", "interior_run"), ("OUTSIDE ZONE", "outside_run"),
-     ("TRICK", "outside_run"), ("MAN", None), ("PULL LEAD", None), (None, None), (float("nan"), None)],
+    [("INSIDE ZONE", "interior"), ("COUNTER", "interior"), ("OUTSIDE ZONE", "outside"),
+     ("TRICK", "outside"), ("MAN", None), ("PULL LEAD", None), (None, None), (float("nan"), None)],
 )
 def test_run_concept_mapping(concept, expected):
     assert run_concept.label_run_concept(concept) == expected
@@ -44,7 +44,8 @@ def test_post_snap_rpo_labels_result_and_keeps_flag():
     run = post_snap_rpo.label_offensive_action("run", run_location="INSIDE_LEFT", run_pass_option=True)
     throw = post_snap_rpo.label_offensive_action("dropback", mean_depth=4.0, run_pass_option=True)
     screen = post_snap_rpo.label_offensive_action("dropback", screen_charted=True, run_pass_option=True)
-    assert (run.action, run.run_pass_option) == ("interior_run", True)
+    assert (run.action, run.run_direction, run.run_pass_option) == ("run", "interior", True)
+    assert post_snap_rpo.label_offensive_action("run", run_pass_option=True).action == "run"
     assert (throw.action, throw.evidence, throw.run_pass_option) == ("short_pass", "tracked_depth", True)
     assert screen.action == "screen"
     assert post_snap_rpo.label_offensive_action("dropback", mean_depth=12.0).run_pass_option is False
