@@ -16,7 +16,11 @@ from sklearn.preprocessing import StandardScaler
 
 from football_transition.explainable.evaluation import paired_game_bootstrap
 from football_transition.explainable.tracking import digest, write_json
-from football_transition.explainable.weather import game_weather, parse_report, solar_position
+from football_transition.mdp_optimized.weather.nflverse_game_weather import (
+    game_weather,
+    parse_report,
+    solar_position,
+)
 
 TRAIN_YEARS = (2021, 2022, 2023)
 HOLDOUT_YEAR = 2024

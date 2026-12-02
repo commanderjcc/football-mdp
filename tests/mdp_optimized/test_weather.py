@@ -4,8 +4,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from football_transition.explainable.weather import field_relative_bearing, game_weather, solar_position
-from football_transition.explainable.weather_study import COLUMNS, attach_weather, physical_plays
+from football_transition.mdp_optimized.weather.nflverse_game_weather import (
+    field_relative_bearing,
+    game_weather,
+    solar_position,
+)
+from football_transition.mdp_optimized.weather.nflverse_game_weather_study import (
+    COLUMNS,
+    attach_weather,
+    physical_plays,
+)
 
 
 def test_shelter_and_conflicting_exposure_never_imply_calm_or_dry():

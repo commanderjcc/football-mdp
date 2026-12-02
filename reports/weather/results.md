@@ -54,7 +54,7 @@ From the repository root with the archived PBP files available locally.
 
 ```sh
 uv sync --locked --python 3.12
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python -m football_transition.explainable.weather_study --raw-root /path/to/data/raw
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python -m football_transition.mdp_optimized.weather.nflverse_game_weather_study --raw-root /path/to/data/raw
 uv run --locked ruff check .
 uv run --locked pytest
 ```
