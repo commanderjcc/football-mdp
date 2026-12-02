@@ -20,14 +20,14 @@ The play-by-play `game_id` and `play_id` correspond to participation `nflverse_g
 Python 3.11 or newer is required; there are no third-party dependencies. From the repository root:
 
 ```sh
-uv run --no-project python scripts/download_data.py --seasons 2021 2022 2023 2024 2025
+uv run --no-project python scripts/predictive/download_data.py --seasons 2021 2022 2023 2024 2025
 ```
 
 The script downloads both sources for each requested season to `data/raw/`. Existing files are left in place; pass `--force` to replace them with the current upstream versions. Upstream files can change, so rerunning the command does not guarantee byte-identical historical snapshots. A season or source that is unavailable causes the command to fail. Downloaded Parquet files are ignored by Git.
 
 ## Versioned model dataset
 
-`uv run python -m football_transition.data` registers existing raw files (or
+`uv run python -m football_transition.predictive.data` registers existing raw files (or
 atomically downloads missing ones), verifies source hashes on reuse, joins
 participation with one-to-one key checks, and writes a prepared dataset and audit
 under `data/processed/`. Each raw file gets a `.source.json` sidecar. Preexisting

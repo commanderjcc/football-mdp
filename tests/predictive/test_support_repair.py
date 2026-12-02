@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from football_transition.exact_yards import GRID
-from football_transition.models import ZERO_BIN
-from football_transition.support_repair import (
+from football_transition.predictive.exact_yards import GRID
+from football_transition.predictive.models import ZERO_BIN
+from football_transition.predictive.support_repair import (
     ALPHA_BOUNDS,
     RepairLaw,
     fit_alpha,
@@ -49,7 +49,7 @@ def test_repair_preserves_exact_feasibility_and_fixed_endpoints():
             if event == 'advance':
                 p[105] = .5; p[106] = .5
             return p, info
-    from football_transition.data import BINS
+    from football_transition.predictive.data import BINS
     b = int(np.searchsorted(BINS[1:-1], 5, side='right'))
     law = RepairLaw(Donor(), Completion(), .01)
     p, _ = law.conditional('run', 50, 'advance', b)

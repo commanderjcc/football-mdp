@@ -7,10 +7,10 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Any
 
-import joblib
 import numpy as np
 import pandas as pd
 
+from .artifacts import load_model
 from .data import ACTIONS, BINS, CATEGORICAL, EVENTS, FEATURES, FIXED_ZERO, MARKS
 from .models import N_BINS
 
@@ -264,7 +264,7 @@ def main() -> None:
             manifest = Path('reports/evaluated_model.json')
         path = Path(json.loads(manifest.read_text())['kernel_path'])
     # joblib is trusted-local only: never load untrusted downloaded model files.
-    kernel = joblib.load(path)
+    kernel = load_model(path)
     print(json.dumps(kernel.sample(json.loads(args.context), args.n, seed=args.seed), indent=2))
 
 

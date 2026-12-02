@@ -4,10 +4,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 
+from .artifacts import load_model
 from .data import ALLOWED, EVENTS, FIXED_ZERO
 from .exact_yards import CLEAN_EVENTS, GRID, clean_joint, deterministic, legal_yards, scores
 from .exact_yards_report import calibration, guard, paired
@@ -48,7 +48,7 @@ def full_support(root, meta):
     directory = root / 'experiments' / meta['parent_laws_run']
     if verify(root, directory):
         raise ValueError('Parent laws changed')
-    laws = joblib.load(directory / 'laws.joblib'); kernel = laws['donor_exact'].kernel
+    laws = load_model(directory / 'laws.joblib'); kernel = laws['donor_exact'].kernel
     contexts = [(a, y) for a in ['run', 'dropback'] for y in range(1, 100)]
     frame = pd.concat([kernel.frame({'action': a, 'yardline_100': y}) for a, y in contexts], ignore_index=True)
     joint, _ = clean_joint(kernel.model.predict_joint(frame), frame)

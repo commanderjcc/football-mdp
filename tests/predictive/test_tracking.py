@@ -4,7 +4,7 @@ import zipfile
 
 import pytest
 
-from football_transition.tracking import Run, comparable, register_dataset, verify
+from football_transition.predictive.tracking import Run, comparable, register_dataset, verify
 
 
 @pytest.fixture

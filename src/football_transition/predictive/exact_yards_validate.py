@@ -9,6 +9,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 
+from .artifacts import load_model
 from .exact_yards import CLEAN_EVENTS, GRID, clean_joint, forecast
 from .exact_yards_data import DATA, REPORT
 from .exact_yards_portfolio import ExactYardPortfolio
@@ -29,7 +30,7 @@ def main():
     laws_path = root / 'experiments' / assessment['run_id'] / 'laws.joblib'
     if verify(root, laws_path.parent):
         raise ValueError('Trained exact-yard law integrity failure')
-    laws = joblib.load(laws_path)
+    laws = load_model(laws_path)
     baseline = laws['donor_exact']; kernel = baseline.kernel
     config = {'protocol_sha256': digest(folder / 'protocol.json'),
               'validator_sha256': digest(Path(__file__)), 'selected': summary['promotion'],
@@ -109,7 +110,7 @@ def main():
         destination = run.path / 'portfolio.joblib'
         joblib.dump(portfolio, destination, compress=3)
         run.artifact(destination)
-        code = ('import joblib,sys; p=joblib.load(sys.argv[1]); '
+        code = ('import sys; from football_transition.predictive.artifacts import load_model; p=load_model(sys.argv[1]); '
                 's=p.sample({"action":"run","yardline_100":50},n=10,seed=42); '
                 'assert all(x["source"] is None and x["live_seconds"] is None for x in s); '
                 'assert abs(p.predict({"action":"dropback","yardline_100":50})["pmf"].sum()-1)<1e-10')

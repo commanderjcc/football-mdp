@@ -29,9 +29,9 @@ separate label corrections from refitting and training-row order effects.
 # Prepare only if the new dataset has not already been registered.
 uv run football-data
 # The corrected protocol is already declared and committed.
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.chronology_research run
-uv run python -m football_transition.chronology_report
-uv run python -m football_transition.chronology_candidate
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.chronology_research run
+uv run python -m football_transition.predictive.chronology_report
+uv run python -m football_transition.predictive.chronology_candidate
 ```
 
 After supersession is recorded, the default legacy sampler is blocked. Supply an

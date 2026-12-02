@@ -49,7 +49,7 @@ CANDIDATES += [
 def cache_implementation_matches(root: Path, manifest: dict, dataset_id: str) -> bool:
     current = digest(Path(__file__).with_name('models.py'))
     archived = next((f['sha256'] for f in manifest['code']['files']
-                     if f['path'] == 'src/football_transition/models.py'), None)
+                     if f['path'] == 'src/football_transition/predictive/models.py'), None)
     if archived == current:
         return True
     path = root / 'reports/cache-compatibility.json'

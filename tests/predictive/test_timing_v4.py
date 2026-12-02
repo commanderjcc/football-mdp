@@ -1,11 +1,10 @@
 import numpy as np
 import pandas as pd
 import pytest
-from test_transitions import raw_fixture
 
-from football_transition.data import prepare_season
-from football_transition.timing_v4_data import evidence
-from football_transition.timing_v4_models import (
+from football_transition.predictive.data import prepare_season
+from football_transition.predictive.timing_v4_data import evidence
+from football_transition.predictive.timing_v4_models import (
     HIGH,
     LOW,
     RECONSTRUCTION,
@@ -15,7 +14,9 @@ from football_transition.timing_v4_models import (
     labels,
     losses,
 )
-from football_transition.timing_v4_research import keep, supported
+from football_transition.predictive.timing_v4_research import keep, supported
+
+from .test_transitions import raw_fixture
 
 
 def raw_timing():
@@ -106,7 +107,7 @@ def test_portfolio_wrapper_has_stable_import_path_for_serialization(tmp_path):
 
     import joblib
 
-    from football_transition.timing_v4_portfolio import TimingPortfolio
+    from football_transition.predictive.timing_v4_portfolio import TimingPortfolio
     instance=TimingPortfolio.__new__(TimingPortfolio)
     instance.provenance={'version':4}
     path=tmp_path/'wrapper.joblib'

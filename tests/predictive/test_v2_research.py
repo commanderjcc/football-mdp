@@ -2,10 +2,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from football_transition.data import EVENTS
-from football_transition.models import N_BINS
-from football_transition.v2_models import ActionWeights, covered, derived, diagnostics, fit_weights
-from football_transition.v2_research import FOLDS
+from football_transition.predictive.data import EVENTS
+from football_transition.predictive.models import N_BINS
+from football_transition.predictive.v2_models import ActionWeights, covered, derived, diagnostics, fit_weights
+from football_transition.predictive.v2_research import FOLDS
 
 
 def test_chronology_is_pre2025_with_disjoint_roles():
@@ -72,9 +72,9 @@ def test_tail_calibration_handles_scoring_geometry():
 
 
 def test_preservation_guard_rejects_mutated_v1_artifact(tmp_path):
-    from football_transition.tracking import digest
-    from football_transition.v2_models import DEFINITIONS
-    from football_transition.v2_research import CANDIDATES, dependencies, validate_protocol
+    from football_transition.predictive.tracking import digest
+    from football_transition.predictive.v2_models import DEFINITIONS
+    from football_transition.predictive.v2_research import CANDIDATES, dependencies, validate_protocol
     artifact = tmp_path / 'v1.txt'
     artifact.write_text('frozen-v1')
     protocol = {'folds': FOLDS, 'candidates': CANDIDATES, 'feature_definitions': DEFINITIONS,
@@ -87,8 +87,8 @@ def test_preservation_guard_rejects_mutated_v1_artifact(tmp_path):
 
 
 def test_frozen_mixture_uses_action_only_and_rejects_invalid_weights():
-    from football_transition.data import ACTIONS
-    from football_transition.v2_candidate import FrozenMixture
+    from football_transition.predictive.data import ACTIONS
+    from football_transition.predictive.v2_candidate import FrozenMixture
 
     class ConstantModel:
         def __init__(self, e):

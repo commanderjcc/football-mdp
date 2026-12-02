@@ -16,7 +16,17 @@ by the same `uv sync --locked --python 3.12` command and can be imported togethe
 | Runs | `experiments/explainable/<run-id>/` | `experiments/<run-id>/` |
 | Guides and evidence | [Explainable guide](docs/explainable/README.md), [review guide](docs/explainable/review_guide.md) | [Predictive guide](docs/predictive.md), [corrected results](reports/chronology-v3/results.md) |
 
-The layouts preserve the predictive family's historical artifact paths. New
+Source, tests, and scripts use matching `explainable/` and `predictive/` folders:
+
+```text
+src/football_transition/
+  explainable/   # coach-readable models, fitting, evaluation, artifact loader
+  predictive/    # boosted/ensemble models, fitting, evaluation, artifact loader
+tests/{explainable,predictive}/
+scripts/{explainable,predictive}/
+```
+
+The data layouts preserve the predictive family's historical artifact paths. New
 explainable artifacts have their own namespace and store. Existing unprefixed
 `football-data`, `football-train`, `football-sample`, and `football-exp` commands
 are compatibility aliases for the **predictive** family. Prefer the explicit

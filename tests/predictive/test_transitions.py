@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from football_transition.data import EVENTS, FEATURES, FIXED_ZERO, prepare_season
-from football_transition.models import N_BINS, Empirical, Heads, normalize
-from football_transition.sampling import Kernel
+from football_transition.predictive.data import EVENTS, FEATURES, FIXED_ZERO, prepare_season
+from football_transition.predictive.models import N_BINS, Empirical, Heads, normalize
+from football_transition.predictive.sampling import Kernel
 
 
 def prepared():
@@ -29,7 +29,7 @@ def prepared():
                  double_turnover=False, raw_touchdown=0.)
         rows.append(d)
     # Correct bins for actual observed gains.
-    from football_transition.data import BINS
+    from football_transition.predictive.data import BINS
     frame = pd.DataFrame(rows)
     frame['yard_bin'] = np.searchsorted(BINS[1:-1], frame.model_yards, side='right')
     return frame
@@ -187,11 +187,11 @@ def test_try_phase_ends_on_failure_and_extreme_fg_placement_is_unresolved():
 
 
 def test_cache_rejects_changed_training_implementation(tmp_path):
-    from football_transition import models
-    from football_transition.tracking import digest
-    from football_transition.train import cache_implementation_matches
+    from football_transition.predictive import models
+    from football_transition.predictive.tracking import digest
+    from football_transition.predictive.train import cache_implementation_matches
     current = digest(__import__('pathlib').Path(models.__file__))
-    manifest = {'code': {'files': [{'path': 'src/football_transition/models.py', 'sha256': current}]}}
+    manifest = {'code': {'files': [{'path': 'src/football_transition/predictive/models.py', 'sha256': current}]}}
     assert cache_implementation_matches(tmp_path, manifest, 'dataset')
     manifest['code']['files'][0]['sha256'] = 'different-implementation'
     assert not cache_implementation_matches(tmp_path, manifest, 'dataset')
@@ -219,7 +219,7 @@ def test_rollout_forecast_cache_reuses_probabilities_without_repeating_random_dr
 
 
 def test_game_clock_targets_exclude_huddle_time_and_period_censoring():
-    from football_transition.timing import COLUMNS, clock_marks
+    from football_transition.predictive.timing import COLUMNS, clock_marks
     raw = pd.DataFrame(0., index=range(7), columns=COLUMNS)
     raw['game_id'] = 'g'
     raw['play_id'] = np.arange(7)

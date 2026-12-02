@@ -54,10 +54,10 @@ it does not pair a new yard draw with an unrelated donor's marks. The MDP still
 needs the separate rules/controller and penalty/timing boundaries.
 
 ```sh
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_data
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_research declare
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.exact_yards_data
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.exact_yards_research declare
 # Commit the declared protocol before fitting.
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_research run
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.exact_yards_research run
 ```
 
 Binary data, fitted models and forecasts live in the existing local tracker;
@@ -75,10 +75,10 @@ extension adds no benefit. No existing sampler is automatically replaced.
 ```python
 import json
 from pathlib import Path
-import joblib
+from football_transition.predictive import load_model
 
 metadata = json.loads(Path('reports/exact-yards-v5/candidate.json').read_text())
-portfolio = joblib.load(metadata['path'])  # trusted local artifact only
+portfolio = load_model(metadata['path'])  # trusted local artifact only
 forecast = portfolio.predict({'action': 'run', 'yardline_100': 50})
 sample = portfolio.sample({'action': 'dropback', 'yardline_100': 50}, seed=42)[0]
 ```
@@ -95,9 +95,9 @@ After completing the declared study, the report, reference-sampler checks,
 fresh-process artifact verification and bundle are produced with:
 
 ```sh
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_report
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_validate
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.exact_yards_package
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.exact_yards_report
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.exact_yards_validate
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.exact_yards_package
 ```
 
 Reporting and packaging refuse to overwrite their saved outputs. The six actual

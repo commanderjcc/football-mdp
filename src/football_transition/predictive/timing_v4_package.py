@@ -20,7 +20,7 @@ def main():
     validate(root,protocol,dataset);candidate=json.loads((folder/'candidate.json').read_text())
     model=root/candidate['path'];assert digest(model)==candidate['sha256']
     # A distinct interpreter must resolve every serialized class by a stable import path.
-    code='import joblib,sys; p=joblib.load(sys.argv[1]); s=p.sample({"action":"run","yardline_100":50},n=2,seed=9); assert all(x["live_seconds"] is None and x["between_play_runoff"] is None for x in s)'
+    code='import sys; from football_transition.predictive.artifacts import load_model; p=load_model(sys.argv[1]); s=p.sample({"action":"run","yardline_100":50},n=2,seed=9); assert all(x["live_seconds"] is None and x["between_play_runoff"] is None for x in s)'
     subprocess.run([sys.executable,'-c',code,str(model)],check=True)
     runs=[]
     for path in sorted((root/'experiments').glob('*/run.json')):

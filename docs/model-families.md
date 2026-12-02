@@ -63,10 +63,20 @@ matching new-layout set of runs, rather than an old report's bare run ID.
 
 ## Predictive
 
-Public entry: `from football_transition.predictive import Kernel`. The implementation
-also retains its original `football_transition.models`, `.sampling`, and related
-module paths because existing joblib files reference them. This compatibility
-layout avoids changing historical fitted models or reports.
+Implementation: `src/football_transition/predictive/`; regression tests and helper
+scripts live in `tests/predictive/` and `scripts/predictive/`. Public entries are
+`from football_transition.predictive import Kernel, load_model`. Imports and
+module commands use `football_transition.predictive.*`, just as the explainable
+family uses `football_transition.explainable.*`. The package root contains no
+model implementation.
+
+Use `load_model(path)` for trusted original or current predictive joblib files.
+The scoped decoder maps historical `football_transition.models`, `.sampling`,
+and other serialized class paths into `football_transition.predictive.*` without
+changing global imports. It supports compressed numpy-backed files and paths
+serialized by newer Python versions. Original
+artifact bytes and workspace-relative data/run paths are preserved; original
+source archives remain available for historical reproduction.
 
 The corrected research reference is identified by
 [`reports/chronology-v3/candidate.json`](../reports/chronology-v3/candidate.json).
@@ -76,13 +86,13 @@ and corrected candidate, rather than the old default deployment pointer.
 ```python
 import json
 from pathlib import Path
-import joblib
+from football_transition.predictive import load_model
 
 root = Path.cwd()
 metadata = json.loads((root / "reports/chronology-v3/candidate.json").read_text())
 # Restore the exact original archive under root first. Verify its run:
 # uv run football-predictive-exp verify RUN_ID
-kernel = joblib.load(root / metadata["kernel_path"])  # trusted local bytes only
+kernel = load_model(root / metadata["kernel_path"])  # trusted local bytes only
 outcome = kernel.sample({"action": "run", "yardline_100": 55}, seed=42)[0]
 ```
 
@@ -104,11 +114,13 @@ no old experiment result is reinterpreted as a new comparison. See the
 ## Integration verification
 
 Both existing regression suites and the cross-family checks pass in one process
-(152 tests). The actual original saved explainable model loads after verifying
+(155 tests). The actual original saved explainable model loads after verifying
 its original registered hashes. Its probabilities and labels are exactly equal
 to the original implementation at five actions × three field positions. The
 legacy decoder is also exercised with compressed and uncompressed numpy-backed
-fixtures while predictive imports remain loaded.
+fixtures while predictive imports remain loaded. The original predictive kernel
+also loads with its recorded model hash intact, producing 27 exactly matching
+seeded outcomes across nine action/field contexts after the move.
 
 The 94 committed predictive report files and 19 explainable JSON/HTML evidence
 files match their source branches byte for byte. Markdown guides and executable

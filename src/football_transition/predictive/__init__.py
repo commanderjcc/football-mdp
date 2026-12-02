@@ -1,8 +1,5 @@
-"""Predictive family; historical modules retain their paths for artifact loading.
+"""Boosted and ensemble transition distributions, independent of the explainable family."""
+from .artifacts import load_model
+from .sampling import Kernel
 
-Use ``Kernel`` for coarse joint outcomes. Exact-yard and supported clock-stop
-research candidates have separate artifacts; see docs/predictive.md.
-"""
-from football_transition.sampling import Kernel
-
-__all__ = ["Kernel"]
+__all__ = ["Kernel", "load_model"]

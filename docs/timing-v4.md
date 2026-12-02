@@ -31,10 +31,10 @@ retrospective development evidence, not a new untouched final test.
 ```python
 import json
 from pathlib import Path
-import joblib
+from football_transition.predictive import load_model
 
 metadata = json.loads(Path('reports/timing-v4/candidate.json').read_text())
-portfolio = joblib.load(metadata['path'])  # trusted local artifact
+portfolio = load_model(metadata['path'])  # trusted local artifact
 result = portfolio.sample({'action': 'dropback', 'yardline_100': 50}, seed=9)[0]
 ```
 
@@ -58,9 +58,9 @@ and not automatically deployed.
 
 ```sh
 # Dataset/protocol are already registered and declared; reruns verify integrity.
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.timing_v4_research run
-uv run python -m football_transition.timing_v4_artifact
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.timing_v4_report
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.timing_v4_research run
+uv run python -m football_transition.predictive.timing_v4_artifact
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.timing_v4_report
 ```
 
 Reproduction needs the exact local data/artifacts named in the manifests;

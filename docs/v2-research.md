@@ -40,8 +40,8 @@ automatically.
 
 ```sh
 # The protocol is already declared and committed.
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.v2_research run
-uv run python -m football_transition.v2_report
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.v2_research run
+uv run python -m football_transition.predictive.v2_report
 ```
 
 Read [the v2 findings](../reports/v2/results.md) and

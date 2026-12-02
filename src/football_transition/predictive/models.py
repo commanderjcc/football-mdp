@@ -13,6 +13,7 @@ import pandas as pd
 from catboost import CatBoostClassifier
 from lightgbm import LGBMClassifier, early_stopping
 
+from .artifacts import load_model
 from .data import ACTIONS, ALLOWED, BINS, CATEGORICAL, EVENTS, FIXED_ZERO
 from .tracking import canonical, digest, write_json
 
@@ -169,7 +170,7 @@ class Heads:
                 if digest(path) != json.loads(metadata.read_text())['sha256']:
                     raise ValueError(f'Corrupted completed-head checkpoint: {path}')
                 print('Restored completed', name, 'head', flush=True)
-                return joblib.load(path)
+                return load_model(path)
             if self.kind == 'catboost':
                 learner.set_params(train_dir=str(directory / name))
                 kwargs.update(save_snapshot=True, snapshot_file=str(directory / f'{name}.cbsnapshot'),

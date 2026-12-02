@@ -10,6 +10,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from .artifacts import load_model
 from .exact_yards import GRID, clean_joint, forecast
 from .support_repair import FIXED_ALPHA, RepairedEndpointPortfolio, RepairLaw, mix_predictions
 from .support_repair_research import DATA, REPORT, validate
@@ -33,7 +34,7 @@ def main():
     path = root / 'experiments' / meta['parent_laws_run'] / 'laws.joblib'
     if verify(root, path.parent):
         raise ValueError('Parent law integrity failure')
-    laws = joblib.load(path)
+    laws = load_model(path)
     alpha = meta['alpha'] if selected == 'calibrated_repair' else FIXED_ALPHA
     laws = {'donor_exact': laws['donor_exact'], 'hierarchical': laws['hierarchical']}
     laws['support_repair'] = RepairLaw(laws['donor_exact'], laws['hierarchical'], alpha)
@@ -53,7 +54,7 @@ def main():
         for f in protocol['folds']:
             m = json.loads((folder / f'{f["name"]}.json').read_text())
             parent = root / 'experiments' / m['parent_laws_run'] / 'laws.joblib'
-            ll = joblib.load(parent)
+            ll = load_model(parent)
             aa = m['alpha'] if selected == 'calibrated_repair' else FIXED_ALPHA
             law = RepairLaw(ll['donor_exact'], ll['hierarchical'], aa)
             q = frame.loc[frame.eligible & frame.season.isin(f['assessment'])].iloc[::700].reset_index(drop=True)
@@ -112,7 +113,7 @@ def main():
             law.cache.clear()
         destination = run.path / 'repaired-endpoint-portfolio.joblib'
         joblib.dump(portfolio, destination, compress=3); run.artifact(destination)
-        code = ('import joblib,sys; p=joblib.load(sys.argv[1]); '
+        code = ('import sys; from football_transition.predictive.artifacts import load_model; p=load_model(sys.argv[1]); '
                 's=p.sample({"action":"run","yardline_100":50},n=30,seed=42); '
                 'assert all(x["source"] is None and x["requires_joint_marks_resolution"] for x in s); '
                 'assert abs(p.predict({"action":"dropback","yardline_100":50})["pmf"].sum()-1)<1e-10')

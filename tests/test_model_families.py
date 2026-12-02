@@ -9,18 +9,18 @@ import joblib
 import numpy as np
 import pytest
 
-from football_transition import models as predictive_models
 from football_transition.explainable import models as explainable_models
 from football_transition.explainable.artifacts import load_model
 from football_transition.explainable.kernel import TransitionKernel
 from football_transition.predictive import Kernel
+from football_transition.predictive import models as predictive_models
 
 
 @pytest.mark.parametrize("compression", [0, 3])
 def test_original_explainable_class_path_loads_without_predictive_module_mutation(tmp_path, compression):
     # Produce a real legacy joblib in a fresh interpreter with the old package name.
     # Synthetic class state tests remapping without fitting another research model.
-    script = '''
+    script = r'''
 import sys, types, joblib, numpy as np
 package=types.ModuleType('football_transition'); package.__path__=[]
 module=types.ModuleType('football_transition.models')
@@ -32,12 +32,12 @@ joblib.dump(model, sys.argv[1], compress=int(sys.argv[2]))
 '''
     artifact = tmp_path / "legacy.joblib"
     subprocess.run([sys.executable, "-c", script, str(artifact), str(compression)], check=True)
-    before = sys.modules["football_transition.models"]
+    before = sys.modules["football_transition.predictive.models"]
     restored = load_model(artifact)
     assert isinstance(restored, explainable_models.DistributionModel)
     np.testing.assert_array_equal(restored.fixture, np.arange(12).reshape(3, 4))
-    assert sys.modules["football_transition.models"] is before is predictive_models
-    assert Kernel.__module__ == "football_transition.sampling"
+    assert sys.modules["football_transition.predictive.models"] is before is predictive_models
+    assert Kernel.__module__ == "football_transition.predictive.sampling"
 
 
 def test_current_explainable_and_predictive_artifacts_coexist(tmp_path):
@@ -81,3 +81,40 @@ def test_family_command_help_is_available_without_data(family, command, tmp_path
     subprocess.run([str(executable), "--help"], cwd=tmp_path, check=True,
                    stdout=subprocess.DEVNULL, env={**os.environ, "OMP_NUM_THREADS": "1"})
     assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("compression", [0, 3])
+def test_legacy_predictive_artifact_loads_in_its_own_namespace(tmp_path, compression):
+    from football_transition.predictive import load_model as load_predictive
+
+    script = r'''
+import sys, types, joblib, numpy as np
+package=types.ModuleType('football_transition'); package.__path__=[]
+module=types.ModuleType('football_transition.models')
+sys.modules['football_transition']=package
+sys.modules['football_transition.models']=module
+exec('class Empirical: pass', module.__dict__)
+model=module.Empirical(); model.fixture=np.arange(6)
+legacy_paths=types.ModuleType('pathlib._local');sys.modules['pathlib._local']=legacy_paths
+exec('from pathlib import PosixPath as Base\nclass PosixPath(Base): pass',legacy_paths.__dict__)
+model.raw_root=legacy_paths.PosixPath('/original/data')
+joblib.dump(model, sys.argv[1], compress=int(sys.argv[2]))
+'''
+    artifact = tmp_path / "predictive-legacy.joblib"
+    subprocess.run([sys.executable, "-c", script, str(artifact), str(compression)], check=True)
+    restored = load_predictive(artifact)
+    assert isinstance(restored, predictive_models.Empirical)
+    np.testing.assert_array_equal(restored.fixture, np.arange(6))
+    assert restored.raw_root == Path("/original/data")
+    assert "football_transition.models" not in sys.modules
+    with pytest.raises((AttributeError, ValueError)):
+        load_model(artifact)
+
+
+def test_family_loaders_reject_each_others_current_models(tmp_path):
+    from football_transition.predictive import load_model as load_predictive
+
+    artifact = tmp_path / "explainable.joblib"
+    joblib.dump(explainable_models.DistributionModel("prior", {}), artifact)
+    with pytest.raises(ValueError, match="Not a predictive artifact"):
+        load_predictive(artifact)

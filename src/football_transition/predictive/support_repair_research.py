@@ -7,10 +7,10 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 
+from .artifacts import load_model
 from .chronology_research import FOLDS
 from .data import FEATURES
 from .exact_yards import clean_joint, forecast, scores
@@ -110,7 +110,7 @@ def fold_inputs(root, fold, frame):
     directory = root / 'experiments' / meta['run_id']
     if verify(root, directory):
         raise ValueError('Parent fitted laws/forecasts failed verification')
-    laws = joblib.load(directory / 'laws.joblib')
+    laws = load_model(directory / 'laws.joblib')
     donor = laws['donor_exact']; hierarchy = laws['hierarchical']
     support = {tuple(key) for key in meta['support']}
     groups = []

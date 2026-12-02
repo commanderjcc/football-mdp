@@ -21,7 +21,7 @@ REPORT = Path('reports/chronology-v3')
 def legacy_module(filename: str):
     source = subprocess.check_output(['git', 'show', f'{LEGACY_COMMIT}:src/football_transition/{filename}'])
     module = types.ModuleType(f'football_transition._legacy_{filename.removesuffix(".py")}')
-    module.__package__ = 'football_transition'
+    module.__package__ = 'football_transition.predictive'
     module.__file__ = f'{LEGACY_COMMIT}/{filename}'
     # Execute only this repository's fixed, reviewed historical Git object for reproducible comparison.
     exec(compile(source, module.__file__, 'exec'), module.__dict__)  # noqa: S102

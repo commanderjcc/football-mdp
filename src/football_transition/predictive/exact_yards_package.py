@@ -9,10 +9,10 @@ import tarfile
 from collections import Counter
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 
+from .artifacts import load_model
 from .data import BINS, EVENTS
 from .exact_yards_data import DATA, REPORT
 from .exact_yards_research import validate
@@ -24,7 +24,7 @@ def support_audit(root, protocol):
     for fold in protocol['folds']:
         meta = json.loads((root / REPORT / f'{fold["name"]}.json').read_text())
         directory = root / 'experiments' / meta['run_id']
-        laws = joblib.load(directory / 'laws.joblib')
+        laws = load_model(directory / 'laws.joblib')
         donors = laws['donor_exact'].kernel.donors
         if set(donors.season.unique()) != set(fold['train']):
             raise ValueError('Donor seasons differ from training protocol')

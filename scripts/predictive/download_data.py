@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCES = {
     "pbp": "play_by_play_{season}.parquet",
     "pbp_participation": "pbp_participation_{season}.parquet",

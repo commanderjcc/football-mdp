@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from football_transition.data import BINS, EVENTS
-from football_transition.exact_yards import (
+from football_transition.predictive.data import BINS, EVENTS
+from football_transition.predictive.exact_yards import (
     GRID,
     DonorExact,
     WithinBin,
@@ -14,9 +14,9 @@ from football_transition.exact_yards import (
     losses,
     scores,
 )
-from football_transition.exact_yards_data import label
-from football_transition.models import N_BINS, ZERO_BIN
-from football_transition.sampling import Kernel
+from football_transition.predictive.exact_yards_data import label
+from football_transition.predictive.models import N_BINS, ZERO_BIN
+from football_transition.predictive.sampling import Kernel
 
 
 def stub_kernel(raw, positions, measured=None, live=None, include_cell=True):
@@ -110,9 +110,9 @@ def test_cohort_never_invents_missing_turnover_endpoint_and_scores_goal_endpoint
 
 def test_reference_sampler_monte_carlo_matches_analytic_weighted_law():
     # Use the actual Kernel.sample implementation with all required historical marks.
-    from test_transitions import raw_fixture
+    from football_transition.predictive.data import prepare_season
 
-    from football_transition.data import prepare_season
+    from .test_transitions import raw_fixture
     raw, participation = raw_fixture()
     prepared, _ = prepare_season(raw, participation)
     donors = prepared.loc[prepared.action.eq('run')].copy()

@@ -182,8 +182,8 @@ automatically.
 {candidate_note}
 
 Reproduce from the repository root with
-`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.v2_research run`
-and `uv run python -m football_transition.v2_report`. The declared protocol and
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.v2_research run`
+and `uv run python -m football_transition.predictive.v2_report`. The declared protocol and
 source definitions are checked before reuse; completed runs and native training
 checkpoints support restart. Exact local fitted artifacts remain in `experiments/`.
 '''

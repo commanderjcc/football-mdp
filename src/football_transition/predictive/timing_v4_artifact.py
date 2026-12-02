@@ -8,6 +8,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from .artifacts import load_model
 from .timing_v4_models import losses
 from .timing_v4_portfolio import TimingPortfolio
 from .timing_v4_research import DATA, REPORT, keep, validate
@@ -21,7 +22,7 @@ def main():
     summary=json.loads((folder/'summary.json').read_text())
     fold=protocol['folds'][-1];assessment=json.loads((folder/f"{fold['name']}.json").read_text())
     run_path=root/'experiments'/assessment['run_id'];assert verify(root,run_path)==[]
-    models=joblib.load(run_path/'models.joblib');selected=summary['selected']
+    models=load_model(run_path/'models.joblib');selected=summary['selected']
     model=models['geometry_boost'] if selected=='calibrated_geometry' else models[selected]
     reference=models['mechanism_empirical']
     alpha=assessment['alpha'] if selected=='calibrated_geometry' else 1.
@@ -34,7 +35,7 @@ def main():
     assert np.isclose(actual,expected,atol=1e-8),(actual,expected)
     mechanism_meta=json.loads((root/'reports/chronology-v3/candidate.json').read_text())
     mechanism_path=root/mechanism_meta['kernel_path'];assert digest(mechanism_path)==mechanism_meta['kernel_sha256']
-    mechanism=joblib.load(mechanism_path)
+    mechanism=load_model(mechanism_path)
     quality=rows[rows.season.isin(fold['train'])].copy()
     portfolio=TimingPortfolio(mechanism,model,reference,alpha,support,quality)
     portfolio.provenance={'timing_dataset_id':dataset['dataset_id'],'timing_head_kind':selected,

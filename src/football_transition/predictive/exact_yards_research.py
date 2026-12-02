@@ -11,6 +11,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from .artifacts import load_model
 from .chronology_research import FOLDS
 from .data import FEATURES
 from .exact_yards import KINDS, DonorExact, WithinBin, clean_joint, forecast, scores, supported_events
@@ -84,7 +85,7 @@ def base_kernel(root, fold, all_rows):
         directory = root / 'experiments' / metadata['base_runs'][c]
         if verify(root, directory):
             raise ValueError('Base component failed integrity')
-        models.append(joblib.load(directory / 'model.joblib'))
+        models.append(load_model(directory / 'model.joblib'))
     model = FrozenMixture(models, metadata['unshrunk_weights']['by_action'])
     train = all_rows[all_rows.season.isin(fold['train'])].reset_index(drop=True)
     parent_id = json.loads((root / 'data/processed/chronology-v3/manifest.json').read_text())['dataset_id']

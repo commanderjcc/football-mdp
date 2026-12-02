@@ -1,11 +1,12 @@
 import numpy as np
 import pandas as pd
 import pytest
-from test_transitions import raw_fixture
 
-from football_transition.chronology import order_plays
-from football_transition.data import prepare_season
-from football_transition.timing import clock_marks
+from football_transition.predictive.chronology import order_plays
+from football_transition.predictive.data import prepare_season
+from football_transition.predictive.timing import clock_marks
+
+from .test_transitions import raw_fixture
 
 
 def test_endpoint_and_clock_follow_order_sequence_not_play_id():
@@ -63,7 +64,7 @@ def test_numeric_strings_are_sorted_numerically_not_lexically():
 
 
 def test_known_superseded_default_inference_is_blocked(tmp_path, monkeypatch, capsys):
-    from football_transition.sampling import main
+    from football_transition.predictive.sampling import main
     status = tmp_path / 'reports/chronology-v3/supersession.json'
     status.parent.mkdir(parents=True)
     status.write_text('{}')
@@ -76,7 +77,7 @@ def test_known_superseded_default_inference_is_blocked(tmp_path, monkeypatch, ca
 
 
 def test_new_legacy_training_requires_historical_source(tmp_path, monkeypatch):
-    from football_transition.train import main
+    from football_transition.predictive.train import main
     manifest = tmp_path / 'data/processed/manifest.json'
     manifest.parent.mkdir(parents=True)
     manifest.write_text('{"recipe":{"version":1}}')
@@ -87,9 +88,9 @@ def test_new_legacy_training_requires_historical_source(tmp_path, monkeypatch):
 
 
 def test_kernel_timing_reader_supports_absent_sequence_column(tmp_path):
-    from football_transition.data import MINIMAL
-    from football_transition.models import Empirical
-    from football_transition.sampling import Kernel
+    from football_transition.predictive.data import MINIMAL
+    from football_transition.predictive.models import Empirical
+    from football_transition.predictive.sampling import Kernel
     raw, participation = raw_fixture()
     raw['extra_point_attempt'] = 0
     raw['qtr'] = 1

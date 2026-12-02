@@ -49,7 +49,7 @@ Install with `uv sync --locked`. The tracker has no runtime dependencies or serv
 
 ```python
 from pathlib import Path
-from football_transition.tracking import Run, register_dataset
+from football_transition.predictive.tracking import Run, register_dataset
 
 root = Path.cwd()
 dataset = register_dataset(
@@ -119,11 +119,11 @@ candidates **only before** any holdout evaluation. `test` refits the selection o
 ```python
 import json
 from pathlib import Path
-import joblib
+from football_transition.predictive import load_model
 import numpy as np
 
 metadata = json.loads(Path('reports/deployment.json').read_text())
-kernel = joblib.load(metadata['kernel_path'])  # trusted local artifacts only
+kernel = load_model(metadata['kernel_path'])  # trusted local artifacts only
 rng = np.random.default_rng(7)
 outcome = kernel.sample({'action': 'run', 'yardline_100': 55}, rng=rng)[0]
 ```

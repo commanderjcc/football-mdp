@@ -59,9 +59,9 @@ def report(root: Path) -> None:
         if (manifest["code"]["snapshot_sha256"] != entry["source_sha256"]
                 or manifest["artifacts"]["model.joblib"]["sha256"] != entry["model_sha256"]):
             raise ValueError("Summary references different artifacts")
-        for filename in ["src/football_transition.explainable/kicker_ability.py",
-                         "src/football_transition.explainable/kicker_experiments.py",
-                         "src/football_transition.explainable/field_goal.py"]:
+        for filename in ["src/football_transition/explainable/kicker_ability.py",
+                         "src/football_transition/explainable/kicker_experiments.py",
+                         "src/football_transition/explainable/field_goal.py"]:
             source = next(f for f in manifest["code"]["files"] if f["path"] == filename)
             if digest(root/filename) != source["sha256"]:
                 raise ValueError("Current model source differs from archived batch")

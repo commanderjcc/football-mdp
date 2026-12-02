@@ -45,9 +45,9 @@ timing, out-of-bounds or recovery marks. Timing remains unknown and joint marks 
 separate resolution. No existing sampler or historical artifact is replaced.
 
 ```sh
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.support_repair_research declare
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.support_repair_research declare
 # Commit the protocol before running calibration/assessment.
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.support_repair_research run
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.support_repair_research run
 ```
 
 Exact data/raw/code hashes, eligibility, coefficient bounds, seeds, folds,
@@ -74,10 +74,10 @@ All 196 observed zero-mass cases and their causes remain individually recorded.
 ```python
 import json
 from pathlib import Path
-import joblib
+from football_transition.predictive import load_model
 
 metadata = json.loads(Path('reports/support-repair-v6/candidate.json').read_text())
-portfolio = joblib.load(metadata['path'])  # trusted local artifacts only
+portfolio = load_model(metadata['path'])  # trusted local artifacts only
 forecast = portfolio.predict({'action': 'run', 'yardline_100': 50})
 sample = portfolio.sample({'action': 'dropback', 'yardline_100': 50}, seed=42)[0]
 assert sample['source'] is None
@@ -93,9 +93,9 @@ calibration. Timing, elapsed duration, between-play runoff and out-of-bounds rem
 marks are presented as observations for a synthetic endpoint.
 
 ```sh
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.support_repair_report
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.support_repair_artifact
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.support_repair_package
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.support_repair_report
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.support_repair_artifact
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run python -m football_transition.predictive.support_repair_package
 ```
 
 These stages preserve completed outputs and refuse overwrite. The bundle retains
