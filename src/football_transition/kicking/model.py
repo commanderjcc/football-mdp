@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import expit
 
-from football_transition.explainable.field_goal import MonotoneFieldGoal
+from football_transition.core.field_goal import MonotoneFieldGoal
 from football_transition.mdp_optimized.weather.nflverse_game_weather import GameWeather
 
 # Ten yards to the uprights and a typical eight-yard hold behind the line.

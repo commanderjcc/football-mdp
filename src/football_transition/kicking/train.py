@@ -12,10 +12,10 @@ import pandas as pd
 from scipy.optimize import brentq
 from scipy.special import expit
 
-from football_transition.explainable.evaluation import paired_game_bootstrap
-from football_transition.explainable.field_goal import MonotoneFieldGoal
-from football_transition.explainable.tracking import digest, write_json
+from football_transition.core.evaluation import paired_game_bootstrap
+from football_transition.core.field_goal import MonotoneFieldGoal
 from football_transition.mdp_optimized.weather.nflverse_game_weather import game_weather
+from football_transition.tracking import digest, write_json
 
 from .model import (
     CLOCK_TERMS,
