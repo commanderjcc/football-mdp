@@ -1,3 +1,5 @@
+See [NFL punt transitions](PUNT.md) for the joint punt model, including touchbacks and muffs.
+
 # NFL field-goal make probability
 
 The model estimates the chance an ordinary, valid NFL field-goal attempt is made. Blocks count as failures. The training cohort keeps penalties where the kick result stands and excludes nullified and deleted plays, fair-catch free kicks, tries, and outcomes that lack a clear result. The probability is for an attempted kick and does not describe what happens on a miss, a block, or a play that never results in a kick.
