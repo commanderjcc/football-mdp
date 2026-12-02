@@ -3,7 +3,7 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from football_transition.explainable.team_strength import (
+from football_transition.mdp_optimized.team_strength.opponent_adjusted_rolling import (
     EXCLUSION_FLAGS,
     TeamRating,
     pregame_strengths,

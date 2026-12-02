@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_transition.explainable.team_strength import (
+from football_transition.explainable.tracking import digest, write_json
+from football_transition.mdp_optimized.team_strength.opponent_adjusted_rolling import (
     ACTIONS,
     HALF_LIFE_DAYS,
     LEAGUE_SEEDS,
@@ -17,7 +18,6 @@ from football_transition.explainable.team_strength import (
     pregame_strengths,
     prepare_strength_plays,
 )
-from football_transition.explainable.tracking import digest, write_json
 
 HISTORY_SEASONS = (2021, 2022, 2023)
 HOLDOUT_SEASON = 2024

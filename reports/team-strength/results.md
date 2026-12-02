@@ -82,7 +82,7 @@ improve the existing field-conditioned kernel or event log loss remains open.
 
 ## Use and reproduction
 
-`football_transition.explainable.team_strength.prepare_strength_plays` projects
+`football_transition.mdp_optimized.team_strength.opponent_adjusted_rolling.prepare_strength_plays` projects
 nflverse records into the feature's history format. Use
 `pregame_strengths(history, game_date)` once before the game and query
 `snapshot.matchup(action, offense_team, defense_team)` for either broad action.
@@ -92,7 +92,7 @@ recency-weighted play counts so neutral estimates with no support are visible.
 Keep the same snapshot for every simulated state of the game.
 
 ```sh
-uv run python scripts/explainable/report_team_strength.py --raw-dir data/raw
+uv run python scripts/mdp_optimized/report_team_strength.py --raw-dir data/raw
 ```
 
 The benchmark JSON records the exact SHA-256 of each free public nflverse
