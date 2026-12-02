@@ -11,14 +11,14 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import OneHotEncoder
 
-from football_transition.explainable.data import RAW_COLUMNS, action_support, prepare_frame
-from football_transition.explainable.evaluation import paired_game_bootstrap
-from football_transition.explainable.tracking import digest
+from football_transition.core.evaluation import paired_game_bootstrap
+from football_transition.core.plays import RAW_COLUMNS, action_support, prepare_frame
 from football_transition.mdp_optimized.stadium.nflverse_schedule import (
     SCHEDULE_COLUMNS,
     STADIUM_FEATURES,
     add_stadium_features,
 )
+from football_transition.tracking import digest
 
 FIT_SEASONS = (2021, 2022, 2023)
 HOLDOUT_SEASON = 2024
