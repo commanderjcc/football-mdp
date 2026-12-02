@@ -4,8 +4,8 @@ Run from the repository root:  uv run python reports/live-play-timing/validate.p
 
 Inputs (Git-ignored ``data/``): nflverse play-by-play 2021-2025, nflverse games
 (referee), Big Data Bowl 2025 plays and tracking. Writes aggregate tables to
-``reports/live-play-timing/tables.md`` and registers a tracked run under
-``experiments/``. No BDB row-level data leaves ``data/``/``experiments/``.
+the tracked run under ``experiments/`` (``--dry-run``: ``data/live-play-timing/``);
+``results.md`` reproduces them. No BDB row-level data leaves ``data/``/``experiments/``.
 """
 from __future__ import annotations
 
@@ -29,7 +29,10 @@ BDB_WEEKS = range(1, 10)
 # Tracking events that end the down. The dead ball is the LAST of these after the snap,
 # so an interception or fumble return ends at its tackle / out of bounds / touchdown.
 BDB_END_EVENTS = ['tackle', 'out_of_bounds', 'touchdown', 'pass_outcome_incomplete', 'pass_outcome_touchdown',
-                  'qb_sack', 'qb_slide', 'qb_kneel', 'qb_spike', 'safety', 'touchback']
+                  'autoevent_passinterrupted', 'qb_sack', 'qb_spike', 'safety', 'touchback']
+# A slide or kneel starts the end of the down; used only when no event above follows the snap.
+BDB_FALLBACK_END_EVENTS = ['qb_slide', 'qb_kneel']
+BDB_MIN_CELL = 10  # Suppress BDB-derived cells smaller than this (competition terms: aggregates only).
 BDB_SNAP_EVENTS = ['ball_snap', 'snap_direct']
 RAW_COLUMNS = ['game_id', 'old_game_id', 'play_id', 'home_team', 'posteam', 'defteam', 'stadium', 'desc',
                'complete_pass', 'incomplete_pass', 'interception', 'fumble', 'fumble_lost', 'sack', 'touchdown',
@@ -139,7 +142,6 @@ def action(p: pd.DataFrame) -> pd.Series:
 
 
 def load_bdb() -> pd.DataFrame:
-    plays = pd.read_csv(DATA / 'bdb2025/plays.csv', usecols=['gameId', 'playId', 'playNullifiedByPenalty'])
     rows = []
     for week in BDB_WEEKS:
         t = pq.read_table(DATA / f'bdb2025/tracking_week_{week}.parquet',
@@ -151,15 +153,20 @@ def load_bdb() -> pd.DataFrame:
             snap_frame=('frameId', 'min'), snap_time=('time', 'min'))
         t = t.join(snap, on=['gameId', 'playId'])
         after = t[t.frameId > t.snap_frame]
-        end = after[after.event.isin(BDB_END_EVENTS)].sort_values('frameId').groupby(['gameId', 'playId']).agg(
-            end_time=('time', 'last'), end_event=('event', 'last'), end_events=('event', 'nunique'))
+        ordered = after.sort_values('frameId')
+        key = ['gameId', 'playId']
+        strict = ordered[ordered.event.isin(BDB_END_EVENTS)].groupby(key).agg(
+            end_time=('time', 'last'), end_event=('event', 'last'))
+        soft = ordered[ordered.event.isin(BDB_FALLBACK_END_EVENTS)].groupby(key).agg(
+            end_time=('time', 'last'), end_event=('event', 'last'))
+        end = strict.combine_first(soft)
         events = after.groupby(['gameId', 'playId']).event.agg(lambda e: set(e))
         frame = snap.join(end, how='left').join(events.rename('events'))
         frame['has_lateral'] = frame.events.map(lambda e: 'lateral' in e if isinstance(e, set) else False)
         frame['has_fumble'] = frame.events.map(lambda e: bool(e & {'fumble', 'qb_strip_sack'})
                                               if isinstance(e, set) else False)
         rows.append(frame.drop(columns='events').reset_index())
-    b = pd.concat(rows, ignore_index=True).merge(plays, on=['gameId', 'playId'], how='left')
+    b = pd.concat(rows, ignore_index=True)
     b['bdb_seconds'] = (b.end_time - b.snap_time).dt.total_seconds()
     b['old_game_id'] = b.gameId.astype(str)
     b['play_id'] = b.playId.astype(float)
@@ -178,7 +185,7 @@ def coverage(p: pd.DataFrame) -> None:
     status = status.reindex([s for s, _ in STATUS_ORDER if s in status.index] + ['All'])
     table('status_by_season', 'Label status of snap rows by season', status,
           'First matching reason in `STATUS_ORDER`. 2021 has no `end_clock_time`.')
-    scrim = snaps[~snaps.live_label_status.isin(['try', 'kickoff', 'not_a_snap'])]
+    scrim = snaps[~snaps.live_label_status.isin(['try', 'kickoff', 'not_a_snap']) & snaps.season.ge(2022)]
     share = pd.crosstab(scrim.action, scrim.live_label_status.eq('ok'), normalize='index').rename(
         columns={True: 'share_ok', False: 'share_excluded'})
     share['n'] = scrim.action.value_counts()
@@ -199,10 +206,13 @@ def resolution(p: pd.DataFrame) -> None:
         rows[season] = {'n_start': len(ms_start), 'frac_start_whole_s': (ms_start == 0).mean(),
                         'frac_end_whole_s': (ms_end == 0).mean(),
                         'frac_ms_last_digit_037': ms_end.mod(10).isin([0, 3, 7]).mean(),
-                        'frac_both_ms_frame_grid': (ms_start.mod(10).isin([0, 3, 7])).mean()}
+                        'frac_start_ms_037': (ms_start.mod(10).isin([0, 3, 7])).mean(),
+                        'frac_ok_rows_whole_s': ((g.start.dt.microsecond == 0) | (g.end.dt.microsecond == 0))[
+                            g.live_label_status.eq('ok')].mean()}
     table('timestamp_resolution', 'Timestamp resolution (snap rows)', pd.DataFrame.from_dict(rows, orient='index'),
           'Milliseconds ending in 0/3/7 = a 1/30 s (video frame) grid. A true 1/30 s grid has 1/30 = 3.3% of '
-          'stamps on whole seconds; the excess are whole-second (manual) entries.')
+          'stamps on whole seconds; the excess whole-second starts sit almost entirely on rows missing '
+          'end_clock_time (and 2022 punts/field goals), so few `ok` rows are affected.')
     w = p[p.season.ge(2022) & p.clock_stop_reason.isin(['incomplete_pass']) & p.gc_next.notna() &
           p.next_clock.gt(0) & p.penalty.ne(1)].copy()
     w['start_whole'] = (w.start.dt.microsecond == 0)
@@ -217,10 +227,11 @@ def clock_stopping(p: pd.DataFrame) -> pd.DataFrame:
     # Punts and field goals stop the clock at the dead ball; the next snap restarts it.
     c['err'] = c.timestamp_seconds - c.gc_next
     c['venue'] = c.home_team
-    table('stop_by_action', 'Clock-stopping plays: timestamp label minus game-clock difference, by action',
+    table('stop_by_action', 'Clock-stopping plays: timestamp label minus game-clock difference (d), by action',
           grouped(c, 'action', 'err'),
           'Clean `ok` rows whose outcome stops the clock until the snap; next record in the same quarter with '
-          'clock > 0. Positive = timestamp longer.')
+          'clock > 0. Positive = timestamp longer. d is a difference, not label error: the game clock '
+          'includes operator lag and whole-second quantization of two readings.')
     table('stop_by_season', 'Clock-stopping plays by season', grouped(c, 'season', 'err'))
     table('stop_by_quarter', 'Clock-stopping plays by quarter', grouped(c, 'qtr', 'err'))
     oob = c[c.action.isin(['run_out_of_bounds', 'completion_out_of_bounds'])]
@@ -238,7 +249,7 @@ def clock_stopping(p: pd.DataFrame) -> pd.DataFrame:
     spread.loc['games'] = len(per_game)
     spread.loc['games |median| > 0.5 s'] = (per_game['median'].abs() > 0.5).sum()
     spread.loc['games |median| > 1 s'] = (per_game['median'].abs() > 1).sum()
-    table('stop_per_game', 'Per-game median error (games with >= 15 clock-stopping plays)', spread)
+    table('stop_per_game', 'Per-game median difference (games with >= 15 clock-stopping plays)', spread)
     # Rounding of the displayed clock: which integer conversion of the timestamp matches the game clock?
     x = c[c.action.eq('incomplete_pass')]
     r = pd.DataFrame({'floor': (np.floor(x.timestamp_seconds) == x.gc_next).mean(),
@@ -252,21 +263,24 @@ def clock_stopping(p: pd.DataFrame) -> pd.DataFrame:
                for d in [-0.25, 0.0, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5]}
     table('rounding_offset', 'Incomplete passes: share where game clock = round(timestamp + delta)',
           pd.DataFrame(offsets, index=['share_exact']),
-          'The best delta is the mean lag of the clock operator behind the NGS snap/end marks.')
-    fractional = x.assign(frac_bin=(x.timestamp_seconds % 1).round(1).clip(upper=0.9))
-    table('rounding_by_fraction', 'Incomplete passes: error by fractional part of the timestamp label',
+          'Flat across +0.10..+0.25: the game-clock difference of two independently truncated readings '
+          'does not identify a single offset. Only ~57% match exactly for any delta.')
+    fractional = x.assign(frac_bin=np.floor((x.timestamp_seconds % 1) * 10) / 10)
+    table('rounding_by_fraction', 'Incomplete passes: difference by fractional part of the timestamp label',
           grouped(fractional, 'frac_bin', 'err'))
     # Is a missing timestamp informative? Compare the game-clock label where both exist and where not.
     base = p[p.season.ge(2022) & p.action.isin(STOP_ACTIONS) & p.clock_restart.eq('snap') &
              p.live_label_status.isin(['ok', 'missing_timestamp']) & p.gc_next.notna() & p.next_clock.gt(0)]
-    miss = base.assign(timestamp=np.where(base.live_label_status.eq('ok'), 'present', 'missing'))
+    later = base[base.season.ge(2023)]  # 2022 is missing far more often; keep the comparison within 2023-2025.
+    miss = later.assign(timestamp=np.where(later.live_label_status.eq('ok'), 'present', 'missing'))
     rows = {}
     for (a, t), g in miss.groupby(['action', 'timestamp']):
         rows[(a, t)] = {'n': len(g), 'gc_median': g.gc_next.median(), 'gc_mean': g.gc_next.mean(),
                         'gc_p90': g.gc_next.quantile(0.9)}
-    table('missing_informative', 'Clock-stopping plays: game-clock label by timestamp presence',
+    table('missing_informative', 'Clock-stopping plays, 2023-2025: game-clock label by timestamp presence',
           pd.DataFrame.from_dict(rows, orient='index'),
-          'If missing timestamps were random, game-clock durations would match across the two groups.')
+          'If missing timestamps were random, game-clock durations would match across the two groups. '
+          'Medians only; still confounded by venue.')
     scrim = p[p.season.ge(2022) & p.play_type.isin(['pass', 'run'])]
     venue = scrim.end.isna().groupby([scrim.season, scrim.home_team]).mean().rename('share_missing_end')
     worst = venue.groupby(level=0, group_keys=False).nlargest(3).to_frame()
@@ -284,8 +298,6 @@ def clock_flag(p: pd.DataFrame) -> None:
     v = p[p.season.ge(2022) & p.timestamp_seconds.notna() & nxt & p.gc_next.notna() & p.next_clock.gt(0) &
           p.clock_restart.notna()].copy()
     v['excess'] = v.gc_next - v.timestamp_seconds
-    v['window'] = np.where(((v.qtr == 2) & (v.dead_clock <= 120)) | (v.qtr.isin([4, 5]) & (v.dead_clock <= 300)),
-                           'in_window', 'outside')
     rows = {}
     for (reason, q), g in v.groupby(['clock_stop_reason', 'qtr']):
         rows[(reason, int(q))] = {'n': len(g), 'restart': g.clock_restart.iloc[0],
@@ -311,42 +323,46 @@ def tracking(p: pd.DataFrame, b: pd.DataFrame) -> pd.DataFrame:
     m['end_offset'] = (m.end - m.end_time).dt.total_seconds()
     m['err'] = m.timestamp_seconds - m.bdb_seconds
     cov = pd.DataFrame({'bdb_plays': [len(b)], 'matched_to_pbp': [len(m)],
-                        'nullified_by_penalty': [int(b.playNullifiedByPenalty.eq('Y').sum())],
                         'no_end_event': [int(b.end_time.isna().sum())],
                         'matched_ok_label': [int(m.live_label_status.eq('ok').sum())]})
     table('bdb_coverage', 'BDB 2025 (2022 weeks 1-9) coverage', cov.T.rename(columns={0: 'plays'}),
-          f'Snap = first of {BDB_SNAP_EVENTS}. Dead ball = last of {BDB_END_EVENTS} after the snap.')
-    ok = m[m.live_label_status.eq('ok') & m.playNullifiedByPenalty.ne('Y') & m.end_time.notna()].copy()
+          f'Snap = first of {BDB_SNAP_EVENTS}. Dead ball = last of {BDB_END_EVENTS} after the snap, else '
+          f'last of {BDB_FALLBACK_END_EVENTS}. 7 BDB plays carry only an auto-detected snap and are omitted. '
+          'BDB `playNullifiedByPenalty` is N on every play; penalties are excluded via the pbp status. '
+          f'Cells with n < {BDB_MIN_CELL} are suppressed in all BDB tables.')
+    ok = m[m.live_label_status.eq('ok') & m.end_time.notna()].copy()
     ok['category'] = np.select(
         [ok.action.eq('sack'), ok.clock_restart.eq('running') & ok.action.eq('run_inbounds'),
          ok.clock_restart.eq('running') & ok.action.eq('completion_inbounds'),
          ok.clock_restart.eq('running'), ok.clock_restart.eq('ready'), ok.clock_restart.eq('snap')],
         ['sack', 'running_clock_run', 'running_clock_completion', 'running_clock_other',
          'out_of_bounds_restart_on_ready', 'clock_stopping'], default='other')
-    table('bdb_snap_offset', 'time_of_day minus tracking snap frame (s)', grouped(ok, 'category', 'snap_offset'))
+    table('bdb_snap_offset', 'time_of_day minus tracking snap frame (s)', grouped(ok, 'category', 'snap_offset', min_n=BDB_MIN_CELL))
     table('bdb_end_offset', 'end_clock_time minus tracking dead-ball event (s)',
-          grouped(ok, 'category', 'end_offset'))
+          grouped(ok, 'category', 'end_offset', min_n=BDB_MIN_CELL))
     table('bdb_err_category', 'Timestamp label minus tracking snap-to-dead-ball, by category',
-          grouped(ok, 'category', 'err'), 'Tracking is 10 Hz (0.1 s); its "dead ball" is the event frame, '
+          grouped(ok, 'category', 'err', min_n=BDB_MIN_CELL), 'Tracking is 10 Hz (0.1 s); its "dead ball" is the event frame, '
           'not the whistle.')
-    table('bdb_err_action', 'Timestamp label minus tracking duration, by action', grouped(ok, 'action', 'err'))
+    table('bdb_err_action', 'Timestamp label minus tracking duration, by action', grouped(ok, 'action', 'err', min_n=BDB_MIN_CELL))
     table('bdb_err_end_event', 'Timestamp label minus tracking duration, by tracking end event',
-          grouped(ok, 'end_event', 'err'))
+          grouped(ok, 'end_event', 'err', min_n=BDB_MIN_CELL))
     ok['complication'] = np.select([ok.has_lateral, ok.has_fumble, ok.return_yards.fillna(0).ge(20)],
                                    ['lateral', 'fumble', 'return_20_plus'], default='none')
-    table('bdb_complications', 'Laterals, fumbles and long returns vs tracking', grouped(ok, 'complication', 'err'))
+    table('bdb_complications', 'Laterals, fumbles and long returns vs tracking', grouped(ok, 'complication', 'err', min_n=BDB_MIN_CELL))
     venue = grouped(ok, 'home_team', 'err', min_n=50)
     spread = pd.DataFrame({'venues': [len(venue)], 'min_median': [venue['median'].min()],
                            'max_median': [venue['median'].max()], 'max_mae': [venue['mae'].max()],
                            'min_within_0.5s': [venue['within_0.5s'].min()]})
     table('bdb_venue', 'Timestamp minus tracking: spread across home teams (venues with >= 50 plays)', spread)
-    ok['long_play'] = pd.cut(ok.bdb_seconds, [0, 3, 5, 7, 10, 60])
-    table('bdb_by_duration', 'Error by tracking duration bin', grouped(ok, 'long_play', 'err'))
+    agree = pd.crosstab(ok.out_of_bounds.eq(1).map({True: 'pbp_out_of_bounds', False: 'pbp_inbounds'}),
+                        ok.end_event.eq('out_of_bounds').map({True: 'tracking_ends_oob', False: 'tracking_other'}))
+    table('bdb_oob_agreement', 'Out-of-bounds flag: pbp vs last tracking end event (BDB, ok plays)', agree,
+          'Disagreements would flip clock_restart between running and ready/snap.')
     # Running-clock plays: compare the game-clock difference too (which includes runoff).
     running = ok[ok.category.isin(['running_clock_run', 'running_clock_completion'])]
     gc = running.assign(gc_minus_tracking=running.gc_next - running.bdb_seconds)
     table('bdb_running_gc', 'Running-clock plays: next-row game-clock difference minus tracking (runoff included)',
-          grouped(gc, 'category', 'gc_minus_tracking'))
+          grouped(gc, 'category', 'gc_minus_tracking', min_n=BDB_MIN_CELL))
     stops = ok[ok.category.eq('clock_stopping') & ok.gc_next.notna() & ok.next_clock.gt(0)]
     three = pd.DataFrame({'timestamp_minus_tracking': summary(stops.err),
                           'gameclock_minus_tracking': summary(stops.gc_next - stops.bdb_seconds),
@@ -354,7 +370,7 @@ def tracking(p: pd.DataFrame, b: pd.DataFrame) -> pd.DataFrame:
     table('bdb_three_way', 'Clock-stopping plays in BDB: three-way comparison', three)
     excluded = m[m.live_label_status.ne('ok') & m.timestamp_seconds.notna() & m.end_time.notna()]
     table('bdb_excluded_status', 'Excluded-status plays (with timestamps) vs tracking',
-          grouped(excluded.assign(err=excluded.timestamp_seconds - excluded.bdb_seconds), 'live_label_status', 'err'))
+          grouped(excluded.assign(err=excluded.timestamp_seconds - excluded.bdb_seconds), 'live_label_status', 'err', min_n=BDB_MIN_CELL))
     return ok
 
 
@@ -370,13 +386,12 @@ def obvious_timeouts(p: pd.DataFrame, bdb: pd.DataFrame) -> None:
     table('timeout_reaction', 'Obvious timeouts: game clock to the timeout minus timestamp live time (reaction)',
           grouped(t, 'caller', 'reaction'),
           'Running-clock inbounds run / completion / sack, `ok` label, trailing-or-tied team calls the next '
-          'record\'s timeout, Q4 dead clock <= 5:00 or Q2 <= 2:00. Expected about +1 to +2 s.')
+          'record\'s timeout, Q4 dead clock <= 5:00 or Q2 <= 2:00. The next record being a timeout does not '
+          'make it immediate: the right tail is huddle/pre-snap timeouts, so read medians. A constant '
+          'timestamp bias is indistinguishable from reaction time; the live-time-bin table is the test.')
     t['live_bin'] = pd.cut(t.timestamp_seconds, [0, 3, 4, 5, 6, 8, 30])
     table('timeout_reaction_live', 'Obvious-timeout reaction by timestamp live-time bin (flat = no scale error)',
           grouped(t, 'live_bin', 'reaction'))
-    quick = t[t.reaction.le(5)]
-    table('timeout_reaction_quick', 'Obvious-timeout reaction, timeouts within 5 s of game clock (immediate calls)',
-          grouped(quick, 'caller', 'reaction'))
     table('timeout_reaction_season', 'Obvious-timeout reaction by season', grouped(t, 'season', 'reaction'))
     table('timeout_reaction_quarter', 'Obvious-timeout reaction by quarter', grouped(t, 'qtr', 'reaction'))
     table('timeout_reaction_action', 'Obvious-timeout reaction by action', grouped(t, 'action', 'reaction'))
@@ -384,8 +399,7 @@ def obvious_timeouts(p: pd.DataFrame, bdb: pd.DataFrame) -> None:
     o = t.merge(bdb[['old_game_id', 'play_id', 'bdb_seconds']], on=['old_game_id', 'play_id'])
     if len(o):
         both = pd.DataFrame({'gc_to_timeout_minus_tracking': summary(o.gc_next - o.bdb_seconds),
-                             'timestamp_minus_tracking': summary(o.timestamp_seconds - o.bdb_seconds),
-                             'reaction_vs_timestamp': summary(o.reaction)}).T
+                             'timestamp_minus_tracking': summary(o.timestamp_seconds - o.bdb_seconds)}).T
         table('timeout_bdb_overlap', 'Obvious timeouts that are also in BDB tracking', both)
 
 
@@ -411,12 +425,11 @@ def edge_cases(p: pd.DataFrame, stops: pd.DataFrame) -> None:
                         'games_spanning_utc_midnight': [int(cross.groupby('game_id').start.agg(
                             lambda x: x.dt.date.nunique() > 1).sum())]})
     table('midnight', 'UTC midnight crossings', mid, 'Full ISO timestamps carry the date, so durations are unaffected.')
-    special = s[s.live_label_status.isin(['penalty', 'replay_review']) & s.timestamp_seconds.notna() &
-                s.clock_restart.eq('snap') | (s.live_label_status.isin(['penalty', 'replay_review']) &
-                                              s.incomplete_pass.eq(1))]
-    special = special[special.gc_next.notna() & special.next_clock.gt(0)]
+    special = s[s.timestamp_seconds.notna() & s.gc_next.notna() & s.next_clock.gt(0) & (
+        (s.live_label_status.eq('penalty') & s.incomplete_pass.eq(1)) |
+        (s.live_label_status.eq('replay_review') & s.clock_restart.eq('snap')))]
     special = special.assign(err=special.timestamp_seconds - special.gc_next)
-    table('excluded_vs_gc', 'Penalty and review plays (incomplete or clock-stopping) vs game clock',
+    table('excluded_vs_gc', 'Penalties on incomplete passes, and reviewed clock-stopping plays, vs game clock',
           grouped(special, 'live_label_status', 'err'),
           'Penalty plays often stop the clock for enforcement and the next record may be the replayed down.')
     ks = s[s.action.isin(['kneel', 'spike']) & s.live_label_status.eq('ok')]
@@ -429,8 +442,10 @@ def edge_cases(p: pd.DataFrame, stops: pd.DataFrame) -> None:
         default='none'))
     table('complications_vs_gc', 'Clock-stopping plays with laterals, fumbles or long returns vs game clock',
           grouped(comp, 'complication', 'err'))
-    long = s[s.live_label_status.eq('ok')].assign(yards=pd.cut(s.yards_gained, [-100, 0, 10, 20, 40, 110]))
-    table('live_by_yards', 'Live time by yards gained (ok labels): sanity check', grouped(long, 'yards',
+    long = s[s.live_label_status.eq('ok') & s.action.isin(['run_inbounds', 'run_out_of_bounds',
+                                                            'completion_inbounds', 'completion_out_of_bounds'])]
+    long = long.assign(yards=pd.cut(long.yards_gained, [-100, 0, 10, 20, 40, 110]))
+    table('live_by_yards', 'Runs and completions: live time by yards gained (ok labels), sanity check', grouped(long, 'yards',
                                                                                           'timestamp_seconds'))
     kick = p[p.season.ge(2022) & p.play_type.eq('kickoff') & p.timestamp_seconds.notna() & p.penalty.ne(1) &
              p.gc_next.notna() & p.next_clock.gt(0)]
@@ -464,7 +479,8 @@ def analyse() -> str:
 
 def main() -> None:
     if '--dry-run' in sys.argv:  # Iterate on tables without recording a run.
-        (OUT / 'tables.md').write_text(analyse())
+        (DATA / 'live-play-timing').mkdir(parents=True, exist_ok=True)
+        (DATA / 'live-play-timing/tables.md').write_text(analyse())
         return
     files = [DATA / f'raw/play_by_play_{s}.parquet' for s in SEASONS]
     files += [DATA / 'external/nflverse_games.csv', DATA / 'bdb2025/plays.csv']
@@ -478,7 +494,8 @@ def main() -> None:
                  'retrieved_at': 'copied from a sibling worktree; download time unknown'}]
     dataset = register_dataset(ROOT, files, sources=sources,
                                recipe={'version': 1, 'label': 'live_time.live_time_labels',
-                                       'bdb_end_events': BDB_END_EVENTS, 'bdb_snap_events': BDB_SNAP_EVENTS},
+                                       'bdb_end_events': BDB_END_EVENTS, 'bdb_snap_events': BDB_SNAP_EVENTS,
+                                       'bdb_fallback_end_events': BDB_FALLBACK_END_EVENTS},
                                destination=DATA / 'live-play-timing/manifest.json')
     config = {'label_definition': LABEL_DEFINITION, 'status_order': STATUS_ORDER}
     with Run(ROOT, name='live-play-timing-validation', dataset=dataset, config=config,
@@ -486,7 +503,6 @@ def main() -> None:
              features=['time_of_day', 'end_clock_time', 'quarter_seconds_remaining']) as run:
         text = analyse()
         header = f'<!-- generated by validate.py; run {run.manifest["run_id"]} -->\n\n'
-        (OUT / 'tables.md').write_text(header + text)
         (run.path / 'tables.md').write_text(header + text)
         run.artifact(run.path / 'tables.md')
         run.log_metrics(METRICS)
