@@ -1,0 +1,42 @@
+{
+  "ftn_charting_2022.parquet": {
+    "sha256": "2846ef9bcc5f7298a5c783fb9a5edc85b3820c0b4943bf60a1217398e412985b",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2022.parquet"
+  },
+  "games.csv": {
+    "sha256": "166456ed4fa84277f18242defcb523bd45ef20d50486ef55ada71c4b71024477",
+    "url": "https://huggingface.co/datasets/ameau01/Big-Data-Bowl-2025/resolve/65a26f59784b8632ccb3c8cb45dcb4cb167b9480/big-data-bowl-data/games.csv"
+  },
+  "nflverse_players.parquet": {
+    "sha256": "6b833d40d9518a5cf5cf94b5c462a83c2aca519528740ba2956a8de9823551f0",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/players/players.parquet"
+  },
+  "play_by_play_2022.parquet": {
+    "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
+  },
+  "player_play.csv": {
+    "sha256": "4dfeba939d0b56e9fca6044c1df709879a22ed239389e155afba571915bd5852",
+    "url": "https://huggingface.co/datasets/ameau01/Big-Data-Bowl-2025/resolve/65a26f59784b8632ccb3c8cb45dcb4cb167b9480/big-data-bowl-data/player_play.csv"
+  },
+  "players.csv": {
+    "sha256": "dc2b5f923e84a16d789d999e88aea670b5495436ab88c24aef7b97b07d723626",
+    "url": "https://huggingface.co/datasets/ameau01/Big-Data-Bowl-2025/resolve/65a26f59784b8632ccb3c8cb45dcb4cb167b9480/big-data-bowl-data/players.csv"
+  },
+  "plays.csv": {
+    "sha256": "a103cbc3a1ddf7678cb6d77ea5f9919c4292b5d55c7876f7cad6cce3d62dca04",
+    "url": "https://huggingface.co/datasets/ameau01/Big-Data-Bowl-2025/resolve/65a26f59784b8632ccb3c8cb45dcb4cb167b9480/big-data-bowl-data/plays.csv"
+  },
+  "tracking_week_7.parquet": {
+    "sha256": "aa6cd545ce24e1de4325729a18c1a1a6aa5039f6e4d3b1e1708e2055e8d892de",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_7.parquet"
+  },
+  "tracking_week_8.parquet": {
+    "sha256": "25a6718ea4ffb21536cb6f5b2fd5f35fde661126aea03d5c1928fa371dc318d9",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_8.parquet"
+  },
+  "tracking_week_9.parquet": {
+    "sha256": "b8c4675c2e58aa20c50f231dfcd75bf1a82a94512511c90ccbce1ebad04f0e08",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_9.parquet"
+  }
+}

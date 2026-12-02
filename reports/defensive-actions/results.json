@@ -1,0 +1,772 @@
+{
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 42,
+    "unit": "game"
+  },
+  "development": {
+    "bdb_any_rush_flags": 6599,
+    "bdb_exact_rusher_count": 6598,
+    "bdb_extra_rushers_positive": 1903,
+    "bdb_family_counts": {
+      "man": 2833,
+      "zone": 7367
+    },
+    "bdb_majority_family": "zone",
+    "by_stratum": {
+      "other_dropback": {
+        "bdb_any_rush_flags": 0,
+        "bdb_exact_rusher_count": 0,
+        "bdb_extra_rushers_positive": 0,
+        "defensive_actions": {
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "pressure": 0,
+          "prevent": 0,
+          "run_focused": 0,
+          "unknown": 0
+        },
+        "ftn_raw_run_blitz_zero": 0,
+        "games": 0,
+        "heavy_box_and_extra_rushers": 0,
+        "heavy_box_known": 0,
+        "heavy_box_positive": 0,
+        "ngs_coverage_charted": 0,
+        "ngs_family": 0,
+        "ngs_prevent_positive": 0,
+        "pff_family": 0,
+        "pff_prevent_known": 0,
+        "pff_prevent_positive": 0,
+        "plays": 0,
+        "prevent_and_extra_rushers": 0,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 0
+      },
+      "run": {
+        "bdb_any_rush_flags": 26,
+        "bdb_exact_rusher_count": 26,
+        "bdb_extra_rushers_positive": 12,
+        "defensive_actions": {
+          "balanced_man": 3,
+          "balanced_zone": 9,
+          "pressure": 12,
+          "prevent": 0,
+          "run_focused": 2,
+          "unknown": 4144
+        },
+        "ftn_raw_run_blitz_zero": 4169,
+        "games": 94,
+        "heavy_box_and_extra_rushers": 6,
+        "heavy_box_known": 4123,
+        "heavy_box_positive": 1519,
+        "ngs_coverage_charted": 0,
+        "ngs_family": 0,
+        "ngs_prevent_positive": 0,
+        "pff_family": 3950,
+        "pff_prevent_known": 4168,
+        "pff_prevent_positive": 0,
+        "plays": 4170,
+        "prevent_and_extra_rushers": 0,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 22
+      },
+      "sack": {
+        "bdb_any_rush_flags": 400,
+        "bdb_exact_rusher_count": 400,
+        "bdb_extra_rushers_positive": 145,
+        "defensive_actions": {
+          "balanced_man": 47,
+          "balanced_zone": 152,
+          "pressure": 144,
+          "prevent": 4,
+          "run_focused": 37,
+          "unknown": 16
+        },
+        "ftn_raw_run_blitz_zero": 0,
+        "games": 94,
+        "heavy_box_and_extra_rushers": 46,
+        "heavy_box_known": 397,
+        "heavy_box_positive": 83,
+        "ngs_coverage_charted": 0,
+        "ngs_family": 0,
+        "ngs_prevent_positive": 0,
+        "pff_family": 380,
+        "pff_prevent_known": 400,
+        "pff_prevent_positive": 4,
+        "plays": 400,
+        "prevent_and_extra_rushers": 1,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 28
+      },
+      "scramble": {
+        "bdb_any_rush_flags": 238,
+        "bdb_exact_rusher_count": 238,
+        "bdb_extra_rushers_positive": 49,
+        "defensive_actions": {
+          "balanced_man": 36,
+          "balanced_zone": 120,
+          "pressure": 49,
+          "prevent": 0,
+          "run_focused": 22,
+          "unknown": 17
+        },
+        "ftn_raw_run_blitz_zero": 0,
+        "games": 75,
+        "heavy_box_and_extra_rushers": 23,
+        "heavy_box_known": 242,
+        "heavy_box_positive": 48,
+        "ngs_coverage_charted": 0,
+        "ngs_family": 0,
+        "ngs_prevent_positive": 0,
+        "pff_family": 231,
+        "pff_prevent_known": 244,
+        "pff_prevent_positive": 0,
+        "plays": 244,
+        "prevent_and_extra_rushers": 0,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 1
+      },
+      "throw": {
+        "bdb_any_rush_flags": 5935,
+        "bdb_exact_rusher_count": 5934,
+        "bdb_extra_rushers_positive": 1697,
+        "defensive_actions": {
+          "balanced_man": 713,
+          "balanced_zone": 2765,
+          "pressure": 1693,
+          "prevent": 21,
+          "run_focused": 527,
+          "unknown": 217
+        },
+        "ftn_raw_run_blitz_zero": 0,
+        "games": 94,
+        "heavy_box_and_extra_rushers": 544,
+        "heavy_box_known": 5908,
+        "heavy_box_positive": 1072,
+        "ngs_coverage_charted": 5936,
+        "ngs_family": 5936,
+        "ngs_prevent_positive": 21,
+        "pff_family": 5639,
+        "pff_prevent_known": 5932,
+        "pff_prevent_positive": 21,
+        "plays": 5936,
+        "prevent_and_extra_rushers": 3,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 154
+      }
+    },
+    "defensive_actions": {
+      "balanced_man": 799,
+      "balanced_zone": 3046,
+      "pressure": 1898,
+      "prevent": 25,
+      "run_focused": 588,
+      "unknown": 4394
+    },
+    "ftn_raw_run_blitz_zero": 4169,
+    "games": 94,
+    "heavy_box_and_extra_rushers": 619,
+    "heavy_box_known": 10670,
+    "heavy_box_positive": 2722,
+    "ngs_coverage_charted": 5936,
+    "ngs_family": 5936,
+    "ngs_prevent_positive": 21,
+    "pff_family": 10200,
+    "pff_prevent_known": 10744,
+    "pff_prevent_positive": 25,
+    "plays": 10750,
+    "prevent_and_extra_rushers": 4,
+    "prevent_and_heavy_box": 0,
+    "turnovers": 205,
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "holdout": {
+    "bdb_any_rush_flags": 2898,
+    "bdb_exact_rusher_count": 2895,
+    "bdb_extra_rushers_positive": 762,
+    "by_stratum": {
+      "run": {
+        "bdb_any_rush_flags": 24,
+        "bdb_exact_rusher_count": 24,
+        "bdb_extra_rushers_positive": 11,
+        "coverage": {
+          "baseline": null,
+          "bdb_vs_ngs": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          },
+          "feature": null,
+          "gain": null,
+          "gain_ci95": null,
+          "games": 0,
+          "n": 0,
+          "valid_bootstrap_draws": 0
+        },
+        "defensive_actions": {
+          "balanced_man": 2,
+          "balanced_zone": 8,
+          "pressure": 11,
+          "prevent": 0,
+          "run_focused": 1,
+          "unknown": 1923
+        },
+        "ftn_raw_run_blitz_zero": 1945,
+        "games": 42,
+        "heavy_box_and_extra_rushers": 6,
+        "heavy_box_known": 1930,
+        "heavy_box_positive": 747,
+        "ngs_coverage_charted": 0,
+        "ngs_family": 0,
+        "ngs_prevent_positive": 0,
+        "pff_family": 1832,
+        "pff_prevent_known": 1941,
+        "pff_prevent_positive": 0,
+        "plays": 1945,
+        "pressure": {
+          "bdb_extra_only": 0,
+          "both_negative": 0,
+          "both_positive": 0,
+          "ftn_blitz_only": 0,
+          "games": 0,
+          "n": 0,
+          "rush_count_agreement": {
+            "bdb_initial_rushers_vs_ftn_rushers": {
+              "agree": 0,
+              "games": 0,
+              "n": 0
+            },
+            "bdb_initial_rushers_vs_ngs_rushers": {
+              "agree": 22,
+              "games": 17,
+              "n": 24
+            },
+            "ngs_rushers_vs_ftn_rushers": {
+              "agree": 0,
+              "games": 0,
+              "n": 0
+            }
+          }
+        },
+        "prevent": {
+          "baseline": null,
+          "baseline_counts": {
+            "fn": 0,
+            "fp": 3,
+            "precision": 0.0,
+            "recall": null,
+            "tn": 21,
+            "tp": 0
+          },
+          "excluded_positives": 0,
+          "feature": null,
+          "feature_counts": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tn": 24,
+            "tp": 0
+          },
+          "gain": null,
+          "gain_ci95": null,
+          "games": 17,
+          "n": 24,
+          "pff_vs_ngs_chart": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          },
+          "positive_games": 0,
+          "valid_bootstrap_draws": 0
+        },
+        "prevent_and_extra_rushers": 0,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 9
+      },
+      "sack": {
+        "bdb_any_rush_flags": 188,
+        "bdb_exact_rusher_count": 187,
+        "bdb_extra_rushers_positive": 64,
+        "coverage": {
+          "baseline": null,
+          "bdb_vs_ngs": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          },
+          "feature": null,
+          "gain": null,
+          "gain_ci95": null,
+          "games": 0,
+          "n": 0,
+          "valid_bootstrap_draws": 0
+        },
+        "defensive_actions": {
+          "balanced_man": 19,
+          "balanced_zone": 85,
+          "pressure": 63,
+          "prevent": 1,
+          "run_focused": 13,
+          "unknown": 7
+        },
+        "ftn_raw_run_blitz_zero": 0,
+        "games": 42,
+        "heavy_box_and_extra_rushers": 14,
+        "heavy_box_known": 188,
+        "heavy_box_positive": 27,
+        "ngs_coverage_charted": 0,
+        "ngs_family": 0,
+        "ngs_prevent_positive": 0,
+        "pff_family": 179,
+        "pff_prevent_known": 187,
+        "pff_prevent_positive": 1,
+        "plays": 188,
+        "pressure": {
+          "bdb_extra_only": 18,
+          "both_negative": 109,
+          "both_positive": 46,
+          "ftn_blitz_only": 14,
+          "games": 42,
+          "n": 187,
+          "rush_count_agreement": {
+            "bdb_initial_rushers_vs_ftn_rushers": {
+              "agree": 145,
+              "games": 42,
+              "n": 186
+            },
+            "bdb_initial_rushers_vs_ngs_rushers": {
+              "agree": 157,
+              "games": 42,
+              "n": 187
+            },
+            "ngs_rushers_vs_ftn_rushers": {
+              "agree": 129,
+              "games": 42,
+              "n": 187
+            }
+          }
+        },
+        "prevent": {
+          "baseline": 0.4918918918918919,
+          "baseline_counts": {
+            "fn": 1,
+            "fp": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 182,
+            "tp": 0
+          },
+          "excluded_positives": 0,
+          "feature": 0.5,
+          "feature_counts": {
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tn": 185,
+            "tp": 0
+          },
+          "gain": 0.00810810810810808,
+          "gain_ci95": [
+            0.0,
+            0.017102727013135345
+          ],
+          "games": 42,
+          "n": 186,
+          "pff_vs_ngs_chart": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          },
+          "positive_games": 1,
+          "valid_bootstrap_draws": 1294
+        },
+        "prevent_and_extra_rushers": 0,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 12
+      },
+      "scramble": {
+        "bdb_any_rush_flags": 128,
+        "bdb_exact_rusher_count": 128,
+        "bdb_extra_rushers_positive": 27,
+        "coverage": {
+          "baseline": null,
+          "bdb_vs_ngs": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          },
+          "feature": null,
+          "gain": null,
+          "gain_ci95": null,
+          "games": 0,
+          "n": 0,
+          "valid_bootstrap_draws": 0
+        },
+        "defensive_actions": {
+          "balanced_man": 22,
+          "balanced_zone": 65,
+          "pressure": 27,
+          "prevent": 1,
+          "run_focused": 13,
+          "unknown": 4
+        },
+        "ftn_raw_run_blitz_zero": 0,
+        "games": 39,
+        "heavy_box_and_extra_rushers": 10,
+        "heavy_box_known": 132,
+        "heavy_box_positive": 24,
+        "ngs_coverage_charted": 0,
+        "ngs_family": 0,
+        "ngs_prevent_positive": 0,
+        "pff_family": 130,
+        "pff_prevent_known": 132,
+        "pff_prevent_positive": 1,
+        "plays": 132,
+        "pressure": {
+          "bdb_extra_only": 9,
+          "both_negative": 98,
+          "both_positive": 18,
+          "ftn_blitz_only": 3,
+          "games": 39,
+          "n": 128,
+          "rush_count_agreement": {
+            "bdb_initial_rushers_vs_ftn_rushers": {
+              "agree": 114,
+              "games": 38,
+              "n": 125
+            },
+            "bdb_initial_rushers_vs_ngs_rushers": {
+              "agree": 125,
+              "games": 39,
+              "n": 128
+            },
+            "ngs_rushers_vs_ftn_rushers": {
+              "agree": 112,
+              "games": 38,
+              "n": 125
+            }
+          }
+        },
+        "prevent": {
+          "baseline": 0.984251968503937,
+          "baseline_counts": {
+            "fn": 0,
+            "fp": 4,
+            "precision": 0.2,
+            "recall": 1.0,
+            "tn": 123,
+            "tp": 1
+          },
+          "excluded_positives": 0,
+          "feature": 0.9921259842519685,
+          "feature_counts": {
+            "fn": 0,
+            "fp": 2,
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "tn": 125,
+            "tp": 1
+          },
+          "gain": 0.007874015748031482,
+          "gain_ci95": [
+            0.0,
+            0.01998015873015873
+          ],
+          "games": 39,
+          "n": 128,
+          "pff_vs_ngs_chart": {
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tn": 0,
+            "tp": 0
+          },
+          "positive_games": 1,
+          "valid_bootstrap_draws": 1246
+        },
+        "prevent_and_extra_rushers": 0,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 1
+      },
+      "throw": {
+        "bdb_any_rush_flags": 2558,
+        "bdb_exact_rusher_count": 2556,
+        "bdb_extra_rushers_positive": 660,
+        "coverage": {
+          "baseline": 0.746809386578839,
+          "bdb_vs_ngs": {
+            "fn": 32,
+            "fp": 74,
+            "precision": 0.8873668188736682,
+            "recall": 0.9479674796747968,
+            "tn": 1740,
+            "tp": 583
+          },
+          "feature": 0.9563606422396048,
+          "gain": 0.20955125566076582,
+          "gain_ci95": [
+            0.18284963048922007,
+            0.23587839028029875
+          ],
+          "games": 42,
+          "n": 2429,
+          "valid_bootstrap_draws": 2000
+        },
+        "defensive_actions": {
+          "balanced_man": 253,
+          "balanced_zone": 1261,
+          "pressure": 655,
+          "prevent": 16,
+          "run_focused": 294,
+          "unknown": 79
+        },
+        "ftn_raw_run_blitz_zero": 0,
+        "games": 42,
+        "heavy_box_and_extra_rushers": 244,
+        "heavy_box_known": 2555,
+        "heavy_box_positive": 538,
+        "ngs_coverage_charted": 2558,
+        "ngs_family": 2558,
+        "ngs_prevent_positive": 12,
+        "pff_family": 2429,
+        "pff_prevent_known": 2550,
+        "pff_prevent_positive": 16,
+        "plays": 2558,
+        "pressure": {
+          "bdb_extra_only": 234,
+          "both_negative": 1740,
+          "both_positive": 426,
+          "ftn_blitz_only": 156,
+          "games": 42,
+          "n": 2556,
+          "rush_count_agreement": {
+            "bdb_initial_rushers_vs_ftn_rushers": {
+              "agree": 2106,
+              "games": 42,
+              "n": 2550
+            },
+            "bdb_initial_rushers_vs_ngs_rushers": {
+              "agree": 2120,
+              "games": 42,
+              "n": 2556
+            },
+            "ngs_rushers_vs_ftn_rushers": {
+              "agree": 1916,
+              "games": 42,
+              "n": 2552
+            }
+          }
+        },
+        "prevent": {
+          "baseline": 0.8828199052132701,
+          "baseline_counts": {
+            "fn": 3,
+            "fp": 87,
+            "precision": 0.12121212121212122,
+            "recall": 0.8,
+            "tn": 2445,
+            "tp": 12
+          },
+          "excluded_positives": 1,
+          "feature": 0.8974328593996841,
+          "feature_counts": {
+            "fn": 3,
+            "fp": 13,
+            "precision": 0.48,
+            "recall": 0.8,
+            "tn": 2519,
+            "tp": 12
+          },
+          "gain": 0.014612954186413951,
+          "gain_ci95": [
+            0.011253291102530429,
+            0.018489554482310547
+          ],
+          "games": 42,
+          "n": 2547,
+          "pff_vs_ngs_chart": {
+            "fn": 6,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.625,
+            "tn": 2534,
+            "tp": 10
+          },
+          "positive_games": 10,
+          "valid_bootstrap_draws": 2000
+        },
+        "prevent_and_extra_rushers": 1,
+        "prevent_and_heavy_box": 0,
+        "turnovers": 63
+      }
+    },
+    "coverage": {
+      "baseline": 0.746809386578839,
+      "bdb_vs_ngs": {
+        "fn": 32,
+        "fp": 74,
+        "precision": 0.8873668188736682,
+        "recall": 0.9479674796747968,
+        "tn": 1740,
+        "tp": 583
+      },
+      "feature": 0.9563606422396048,
+      "gain": 0.20955125566076582,
+      "gain_ci95": [
+        0.18284963048922007,
+        0.23587839028029875
+      ],
+      "games": 42,
+      "n": 2429,
+      "valid_bootstrap_draws": 2000
+    },
+    "defensive_actions": {
+      "balanced_man": 296,
+      "balanced_zone": 1419,
+      "pressure": 756,
+      "prevent": 18,
+      "run_focused": 321,
+      "unknown": 2013
+    },
+    "ftn_raw_run_blitz_zero": 1945,
+    "games": 42,
+    "heavy_box_and_extra_rushers": 274,
+    "heavy_box_known": 4805,
+    "heavy_box_positive": 1336,
+    "ngs_coverage_charted": 2558,
+    "ngs_family": 2558,
+    "ngs_prevent_positive": 12,
+    "pff_family": 4570,
+    "pff_prevent_known": 4810,
+    "pff_prevent_positive": 18,
+    "plays": 4823,
+    "pressure": {
+      "bdb_extra_only": 261,
+      "both_negative": 1947,
+      "both_positive": 490,
+      "ftn_blitz_only": 173,
+      "games": 42,
+      "n": 2871,
+      "rush_count_agreement": {
+        "bdb_initial_rushers_vs_ftn_rushers": {
+          "agree": 2365,
+          "games": 42,
+          "n": 2861
+        },
+        "bdb_initial_rushers_vs_ngs_rushers": {
+          "agree": 2424,
+          "games": 42,
+          "n": 2895
+        },
+        "ngs_rushers_vs_ftn_rushers": {
+          "agree": 2157,
+          "games": 42,
+          "n": 2864
+        }
+      }
+    },
+    "prevent": {
+      "baseline": 0.8654422019853967,
+      "baseline_counts": {
+        "fn": 4,
+        "fp": 97,
+        "precision": 0.11818181818181818,
+        "recall": 0.7647058823529411,
+        "tn": 2771,
+        "tp": 13
+      },
+      "excluded_positives": 1,
+      "feature": 0.8797378784149643,
+      "feature_counts": {
+        "fn": 4,
+        "fp": 15,
+        "precision": 0.4642857142857143,
+        "recall": 0.7647058823529411,
+        "tn": 2853,
+        "tp": 13
+      },
+      "gain": 0.014295676429567639,
+      "gain_ci95": [
+        0.011056246019138667,
+        0.018116163032112387
+      ],
+      "games": 42,
+      "n": 2885,
+      "pff_vs_ngs_chart": {
+        "fn": 6,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.625,
+        "tn": 2534,
+        "tp": 10
+      },
+      "positive_games": 12,
+      "valid_bootstrap_draws": 2000
+    },
+    "prevent_and_extra_rushers": 1,
+    "prevent_and_heavy_box": 0,
+    "turnovers": 85,
+    "weeks": [
+      7,
+      8,
+      9
+    ]
+  },
+  "sources": {
+    "ftn_charting_2022.parquet": {
+      "attribution": "FTN Data via nflverse",
+      "sha256": "2846ef9bcc5f7298a5c783fb9a5edc85b3820c0b4943bf60a1217398e412985b",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2022.parquet"
+    },
+    "pbp_participation_2022.parquet": {
+      "attribution": "nflverse / NFL NGS",
+      "sha256": "5f8d349316bf68de487ee0eb926706e65f5a8e37078c1faa37cb07cda2bf9e5e",
+      "terms": "https://nflverse.nflverse.com/#data",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp_participation/pbp_participation_2022.parquet"
+    },
+    "play_by_play_2022.parquet": {
+      "attribution": "nflverse",
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "terms": "https://nflverse.nflverse.com/#data",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
+    },
+    "player_play.csv": {
+      "attribution": "NFL Big Data Bowl 2025 / PFF",
+      "sha256": "4dfeba939d0b56e9fca6044c1df709879a22ed239389e155afba571915bd5852",
+      "terms": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2025/rules",
+      "url": "https://huggingface.co/datasets/ameau01/Big-Data-Bowl-2025/resolve/65a26f59784b8632ccb3c8cb45dcb4cb167b9480/big-data-bowl-data/player_play.csv"
+    },
+    "plays.csv": {
+      "attribution": "NFL Big Data Bowl 2025 / PFF",
+      "sha256": "a103cbc3a1ddf7678cb6d77ea5f9919c4292b5d55c7876f7cad6cce3d62dca04",
+      "terms": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2025/rules",
+      "url": "https://huggingface.co/datasets/ameau01/Big-Data-Bowl-2025/resolve/65a26f59784b8632ccb3c8cb45dcb4cb167b9480/big-data-bowl-data/plays.csv"
+    }
+  }
+}

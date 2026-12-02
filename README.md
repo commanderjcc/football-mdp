@@ -32,6 +32,13 @@ explainable artifacts have their own namespace and store. Existing unprefixed
 are compatibility aliases for the **predictive** family. Prefer the explicit
 family commands in new scripts.
 
+The MDP-optimized model is in development under
+[`football_transition.mdp_optimized`](src/football_transition/mdp_optimized/).
+That package contains the reduced play call labels, pregame strength ratings,
+ordinary-play outcome preparation, and weather and stadium features. The
+individual feature studies are linked from the
+[MDP-optimized guide](docs/mdp_optimized.md).
+
 ## Start here
 
 ```sh

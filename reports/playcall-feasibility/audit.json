@@ -1,0 +1,1356 @@
+{
+  "years": {
+    "2021": {
+      "rows": 35074,
+      "games": 285,
+      "ftn_matches": 0,
+      "offense": {
+        "short_pass": 14233,
+        "interior_run": 7119,
+        "outside_run": 6340,
+        "long_pass": 3343,
+        "unknown": 2316,
+        "screen": 1723
+      },
+      "defense": {
+        "unknown": 15055,
+        "balanced_zone": 9522,
+        "pressure": 5609,
+        "run_focused": 2524,
+        "balanced_man": 2284,
+        "prevent": 80
+      },
+      "both_labeled": 19204,
+      "both_fraction": 0.547528083480641,
+      "turnover_rows_retained": 686,
+      "heavy_box_unresolved": 5434,
+      "coverage_conflicts": 0,
+      "breakdown": {
+        "run": {
+          "rows": 13567,
+          "offense": {
+            "interior_run": 7119,
+            "outside_run": 6340,
+            "unknown": 108
+          },
+          "defense": {
+            "unknown": 13567
+          },
+          "coverage_nonblank": 0,
+          "ftn_matched": 0,
+          "blitz_positive": 0,
+          "blitz_zero": 0,
+          "heavy_box_evidence": 5417
+        },
+        "throw": {
+          "rows": 19303,
+          "offense": {
+            "short_pass": 14233,
+            "long_pass": 3343,
+            "screen": 1723,
+            "unknown": 4
+          },
+          "defense": {
+            "balanced_zone": 9522,
+            "pressure": 4999,
+            "run_focused": 2323,
+            "balanced_man": 2284,
+            "unknown": 95,
+            "prevent": 80
+          },
+          "coverage_nonblank": 19261,
+          "ftn_matched": 0,
+          "blitz_positive": 0,
+          "blitz_zero": 0,
+          "heavy_box_evidence": 3995
+        },
+        "sack": {
+          "rows": 1305,
+          "offense": {
+            "unknown": 1305
+          },
+          "defense": {
+            "unknown": 725,
+            "pressure": 460,
+            "run_focused": 120
+          },
+          "coverage_nonblank": 0,
+          "ftn_matched": 0,
+          "blitz_positive": 0,
+          "blitz_zero": 0,
+          "heavy_box_evidence": 250
+        },
+        "scramble": {
+          "rows": 899,
+          "offense": {
+            "unknown": 899
+          },
+          "defense": {
+            "unknown": 668,
+            "pressure": 150,
+            "run_focused": 81
+          },
+          "coverage_nonblank": 0,
+          "ftn_matched": 0,
+          "blitz_positive": 0,
+          "blitz_zero": 0,
+          "heavy_box_evidence": 130
+        }
+      },
+      "matchups": {
+        "interior_run": {
+          "prevent": 0,
+          "pressure": 0,
+          "run_focused": 0,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 7119
+        },
+        "outside_run": {
+          "prevent": 0,
+          "pressure": 0,
+          "run_focused": 0,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 6340
+        },
+        "screen": {
+          "prevent": 10,
+          "pressure": 365,
+          "run_focused": 221,
+          "balanced_man": 123,
+          "balanced_zone": 986,
+          "unknown": 18
+        },
+        "short_pass": {
+          "prevent": 43,
+          "pressure": 3717,
+          "run_focused": 1725,
+          "balanced_man": 1688,
+          "balanced_zone": 6988,
+          "unknown": 72
+        },
+        "long_pass": {
+          "prevent": 27,
+          "pressure": 916,
+          "run_focused": 375,
+          "balanced_man": 472,
+          "balanced_zone": 1548,
+          "unknown": 5
+        },
+        "unknown": {
+          "prevent": 0,
+          "pressure": 611,
+          "run_focused": 203,
+          "balanced_man": 1,
+          "balanced_zone": 0,
+          "unknown": 1501
+        }
+      },
+      "matchup_games": {
+        "long_pass|balanced_man": 214,
+        "long_pass|balanced_zone": 283,
+        "long_pass|pressure": 271,
+        "long_pass|prevent": 24,
+        "long_pass|run_focused": 196,
+        "screen|balanced_man": 104,
+        "screen|balanced_zone": 270,
+        "screen|pressure": 203,
+        "screen|prevent": 9,
+        "screen|run_focused": 142,
+        "short_pass|balanced_man": 284,
+        "short_pass|balanced_zone": 285,
+        "short_pass|pressure": 285,
+        "short_pass|prevent": 34,
+        "short_pass|run_focused": 281
+      },
+      "prevent": {
+        "rows": 80,
+        "games": 58,
+        "offense": {
+          "short_pass": 43,
+          "long_pass": 27,
+          "screen": 10
+        },
+        "rushers": {
+          "3.0": 33,
+          "4.0": 26,
+          "5.0": 8,
+          "2.0": 6,
+          "1.0": 4,
+          "6.0": 2,
+          "nan": 1
+        },
+        "box": {
+          "3.0": 35,
+          "4.0": 30,
+          "2.0": 7,
+          "5.0": 5,
+          "1.0": 2,
+          "nan": 1
+        },
+        "yardline_min": 19.0,
+        "yardline_max": 99.0
+      },
+      "prevent_proxies": [
+        {
+          "rule": "rush<=3",
+          "eligible": 19241,
+          "tp": 43,
+          "fp": 2104,
+          "fn": 36,
+          "precision": 0.020027945971122497,
+          "recall_eligible": 0.5443037974683544,
+          "prevent_excluded_missing": 1,
+          "recall_all_charted": 0.5375
+        },
+        {
+          "rule": "box<=4",
+          "eligible": 19260,
+          "tp": 74,
+          "fp": 1098,
+          "fn": 5,
+          "precision": 0.06313993174061433,
+          "recall_eligible": 0.9367088607594937,
+          "prevent_excluded_missing": 1,
+          "recall_all_charted": 0.925
+        },
+        {
+          "rule": "rush<=3,box<=4,DB>=6",
+          "eligible": 19214,
+          "tp": 42,
+          "fp": 116,
+          "fn": 31,
+          "precision": 0.26582278481012656,
+          "recall_eligible": 0.5753424657534246,
+          "prevent_excluded_missing": 7,
+          "recall_all_charted": 0.525
+        }
+      ],
+      "box_threshold_sensitivity": {
+        "0": 26048,
+        "1": 9792,
+        "2": 1570
+      },
+      "permissive_run_focused_if_run_blitz_zeros_trusted": 0,
+      "pressure_disagreement": {
+        "eligible_dropbacks": 0,
+        "blitz_with_at_most_4_rushers": 0,
+        "5plus_rushers_zero_blitzers": 0
+      },
+      "quality": {
+        "invalid_nonzero_rusher_counts": 0,
+        "box_source_disagreements": 0,
+        "ftn_box_heavy_disagreement": 0,
+        "screen_disagreements_on_throws": 0
+      },
+      "raw_rows": 49922
+    },
+    "2022": {
+      "rows": 34823,
+      "games": 284,
+      "ftn_matches": 34823,
+      "offense": {
+        "short_pass": 13644,
+        "interior_run": 7020,
+        "outside_run": 6720,
+        "long_pass": 3265,
+        "unknown": 2374,
+        "screen": 1800
+      },
+      "defense": {
+        "unknown": 15346,
+        "balanced_zone": 9291,
+        "pressure": 4988,
+        "run_focused": 2615,
+        "balanced_man": 2499,
+        "prevent": 84
+      },
+      "both_labeled": 18634,
+      "both_fraction": 0.5351061080320478,
+      "turnover_rows_retained": 680,
+      "heavy_box_unresolved": 5431,
+      "coverage_conflicts": 0,
+      "breakdown": {
+        "run": {
+          "rows": 13863,
+          "offense": {
+            "interior_run": 7020,
+            "outside_run": 6720,
+            "unknown": 123
+          },
+          "defense": {
+            "unknown": 13861,
+            "pressure": 2
+          },
+          "coverage_nonblank": 0,
+          "ftn_matched": 13863,
+          "blitz_positive": 2,
+          "blitz_zero": 13861,
+          "heavy_box_evidence": 5431
+        },
+        "throw": {
+          "rows": 18708,
+          "offense": {
+            "short_pass": 13644,
+            "long_pass": 3265,
+            "screen": 1798,
+            "unknown": 1
+          },
+          "defense": {
+            "balanced_zone": 9291,
+            "pressure": 4398,
+            "balanced_man": 2499,
+            "run_focused": 2360,
+            "prevent": 84,
+            "unknown": 76
+          },
+          "coverage_nonblank": 18679,
+          "ftn_matched": 18708,
+          "blitz_positive": 4411,
+          "blitz_zero": 14297,
+          "heavy_box_evidence": 3619
+        },
+        "sack": {
+          "rows": 1344,
+          "offense": {
+            "unknown": 1342,
+            "screen": 2
+          },
+          "defense": {
+            "unknown": 769,
+            "pressure": 424,
+            "run_focused": 151
+          },
+          "coverage_nonblank": 0,
+          "ftn_matched": 1344,
+          "blitz_positive": 424,
+          "blitz_zero": 920,
+          "heavy_box_evidence": 257
+        },
+        "scramble": {
+          "rows": 908,
+          "offense": {
+            "unknown": 908
+          },
+          "defense": {
+            "unknown": 640,
+            "pressure": 164,
+            "run_focused": 104
+          },
+          "coverage_nonblank": 0,
+          "ftn_matched": 908,
+          "blitz_positive": 164,
+          "blitz_zero": 744,
+          "heavy_box_evidence": 147
+        }
+      },
+      "matchups": {
+        "interior_run": {
+          "prevent": 0,
+          "pressure": 1,
+          "run_focused": 0,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 7019
+        },
+        "outside_run": {
+          "prevent": 0,
+          "pressure": 1,
+          "run_focused": 0,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 6719
+        },
+        "screen": {
+          "prevent": 8,
+          "pressure": 406,
+          "run_focused": 222,
+          "balanced_man": 164,
+          "balanced_zone": 987,
+          "unknown": 13
+        },
+        "short_pass": {
+          "prevent": 41,
+          "pressure": 3227,
+          "run_focused": 1724,
+          "balanced_man": 1804,
+          "balanced_zone": 6795,
+          "unknown": 53
+        },
+        "long_pass": {
+          "prevent": 35,
+          "pressure": 765,
+          "run_focused": 414,
+          "balanced_man": 531,
+          "balanced_zone": 1509,
+          "unknown": 11
+        },
+        "unknown": {
+          "prevent": 0,
+          "pressure": 588,
+          "run_focused": 255,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 1531
+        }
+      },
+      "matchup_games": {
+        "interior_run|pressure": 1,
+        "long_pass|balanced_man": 226,
+        "long_pass|balanced_zone": 281,
+        "long_pass|pressure": 262,
+        "long_pass|prevent": 34,
+        "long_pass|run_focused": 196,
+        "outside_run|pressure": 1,
+        "screen|balanced_man": 128,
+        "screen|balanced_zone": 259,
+        "screen|pressure": 207,
+        "screen|prevent": 8,
+        "screen|run_focused": 146,
+        "short_pass|balanced_man": 282,
+        "short_pass|balanced_zone": 284,
+        "short_pass|pressure": 284,
+        "short_pass|prevent": 34,
+        "short_pass|run_focused": 280
+      },
+      "prevent": {
+        "rows": 84,
+        "games": 66,
+        "offense": {
+          "short_pass": 41,
+          "long_pass": 35,
+          "screen": 8
+        },
+        "rushers": {
+          "3.0": 32,
+          "4.0": 24,
+          "2.0": 10,
+          "5.0": 8,
+          "1.0": 5,
+          "6.0": 3,
+          "nan": 2
+        },
+        "box": {
+          "4.0": 33,
+          "3.0": 30,
+          "2.0": 9,
+          "5.0": 5,
+          "1.0": 4,
+          "6.0": 3
+        },
+        "yardline_min": 16.0,
+        "yardline_max": 96.0
+      },
+      "prevent_proxies": [
+        {
+          "rule": "rush<=3",
+          "eligible": 18676,
+          "tp": 47,
+          "fp": 1711,
+          "fn": 35,
+          "precision": 0.026734926052332197,
+          "recall_eligible": 0.573170731707317,
+          "prevent_excluded_missing": 2,
+          "recall_all_charted": 0.5595238095238095
+        },
+        {
+          "rule": "box<=4",
+          "eligible": 18679,
+          "tp": 76,
+          "fp": 981,
+          "fn": 8,
+          "precision": 0.07190160832544938,
+          "recall_eligible": 0.9047619047619048,
+          "prevent_excluded_missing": 0,
+          "recall_all_charted": 0.9047619047619048
+        },
+        {
+          "rule": "rush<=3,box<=4,DB>=6",
+          "eligible": 18659,
+          "tp": 44,
+          "fp": 117,
+          "fn": 34,
+          "precision": 0.2732919254658385,
+          "recall_eligible": 0.5641025641025641,
+          "prevent_excluded_missing": 6,
+          "recall_all_charted": 0.5238095238095238
+        }
+      ],
+      "box_threshold_sensitivity": {
+        "0": 26501,
+        "1": 9454,
+        "2": 1537
+      },
+      "permissive_run_focused_if_run_blitz_zeros_trusted": 5431,
+      "pressure_disagreement": {
+        "eligible_dropbacks": 20922,
+        "blitz_with_at_most_4_rushers": 1262,
+        "5plus_rushers_zero_blitzers": 1895
+      },
+      "quality": {
+        "invalid_nonzero_rusher_counts": 0,
+        "box_source_disagreements": 14264,
+        "ftn_box_heavy_disagreement": 6137,
+        "screen_disagreements_on_throws": 647
+      },
+      "raw_rows": 49434
+    },
+    "2023": {
+      "rows": 34969,
+      "games": 285,
+      "ftn_matches": 34969,
+      "offense": {
+        "short_pass": 13391,
+        "interior_run": 7112,
+        "outside_run": 6327,
+        "long_pass": 3434,
+        "unknown": 2594,
+        "screen": 2111
+      },
+      "defense": {
+        "unknown": 13818,
+        "balanced_zone": 8619,
+        "pressure": 5864,
+        "balanced_man": 4636,
+        "run_focused": 2032
+      },
+      "both_labeled": 18711,
+      "both_fraction": 0.5350739226171752,
+      "turnover_rows_retained": 698,
+      "heavy_box_unresolved": 5283,
+      "coverage_conflicts": 0,
+      "breakdown": {
+        "run": {
+          "rows": 13546,
+          "offense": {
+            "interior_run": 7112,
+            "outside_run": 6327,
+            "unknown": 107
+          },
+          "defense": {
+            "unknown": 13546
+          },
+          "coverage_nonblank": 16,
+          "ftn_matched": 13546,
+          "blitz_positive": 0,
+          "blitz_zero": 13546,
+          "heavy_box_evidence": 5283
+        },
+        "throw": {
+          "rows": 18932,
+          "offense": {
+            "short_pass": 13391,
+            "long_pass": 3434,
+            "screen": 2106,
+            "unknown": 1
+          },
+          "defense": {
+            "balanced_zone": 7670,
+            "pressure": 5177,
+            "balanced_man": 4055,
+            "run_focused": 1805,
+            "unknown": 225
+          },
+          "coverage_nonblank": 18883,
+          "ftn_matched": 18932,
+          "blitz_positive": 5177,
+          "blitz_zero": 13755,
+          "heavy_box_evidence": 3069
+        },
+        "sack": {
+          "rows": 1450,
+          "offense": {
+            "unknown": 1446,
+            "screen": 4
+          },
+          "defense": {
+            "balanced_zone": 503,
+            "pressure": 494,
+            "balanced_man": 309,
+            "run_focused": 114,
+            "unknown": 30
+          },
+          "coverage_nonblank": 1428,
+          "ftn_matched": 1450,
+          "blitz_positive": 494,
+          "blitz_zero": 956,
+          "heavy_box_evidence": 216
+        },
+        "scramble": {
+          "rows": 1041,
+          "offense": {
+            "unknown": 1040,
+            "screen": 1
+          },
+          "defense": {
+            "balanced_zone": 446,
+            "balanced_man": 272,
+            "pressure": 193,
+            "run_focused": 113,
+            "unknown": 17
+          },
+          "coverage_nonblank": 1027,
+          "ftn_matched": 1041,
+          "blitz_positive": 193,
+          "blitz_zero": 848,
+          "heavy_box_evidence": 149
+        }
+      },
+      "matchups": {
+        "interior_run": {
+          "prevent": 0,
+          "pressure": 0,
+          "run_focused": 0,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 7112
+        },
+        "outside_run": {
+          "prevent": 0,
+          "pressure": 0,
+          "run_focused": 0,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 6327
+        },
+        "screen": {
+          "prevent": 0,
+          "pressure": 588,
+          "run_focused": 225,
+          "balanced_man": 439,
+          "balanced_zone": 833,
+          "unknown": 26
+        },
+        "short_pass": {
+          "prevent": 0,
+          "pressure": 3617,
+          "run_focused": 1265,
+          "balanced_man": 2804,
+          "balanced_zone": 5551,
+          "unknown": 154
+        },
+        "long_pass": {
+          "prevent": 0,
+          "pressure": 973,
+          "run_focused": 316,
+          "balanced_man": 812,
+          "balanced_zone": 1288,
+          "unknown": 45
+        },
+        "unknown": {
+          "prevent": 0,
+          "pressure": 686,
+          "run_focused": 226,
+          "balanced_man": 581,
+          "balanced_zone": 947,
+          "unknown": 154
+        }
+      },
+      "matchup_games": {
+        "long_pass|balanced_man": 258,
+        "long_pass|balanced_zone": 277,
+        "long_pass|pressure": 269,
+        "long_pass|run_focused": 149,
+        "screen|balanced_man": 208,
+        "screen|balanced_zone": 268,
+        "screen|pressure": 234,
+        "screen|run_focused": 142,
+        "short_pass|balanced_man": 282,
+        "short_pass|balanced_zone": 285,
+        "short_pass|pressure": 285,
+        "short_pass|run_focused": 254
+      },
+      "prevent": {
+        "rows": 0,
+        "games": 0,
+        "offense": {},
+        "rushers": {},
+        "box": {},
+        "yardline_min": null,
+        "yardline_max": null
+      },
+      "prevent_proxies": [
+        {
+          "rule": "rush<=3",
+          "eligible": 21257,
+          "tp": 0,
+          "fp": 861,
+          "fn": 0,
+          "precision": 0.0,
+          "recall_eligible": null,
+          "prevent_excluded_missing": 0,
+          "recall_all_charted": null
+        },
+        {
+          "rule": "box<=4",
+          "eligible": 21301,
+          "tp": 0,
+          "fp": 1637,
+          "fn": 0,
+          "precision": 0.0,
+          "recall_eligible": null,
+          "prevent_excluded_missing": 0,
+          "recall_all_charted": null
+        },
+        {
+          "rule": "rush<=3,box<=4,DB>=6",
+          "eligible": 21220,
+          "tp": 0,
+          "fp": 140,
+          "fn": 0,
+          "precision": 0.0,
+          "recall_eligible": null,
+          "prevent_excluded_missing": 0,
+          "recall_all_charted": null
+        }
+      ],
+      "box_threshold_sensitivity": {
+        "0": 24884,
+        "1": 8717,
+        "2": 2112
+      },
+      "permissive_run_focused_if_run_blitz_zeros_trusted": 5283,
+      "pressure_disagreement": {
+        "eligible_dropbacks": 21328,
+        "blitz_with_at_most_4_rushers": 891,
+        "5plus_rushers_zero_blitzers": 440
+      },
+      "quality": {
+        "invalid_nonzero_rusher_counts": 1,
+        "box_source_disagreements": 11,
+        "ftn_box_heavy_disagreement": 5,
+        "screen_disagreements_on_throws": 3
+      },
+      "raw_rows": 49665
+    },
+    "2024": {
+      "rows": 34367,
+      "games": 285,
+      "ftn_matches": 34367,
+      "offense": {
+        "short_pass": 13055,
+        "interior_run": 7068,
+        "outside_run": 6451,
+        "long_pass": 3368,
+        "unknown": 2583,
+        "screen": 1842
+      },
+      "defense": {
+        "unknown": 13699,
+        "balanced_zone": 7786,
+        "pressure": 5965,
+        "balanced_man": 5473,
+        "run_focused": 1444
+      },
+      "both_labeled": 18228,
+      "both_fraction": 0.530392527715541,
+      "turnover_rows_retained": 631,
+      "heavy_box_unresolved": 3155,
+      "coverage_conflicts": 0,
+      "breakdown": {
+        "run": {
+          "rows": 13642,
+          "offense": {
+            "interior_run": 7068,
+            "outside_run": 6451,
+            "unknown": 123
+          },
+          "defense": {
+            "unknown": 13641,
+            "pressure": 1
+          },
+          "coverage_nonblank": 22,
+          "ftn_matched": 13642,
+          "blitz_positive": 1,
+          "blitz_zero": 13641,
+          "heavy_box_evidence": 3155
+        },
+        "throw": {
+          "rows": 18264,
+          "offense": {
+            "short_pass": 13055,
+            "long_pass": 3368,
+            "screen": 1841
+          },
+          "defense": {
+            "balanced_zone": 6903,
+            "pressure": 5215,
+            "balanced_man": 4801,
+            "run_focused": 1307,
+            "unknown": 38
+          },
+          "coverage_nonblank": 18244,
+          "ftn_matched": 18264,
+          "blitz_positive": 5215,
+          "blitz_zero": 13049,
+          "heavy_box_evidence": 2126
+        },
+        "sack": {
+          "rows": 1382,
+          "offense": {
+            "unknown": 1382
+          },
+          "defense": {
+            "pressure": 498,
+            "balanced_zone": 472,
+            "balanced_man": 327,
+            "run_focused": 76,
+            "unknown": 9
+          },
+          "coverage_nonblank": 1369,
+          "ftn_matched": 1382,
+          "blitz_positive": 498,
+          "blitz_zero": 884,
+          "heavy_box_evidence": 150
+        },
+        "scramble": {
+          "rows": 1079,
+          "offense": {
+            "unknown": 1078,
+            "screen": 1
+          },
+          "defense": {
+            "balanced_zone": 411,
+            "balanced_man": 345,
+            "pressure": 251,
+            "run_focused": 61,
+            "unknown": 11
+          },
+          "coverage_nonblank": 1068,
+          "ftn_matched": 1079,
+          "blitz_positive": 251,
+          "blitz_zero": 828,
+          "heavy_box_evidence": 87
+        }
+      },
+      "matchups": {
+        "interior_run": {
+          "prevent": 0,
+          "pressure": 1,
+          "run_focused": 0,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 7067
+        },
+        "outside_run": {
+          "prevent": 0,
+          "pressure": 0,
+          "run_focused": 0,
+          "balanced_man": 0,
+          "balanced_zone": 0,
+          "unknown": 6451
+        },
+        "screen": {
+          "prevent": 0,
+          "pressure": 509,
+          "run_focused": 127,
+          "balanced_man": 479,
+          "balanced_zone": 722,
+          "unknown": 5
+        },
+        "short_pass": {
+          "prevent": 0,
+          "pressure": 3707,
+          "run_focused": 942,
+          "balanced_man": 3340,
+          "balanced_zone": 5037,
+          "unknown": 29
+        },
+        "long_pass": {
+          "prevent": 0,
+          "pressure": 999,
+          "run_focused": 239,
+          "balanced_man": 982,
+          "balanced_zone": 1144,
+          "unknown": 4
+        },
+        "unknown": {
+          "prevent": 0,
+          "pressure": 749,
+          "run_focused": 136,
+          "balanced_man": 672,
+          "balanced_zone": 883,
+          "unknown": 143
+        }
+      },
+      "matchup_games": {
+        "interior_run|pressure": 1,
+        "long_pass|balanced_man": 266,
+        "long_pass|balanced_zone": 275,
+        "long_pass|pressure": 262,
+        "long_pass|run_focused": 130,
+        "screen|balanced_man": 224,
+        "screen|balanced_zone": 252,
+        "screen|pressure": 226,
+        "screen|run_focused": 84,
+        "short_pass|balanced_man": 285,
+        "short_pass|balanced_zone": 285,
+        "short_pass|pressure": 283,
+        "short_pass|run_focused": 213
+      },
+      "prevent": {
+        "rows": 0,
+        "games": 0,
+        "offense": {},
+        "rushers": {},
+        "box": {},
+        "yardline_min": null,
+        "yardline_max": null
+      },
+      "prevent_proxies": [
+        {
+          "rule": "rush<=3",
+          "eligible": 20436,
+          "tp": 0,
+          "fp": 777,
+          "fn": 0,
+          "precision": 0.0,
+          "recall_eligible": null,
+          "prevent_excluded_missing": 0,
+          "recall_all_charted": null
+        },
+        {
+          "rule": "box<=4",
+          "eligible": 20668,
+          "tp": 0,
+          "fp": 1595,
+          "fn": 0,
+          "precision": 0.0,
+          "recall_eligible": null,
+          "prevent_excluded_missing": 0,
+          "recall_all_charted": null
+        },
+        {
+          "rule": "rush<=3,box<=4,DB>=6",
+          "eligible": 19974,
+          "tp": 0,
+          "fp": 140,
+          "fn": 0,
+          "precision": 0.0,
+          "recall_eligible": null,
+          "prevent_excluded_missing": 0,
+          "recall_all_charted": null
+        }
+      ],
+      "box_threshold_sensitivity": {
+        "0": 22745,
+        "1": 5518,
+        "2": 745
+      },
+      "permissive_run_focused_if_run_blitz_zeros_trusted": 3155,
+      "pressure_disagreement": {
+        "eligible_dropbacks": 20461,
+        "blitz_with_at_most_4_rushers": 1063,
+        "5plus_rushers_zero_blitzers": 586
+      },
+      "quality": {
+        "invalid_nonzero_rusher_counts": 1,
+        "box_source_disagreements": 257,
+        "ftn_box_heavy_disagreement": 6,
+        "screen_disagreements_on_throws": 12
+      },
+      "raw_rows": 49492
+    }
+  },
+  "combined": {
+    "rows": 139233,
+    "games": 1139,
+    "ftn_matches": 104159,
+    "offense": {
+      "short_pass": 54323,
+      "interior_run": 28319,
+      "outside_run": 25838,
+      "long_pass": 13410,
+      "unknown": 9867,
+      "screen": 7476
+    },
+    "defense": {
+      "unknown": 57918,
+      "balanced_zone": 35218,
+      "pressure": 22426,
+      "balanced_man": 14892,
+      "run_focused": 8615,
+      "prevent": 164
+    },
+    "both_labeled": 74777,
+    "both_fraction": 0.5370637708014623,
+    "turnover_rows_retained": 2695,
+    "heavy_box_unresolved": 19303,
+    "coverage_conflicts": 0,
+    "breakdown": {
+      "run": {
+        "rows": 54618,
+        "offense": {
+          "interior_run": 28319,
+          "outside_run": 25838,
+          "unknown": 461
+        },
+        "defense": {
+          "unknown": 54615,
+          "pressure": 3
+        },
+        "coverage_nonblank": 38,
+        "ftn_matched": 41051,
+        "blitz_positive": 3,
+        "blitz_zero": 41048,
+        "heavy_box_evidence": 19286
+      },
+      "throw": {
+        "rows": 75207,
+        "offense": {
+          "short_pass": 54323,
+          "long_pass": 13410,
+          "screen": 7468,
+          "unknown": 6
+        },
+        "defense": {
+          "balanced_zone": 33386,
+          "pressure": 19789,
+          "balanced_man": 13639,
+          "run_focused": 7795,
+          "unknown": 434,
+          "prevent": 164
+        },
+        "coverage_nonblank": 75067,
+        "ftn_matched": 55904,
+        "blitz_positive": 14803,
+        "blitz_zero": 41101,
+        "heavy_box_evidence": 12809
+      },
+      "sack": {
+        "rows": 5481,
+        "offense": {
+          "unknown": 5475,
+          "screen": 6
+        },
+        "defense": {
+          "pressure": 1876,
+          "unknown": 1533,
+          "balanced_zone": 975,
+          "balanced_man": 636,
+          "run_focused": 461
+        },
+        "coverage_nonblank": 2797,
+        "ftn_matched": 4176,
+        "blitz_positive": 1416,
+        "blitz_zero": 2760,
+        "heavy_box_evidence": 873
+      },
+      "scramble": {
+        "rows": 3927,
+        "offense": {
+          "unknown": 3925,
+          "screen": 2
+        },
+        "defense": {
+          "unknown": 1336,
+          "balanced_zone": 857,
+          "pressure": 758,
+          "balanced_man": 617,
+          "run_focused": 359
+        },
+        "coverage_nonblank": 2095,
+        "ftn_matched": 3028,
+        "blitz_positive": 608,
+        "blitz_zero": 2420,
+        "heavy_box_evidence": 513
+      }
+    },
+    "matchups": {
+      "interior_run": {
+        "prevent": 0,
+        "pressure": 2,
+        "run_focused": 0,
+        "balanced_man": 0,
+        "balanced_zone": 0,
+        "unknown": 28317
+      },
+      "outside_run": {
+        "prevent": 0,
+        "pressure": 1,
+        "run_focused": 0,
+        "balanced_man": 0,
+        "balanced_zone": 0,
+        "unknown": 25837
+      },
+      "screen": {
+        "prevent": 18,
+        "pressure": 1868,
+        "run_focused": 795,
+        "balanced_man": 1205,
+        "balanced_zone": 3528,
+        "unknown": 62
+      },
+      "short_pass": {
+        "prevent": 84,
+        "pressure": 14268,
+        "run_focused": 5656,
+        "balanced_man": 9636,
+        "balanced_zone": 24371,
+        "unknown": 308
+      },
+      "long_pass": {
+        "prevent": 62,
+        "pressure": 3653,
+        "run_focused": 1344,
+        "balanced_man": 2797,
+        "balanced_zone": 5489,
+        "unknown": 65
+      },
+      "unknown": {
+        "prevent": 0,
+        "pressure": 2634,
+        "run_focused": 820,
+        "balanced_man": 1254,
+        "balanced_zone": 1830,
+        "unknown": 3329
+      }
+    },
+    "matchup_games": {
+      "interior_run|pressure": 2,
+      "long_pass|balanced_man": 964,
+      "long_pass|balanced_zone": 1116,
+      "long_pass|pressure": 1064,
+      "long_pass|prevent": 58,
+      "long_pass|run_focused": 671,
+      "outside_run|pressure": 1,
+      "screen|balanced_man": 664,
+      "screen|balanced_zone": 1049,
+      "screen|pressure": 870,
+      "screen|prevent": 17,
+      "screen|run_focused": 514,
+      "short_pass|balanced_man": 1133,
+      "short_pass|balanced_zone": 1139,
+      "short_pass|pressure": 1137,
+      "short_pass|prevent": 68,
+      "short_pass|run_focused": 1028
+    },
+    "prevent": {
+      "rows": 164,
+      "games": 124,
+      "offense": {
+        "short_pass": 84,
+        "long_pass": 62,
+        "screen": 18
+      },
+      "rushers": {
+        "3.0": 65,
+        "4.0": 50,
+        "5.0": 16,
+        "2.0": 16,
+        "1.0": 9,
+        "6.0": 5,
+        "nan": 3
+      },
+      "box": {
+        "3.0": 65,
+        "4.0": 63,
+        "2.0": 16,
+        "5.0": 10,
+        "1.0": 6,
+        "6.0": 3,
+        "nan": 1
+      },
+      "yardline_min": 16.0,
+      "yardline_max": 99.0
+    },
+    "prevent_proxies": [
+      {
+        "rule": "rush<=3",
+        "eligible": 79610,
+        "tp": 90,
+        "fp": 5453,
+        "fn": 71,
+        "precision": 0.016236694930543027,
+        "recall_eligible": 0.5590062111801242,
+        "prevent_excluded_missing": 3,
+        "recall_all_charted": 0.5487804878048781
+      },
+      {
+        "rule": "box<=4",
+        "eligible": 79908,
+        "tp": 150,
+        "fp": 5311,
+        "fn": 13,
+        "precision": 0.027467496795458707,
+        "recall_eligible": 0.9202453987730062,
+        "prevent_excluded_missing": 1,
+        "recall_all_charted": 0.9146341463414634
+      },
+      {
+        "rule": "rush<=3,box<=4,DB>=6",
+        "eligible": 79067,
+        "tp": 86,
+        "fp": 513,
+        "fn": 65,
+        "precision": 0.14357262103505844,
+        "recall_eligible": 0.5695364238410596,
+        "prevent_excluded_missing": 13,
+        "recall_all_charted": 0.524390243902439
+      }
+    ],
+    "box_threshold_sensitivity": {
+      "0": 100178,
+      "1": 33481,
+      "2": 5964
+    },
+    "permissive_run_focused_if_run_blitz_zeros_trusted": 13869,
+    "pressure_disagreement": {
+      "eligible_dropbacks": 62711,
+      "blitz_with_at_most_4_rushers": 3216,
+      "5plus_rushers_zero_blitzers": 2921
+    },
+    "quality": {
+      "invalid_nonzero_rusher_counts": 2,
+      "box_source_disagreements": 14532,
+      "ftn_box_heavy_disagreement": 6148,
+      "screen_disagreements_on_throws": 662
+    }
+  },
+  "sources": [
+    {
+      "path": "/home/t3vm/test-football-model/data/raw/play_by_play_2021.parquet",
+      "bytes": 22101641,
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4"
+    },
+    {
+      "path": "/home/t3vm/test-football-model/data/raw/pbp_participation_2021.parquet",
+      "bytes": 2949474,
+      "sha256": "bc16b14c7043e780f995f914331e2f7ebd6661d024e61a2c892d560af04d9af1"
+    },
+    {
+      "path": "/home/t3vm/test-football-model/data/raw/play_by_play_2022.parquet",
+      "bytes": 22234819,
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63"
+    },
+    {
+      "path": "/home/t3vm/test-football-model/data/raw/pbp_participation_2022.parquet",
+      "bytes": 2941018,
+      "sha256": "5f8d349316bf68de487ee0eb926706e65f5a8e37078c1faa37cb07cda2bf9e5e"
+    },
+    {
+      "path": "/home/t3vm/.t3/worktrees/test-football-model/t3-e5c4ace9-fc84550933b8b960/data/playcall-audit/raw/ftn_charting_2022.parquet",
+      "bytes": 501910,
+      "sha256": "2846ef9bcc5f7298a5c783fb9a5edc85b3820c0b4943bf60a1217398e412985b",
+      "provenance": {
+        "http_etag": "\"0x8DCE8C8C999D768\"",
+        "http_last_modified": "Thu, 10 Oct 2024 01:13:45 GMT",
+        "retrieved_at": "2026-12-01T17:27:29.113532+00:00",
+        "sha256": "2846ef9bcc5f7298a5c783fb9a5edc85b3820c0b4943bf60a1217398e412985b",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2022.parquet"
+      }
+    },
+    {
+      "path": "/home/t3vm/test-football-model/data/raw/play_by_play_2023.parquet",
+      "bytes": 22380522,
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053"
+    },
+    {
+      "path": "/home/t3vm/test-football-model/data/raw/pbp_participation_2023.parquet",
+      "bytes": 4700238,
+      "sha256": "b157736972248e6f71e0c5ad6c1010b71375a500a63944dc4956c65de263e5a6"
+    },
+    {
+      "path": "/home/t3vm/.t3/worktrees/test-football-model/t3-e5c4ace9-fc84550933b8b960/data/playcall-audit/raw/ftn_charting_2023.parquet",
+      "bytes": 567781,
+      "sha256": "162f0f48a8fca23f86a334c78e27f8daa7443e6b383beada0416b65c593b2c0e",
+      "provenance": {
+        "http_etag": "\"0x8DCCECEABAB9026\"",
+        "http_last_modified": "Fri, 06 Sep 2024 23:50:21 GMT",
+        "retrieved_at": "2026-12-01T17:27:29.548615+00:00",
+        "sha256": "162f0f48a8fca23f86a334c78e27f8daa7443e6b383beada0416b65c593b2c0e",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2023.parquet"
+      }
+    },
+    {
+      "path": "/home/t3vm/test-football-model/data/raw/play_by_play_2024.parquet",
+      "bytes": 22221617,
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+    },
+    {
+      "path": "/home/t3vm/test-football-model/data/raw/pbp_participation_2024.parquet",
+      "bytes": 4644767,
+      "sha256": "5e8cf1f6a11bb2be573c3db1533c28a5658907302d1ad45ca769a4ca35890d7c"
+    },
+    {
+      "path": "/home/t3vm/.t3/worktrees/test-football-model/t3-e5c4ace9-fc84550933b8b960/data/playcall-audit/raw/ftn_charting_2024.parquet",
+      "bytes": 563180,
+      "sha256": "9396c95effac1a81cc30efcf9c4c87ab89855548ae605404318ae949d4356119",
+      "provenance": {
+        "http_etag": "\"0x8DDE8F70365E8AF\"",
+        "http_last_modified": "Mon, 01 Sep 2025 01:29:36 GMT",
+        "retrieved_at": "2026-12-01T17:27:29.962763+00:00",
+        "sha256": "9396c95effac1a81cc30efcf9c4c87ab89855548ae605404318ae949d4356119",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2024.parquet"
+      }
+    }
+  ],
+  "prevent_classifier": {
+    "features": [
+      "box",
+      "rushers",
+      "def_db",
+      "blocker_proxy"
+    ],
+    "train_year": 2021,
+    "check_year": 2022,
+    "max_depth": 3,
+    "min_samples_leaf": 20,
+    "random_state": 42,
+    "training_rows": 19149,
+    "training_prevent": 72,
+    "check_rows": 18592,
+    "check_prevent": 77,
+    "check_prevalence": 0.004141566265060241,
+    "average_precision": 0.25297370264510194,
+    "thresholds": [
+      {
+        "threshold": 0.1,
+        "tp": 50,
+        "fp": 175,
+        "precision": 0.2222222222222222,
+        "recall_complete": 0.6493506493506493,
+        "recall_all_charted": 0.5952380952380952
+      },
+      {
+        "threshold": 0.25,
+        "tp": 46,
+        "fp": 98,
+        "precision": 0.3194444444444444,
+        "recall_complete": 0.5974025974025974,
+        "recall_all_charted": 0.5476190476190477
+      },
+      {
+        "threshold": 0.5,
+        "tp": 0,
+        "fp": 0,
+        "precision": null,
+        "recall_complete": 0.0,
+        "recall_all_charted": 0.0
+      }
+    ],
+    "tree": "|--- box <= 3.50\n|   |--- rushers <= 3.50\n|   |   |--- def_db <= 6.50\n|   |   |   |--- weights: [33.00, 24.00] class: False\n|   |   |--- def_db >  6.50\n|   |   |   |--- weights: [16.00, 9.00] class: False\n|   |--- rushers >  3.50\n|   |   |--- weights: [46.00, 6.00] class: False\n|--- box >  3.50\n|   |--- def_db <= 6.50\n|   |   |--- box <= 4.50\n|   |   |   |--- weights: [976.00, 21.00] class: False\n|   |   |--- box >  4.50\n|   |   |   |--- weights: [17936.00, 2.00] class: False\n|   |--- def_db >  6.50\n|   |   |--- box <= 4.50\n|   |   |   |--- weights: [20.00, 9.00] class: False\n|   |   |--- box >  4.50\n|   |   |   |--- weights: [50.00, 1.00] class: False\n",
+    "scope": "One fixed retrospective count-only diagnostic. No outcome, clock, score, coverage fields, or missingness predictors. No tuning on 2022; not validated against film or the later provider."
+  },
+  "labels_archive": "data/playcall-audit/labels.parquet",
+  "protocol": "Fixed rules; retrospective 2021-2024 feasibility. One shallow prevent-label diagnostic trained on 2021, checked on 2022. No 2025, transition-model fitting, or causal validation.",
+  "attribution": "FTN Data via nflverse; FTN charting CC-BY-SA-4.0. Other sources retain their upstream terms.",
+  "code": [
+    {
+      "path": "/home/t3vm/.t3/worktrees/test-football-model/t3-e5c4ace9-fc84550933b8b960/src/football_transition/playcall_audit.py",
+      "bytes": 26873,
+      "sha256": "2454a8e3212fcbaf8b9a7631db77b5f223a2af82f31a4d9fcdffc32ee8a8e71b"
+    },
+    {
+      "path": "/home/t3vm/.t3/worktrees/test-football-model/t3-e5c4ace9-fc84550933b8b960/src/football_transition/explainable/presnap.py",
+      "bytes": 9464,
+      "sha256": "956a44175371a3d1d818650e3398873a11ea5c24cedacb1baee2fb7d38e6234f"
+    }
+  ],
+  "labels_archive_manifest": {
+    "path": "/home/t3vm/.t3/worktrees/test-football-model/t3-e5c4ace9-fc84550933b8b960/data/playcall-audit/labels.parquet",
+    "bytes": 1109288,
+    "sha256": "d8bc7397ebc9c15cd221f24089143d920e68bdbf8c924278e46d23e74f2ddd03"
+  }
+}
