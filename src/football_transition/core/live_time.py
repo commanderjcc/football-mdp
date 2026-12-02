@@ -79,11 +79,15 @@ def _text(frame: pd.DataFrame, column: str) -> pd.Series:
 
 
 def timeout_records(p: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-    """(standalone timeout row, timeout charged on a play row after that play)."""
+    """(standalone timeout row, timeout charged on a play record after that play).
+
+    Standalone rows read "Timeout #n by ..."; a timeout charged on a play record
+    (snap or no-play penalty) is an unsuccessful challenge charged after it.
+    """
     desc = _text(p, 'desc')
-    charged = _flag(p, 'timeout') | desc.str.match(r'\s*Timeout #\d', na=False)
-    standalone = charged & ~p.play_type.isin(SNAP_PLAY_TYPES)
-    return standalone, charged & ~standalone
+    standalone = desc.str.match(r'\s*Timeout #\d', na=False) | (_flag(p, 'timeout') & p.play_type.isna())
+    charged = _flag(p, 'timeout') & ~standalone & (p.play_type.isin(SNAP_PLAY_TYPES) | p.play_type.eq('no_play'))
+    return standalone, charged
 
 
 def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
@@ -131,7 +135,9 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     game_clock = np.minimum(live, remaining).where(ok)
     game_clock = game_clock.mask(tries & snap, 0.0)
 
-    restart, reason = clock_restart(p, seconds, remaining, tries=tries, penalty=penalty)
+    # Invalid durations must not place the dead ball on the clock.
+    valid = seconds.where(seconds.gt(0) & seconds.le(MAX_LIVE_SECONDS))
+    restart, reason = clock_restart(p, valid, remaining, tries=tries, penalty=penalty)
     out = p[['game_id', 'play_id', 'season', 'qtr', 'quarter_seconds_remaining', 'play_type']].copy()
     out['timestamp_seconds'] = seconds
     out['live_seconds'] = live
@@ -152,8 +158,10 @@ def clock_restart(p: pd.DataFrame, seconds: pd.Series, remaining: pd.Series, *, 
     """NFL Rule 4 clock status at the dead ball, as (rules.ClockRestart, reason).
 
     Uses the timestamp duration only to place the dead ball on the game clock
-    (two-minute warning, 2:00/5:00 windows, expiry). Out-of-window overtime is
-    treated like the fourth quarter.
+    (two-minute warning, 2:00/5:00 windows, expiry). The snap clock has whole-second
+    resolution, so plays ending within about 1 s of a boundary can fall on either
+    side. Overtime is treated like the fourth quarter (5:00 window, two-minute
+    warning); the 2022-2025 runoff check supports the window.
     """
     play_type = p.play_type
     qtr = pd.to_numeric(p.qtr, errors='coerce')

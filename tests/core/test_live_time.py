@@ -66,7 +66,18 @@ def test_exclusion_statuses(row, status):
     out = label([row])
     assert out.live_label_status.iloc[0] == status
     assert np.isnan(out.live_seconds.iloc[0])
-    assert status in dict(STATUS_ORDER)
+    assert [s for s, _ in STATUS_ORDER].index(status) < len(STATUS_ORDER) - 1
+
+
+def test_status_precedence_reports_first_reason():
+    out = label([{'penalty': 1, 'replay_or_challenge': 1, 'end': None}])
+    assert out.live_label_status.iloc[0] == 'penalty'
+
+
+def test_invalid_duration_does_not_place_dead_ball_near_boundary():
+    out = label([{'qtr': 4, 'clock': 305, 'start': 50, 'end': 8, 'out_of_bounds': 1}])
+    assert out.live_label_status.iloc[0] == 'nonpositive_duration'
+    assert out.clock_stop_reason.iloc[0] == 'unknown_dead_ball_clock'
 
 
 def test_midnight_crossing_uses_full_timestamp():
@@ -149,15 +160,50 @@ def test_timeout_before_from_timeout_rows_and_challenge_on_previous_play():
     assert out.live_label_status.iloc[1] == 'not_a_snap'
 
 
-def test_timeout_before_does_not_cross_quarters_or_games():
+def test_timeout_before_does_not_cross_quarters():
     out = label([
         {'clock': 5},
         {'play_type': 'no_play', 'desc': 'Timeout #1 by KC at 00:02.', 'timeout': 1, 'timeout_team': 'KC',
          'clock': 2},
         {'qtr': 2, 'clock': 900},
-        {'game_id': 'h', 'clock': 900},
     ])
     assert not out.timeout_before.any()
+
+
+def test_timeout_before_does_not_cross_games():
+    # Game g's trailing timeout targets play record 2; game h's second record must not match it.
+    out = label([
+        {'clock': 30},
+        {'play_type': 'no_play', 'desc': 'Timeout #1 by KC at 00:25.', 'timeout': 1, 'timeout_team': 'KC',
+         'clock': 25},
+        {'game_id': 'h', 'clock': 900},
+        {'game_id': 'h', 'clock': 880},
+    ])
+    assert not out.timeout_before.any()
+
+
+def test_challenge_timeout_on_no_play_penalty_record_counts_after_it():
+    out = label([
+        {'clock': 300},
+        {'play_type': 'no_play', 'penalty': 1, 'timeout': 1, 'timeout_team': 'BAL',
+         'desc': 'PENALTY on KC, Holding, No Play. Baltimore challenged the ruling. (Timeout #1.)'},
+        {'clock': 280},
+    ])
+    assert out.timeout_after_play.tolist() == [False, True, False]
+    assert out.timeout_before.tolist() == [False, False, True]
+
+
+def test_timeout_before_try_and_kickoff():
+    out = label([
+        {'touchdown': 1, 'clock': 100},
+        {'play_type': 'no_play', 'desc': 'Timeout #2 by KC at 01:35.', 'timeout': 1, 'timeout_team': 'KC',
+         'clock': 95},
+        {'play_type': 'extra_point', 'clock': 95},
+        {'play_type': 'no_play', 'desc': 'Timeout #1 by BUF at 01:35.', 'timeout': 1, 'timeout_team': 'BUF',
+         'clock': 95},
+        {'play_type': 'kickoff', 'clock': 95},
+    ])
+    assert out.timeout_before.tolist() == [False, False, True, False, True]
 
 
 def test_no_play_penalty_record_takes_timeout_before():
