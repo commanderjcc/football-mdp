@@ -31,6 +31,8 @@ for name, source in manifest.items():
 PY
 ```
 
+The issue #19 alternatives are sibling modules: `bdb_route_typical_depth`, `bdb_route_formation_classifier`, `bdb_run_concept`, `post_snap_rpo` and `bdb_tracking_skill_player_depth`. Reproduce their aggregate results with `uv run python scripts/mdp_optimized/audit_offensive_action_alternatives.py --raw-root data/offensive-actions/raw --pbp data/offensive-actions/raw/play_by_play_2022.parquet --output reports/offensive-actions/alternatives-metrics.json`. [Results](alternatives.md)
+
 Reproduce aggregate results and optionally save local per-play labels and masked review coordinates.
 
 ```sh
