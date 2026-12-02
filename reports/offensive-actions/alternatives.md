@@ -1,6 +1,6 @@
 # Issue #19 labeling alternatives
 
-None of the no-tracking pass-depth methods beats tracked receiver depth on held-out throws. The route-and-formation classifier comes closest (balanced accuracy 0.614 vs 0.641), and its P(long) is well calibrated, so it is the fallback for sacks without tracking. Typical route depth separates deep throws poorly. The designed run concept agrees with the nflverse gap rule much more often than BDB run location does. RPOs labeled by what happened, and scrambles labeled by skill-player depth, are now covered with an RPO flag kept.
+None of the no-tracking pass-depth methods beats tracked receiver depth on held-out throws. The route-and-formation classifier comes closest (balanced accuracy 0.614 vs 0.641), and its mean P(long) matches the deep share, so it is the fallback for sacks without tracking. Typical route depth separates deep throws poorly. The designed run concept agrees with the nflverse gap rule much more often than BDB run location does. RPOs labeled by what happened, and scrambles labeled by skill-player depth, are now covered with an RPO flag kept.
 
 Rules, fits and decision rules were written before viewing these holdout results. [Protocol](protocol.md#issue-19-alternatives-added-after-the-tracked-depth-holdout) Machine-readable output: [metrics](alternatives-metrics.json). Weeks 1–6 fit everything, and weeks 7–9 score it once.
 
@@ -17,7 +17,7 @@ Held-out scored throws are 2,146 non-RPO, non-FTN-screen throws with an nflverse
 | Route-vote candidate | 878 (40.9%) | −19.4 [−22.6, −16.3] | 145 (33.2%) | 733 (42.9%) | 0.605 | — | 926/1,320 |
 | Always short | 1,709 (79.6%) | +19.3 [16.6, 21.9] | 0 | 1,709 | 0.500 | — | — |
 
-Typical depths, the median air yards of targeted development routes, run from −3 yards (SCREEN) and 0 (FLAT) to 22 (GO). [Metrics](alternatives-metrics.json) The mean score mostly calls short, which raises raw agreement but catches only 32% of deep throws. The max score calls long whenever any IN, CORNER, GO, POST or WHEEL is run, which is most plays. Neither reaches the 0.60 balanced accuracy the protocol required for a sack fallback.
+Typical depths, the median air yards of targeted development routes, run from −3 yards (SCREEN) and 0 (FLAT) to 22 (GO). [Metrics](alternatives-metrics.json) The mean score mostly calls short, which raises raw agreement but catches only 32% of deep throws. The max score calls long whenever any CORNER, GO, POST or WHEEL is run, which is most plays. Neither reaches the 0.60 balanced accuracy the protocol required for a sack fallback.
 
 The classifier's mean P(long) on held-out throws is 0.189, against an observed deep share of 0.204. It does not beat the tracked label (0.614 vs 0.641 balanced accuracy, raw agreement within the interval). It does reach 0.60, so it is offered for sacks without tracking or to split each sack between short and long by probability.
 
