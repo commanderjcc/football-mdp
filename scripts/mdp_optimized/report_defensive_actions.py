@@ -9,7 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_transition.explainable.defensive_actions import (
+from football_transition.explainable.tracking import digest, write_json
+from football_transition.mdp_optimized.defensive_actions.bdb_ngs_chart_rules import (
     ACTIONS,
     BDB_KEY,
     PLAY_KEY,
@@ -17,7 +18,6 @@ from football_transition.explainable.defensive_actions import (
     initial_rush_evidence,
     observed_stratum,
 )
-from football_transition.explainable.tracking import digest, write_json
 
 BDB_MIRROR = (
     "https://huggingface.co/datasets/ameau01/Big-Data-Bowl-2025/resolve/"

@@ -52,7 +52,7 @@ These are retrospective measurements on one selected release. The box rule measu
 Obtain the two BDB CSVs, archived nflverse 2022 PBP and participation Parquets, and the FTN 2022 Parquet. [Results JSON](results.json) pins the mirror revision and records SHA-256 hashes, source URLs, attribution, terms, and the full stratified results.
 
 ```sh
-uv run python scripts/explainable/report_defensive_actions.py \
+uv run python scripts/mdp_optimized/report_defensive_actions.py \
   --bdb-root /path/to/bdb-csvs \
   --nflverse-root /path/to/nflverse-archives \
   --ftn-file /path/to/ftn_charting_2022.parquet \

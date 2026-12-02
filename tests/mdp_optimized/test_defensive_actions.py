@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from football_transition.explainable.defensive_actions import (
+from football_transition.mdp_optimized.defensive_actions.bdb_ngs_chart_rules import (
     defensive_evidence,
     initial_rush_evidence,
     observed_stratum,

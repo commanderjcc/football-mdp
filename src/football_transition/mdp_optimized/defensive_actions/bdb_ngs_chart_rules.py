@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from .presnap import defense_count, offense_counts
+from football_transition.explainable.presnap import defense_count, offense_counts
 
 PLAY_KEY = ["old_game_id", "play_id"]
 BDB_KEY = {"gameId": "old_game_id", "playId": "play_id"}
