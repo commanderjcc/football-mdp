@@ -15,9 +15,8 @@ from scipy.optimize import minimize
 from scipy.special import logit, logsumexp
 from sklearn.linear_model import LogisticRegression
 
-from football_transition.explainable.data import GAIN_LABELS, action_support, prepare_frame
-from football_transition.explainable.data import RAW_COLUMNS as KERNEL_COLUMNS
-from football_transition.explainable.tracking import digest, write_json
+from football_transition.core.plays import GAIN_LABELS, action_support, prepare_frame
+from football_transition.core.plays import RAW_COLUMNS as KERNEL_COLUMNS
 from football_transition.mdp_optimized.team_strength import rare_event_rates
 from football_transition.mdp_optimized.team_strength.epa_ridge import (
     RAW_COLUMNS as STRENGTH_COLUMNS,
@@ -33,6 +32,7 @@ from football_transition.mdp_optimized.team_strength.opponent_adjusted_rolling i
     PRIOR_PLAYS,
     pregame_strengths,
 )
+from football_transition.tracking import digest, write_json
 
 BURN_IN_SEASONS = (2021,)
 TRAIN_SEASONS = (2022, 2023)
