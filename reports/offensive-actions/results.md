@@ -1,6 +1,33 @@
 # Five offensive action labels
 
-The five-action interface can represent charted inside runs, outside runs and confirmed screens. Short/long pass intent remains provisional. The whole-route rule improves agreement with early receiver movement over the any-vertical baseline, but falls below the majority-class sanity check and loses downfield sensitivity. The small blinded trajectory diagnostic also favors the baseline. These findings support retaining uncertainty before using these labels as game-tree actions.
+The five-action interface can represent charted inside runs, outside runs and confirmed screens. For short/long, the owner proposed measuring how deep the route runners are when the ball crosses the line of scrimmage. That tracked label beats the route-vote rules at separating nflverse deep throws on the held-out weeks. It meets the declared decision rule and replaces the route candidate as the short/long label. It still agrees with thrown depth less often than always guessing short, because it calls long whenever receivers are deep, including on checkdowns. It labels 170 of 188 held-out sacks and no scrambles. The route-vote results below are kept for comparison.
+
+## Tracked receiver depth when the ball crosses the line
+
+The rule, time points and threshold are in the protocol, written before scoring weeks 7–9. [Protocol](protocol.md) In short: a dropback that is not an RPO or FTN screen is long when the mean depth of BDB route runners past the line of scrimmage is at least 8.6 yards at the frame the ball crosses the line. A throw whose ball never crosses in flight uses its arrival frame. A sack or scramble uses the earlier of its event and 3.2 seconds after the snap, the median development crossing time.
+
+Development fit (weeks 1–6, 5,016 measured non-RPO, non-screen throws, 965 deep). The cut with the best balanced accuracy against nflverse `pass_length == "deep"` is 8.6 yards, with balanced accuracy 0.681 and accuracy 65.5%, against 80.8% for always short. Mean depth separates deep throws moderately (AUC 0.74). The development median is 10.5 yards for deep throws and 7.4 yards for short ones.
+
+Holdout (weeks 7–9). The scored population is 2,146 non-RPO, non-FTN-screen throws with an nflverse pass length across 42 games. Of these, 437 (20.4%) are deep. The tracked label is measured on 2,093: 1,798 at the ball crossing, 295 at a behind-the-line arrival, and 53 lack the release or arrival events. Abstentions count as misses.
+
+| Rule on 2,146 throws | Assigned | Agrees with nflverse | Deep called long | Short called short | Balanced accuracy, assigned |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tracked receiver depth | 2,093 | 1,295 (60.3%) | 280/437 (64.1%) | 1,015/1,709 (59.4%) | 0.641 |
+| Route-vote candidate | 1,353 | 878 (40.9%) | 145/437 (33.2%) | 733/1,709 (42.9%) | 0.605 |
+| Any-vertical baseline | 1,940 | 672 (31.3%) | 362/437 (82.8%) | 310/1,709 (18.1%) | 0.554 |
+| Always short | 2,146 | 1,709 (79.6%) | 0/437 | 1,709/1,709 | 0.500 |
+
+Paired game-bootstrap differences in agreement on all 2,146 throws: tracked minus route candidate +19.4 points [16.3, 22.6], tracked minus any-vertical baseline +29.0 [26.1, 32.0], and tracked minus always short −19.3 [−21.9, −16.6]. Mean-depth AUC is 0.70 on the holdout. Against air yards ≥ 15 instead of `pass_length`, the tracked label agrees on 1,304/2,093 (62.3%).
+
+On the 1,320 throws where both the tracked label and the route candidate assign (257 deep), the two agree with nflverse equally often: 852 (64.5%) versus 860 (65.2%), difference −0.6 points [−3.9, 2.8]. The tracked label catches more deep throws, 185/257 (72.0%) versus 136/257 (52.9%), and has the higher balanced accuracy, 0.674 versus 0.605. Always short scores 1,063 (80.5%) on this sample. The declared rule required balanced accuracy of at least 0.60 on assigned throws and above the route candidate on the matched sample. Both conditions hold.
+
+The tracked label calls long on 1,030 held-out plays and short on 1,233. That is far more long calls than the 20% of throws that go deep. Receivers often run deep while the ball goes short, so the label describes how far the routes had developed, not where the ball went. That reading suits the designed-depth question better than air yards does, but no coach-call truth exists here to confirm it.
+
+Against the earlier 2.4 s movement reference, the tracked label agrees on 275/521 plays (52.8%). It calls all 38 movement-long plays long. Of the 483 movement-short plays, it calls 237 short, 235 long and leaves 11 unknown. The two measures use different times. The movement reference stops at 2.4 s, before the median crossing at 3.2 s.
+
+Sacks and scrambles. Of 188 held-out sacks, 8 are RPOs, 177 have a time point and route runners, and 170 get a label: 85 long and 85 short. In 161 sacks the 3.2 s cap came first. The other 16 sacks happened earlier, so their routes were cut short and lean short: 6 long, 9 short, 1 unknown. Because sacks are measured at 3.2 s, while quick throws cross earlier, sacks are measured later than most short throws, which can push them toward long. All 132 held-out scrambles have a time point (97 at the cap, 35 earlier), but BDB charts no route runners on scrambles, so all remain unknown. Issue #19 tracks a scramble proxy.
+
+Held-out label distribution with the tracked labeler: 883 interior run, 672 outside run, 207 screen, 1,233 short pass, 1,030 long pass and 786 unknown (597 RPO, 189 missing tracked depth). That covers 4,025/4,811 plays (83.7%).
 
 ## Declared comparison and cohort
 
@@ -55,7 +82,7 @@ The review used an independent modality with one analyst who also designed the s
 
 ## Decision and limits
 
-Keep the five-action schema and the evidence-producing labeler available for audits. Preserve missing labels for conditional calls, scrambles, uncertain screens and depth. The route candidate has insufficient evidence for promotion to intended short/long actions. Independent full-play charting of intended concepts, including failed plays and scrambles, is the next external evidence dependency.
+Use the tracked receiver-depth labeler for short/long and keep the route rules for comparison. Preserve missing labels for conditional calls, scrambles and missing tracking. The route candidate has insufficient evidence for promotion to intended short/long actions. The tracked label measures receiver depth at one moment. It agrees with thrown depth less often than always short, and it has no coach-call truth. Independent full-play charting of intended concepts, including failed plays and scrambles, is the next external evidence dependency.
 
 The sample covers selected 2022 BDB games and retrospective charting. Route recording itself depends on what developed during the play. Outcome-field exclusion prevents direct leakage through the API, while it cannot make post-snap charting available before the play. No action-conditioned outcome kernel or causal effect is estimated here. The input contract records hashes and source terms. [Input contract and reproduction](README.md)
 

@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from football_transition.mdp_optimized.offensive_actions import bdb_tracking_receiver_depth as tracked
 from football_transition.mdp_optimized.offensive_actions.bdb_route_rules import label_offensive_action
 
 KEYS = ["gameId", "playId"]
@@ -26,10 +27,12 @@ PLAY_CHART = KEYS + [
     "possessionTeam", "playNullifiedByPenalty", "qbKneel", "qbSpike", "rushLocationType", "isDropback",
     "pff_runPassOption", "passResult",
 ]
+THRESHOLD_GRID = np.round(np.arange(0, 30.05, 0.1), 1)
 PLAYER_CHART = KEYS + ["nflId", "teamAbbr", "penaltyNames", "wasRunningRoute", "routeRan"]
 PBP = [
     "old_game_id", "play_id", "game_id", "season", "season_type", "week", "play_type", "yardline_100",
     "qb_dropback", "qb_scramble", "sack", "interception", "fumble_lost", "run_location", "run_gap",
+    "pass_length", "air_yards",
     "passer_player_id", "rusher_player_id", "receiver_player_id", *PBP_EXCLUSIONS,
 ]
 
@@ -45,7 +48,7 @@ def checked_inputs(root: Path, pbp: Path) -> dict[str, Path]:
     return paths
 
 
-def load_plays(paths: dict[str, Path]) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+def load_plays(paths: dict[str, Path]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, dict]:
     games = pd.read_csv(paths["games.csv"], usecols=["gameId", "season", "week"])
     if not games.season.eq(2022).all() or set(games.week) != set(DEVELOPMENT + HOLDOUT):
         raise ValueError("Expected 2022 weeks 1–9 in the BDB game table")
@@ -109,7 +112,8 @@ def load_plays(paths: dict[str, Path]) -> tuple[pd.DataFrame, pd.DataFrame, dict
     ].groupby(KEYS).routeRan.agg(tuple).rename("routes")
     plays = plays.join(routes, on=KEYS)
     plays["routes"] = [route_set if isinstance(route_set, tuple) else () for route_set in plays.routes]
-    return plays, players, joined_counts
+    runners = elig_offense.loc[elig_offense.wasRunningRoute.eq(1), KEYS + ["nflId"]]
+    return plays, players, runners, joined_counts
 
 
 def apply_labels(plays: pd.DataFrame) -> pd.DataFrame:
@@ -302,6 +306,142 @@ def depth_comparison(plays: pd.DataFrame) -> dict:
     }
 
 
+def tracked_depths(path: Path, plays: pd.DataFrame, runners: pd.DataFrame, cap_frames: int) -> pd.DataFrame:
+    dropbacks = plays.loc[plays.outcome.isin(["throw", "sack", "scramble"]), KEYS + ["outcome"]]
+    tracking = pd.read_parquet(
+        path, columns=KEYS + ["nflId", "frameId", "frameType", "club", "playDirection", "x", "event"],
+        filters=[("frameType", "in", ["SNAP", "AFTER_SNAP"])],
+    ).merge(dropbacks[KEYS], on=KEYS)
+    points = tracked.depth_time_points(tracking.loc[tracking.club.eq("football")], dropbacks, cap_frames)
+    return tracked.route_runner_depths(tracking.merge(runners, on=KEYS + ["nflId"]), points)
+
+
+def attach_depths(plays: pd.DataFrame, depths: pd.DataFrame, threshold: float) -> pd.DataFrame:
+    plays = plays.merge(depths.drop(columns="outcome"), on=KEYS, how="left", validate="1:1")
+    plays["mean_depth"] = plays.mean_depth.astype(float)
+    evidence = plays[["family", "rushLocationType", "charted_screen", "conditional", "mean_depth"]]
+    labels = [
+        tracked.label_offensive_action(
+            family, run_location=location, screen_charted=screen, run_pass_option=rpo, mean_depth=depth,
+            threshold=threshold,
+        )
+        for family, location, screen, rpo, depth in evidence.itertuples(index=False, name=None)
+    ]
+    plays["tracked"] = [label.action for label in labels]
+    plays["tracked_evidence"] = [label.evidence for label in labels]
+    return plays
+
+
+def depth_scoring_throws(plays: pd.DataFrame) -> pd.DataFrame:
+    """Non-RPO, non-FTN-screen throws with an nflverse pass length."""
+    throws = plays.loc[
+        plays.outcome.eq("throw") & ~plays.conditional & ~plays.charted_screen & plays.pass_length.notna(),
+    ].copy()
+    throws["deep"] = throws.pass_length.eq("deep")
+    return throws
+
+
+def balanced_accuracy(deep: pd.Series, called_long: pd.Series) -> float:
+    return float((called_long[deep].mean() + (~called_long[~deep]).mean()) / 2)
+
+
+def rank_auc(score: pd.Series, deep: pd.Series) -> float:
+    ranks = score.rank()
+    positives, negatives = int(deep.sum()), int((~deep).sum())
+    return float((ranks[deep].sum() - positives * (positives + 1) / 2) / (positives * negatives))
+
+
+def fit_development(throws: pd.DataFrame) -> dict:
+    measured = throws.loc[throws.mean_depth.notna()]
+    scores = [balanced_accuracy(measured.deep, measured.mean_depth.ge(cut)) for cut in THRESHOLD_GRID]
+    best = int(np.argmax(scores))
+    crossing = measured.loc[measured.source.eq("ball_crossing")]
+    called_long = measured.mean_depth.ge(THRESHOLD_GRID[best])
+    return {
+        "throws": len(throws), "measured_throws": len(measured), "deep": int(measured.deep.sum()),
+        "threshold_yards": float(THRESHOLD_GRID[best]), "balanced_accuracy": scores[best],
+        "mean_depth_auc": rank_auc(measured.mean_depth, measured.deep),
+        "accuracy": float(called_long.eq(measured.deep).mean()),
+        "always_short_accuracy": float((~measured.deep).mean()),
+        "time_point_sources": count_values(measured.source),
+        "crossing_throws": len(crossing),
+        "median_crossing_frames": float(crossing.frame.sub(crossing.snap).median()),
+        "deep_mean_depth_quartiles": measured.loc[measured.deep, "mean_depth"].quantile([0.25, 0.5, 0.75]).tolist(),
+        "short_mean_depth_quartiles": measured.loc[~measured.deep, "mean_depth"].quantile([0.25, 0.5, 0.75]).tolist(),
+    }
+
+
+def rule_scores(rows: pd.DataFrame, label: str) -> dict:
+    called = rows[label]
+    assigned = called.notna()
+    return {
+        "assigned": int(assigned.sum()), "correct": int(rows[f"{label}_correct"].sum()),
+        "deep_called_long": int(called[rows.deep].eq("long_pass").sum()),
+        "short_called_short": int(called[~rows.deep].eq("short_pass").sum()),
+        "balanced_accuracy_on_assigned": balanced_accuracy(rows.deep[assigned], called[assigned].eq("long_pass"))
+        if assigned.any() else None,
+    }
+
+
+def tracked_depth_comparison(throws: pd.DataFrame) -> dict:
+    rows = throws.assign(always_short="short_pass", one=1, deep_air=throws.air_yards.ge(15))
+    truth = np.where(rows.deep, "long_pass", "short_pass")
+    rules = ["tracked", "concept", "baseline", "always_short"]
+    for rule in rules:
+        rows[f"{rule}_correct"] = rows[rule].eq(truth).astype(int)
+    for rule in rules[1:]:
+        rows[f"tracked_minus_{rule}"] = rows.tracked_correct - rows[f"{rule}_correct"]
+    matched = rows.loc[rows.tracked.notna() & rows.concept.notna()]
+    measured = rows.loc[rows.tracked.notna()]
+    deltas = {f"tracked_minus_{rule}": (f"tracked_minus_{rule}", "one") for rule in rules[1:]}
+    return {
+        "throws": len(rows), "games": int(rows.gameId.nunique()), "deep": int(rows.deep.sum()),
+        "time_point_sources": count_values(rows.source),
+        "mean_depth_auc": rank_auc(measured.mean_depth, measured.deep),
+        "all_throws": {rule: rule_scores(rows, rule) for rule in rules},
+        "all_throws_delta_95ci": game_intervals(rows, deltas),
+        "matched_with_concept": {
+            "plays": len(matched), "deep": int(matched.deep.sum()),
+            **{rule: rule_scores(matched, rule) for rule in rules},
+            "delta_95ci": game_intervals(matched, deltas),
+        },
+        "air_yards_15_agreement": {
+            "plays": int(measured.air_yards.notna().sum()),
+            "correct": int(measured.tracked.eq(np.where(measured.deep_air, "long_pass", "short_pass"))[
+                measured.air_yards.notna()].sum()),
+        },
+    }
+
+
+def no_throw_labels(plays: pd.DataFrame) -> dict:
+    out = {}
+    for outcome, rows in plays.loc[plays.outcome.isin(["sack", "scramble"])].groupby("outcome"):
+        timed = rows.loc[rows.source.notna()]
+        out[outcome] = {
+            "plays": len(rows), "time_point": len(timed), "time_point_sources": count_values(timed.source),
+            "with_route_runners": int(timed.runners.gt(0).sum()),
+            "tracked": count_values(rows.tracked), "tracked_evidence": count_values(rows.tracked_evidence),
+            "tracked_by_source": {
+                source: count_values(group.tracked) for source, group in timed.groupby("source")
+            },
+            "seconds_to_time_point_quartiles": (timed.frame - timed.snap).div(10).quantile([0.25, 0.5, 0.75]).tolist()
+            if len(timed) else None,
+        }
+    return out
+
+
+def reference_agreement(windows: pd.DataFrame) -> dict:
+    labeled = windows.loc[windows.reference.isin(["short_pass", "long_pass"])]
+    return {
+        outcome: {
+            "reference_plays": len(rows), "tracked_assigned": int(rows.tracked.notna().sum()),
+            "tracked_agreements": int(rows.tracked.eq(rows.reference).sum()),
+            "by_reference": {ref: count_values(group.tracked) for ref, group in rows.groupby("reference")},
+        }
+        for outcome, rows in [*labeled.groupby("outcome"), ("pooled", labeled)]
+    }
+
+
 def blind_sample(windows: pd.DataFrame) -> pd.DataFrame:
     rng = np.random.default_rng(1922)
     throws = windows.loc[windows.outcome.eq("throw")]
@@ -338,12 +478,31 @@ def blind_check(
     }
 
 
+def development_depths(paths: dict[str, Path], plays: pd.DataFrame, runners: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Fix the no-throw cap and the long threshold on weeks 1–6, then label those weeks with them."""
+    depths = pd.concat([
+        tracked_depths(paths[f"tracking_week_{week}.parquet"], plays.loc[plays.week.eq(week)], runners,
+                       tracked.NO_THROW_CAP_FRAMES)
+        for week in DEVELOPMENT
+    ], ignore_index=True)
+    fit = fit_development(depth_scoring_throws(attach_depths(plays, depths, tracked.LONG_DEPTH_YARDS)))
+    cap = int(fit["median_crossing_frames"])
+    if cap != tracked.NO_THROW_CAP_FRAMES or fit["threshold_yards"] != tracked.LONG_DEPTH_YARDS:
+        raise ValueError(f"Development fit differs from the frozen labeler constants: {cap}, {fit['threshold_yards']}")
+    return attach_depths(plays, depths, tracked.LONG_DEPTH_YARDS), fit
+
+
 def audit(paths: dict[str, Path], packet: Path | None, votes: Path | None) -> tuple[pd.DataFrame, dict]:
-    plays, players, joined = load_plays(paths)
+    plays, players, runners, joined = load_plays(paths)
     plays = apply_labels(plays)
     plays["outcome"] = outcome_strata(plays)
-    development = plays.loc[plays.week.isin(DEVELOPMENT)]
-    holdout = plays.loc[plays.week.isin(HOLDOUT)]
+    development, fit = development_depths(paths, plays.loc[plays.week.isin(DEVELOPMENT)], runners)
+    holdout_depths = pd.concat([
+        tracked_depths(paths[f"tracking_week_{week}.parquet"], plays.loc[plays.week.eq(week)], runners,
+                       tracked.NO_THROW_CAP_FRAMES)
+        for week in HOLDOUT
+    ], ignore_index=True)
+    holdout = attach_depths(plays.loc[plays.week.isin(HOLDOUT)], holdout_depths, tracked.LONG_DEPTH_YARDS)
     depth_eligible = holdout.loc[
         holdout.yardline_100.ge(20) & ~holdout.conditional & ~holdout.route_screen & ~holdout.charted_screen
         & ((holdout.outcome.eq("throw") & holdout.is_screen_pass.eq(False)) | holdout.outcome.eq("sack")),
@@ -364,9 +523,19 @@ def audit(paths: dict[str, Path], packet: Path | None, votes: Path | None) -> tu
         "tracking_windows_by_outcome": count_values(windows.outcome),
         "holdout_depth": {name: depth_comparison(group) for name, group in windows.groupby("outcome")},
         "blinded_diagnostic": blind_check(blind_sample(windows), movement, packet, votes),
+        "tracked_depth": {
+            "development_fit": fit,
+            "development_labels": count_values(development.tracked),
+            "holdout_labels": count_values(holdout.tracked),
+            "holdout_evidence": count_values(holdout.tracked_evidence),
+            "holdout_throws": tracked_depth_comparison(depth_scoring_throws(holdout)),
+            "holdout_no_throw": no_throw_labels(holdout),
+            "holdout_movement_reference": reference_agreement(windows),
+        },
     }
     summary["holdout_depth"]["pooled"] = depth_comparison(windows)
-    return plays.merge(reference, on=KEYS, how="left", validate="1:1"), summary
+    labeled = pd.concat([development, holdout]).merge(reference, on=KEYS, how="left", validate="1:1")
+    return labeled, summary
 
 
 def main() -> None:
@@ -380,7 +549,10 @@ def main() -> None:
     args = parser.parse_args()
     plays, summary = audit(checked_inputs(args.raw_root, args.pbp), args.blind_packet, args.blind_votes)
     if args.labels is not None:
-        fields = KEYS + ["game_id", "week", "family", "outcome", "baseline", "concept", "evidence", "reference"]
+        fields = KEYS + [
+            "game_id", "week", "family", "outcome", "baseline", "concept", "evidence", "reference", "source",
+            "runners", "mean_depth", "tracked", "tracked_evidence",
+        ]
         plays[fields].to_parquet(args.labels, index=False)
     args.output.write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")
 

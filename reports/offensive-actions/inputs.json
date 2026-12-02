@@ -27,6 +27,30 @@
     "sha256": "a103cbc3a1ddf7678cb6d77ea5f9919c4292b5d55c7876f7cad6cce3d62dca04",
     "url": "https://huggingface.co/datasets/ameau01/Big-Data-Bowl-2025/resolve/65a26f59784b8632ccb3c8cb45dcb4cb167b9480/big-data-bowl-data/plays.csv"
   },
+  "tracking_week_1.parquet": {
+    "sha256": "4d52adbb1606ffe2b2b808568071aea00f01b168af900d2c32332950f6f66743",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_1.parquet"
+  },
+  "tracking_week_2.parquet": {
+    "sha256": "19411e574108e6e19a5e51f8d1f308af46be1e39e0c13cc7bb35d33daf0217f3",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_2.parquet"
+  },
+  "tracking_week_3.parquet": {
+    "sha256": "98b554b2a67f2dc9f245d1159fd6c0a6b9936cf09587034ed6f82db6f0510153",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_3.parquet"
+  },
+  "tracking_week_4.parquet": {
+    "sha256": "d162269c8026d02dd9bc3f2802b00031898d50a549dba19f22d957d22ca30141",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_4.parquet"
+  },
+  "tracking_week_5.parquet": {
+    "sha256": "082e0e5e994e6bc1b3197f7fd5d14a7a8103eed2e3ab60cf45c3ee26680e968e",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_5.parquet"
+  },
+  "tracking_week_6.parquet": {
+    "sha256": "5e025f27edf76c145141ca826ecc6852e8feef18a9eaad2eb0e75ee6398c10bb",
+    "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_6.parquet"
+  },
   "tracking_week_7.parquet": {
     "sha256": "aa6cd545ce24e1de4325729a18c1a1a6aa5039f6e4d3b1e1708e2055e8d892de",
     "url": "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/3bec32fb823073f4aa59feb2efa82a725e9e3e60/data/tracking_week_7.parquet"
