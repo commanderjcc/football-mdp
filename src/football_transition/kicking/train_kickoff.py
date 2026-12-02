@@ -1,0 +1,201 @@
+"""Reproduce the declared kickoff comparison and fit a portable JSON snapshot."""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from football_transition.explainable.evaluation import paired_game_bootstrap
+from football_transition.explainable.tracking import digest
+from football_transition.mdp_optimized.weather.nflverse_game_weather import game_weather
+from football_transition.predictive.chronology import order_plays
+
+from .kickoff import KickoffEndpoint, KickoffModel, historical_rate, history_key, support
+from .model import WEATHER_TERMS, weather_terms
+from .train import PBP_RELEASE
+
+COLUMNS = [
+    "season", "week", "game_date", "game_id", "play_id", "play_type", "play_deleted",
+    "desc", "kickoff_attempt", "yardline_100", "posteam", "defteam", "down", "qtr",
+    "penalty", "touchback", "touchdown", "td_team", "safety", "kicker_player_id",
+    "roof", "temp", "wind", "weather", "order_sequence", "timeout",
+]
+FEATURES = ["kick_from_own_yard", *WEATHER_TERMS, "historical_rate"]
+
+
+def prepare_kickoffs(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Use immediate next meaningful state; never search across another snap/half."""
+    raw, chronology = order_plays(raw)
+    # Administrative records have no physical state; preserve every actual snap,
+    # including no_play and tries, so a missing endpoint cannot jump to a later drive.
+    administrative_timeout = raw.timeout.eq(1) & raw.down.isna() & raw.yardline_100.isna()
+    meaningful = raw.down.notna() | raw.play_type.isin(
+        ["kickoff", "extra_point", "two_point_attempt", "field_goal", "punt", "run", "pass", "no_play"]
+    )
+    meaningful &= ~administrative_timeout
+    next_states = raw.loc[meaningful, ["game_id", "posteam", "yardline_100", "down", "qtr"]]
+    pointers = pd.Series(np.where(meaningful, raw.index, np.nan), index=raw.index)
+    following = pointers.groupby(raw.game_id).transform(lambda x: x.shift(-1).bfill())
+    rows, rejected = [], Counter()
+    candidates = raw[raw.kickoff_attempt.eq(1)]
+    for index, r in candidates.iterrows():
+        reason = None
+        if r.play_type != "kickoff" or r.play_deleted != 0:
+            reason = "nullified_or_deleted"
+        elif r.penalty != 0:
+            reason = "penalty"
+        elif pd.isna(r.game_date) or pd.isna(r.posteam) or pd.isna(r.defteam) or r.posteam == r.defteam:
+            reason = "missing_identity"
+        if reason:
+            rejected[reason] += 1
+            continue
+        rules = "dynamic_2024" if r.season == 2024 else "traditional"
+        kind = "onside" if "onside" in str(r.desc).lower() else "standard"
+        # nflverse kickoff yardline_100 is from the receiving team's perspective:
+        # it is the kicking team's OWN yard marker, not distance to its target goal.
+        origin = r.yardline_100
+        endpoint = None
+        if r.touchdown == 1 and r.td_team in (r.posteam, r.defteam):
+            endpoint = KickoffEndpoint("touchdown", None, None, 6 if r.td_team == r.defteam else -6)
+        elif r.safety == 1:
+            # Rare safety score identity is not reliably supplied by td_team.
+            rejected["unresolved_safety"] += 1
+            continue
+        elif pd.notna(following[index]):
+            nxt = next_states.loc[int(following[index])]
+            same_half = (r.qtr <= 2 and nxt.qtr <= 2) or (r.qtr >= 3 and nxt.qtr >= 3)
+            if (nxt.game_id == r.game_id and same_half and nxt.down == 1
+                    and nxt.posteam in (r.posteam, r.defteam)
+                    and pd.notna(nxt.yardline_100) and float(nxt.yardline_100).is_integer()
+                    and 1 <= nxt.yardline_100 <= 99):
+                side = "kicking" if nxt.posteam == r.defteam else "receiving"
+                event = "touchback" if r.touchback == 1 else "possession"
+                endpoint = KickoffEndpoint(event, side, int(nxt.yardline_100))
+        if endpoint not in support(rules) or pd.isna(origin) or not 1 <= origin <= 99:
+            rejected["unresolved_endpoint_or_origin"] += 1
+            continue
+        w = weather_terms(game_weather(roof=r.roof, temp=r.temp, wind=r.wind, weather=r.weather))
+        rows.append({
+            "game_id": r.game_id, "play_id": r.play_id, "season": int(r.season), "week": int(r.week),
+            "game_date": date.fromisoformat(str(r.game_date)[:10]), "kind": kind, "rules": rules,
+            "kicker": "" if pd.isna(r.kicker_player_id) else str(r.kicker_player_id).strip(),
+            "kick_from_own_yard": float(origin), **dict(zip(WEATHER_TERMS, w, strict=True)),
+            "label": support(rules).index(endpoint),
+            "success": int(endpoint.event == "touchback" if kind == "standard"
+                           else endpoint.possession == "kicking" or endpoint.kicking_points > 0),
+        })
+    frame = pd.DataFrame(rows)
+    return frame, {"candidates": len(candidates), "included": len(frame), "excluded": dict(rejected), "chronology": chronology}
+
+
+def add_history(frame: pd.DataFrame, histories: dict | None = None, *, update: bool = True) -> tuple[pd.DataFrame, dict]:
+    """Encode strictly earlier dates, or freeze supplied histories for a holdout."""
+    counts = {k: list(v) for k, v in (histories or {}).items()}
+    frame = frame.sort_values(["game_date", "game_id", "play_id"]).copy()
+    frame["historical_rate"] = 0.
+    for _, games in frame.groupby("game_date", sort=True):
+        for index, r in games.iterrows():
+            key = history_key(r.kind, r.rules, r.kicker)
+            frame.loc[index, "historical_rate"] = historical_rate(r.kind, counts.get(key, [0, 0]))
+        if update:
+            for r in games.itertuples():
+                if r.kicker:
+                    key = history_key(r.kind, r.rules, r.kicker)
+                    values = counts.setdefault(key, [0, 0])
+                    values[0] += 1
+                    values[1] += r.success
+    return frame, counts
+
+
+def fit(frame: pd.DataFrame) -> tuple[KickoffModel, pd.DataFrame]:
+    encoded, histories = add_history(frame)
+    groups = {}
+    for (kind, rules), part in encoded.groupby(["kind", "rules"]):
+        groups[f"{kind}|{rules}"] = {
+            "features": part[FEATURES].round(6).to_numpy().tolist(), "labels": part.label.tolist(),
+        }
+    return KickoffModel(encoded.game_date.max(), groups, histories), encoded
+
+
+def evaluate(model: KickoffModel, holdout: pd.DataFrame) -> dict:
+    encoded, _ = add_history(holdout, model.histories, update=False)
+    scores, metrics = {}, {}
+    names = {"action_rules": 0, "location": 1, "location_weather": 5, "location_weather_history": 6}
+    for name, dimensions in names.items():
+        losses, briers = [], []
+        for r in encoded.itertuples():
+            query = np.array([getattr(r, x) for x in FEATURES])
+            probabilities = model._predict(r.kind, r.rules, query, dimensions)
+            losses.append(-np.log(probabilities[r.label]))
+            endpoints = support(r.rules)
+            # Event includes possession and score identity, but marginalizes yards.
+            event_keys = [(e.event, e.possession, e.kicking_points) for e in endpoints]
+            observed = event_keys[r.label]
+            marginal = Counter()
+            for key, p in zip(event_keys, probabilities, strict=True):
+                marginal[key] += p
+            briers.append(sum((p - (key == observed)) ** 2 for key, p in marginal.items()))
+        scored = encoded[["game_id", "play_id", "kind"]].assign(
+            action=encoded.kind, joint_nll=losses, event_brier=briers
+        )
+        scores[name] = scored
+        metrics[name] = {
+            "joint_log_loss": float(np.mean(losses)), "event_brier": float(np.mean(briers)),
+            "by_action": {kind: {"attempts": len(g), "joint_log_loss": float(g.joint_nll.mean()),
+                                  "event_brier": float(g.event_brier.mean())}
+                          for kind, g in scored.groupby("kind")},
+        }
+    comparison = paired_game_bootstrap(scores["location_weather_history"], scores["action_rules"])
+    return {
+        "attempts": len(encoded), "games": int(encoded.game_id.nunique()),
+        "first_date": encoded.game_date.min().isoformat(), "scores": metrics,
+        "full_minus_action_rules": {"joint_log_loss_difference": comparison["point"],
+                                    "game_bootstrap_95_interval": comparison["confidence_interval_95"]},
+    }
+
+
+def train(raw_root: Path, output: Path) -> None:
+    sources, frames, attrition = [], [], {}
+    for year in range(2021, 2025):
+        path = raw_root / f"play_by_play_{year}.parquet"
+        raw = pd.read_parquet(path, columns=COLUMNS)
+        if raw.empty or not raw.season.eq(year).all():
+            raise ValueError(f"Expected season {year} in {path}")
+        frame, audit = prepare_kickoffs(raw)
+        frames.append(frame)
+        attrition[str(year)] = audit
+        sources.append({"season": year, "url": PBP_RELEASE + path.name, "sha256": digest(path)})
+    full = pd.concat(frames, ignore_index=True)
+    early = (full.season < 2024) | (full.week <= 9)
+    training, holdout = full[early], full[~early]
+    if training.game_date.max() >= holdout.game_date.min() or set(training.game_id) & set(holdout.game_id):
+        raise ValueError("Require later, disjoint holdout games")
+    model, _ = fit(training)
+    results = evaluate(model, holdout)
+    fitted, _ = fit(full)
+    artifact = {
+        "schema_version": 1, "history_through": fitted.history_through.isoformat(),
+        "fit_attempts": len(full), "feature_names": FEATURES, "groups": fitted.groups,
+        "histories": fitted.histories, "sources": sources,
+        "attrition": attrition, "holdout": {"training_attempts": len(training), **results},
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(artifact, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps({"fit_attempts": len(full), "attrition": attrition, "holdout": results}, indent=2))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--raw-root", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    train(args.raw_root, args.output)
+
+
+if __name__ == "__main__":
+    main()

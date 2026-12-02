@@ -1,0 +1,224 @@
+{
+  "attrition": {
+    "2021": {
+      "candidates": 2912,
+      "chronology": {
+        "duplicate_sequence_groups": 3,
+        "duplicate_sequence_rows": 12,
+        "games": 285,
+        "missing_or_invalid_sequence_rows": 0,
+        "nonnumeric_sequence_rows": 0,
+        "policy": {
+          "keys": "Reject missing game/play identifiers and duplicate game/play keys before deriving adjacency",
+          "missing": "If any sequence is missing/nonfinite/nonnumeric in a game, retain source order for that entire game",
+          "not_used": "Never use play_id or game-clock values as chronology substitutes",
+          "primary": "NFL order_sequence, numeric and finite, independently within each game",
+          "source": "https://raw.githubusercontent.com/nflverse/nflreadr/main/data-raw/dictionary_pbp.csv",
+          "ties": "Retain all distinct game/play keys; stable original source-row order within equal sequence values"
+        },
+        "positions_different_from_play_id_sort": 601,
+        "raw_rows": 49922,
+        "source_order_fallback_games": [],
+        "source_order_fallback_rows": 0
+      },
+      "excluded": {
+        "penalty": 105,
+        "unresolved_endpoint_or_origin": 23
+      },
+      "included": 2784
+    },
+    "2022": {
+      "candidates": 2835,
+      "chronology": {
+        "duplicate_sequence_groups": 0,
+        "duplicate_sequence_rows": 0,
+        "games": 284,
+        "missing_or_invalid_sequence_rows": 0,
+        "nonnumeric_sequence_rows": 0,
+        "policy": {
+          "keys": "Reject missing game/play identifiers and duplicate game/play keys before deriving adjacency",
+          "missing": "If any sequence is missing/nonfinite/nonnumeric in a game, retain source order for that entire game",
+          "not_used": "Never use play_id or game-clock values as chronology substitutes",
+          "primary": "NFL order_sequence, numeric and finite, independently within each game",
+          "source": "https://raw.githubusercontent.com/nflverse/nflreadr/main/data-raw/dictionary_pbp.csv",
+          "ties": "Retain all distinct game/play keys; stable original source-row order within equal sequence values"
+        },
+        "positions_different_from_play_id_sort": 3819,
+        "raw_rows": 49434,
+        "source_order_fallback_games": [],
+        "source_order_fallback_rows": 0
+      },
+      "excluded": {
+        "penalty": 97,
+        "unresolved_endpoint_or_origin": 13
+      },
+      "included": 2725
+    },
+    "2023": {
+      "candidates": 2838,
+      "chronology": {
+        "duplicate_sequence_groups": 0,
+        "duplicate_sequence_rows": 0,
+        "games": 285,
+        "missing_or_invalid_sequence_rows": 0,
+        "nonnumeric_sequence_rows": 0,
+        "policy": {
+          "keys": "Reject missing game/play identifiers and duplicate game/play keys before deriving adjacency",
+          "missing": "If any sequence is missing/nonfinite/nonnumeric in a game, retain source order for that entire game",
+          "not_used": "Never use play_id or game-clock values as chronology substitutes",
+          "primary": "NFL order_sequence, numeric and finite, independently within each game",
+          "source": "https://raw.githubusercontent.com/nflverse/nflreadr/main/data-raw/dictionary_pbp.csv",
+          "ties": "Retain all distinct game/play keys; stable original source-row order within equal sequence values"
+        },
+        "positions_different_from_play_id_sort": 3938,
+        "raw_rows": 49665,
+        "source_order_fallback_games": [],
+        "source_order_fallback_rows": 0
+      },
+      "excluded": {
+        "penalty": 58,
+        "unresolved_endpoint_or_origin": 8
+      },
+      "included": 2772
+    },
+    "2024": {
+      "candidates": 2949,
+      "chronology": {
+        "duplicate_sequence_groups": 0,
+        "duplicate_sequence_rows": 0,
+        "games": 285,
+        "missing_or_invalid_sequence_rows": 0,
+        "nonnumeric_sequence_rows": 0,
+        "policy": {
+          "keys": "Reject missing game/play identifiers and duplicate game/play keys before deriving adjacency",
+          "missing": "If any sequence is missing/nonfinite/nonnumeric in a game, retain source order for that entire game",
+          "not_used": "Never use play_id or game-clock values as chronology substitutes",
+          "primary": "NFL order_sequence, numeric and finite, independently within each game",
+          "source": "https://raw.githubusercontent.com/nflverse/nflreadr/main/data-raw/dictionary_pbp.csv",
+          "ties": "Retain all distinct game/play keys; stable original source-row order within equal sequence values"
+        },
+        "positions_different_from_play_id_sort": 4258,
+        "raw_rows": 49492,
+        "source_order_fallback_games": [],
+        "source_order_fallback_rows": 0
+      },
+      "excluded": {
+        "penalty": 161,
+        "unresolved_endpoint_or_origin": 16
+      },
+      "included": 2772
+    }
+  },
+  "feature_names": [
+    "kick_from_own_yard",
+    "sheltered",
+    "wind_per_10mph_above_10",
+    "temperature_per_20f_above_60",
+    "precipitation_reported",
+    "historical_rate"
+  ],
+  "fit_attempts": 11053,
+  "history_through": "2025-02-09",
+  "holdout": {
+    "attempts": 1438,
+    "first_date": "2024-11-07",
+    "full_minus_action_rules": {
+      "game_bootstrap_95_interval": [
+        0.021997904690766824,
+        0.05198735602241639
+      ],
+      "joint_log_loss_difference": 0.036943625162031916
+    },
+    "games": 147,
+    "scores": {
+      "action_rules": {
+        "by_action": {
+          "onside": {
+            "attempts": 26,
+            "event_brier": 0.1514473201977708,
+            "joint_log_loss": 5.442532136035921
+          },
+          "standard": {
+            "attempts": 1412,
+            "event_brier": 0.4545850113406949,
+            "joint_log_loss": 2.000053781093229
+          }
+        },
+        "event_brier": 0.44910407951196324,
+        "joint_log_loss": 2.0622960879280763
+      },
+      "location": {
+        "by_action": {
+          "onside": {
+            "attempts": 26,
+            "event_brier": 0.14985077917204664,
+            "joint_log_loss": 6.115781289508718
+          },
+          "standard": {
+            "attempts": 1412,
+            "event_brier": 0.45492060918726296,
+            "joint_log_loss": 2.030601015576279
+          }
+        },
+        "event_brier": 0.44940474299783617,
+        "joint_log_loss": 2.1044638021703284
+      },
+      "location_weather": {
+        "by_action": {
+          "onside": {
+            "attempts": 26,
+            "event_brier": 0.15048555641099692,
+            "joint_log_loss": 6.122492790036447
+          },
+          "standard": {
+            "attempts": 1412,
+            "event_brier": 0.4521263512030085,
+            "joint_log_loss": 2.027728715201733
+          }
+        },
+        "event_brier": 0.4466724842596203,
+        "joint_log_loss": 2.1017647833141826
+      },
+      "location_weather_history": {
+        "by_action": {
+          "onside": {
+            "attempts": 26,
+            "event_brier": 0.1505020921669013,
+            "joint_log_loss": 6.122744412839078
+          },
+          "standard": {
+            "attempts": 1412,
+            "event_brier": 0.44822311226507283,
+            "joint_log_loss": 2.0251525160692347
+          }
+        },
+        "event_brier": 0.44284011746496676,
+        "joint_log_loss": 2.099239713090108
+      }
+    },
+    "training_attempts": 9615
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "season": 2021,
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet"
+    },
+    {
+      "season": 2022,
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
+    },
+    {
+      "season": 2023,
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
+    },
+    {
+      "season": 2024,
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
+    }
+  ]
+}
