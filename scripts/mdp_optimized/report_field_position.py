@@ -12,7 +12,11 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from football_transition.explainable.data import action_support
-from football_transition.field_position import ORDINARY_ACTIONS, PBP_COLUMNS, ordinary_play_outcomes
+from football_transition.mdp_optimized.field_position.chronological_endpoints import (
+    ORDINARY_ACTIONS,
+    PBP_COLUMNS,
+    ordinary_play_outcomes,
+)
 
 TRAIN_SEASONS = (2021, 2022, 2023)
 HOLDOUT_SEASON = 2024

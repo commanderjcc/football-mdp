@@ -99,7 +99,7 @@ fitted tables. Outcome-based subgroups overlap and are descriptive.
 Run the frozen comparison in the repository's locked Python environment.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python scripts/report_field_position.py /path/to/data/raw
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python scripts/mdp_optimized/report_field_position.py /path/to/data/raw
 ```
 
 The inputs are the freely downloadable nflverse/nflfastR play-by-play

@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from football_transition.chronology import order_plays
 from football_transition.explainable.data import ACTION_EVENTS, RAW_COLUMNS, gain_bin, prepare_frame
+from football_transition.predictive.chronology import order_plays
 
 ORDINARY_ACTIONS = ("run", "dropback")
 KICK_FLAGS = ("punt_attempt", "field_goal_attempt", "kickoff_attempt", "extra_point_attempt")

@@ -1,6 +1,9 @@
 import pandas as pd
 
-from football_transition.field_position import REQUIRED_COLUMNS, ordinary_play_outcomes
+from football_transition.mdp_optimized.field_position.chronological_endpoints import (
+    REQUIRED_COLUMNS,
+    ordinary_play_outcomes,
+)
 
 
 def records(*rows):
