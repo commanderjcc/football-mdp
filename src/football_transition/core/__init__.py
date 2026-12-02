@@ -8,6 +8,7 @@ feature studies and the special-teams models do not depend on either family:
 - ``presnap``: personnel token parsing
 - ``chronology``: ``order_sequence`` play ordering
 - ``clock_evidence``: game-clock labels on clock-stopping plays
+- ``live_time``: timestamp live-play seconds, dead-ball clock state, ``timeout_before``
 - ``evaluation``: season split and game-clustered paired bootstrap
 - ``field_goal``: monotone distance spline for field-goal make probability
 """

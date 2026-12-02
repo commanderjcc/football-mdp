@@ -1,0 +1,193 @@
+"""Per-play live time (snap to dead ball) from nflverse UTC timestamps, 2022+.
+
+``end_clock_time - time_of_day`` is recorded on every scrimmage play, including
+plays where the clock keeps running, so unlike next-row game-clock differences
+it excludes between-play runoff. ``reports/live-play-timing/results.md``
+validates it against game-clock differences, Big Data Bowl tracking and
+obvious-timeout reactions; ``LABEL_DEFINITION`` states the resulting policy.
+
+Outputs per play-by-play row (chronologically ordered):
+
+- ``live_seconds``: timestamp live time where ``live_label_status == 'ok'``.
+- ``game_clock_seconds``: game-clock time the play consumes: ``live_seconds``
+  capped at the clock remaining at the snap, and 0 on tries.
+- ``clock_restart`` / ``clock_running_at_dead``: clock state at the dead ball
+  from NFL Rule 4 as a function of the outcome, in ``rules.ClockRestart`` terms.
+  ``ready`` (out of bounds outside the 2:00/5:00 windows) counts as running.
+- ``timeout_before``: a charged team timeout between the previous play record's
+  dead ball and this snap.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from .chronology import order_plays
+
+SNAP_PLAY_TYPES = frozenset({'pass', 'run', 'punt', 'kickoff', 'field_goal', 'extra_point',
+                             'qb_kneel', 'qb_spike'})
+MAX_LIVE_SECONDS = 30.0
+
+LABEL_DEFINITION = {
+    'live_seconds': 'end_clock_time minus time_of_day (UTC, 1/30 s resolution) on a clean scrimmage '
+                    'snap (run, pass, sack, scramble, kneel, spike, punt, field goal); only where '
+                    "live_label_status == 'ok'. Not available before 2022 (no end_clock_time).",
+    'game_clock_seconds': "min(live_seconds, quarter clock at snap) on 'ok' rows; 0 on tries.",
+    'exclusions': 'see STATUS_ORDER; first matching reason is reported',
+    'clock_restart': "rules.ClockRestart at the dead ball: 'snap' (stopped until the next snap), "
+                     "'ready' (stopped, restarts on the ready-for-play signal: out of bounds outside the "
+                     "last 2:00 of the first half / last 5:00 of the second half), 'running'. "
+                     'Missing where penalties or unknown timing make the rule ambiguous.',
+    'clock_running_at_dead': "clock_restart in {'running', 'ready'}: from the next-snap model's view "
+                             'the clock is running at the next ready for play.',
+    'timeout_before': 'A charged team timeout recorded after the previous play record (snap or '
+                      'no-play penalty) and before this one, in the same quarter: a "Timeout #n" row, or '
+                      'a timeout charged on the previous play itself (unsuccessful challenge).',
+    'sources': ['https://nflreadr.nflverse.com/articles/dictionary_pbp.html',
+                'https://operations.nfl.com/the-rules/nfl-rulebook/ (Rule 4, Sections 3-4)'],
+}
+
+# Ordered: the first matching reason is reported.
+STATUS_ORDER = [
+    ('not_a_snap', 'timeout, end-of-period, administrative or no-play records'),
+    ('try', 'extra point / two-point try: no game clock runs'),
+    ('kickoff', 'free kick: game clock starts on the touch, not the kick'),
+    ('deleted_or_aborted', 'play_deleted or aborted_play'),
+    ('penalty', 'any penalty flag on the play (clock administration and live time unreliable)'),
+    ('replay_review', 'replay review or coach challenge'),
+    ('missing_timestamp', 'time_of_day or end_clock_time missing'),
+    ('nonpositive_duration', 'end_clock_time <= time_of_day'),
+    ('implausible_duration', f'duration above {MAX_LIVE_SECONDS:.0f} s'),
+    ('ok', 'usable live-time label'),
+]
+
+
+def _timestamp(series: pd.Series) -> pd.Series:
+    return pd.to_datetime(series, errors='coerce', utc=True, format='ISO8601')
+
+
+def _flag(frame: pd.DataFrame, column: str) -> pd.Series:
+    if column not in frame:
+        return pd.Series(False, index=frame.index)
+    return pd.to_numeric(frame[column], errors='coerce').eq(1)
+
+
+def _text(frame: pd.DataFrame, column: str) -> pd.Series:
+    if column not in frame:
+        return pd.Series('', index=frame.index)
+    return frame[column].fillna('').astype(str)
+
+
+def timeout_records(p: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    """(standalone timeout row, timeout charged on a play row after that play)."""
+    desc = _text(p, 'desc')
+    charged = _flag(p, 'timeout') | desc.str.match(r'\s*Timeout #\d', na=False)
+    standalone = charged & ~p.play_type.isin(SNAP_PLAY_TYPES)
+    return standalone, charged & ~standalone
+
+
+def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
+    p, _ = order_plays(raw)
+    play_type = p.play_type
+    desc = _text(p, 'desc')
+    snap = play_type.isin(SNAP_PLAY_TYPES)
+    standalone_timeout, charged_after = timeout_records(p)
+    play_record = (snap | play_type.eq('no_play')) & ~standalone_timeout
+
+    # Timeouts between play records k and k+1 belong to play k+1, within the same quarter
+    # (a timeout before a period ends does not carry over to the next period's first snap).
+    ordinal = play_record.astype(int).groupby(p.game_id, sort=False).cumsum()
+    target = (ordinal + 1).where(standalone_timeout | charged_after)
+    events = pd.DataFrame({'game_id': p.game_id, 'target': target, 'qtr': p.qtr,
+                           'team': p.get('timeout_team', pd.Series(None, index=p.index))}).dropna(
+        subset=['target'])
+    events = events.groupby(['game_id', 'target', 'qtr'], sort=False).team.agg(
+        lambda teams: ','.join(dict.fromkeys(str(t) for t in teams if pd.notna(t))))
+    lookup = pd.MultiIndex.from_arrays([p.game_id, ordinal.astype(float), p.qtr])
+    hit = lookup.isin(events.index) & play_record.to_numpy()
+    timeout_team = pd.Series(events.reindex(lookup).to_numpy(), index=p.index).where(hit)
+
+    start, end = _timestamp(p.time_of_day), _timestamp(p.end_clock_time)
+    seconds = (end - start).dt.total_seconds()
+    remaining = pd.to_numeric(p.quarter_seconds_remaining, errors='coerce')
+    tries = play_type.eq('extra_point') | _flag(p, 'two_point_attempt')
+    penalty = _flag(p, 'penalty') | desc.str.contains(r'PENALTY|offsetting', case=False, regex=True)
+    review = _flag(p, 'replay_or_challenge') | desc.str.contains(
+        r'challenged|replay official|review', case=False, regex=True)
+    conditions = {
+        'not_a_snap': ~snap,
+        'try': tries,
+        'kickoff': play_type.eq('kickoff'),
+        'deleted_or_aborted': _flag(p, 'play_deleted') | _flag(p, 'aborted_play'),
+        'penalty': penalty,
+        'replay_review': review,
+        'missing_timestamp': start.isna() | end.isna(),
+        'nonpositive_duration': seconds.le(0),
+        'implausible_duration': seconds.gt(MAX_LIVE_SECONDS),
+    }
+    status = np.select(list(conditions.values()), list(conditions), default='ok')
+    ok = status == 'ok'
+    live = seconds.where(ok)
+    game_clock = np.minimum(live, remaining).where(ok)
+    game_clock = game_clock.mask(tries & snap, 0.0)
+
+    restart, reason = clock_restart(p, seconds, remaining, tries=tries, penalty=penalty)
+    out = p[['game_id', 'play_id', 'season', 'qtr', 'quarter_seconds_remaining', 'play_type']].copy()
+    out['timestamp_seconds'] = seconds
+    out['live_seconds'] = live
+    out['game_clock_seconds'] = game_clock
+    out['live_label_status'] = status
+    out['clock_restart'] = restart
+    out['clock_stop_reason'] = reason
+    out['clock_running_at_dead'] = pd.array(
+        np.where(pd.isna(restart), None, np.isin(restart, ['running', 'ready'])), dtype='boolean')
+    out['timeout_before'] = hit & play_record.to_numpy()
+    out['timeout_before_team'] = timeout_team
+    out['timeout_after_play'] = charged_after
+    return out
+
+
+def clock_restart(p: pd.DataFrame, seconds: pd.Series, remaining: pd.Series, *, tries: pd.Series,
+                  penalty: pd.Series) -> tuple[np.ndarray, np.ndarray]:
+    """NFL Rule 4 clock status at the dead ball, as (rules.ClockRestart, reason).
+
+    Uses the timestamp duration only to place the dead ball on the game clock
+    (two-minute warning, 2:00/5:00 windows, expiry). Out-of-window overtime is
+    treated like the fourth quarter.
+    """
+    play_type = p.play_type
+    qtr = pd.to_numeric(p.qtr, errors='coerce')
+    snap = play_type.isin(SNAP_PLAY_TYPES)
+    dead_clock = remaining - seconds.clip(lower=0)
+    score = (_flag(p, 'touchdown') | _flag(p, 'safety') | p.get('field_goal_result', pd.Series(
+        index=p.index)).eq('made'))
+    possession = (_flag(p, 'interception') | _flag(p, 'fumble_lost') | _flag(p, 'fourth_down_failed') |
+                  play_type.isin(['punt', 'field_goal']))
+    incomplete = _flag(p, 'incomplete_pass') | play_type.eq('qb_spike')
+    out_of_bounds = _flag(p, 'out_of_bounds') | _flag(p, 'fumble_out_of_bounds')
+    window = ((qtr.eq(2) & dead_clock.le(120)) | (qtr.isin([4, 5]) & dead_clock.le(300)))
+    warning_quarter = qtr.isin([2, 4, 5])
+    crosses_warning = warning_quarter & remaining.gt(120) & dead_clock.le(120)
+    # Without a duration, the 2:00 crossing / window / expiry is unknown near those boundaries.
+    unknown = seconds.isna() & ((warning_quarter & remaining.between(120, 120 + MAX_LIVE_SECONDS,
+                                                                    inclusive='right')) |
+                                (out_of_bounds & qtr.isin([2, 4, 5]) & remaining.le(300 + MAX_LIVE_SECONDS)) |
+                                remaining.le(MAX_LIVE_SECONDS))
+    rules = [
+        (~snap, '', 'not_a_snap'),
+        (tries, 'snap', 'try'),
+        (penalty, '', 'penalty'),
+        (play_type.eq('kickoff'), 'snap', 'kickoff'),
+        (score, 'snap', 'score'),
+        (possession, 'snap', 'change_of_possession'),
+        (incomplete, 'snap', 'incomplete_pass'),
+        (unknown, '', 'unknown_dead_ball_clock'),
+        (dead_clock.le(0), 'snap', 'period_expired'),
+        (crosses_warning, 'snap', 'two_minute_warning'),
+        (out_of_bounds & window, 'snap', 'out_of_bounds_in_window'),
+        (out_of_bounds, 'ready', 'out_of_bounds_restart_on_ready'),
+    ]
+    restart = np.select([c.to_numpy() for c, _, _ in rules], [r for _, r, _ in rules], default='running')
+    reason = np.select([c.to_numpy() for c, _, _ in rules], [s for _, _, s in rules], default='in_bounds')
+    restart = np.where(restart == '', None, restart).astype(object)
+    return restart, reason
