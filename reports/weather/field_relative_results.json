@@ -1,0 +1,404 @@
+{
+  "bdb_direction_check": {
+    "games": 90,
+    "min_venue_share": 0.7927063339731286,
+    "plays": 10302,
+    "plays_matching_venue_mapping": 10194,
+    "venues": 24
+  },
+  "coverage": {
+    "2021": {
+      "along_cross_known": 22673,
+      "attack_bearing_known": 23730,
+      "field_axis_known": 23948,
+      "gamebook_parsed_games": 202,
+      "games": 202,
+      "glare_known": 23948,
+      "glare_plays": 400,
+      "headwind_known": 22503,
+      "plays": 24824,
+      "precip_15min_known": 21051,
+      "precip_resolution": {
+        "asos_1min": 19686,
+        "metar": 3991,
+        "unknown": 1147
+      },
+      "rain_now_games": 24,
+      "rain_now_plays": 1057,
+      "snow_now_games": 13,
+      "snow_now_plays": 424,
+      "station_offset_min_by_resolution": {
+        "asos_1min": {
+          "max": 2.0,
+          "median": 0.25,
+          "n": 18162,
+          "p90": 0.45
+        },
+        "metar": {
+          "max": 59.8,
+          "median": 13.966666666666667,
+          "n": 5385,
+          "p90": 27.55
+        },
+        "unknown": {
+          "n": 0
+        }
+      },
+      "wind_resolution": {
+        "asos_1min": 18162,
+        "metar": 5385,
+        "unknown": 1277
+      }
+    },
+    "2022": {
+      "along_cross_known": 22552,
+      "attack_bearing_known": 23305,
+      "field_axis_known": 23497,
+      "gamebook_parsed_games": 198,
+      "games": 198,
+      "glare_known": 23497,
+      "glare_plays": 353,
+      "headwind_known": 22360,
+      "plays": 24221,
+      "precip_15min_known": 18621,
+      "precip_resolution": {
+        "asos_1min": 17358,
+        "metar": 6663,
+        "unknown": 200
+      },
+      "rain_now_games": 31,
+      "rain_now_plays": 1394,
+      "snow_now_games": 9,
+      "snow_now_plays": 646,
+      "station_offset_min_by_resolution": {
+        "asos_1min": {
+          "max": 1.96905,
+          "median": 0.25095,
+          "n": 18362,
+          "p90": 0.4512716666666668
+        },
+        "metar": {
+          "max": 59.96488333333333,
+          "median": 12.924941666666667,
+          "n": 4914,
+          "p90": 27.043366666666664
+        },
+        "unknown": {
+          "n": 0
+        }
+      },
+      "wind_resolution": {
+        "asos_1min": 18362,
+        "metar": 4914,
+        "unknown": 945
+      }
+    },
+    "2023": {
+      "along_cross_known": 21790,
+      "attack_bearing_known": 23020,
+      "field_axis_known": 23158,
+      "gamebook_parsed_games": 196,
+      "games": 196,
+      "glare_known": 23158,
+      "glare_plays": 424,
+      "headwind_known": 21678,
+      "plays": 23923,
+      "precip_15min_known": 18921,
+      "precip_resolution": {
+        "asos_1min": 16271,
+        "metar": 7652
+      },
+      "rain_now_games": 37,
+      "rain_now_plays": 2037,
+      "snow_now_games": 9,
+      "snow_now_plays": 378,
+      "station_offset_min_by_resolution": {
+        "asos_1min": {
+          "max": 1.9687833333333333,
+          "median": 0.25,
+          "n": 17549,
+          "p90": 0.45055
+        },
+        "metar": {
+          "max": 58.76733333333333,
+          "median": 12.353391666666667,
+          "n": 5006,
+          "p90": 26.666775
+        },
+        "unknown": {
+          "n": 0
+        }
+      },
+      "wind_resolution": {
+        "asos_1min": 17549,
+        "metar": 5006,
+        "unknown": 1368
+      }
+    },
+    "2024": {
+      "along_cross_known": 21181,
+      "attack_bearing_known": 22334,
+      "field_axis_known": 22471,
+      "gamebook_parsed_games": 187,
+      "games": 187,
+      "glare_known": 22471,
+      "glare_plays": 298,
+      "headwind_known": 21048,
+      "plays": 22471,
+      "precip_15min_known": 14520,
+      "precip_resolution": {
+        "asos_1min": 12394,
+        "metar": 9925,
+        "unknown": 152
+      },
+      "rain_now_games": 27,
+      "rain_now_plays": 965,
+      "snow_now_games": 11,
+      "snow_now_plays": 509,
+      "station_offset_min_by_resolution": {
+        "asos_1min": {
+          "max": 1.9971166666666667,
+          "median": 0.25245,
+          "n": 13623,
+          "p90": 0.45316666666666666
+        },
+        "metar": {
+          "max": 59.95755,
+          "median": 14.312275000000001,
+          "n": 7558,
+          "p90": 28.112235
+        },
+        "unknown": {
+          "n": 0
+        }
+      },
+      "wind_resolution": {
+        "asos_1min": 13623,
+        "metar": 7558,
+        "unknown": 1290
+      }
+    }
+  },
+  "exposed": {
+    "arms": {
+      "game_level_compass": {
+        "delta_nll": 0.0006505256891138016,
+        "game_cluster_ci95": [
+          -0.00037922829226954646,
+          0.0019037995838052896
+        ],
+        "nll": 1.5483114130969804
+      },
+      "snap_field_relative": {
+        "delta_nll": 0.0017115862579520137,
+        "game_cluster_ci95": [
+          0.0007187036935766761,
+          0.0027003090057060304
+        ],
+        "nll": 1.5493724736658183
+      }
+    },
+    "control_nll": 1.5476608874078663,
+    "fit": {
+      "action_counts": {
+        "dropback": 44429,
+        "run": 28416
+      },
+      "games": 595,
+      "outcome_counts": {
+        "defense_td_or_safety": 136,
+        "gain_10_plus": 13153,
+        "gain_1_4": 17590,
+        "gain_5_9": 15727,
+        "gain_nonpositive": 6309,
+        "incomplete": 13175,
+        "offense_td": 2673,
+        "sack": 2723,
+        "turnover": 1359
+      },
+      "plays": 72845,
+      "venues": 30
+    },
+    "holdout": {
+      "action_counts": {
+        "dropback": 13528,
+        "run": 8943
+      },
+      "games": 187,
+      "outcome_counts": {
+        "defense_td_or_safety": 33,
+        "gain_10_plus": 4060,
+        "gain_1_4": 5431,
+        "gain_5_9": 4957,
+        "gain_nonpositive": 2006,
+        "incomplete": 3870,
+        "offense_td": 889,
+        "sack": 849,
+        "turnover": 376
+      },
+      "plays": 22471,
+      "venues": 24
+    }
+  },
+  "exposed_venue_adjusted": {
+    "arms": {
+      "game_level_compass": {
+        "delta_nll": 0.0015985256569077799,
+        "game_cluster_ci95": [
+          0.0005338938089335264,
+          0.0029159963248739473
+        ],
+        "nll": 1.549769363133509
+      },
+      "snap_field_relative": {
+        "delta_nll": 0.0019548570918984463,
+        "game_cluster_ci95": [
+          0.0008601507502330189,
+          0.003068634104860686
+        ],
+        "nll": 1.5501256945684996
+      }
+    },
+    "control_nll": 1.5481708374766017,
+    "fit": {
+      "action_counts": {
+        "dropback": 44429,
+        "run": 28416
+      },
+      "games": 595,
+      "outcome_counts": {
+        "defense_td_or_safety": 136,
+        "gain_10_plus": 13153,
+        "gain_1_4": 17590,
+        "gain_5_9": 15727,
+        "gain_nonpositive": 6309,
+        "incomplete": 13175,
+        "offense_td": 2673,
+        "sack": 2723,
+        "turnover": 1359
+      },
+      "plays": 72845,
+      "venues": 30
+    },
+    "holdout": {
+      "action_counts": {
+        "dropback": 13455,
+        "run": 8887
+      },
+      "games": 186,
+      "outcome_counts": {
+        "defense_td_or_safety": 33,
+        "gain_10_plus": 4038,
+        "gain_1_4": 5407,
+        "gain_5_9": 4931,
+        "gain_nonpositive": 1991,
+        "incomplete": 3842,
+        "offense_td": 882,
+        "sack": 846,
+        "turnover": 372
+      },
+      "plays": 22342,
+      "venues": 23
+    }
+  },
+  "gamebook_checks": {
+    "gamebooks": 786,
+    "games": 786,
+    "label_to_end_offset_deg": {
+      "max": 49.900000000000006,
+      "median": 20.100000000000023,
+      "n": 1530,
+      "p90": 38.60000000000002
+    },
+    "labels_resolved": 1530,
+    "labels_unresolved": 42,
+    "with_both_halves": 786
+  },
+  "gamebook_goals_sha256": "21cb40f975805444986060a0224c7d3e7e5ae6653389e741ea4ab81698e1ec9c",
+  "holdout_year": 2024,
+  "nflverse_games_sha256": "0e48c6602a818d86bf1ff7cdf5d1c3f0e488ffd5ec558ddf00ae55bd737cf96e",
+  "pbp_sha256": {
+    "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+    "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+    "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+  },
+  "roof_switch": {
+    "arms": {
+      "snap_field_relative": {
+        "delta_nll": 0.0014155917220011465,
+        "game_cluster_ci95": [
+          0.000728798190613278,
+          0.002100440624368905
+        ],
+        "nll": 1.5489790844047249
+      }
+    },
+    "control_nll": 1.5475634926827235,
+    "fit": {
+      "action_counts": {
+        "dropback": 63670,
+        "run": 40817
+      },
+      "games": 851,
+      "outcome_counts": {
+        "defense_td_or_safety": 209,
+        "gain_10_plus": 19029,
+        "gain_1_4": 25046,
+        "gain_5_9": 22719,
+        "gain_nonpositive": 9092,
+        "incomplete": 18756,
+        "offense_td": 3948,
+        "sack": 3809,
+        "turnover": 1879
+      },
+      "plays": 104487,
+      "venues": 35
+    },
+    "holdout": {
+      "action_counts": {
+        "dropback": 20725,
+        "run": 13642
+      },
+      "games": 285,
+      "outcome_counts": {
+        "defense_td_or_safety": 59,
+        "gain_10_plus": 6359,
+        "gain_1_4": 8216,
+        "gain_5_9": 7555,
+        "gain_nonpositive": 3007,
+        "incomplete": 5917,
+        "offense_td": 1368,
+        "sack": 1300,
+        "turnover": 586
+      },
+      "plays": 34367,
+      "venues": 34
+    }
+  },
+  "seed": 20241201,
+  "snap_features": [
+    "snap_temperature_f",
+    "snap_wind_mph",
+    "along_wind_mph",
+    "cross_wind_mph",
+    "headwind_mph",
+    "rain_now",
+    "snow_now",
+    "precip_in_15min",
+    "glare"
+  ],
+  "sources": {
+    "asos_1min": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos1min.py?station=<asos_1min_station>&vars=tmpf,sknt,drct,gust_sknt,ptype,precip&sts=<start>&ets=<end>&sample=1min&what=download&tz=UTC",
+    "gamebook": "https://www.nflgsis.com/{season}/{kind}/{week:02d}/{gsis}/Gamebook.pdf",
+    "iem_combined_sha256": "f680730f29e541c268c4688d8d3f5b957e0b236ccee7e7d14afab09a53547193",
+    "iem_files": 1549,
+    "metar": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=<metar_station>&data=tmpf,sknt,drct,gust,wxcodes&sts=<start>&ets=<end>&tz=Etc/UTC&format=onlycomma&latlon=no&missing=empty&report_type=3&report_type=4"
+  },
+  "train_years": [
+    2021,
+    2022,
+    2023
+  ],
+  "venue_csv_sha256": "7236ba8418d6251c0279e38b165010653cefd487d1df8bcceb7af86d69176588"
+}
