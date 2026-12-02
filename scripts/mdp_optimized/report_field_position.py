@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 
-from football_transition.explainable.data import action_support
+from football_transition.core.plays import action_support
 from football_transition.mdp_optimized.field_position.chronological_endpoints import (
     ORDINARY_ACTIONS,
     PBP_COLUMNS,
