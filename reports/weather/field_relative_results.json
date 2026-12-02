@@ -19,14 +19,14 @@
       "plays": 24824,
       "precip_15min_known": 21051,
       "precip_resolution": {
-        "asos_1min": 20378,
-        "metar": 3299,
+        "asos_1min": 19686,
+        "metar": 3991,
         "unknown": 1147
       },
       "rain_now_games": 24,
-      "rain_now_plays": 1040,
-      "snow_now_games": 14,
-      "snow_now_plays": 476,
+      "rain_now_plays": 1057,
+      "snow_now_games": 13,
+      "snow_now_plays": 424,
       "station_offset_min_by_resolution": {
         "asos_1min": {
           "max": 2.0,
@@ -62,14 +62,14 @@
       "plays": 24221,
       "precip_15min_known": 18621,
       "precip_resolution": {
-        "asos_1min": 17840,
-        "metar": 6186,
-        "unknown": 195
+        "asos_1min": 17358,
+        "metar": 6663,
+        "unknown": 200
       },
-      "rain_now_games": 30,
-      "rain_now_plays": 1408,
+      "rain_now_games": 31,
+      "rain_now_plays": 1394,
       "snow_now_games": 9,
-      "snow_now_plays": 651,
+      "snow_now_plays": 646,
       "station_offset_min_by_resolution": {
         "asos_1min": {
           "max": 1.96905,
@@ -105,13 +105,13 @@
       "plays": 23923,
       "precip_15min_known": 18921,
       "precip_resolution": {
-        "asos_1min": 16848,
-        "metar": 7075
+        "asos_1min": 16271,
+        "metar": 7652
       },
       "rain_now_games": 37,
-      "rain_now_plays": 2009,
-      "snow_now_games": 11,
-      "snow_now_plays": 381,
+      "rain_now_plays": 2037,
+      "snow_now_games": 9,
+      "snow_now_plays": 378,
       "station_offset_min_by_resolution": {
         "asos_1min": {
           "max": 1.9687833333333333,
@@ -147,14 +147,14 @@
       "plays": 22471,
       "precip_15min_known": 14520,
       "precip_resolution": {
-        "asos_1min": 12778,
-        "metar": 9541,
+        "asos_1min": 12394,
+        "metar": 9925,
         "unknown": 152
       },
-      "rain_now_games": 28,
-      "rain_now_plays": 953,
+      "rain_now_games": 27,
+      "rain_now_plays": 965,
       "snow_now_games": 11,
-      "snow_now_plays": 535,
+      "snow_now_plays": 509,
       "station_offset_min_by_resolution": {
         "asos_1min": {
           "max": 1.9971166666666667,
@@ -190,12 +190,12 @@
         "nll": 1.5483114130969804
       },
       "snap_field_relative": {
-        "delta_nll": 0.0018796061164516676,
+        "delta_nll": 0.0017115862579520137,
         "game_cluster_ci95": [
-          0.0009318519367398014,
-          0.002848487024521707
+          0.0007187036935766761,
+          0.0027003090057060304
         ],
-        "nll": 1.5495404935243182
+        "nll": 1.5493724736658183
       }
     },
     "control_nll": 1.5476608874078663,
@@ -251,12 +251,12 @@
         "nll": 1.549769363133509
       },
       "snap_field_relative": {
-        "delta_nll": 0.0022985280874709335,
+        "delta_nll": 0.0019548570918984463,
         "game_cluster_ci95": [
-          0.001183119047053599,
-          0.0034450566534203397
+          0.0008601507502330189,
+          0.003068634104860686
         ],
-        "nll": 1.5504693655640722
+        "nll": 1.5501256945684996
       }
     },
     "control_nll": 1.5481708374766017,
@@ -326,12 +326,12 @@
   "roof_switch": {
     "arms": {
       "snap_field_relative": {
-        "delta_nll": 0.0010403823868287566,
+        "delta_nll": 0.0014155917220011465,
         "game_cluster_ci95": [
-          0.00036479045712160607,
-          0.0017116376724073301
+          0.000728798190613278,
+          0.002100440624368905
         ],
-        "nll": 1.5486038750695525
+        "nll": 1.5489790844047249
       }
     },
     "control_nll": 1.5475634926827235,

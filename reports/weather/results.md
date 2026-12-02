@@ -8,11 +8,11 @@ The [protocol](protocol.md) (round 2 section) was written before the holdout was
 
 | Comparison (2024 holdout) | Fit plays / games | 2024 plays / games | Control NLL | Block NLL | Block − control | Game-cluster 95% interval |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Exposed, snap field-relative block | 72,845 / 595 | 22,471 / 187 | 1.547661 | 1.549540 | +0.001880 | [+0.000932, +0.002848] |
+| Exposed, snap field-relative block | 72,845 / 595 | 22,471 / 187 | 1.547661 | 1.549372 | +0.001712 | [+0.000719, +0.002700] |
 | Exposed, round 1 game-level compass block (reference) | 72,845 / 595 | 22,471 / 187 | 1.547661 | 1.548311 | +0.000651 | [−0.000379, +0.001904] |
-| Exposed + stadium indicators, snap block | 72,845 / 595 | 22,342 / 186 | 1.548171 | 1.550469 | +0.002299 | [+0.001183, +0.003445] |
+| Exposed + stadium indicators, snap block | 72,845 / 595 | 22,342 / 186 | 1.548171 | 1.550126 | +0.001955 | [+0.000860, +0.003069] |
 | Exposed + stadium indicators, round 1 block (reference) | 72,845 / 595 | 22,342 / 186 | 1.548171 | 1.549769 | +0.001599 | [+0.000534, +0.002916] |
-| Roof switch: exposed + sheltered, snap block gated by exposure | 104,487 / 851 | 34,367 / 285 | 1.547563 | 1.548604 | +0.001040 | [+0.000365, +0.001712] |
+| Roof switch: exposed + sheltered, snap block gated by exposure | 104,487 / 851 | 34,367 / 285 | 1.547563 | 1.548979 | +0.001416 | [+0.000729, +0.002100] |
 
 NLL is nats/play, lower is better. Intervals come from 2,000 paired game-cluster bootstrap draws (seed 20241201). Integration required the snap block's upper limit below zero in both exposed comparisons. Both intervals lie entirely above zero, so the added block hurts held-out likelihood. The roof-switch arm, which multiplies the block by an exposed indicator so that domes and closed roofs carry no outdoor weather, also loses.
 
@@ -29,14 +29,14 @@ One reading of the result is that a nine-category endpoint over all runs and dro
 
 | Season | Plays / games | Wind: 1-min / METAR / unknown | Precip type: 1-min / METAR / unknown | 15-min precip known | Field axis known | Attack bearing known | Headwind known | Rain-now plays (games) | Snow-now plays (games) | Glare plays |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2021 | 24,824 / 202 | 18,162 / 5,385 / 1,277 | 20,378 / 3,299 / 1,147 | 21,051 | 23,948 | 23,730 | 22,503 | 1,040 (24) | 476 (14) | 400 |
-| 2022 | 24,221 / 198 | 18,362 / 4,914 / 945 | 17,840 / 6,186 / 195 | 18,621 | 23,497 | 23,305 | 22,360 | 1,408 (30) | 651 (9) | 353 |
-| 2023 | 23,923 / 196 | 17,549 / 5,006 / 1,368 | 16,848 / 7,075 / 0 | 18,921 | 23,158 | 23,020 | 21,678 | 2,009 (37) | 381 (11) | 424 |
-| 2024 | 22,471 / 187 | 13,623 / 7,558 / 1,290 | 12,778 / 9,541 / 152 | 14,520 | 22,471 | 22,334 | 21,048 | 953 (28) | 535 (11) | 298 |
+| 2021 | 24,824 / 202 | 18,162 / 5,385 / 1,277 | 19,686 / 3,991 / 1,147 | 21,051 | 23,948 | 23,730 | 22,503 | 1,057 (24) | 424 (13) | 400 |
+| 2022 | 24,221 / 198 | 18,362 / 4,914 / 945 | 17,358 / 6,663 / 200 | 18,621 | 23,497 | 23,305 | 22,360 | 1,394 (31) | 646 (9) | 353 |
+| 2023 | 23,923 / 196 | 17,549 / 5,006 / 1,368 | 16,271 / 7,652 / 0 | 18,921 | 23,158 | 23,020 | 21,678 | 2,037 (37) | 378 (9) | 424 |
+| 2024 | 22,471 / 187 | 13,623 / 7,558 / 1,290 | 12,394 / 9,925 / 152 | 14,520 | 22,471 | 22,334 | 21,048 | 965 (27) | 509 (11) | 298 |
 
 - *Time matching.* 1-minute matches lie a median 0.25 minutes (maximum 2) from the play's `time_of_day`. METAR fallbacks lie a median 12–14 minutes (maximum 60) away.
 - *Unknown wind.* Plays where neither source reports within tolerance stay unknown. This covers sensor gaps and empty windows.
-- *Rain and snow support.* Snap-level observation finds rain at 24–37 games and snow at 9–14 games per season. The game-level text found 5 rain and 3 snow games in 2024.
+- *Rain and snow support.* Snap-level observation finds rain at 24–37 games and snow at 9–13 games per season. The game-level text found 5 rain and 3 snow games in 2024.
 - *Headwind.* It is unknown where the attack bearing is unknown: overtime, and venues without a field axis. Calm wind gives zero headwind regardless of direction.
 
 ### Sources and checks
@@ -45,7 +45,7 @@ One reading of the result is that a nine-category endpoint over all runs and dro
 - *Source.* [IEM ASOS 1-minute archive](https://mesonet.agron.iastate.edu/request/asos/1min.phtml), with [IEM ASOS/METAR](https://mesonet.agron.iastate.edu/request/download.phtml) as fallback. These are NOAA/NCEI observations, free and with no key.
 - *Station mapping.* Each US venue maps to the nearest station with a 1-minute archive covering 2021–2025, within 40 km. The distance is in `venues.csv` and ranges from 1.2 km (BAL→DMH) to 24.4 km (PHO→DVT). International venues use the nearest METAR station: EDDF, EDDM, EGWU, EGLC, MMMX, SBGR.
 - *Fetching and pinning.* Each exposed game's play-time window ±60 minutes was fetched once per source on 2026-12-02. That is 1,549 files; 130 1-minute and 11 METAR windows came back empty, and those plays fall back to METAR or stay unknown. [iem_manifest.csv](iem_manifest.csv) pins each file's station, row count, SHA-256 and retrieval date. [field_relative_results.json](field_relative_results.json) has the URL patterns and a combined hash. Raw downloads stay in the ignored `data/` directory.
-- *Precipitation codes.* The 1-minute precipitation identifier codes NP/R/S. Unidentified (P), sensor-state (?n) and missing codes stay unknown. A METAR with no present-weather group reports no rain or snow, and UP (unknown precipitation) stays unknown.
+- *Precipitation codes.* The 1-minute precipitation identifier codes NP/R/S. Unidentified (P), sensor-state (?n) and missing codes stay unknown. A METAR with no present-weather group reports no rain or snow, and UP (unknown precipitation) stays unknown. The nearest observation decides, so an older known code never replaces it. An unknown nearest 1-minute code falls through to METAR, and an unknown nearest METAR stays unknown.
 - *Caveat.* Airport stations sit 1–24 km from the field, outside the bowl, so they do not measure in-stadium wind.
 
 **Field orientation.**

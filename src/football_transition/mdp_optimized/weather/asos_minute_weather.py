@@ -207,7 +207,8 @@ def snap_weather(utc: pd.Series, one_minute: pd.DataFrame | None, metar: pd.Data
         out.loc[idx, "station_offset_min"] = (near.valid[hit] - times.utc[hit]).dt.total_seconds() / 60
 
         flags = one_minute.ptype.map(precip_flags)
-        typed = one_minute.assign(rain=[f[0] for f in flags], snow=[f[1] for f in flags]).dropna(subset=["rain"])
+        # Match the nearest observation first, so an unknown code there is not replaced by an older one.
+        typed = one_minute.assign(rain=[f[0] for f in flags], snow=[f[1] for f in flags])
         near = _nearest(times, typed, ["rain", "snow"], ONE_MINUTE_TOLERANCE)
         hit = near.rain.notna()
         out.loc[near.index[hit], "rain_now"] = near.rain[hit].astype(bool).to_numpy()
@@ -234,7 +235,7 @@ def snap_weather(utc: pd.Series, one_minute: pd.DataFrame | None, metar: pd.Data
 
         missing = times.loc[out.loc[times.index, "precip_resolution"].eq("unknown")]
         flags = metar.wxcodes.map(present_weather_flags)
-        typed = metar.assign(rain=[f[0] for f in flags], snow=[f[1] for f in flags]).dropna(subset=["rain"])
+        typed = metar.assign(rain=[f[0] for f in flags], snow=[f[1] for f in flags])
         near = _nearest(missing, typed, ["rain", "snow"], METAR_TOLERANCE)
         hit = near.rain.notna()
         out.loc[near.index[hit], "rain_now"] = near.rain[hit].astype(bool).to_numpy()

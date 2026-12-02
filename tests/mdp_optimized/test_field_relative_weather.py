@@ -113,3 +113,17 @@ def test_snap_weather_with_only_missing_station_rows_is_unknown():
                           "gust": [np.nan], "wxcodes": ["UP"]})
     out = snap_weather(pd.Series([t0]), one_minute, metar)
     assert out.wind_resolution.tolist() == ["unknown"] and out.precip_resolution.tolist() == ["unknown"]
+
+
+def test_nearest_unknown_precipitation_is_not_replaced_by_an_older_known_code():
+    t0 = pd.Timestamp("2024-11-03T18:00Z")
+    metar = pd.DataFrame({"valid": [t0 - pd.Timedelta(minutes=30), t0], "tmpf": [40.0, 40.0], "sknt": [5.0, 5.0],
+                          "drct": [180.0, 180.0], "gust": [np.nan, np.nan], "wxcodes": [None, "UP"]})
+    out = snap_weather(pd.Series([t0]), None, metar)
+    assert out.precip_resolution.tolist() == ["unknown"] and pd.isna(out.rain_now.iloc[0])
+    # A 1-minute sensor-state code at the snap falls through to METAR rather than to an older 1-minute code.
+    one_minute = pd.DataFrame({"valid": [t0 - pd.Timedelta(minutes=1), t0], "tmpf": 40.0, "sknt": 5.0,
+                               "drct": 180.0, "gust_sknt": np.nan, "ptype": ["NP", "?0"], "precip": 0.0})
+    metar.loc[1, "wxcodes"] = "-RA"
+    out = snap_weather(pd.Series([t0]), one_minute, metar)
+    assert out.precip_resolution.tolist() == ["metar"] and bool(out.rain_now.iloc[0])
