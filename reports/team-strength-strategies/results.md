@@ -152,6 +152,6 @@ uv run --locked python scripts/mdp_optimized/report_team_strength_strategies.py 
 ```
 
 [Benchmark JSON](benchmark.json) records the SHA-256 and source URL of each
-nflverse play-by-play file, cohort counts, all fitted coefficients, and every
+nflverse play-by-play file, cohort counts, the gain-tilt and yards coefficients, and every
 aggregate score. Only aggregate evidence is committed. The nflverse and
 nflfastR terms apply: [nflverse data terms](https://nflverse.nflverse.com/#data).
