@@ -14,8 +14,7 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-from football_transition.explainable.evaluation import paired_game_bootstrap
-from football_transition.explainable.tracking import digest, write_json
+from football_transition.core.evaluation import paired_game_bootstrap
 from football_transition.mdp_optimized.weather.asos_minute_weather import (
     METAR_URL,
     ONE_MINUTE_URL,
@@ -41,6 +40,7 @@ from football_transition.mdp_optimized.weather.nflverse_game_weather_study impor
     physical_plays,
     support,
 )
+from football_transition.tracking import digest, write_json
 
 SNAP = [
     "snap_temperature_f", "snap_wind_mph", "along_wind_mph", "cross_wind_mph", "headwind_mph",
