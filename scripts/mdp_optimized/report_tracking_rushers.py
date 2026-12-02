@@ -16,7 +16,6 @@ from report_defensive_actions import (
     read_evidence,
 )
 
-from football_transition.explainable.tracking import digest, write_json
 from football_transition.mdp_optimized.defensive_actions.bdb_ngs_chart_rules import (
     ACTIONS,
     BDB_KEY,
@@ -31,6 +30,7 @@ from football_transition.mdp_optimized.defensive_actions.bdb_tracking_rushers im
     rush_counts,
     settle_with_tracking,
 )
+from football_transition.tracking import digest, write_json
 
 TRACKING_MIRROR = (
     "https://raw.githubusercontent.com/erikhall6373/big_data_bowl_2025/"
