@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "fit_seasons": [2021, 2022, 2023],
+  "holdout_season": 2024,
+  "base_kernel": {
+    "run": {"family": "tree", "config": {"max_depth": 5, "strength": 150, "min_samples_leaf": 100, "seed": 42}},
+    "dropback": {"family": "spline", "config": {"n_knots": 11, "C": 10, "prior_weight": 0.01, "max_iter": 300,
+                                                "tol": 1e-05, "seed": 42}}
+  },
+  "offset_model": {"C": 1.0, "max_iter": 1000},
+  "bootstrap": {"replicates": 2000, "seed": 42},
+  "variants": {
+    "strength": ["offense_strength", "defense_strength"],
+    "stadium": ["offense_side", "surface_type", "roof_status"],
+    "weather": ["weather_exposure", "temperature_f", "wind_mph", "wind_from_east_mph", "wind_from_north_mph",
+                "rain_reported", "snow_reported", "sun_east", "sun_north", "sun_up"],
+    "weather_x_roof": ["weather_exposure", "temperature_f", "wind_mph", "wind_from_east_mph",
+                       "wind_from_north_mph", "rain_reported", "snow_reported", "sun_east", "sun_north", "sun_up",
+                       "roof_status", "roof_status:temperature_f", "roof_status:wind_mph"],
+    "strength_x_field": ["offense_strength", "defense_strength", "offense_strength:yardline_100",
+                         "defense_strength:yardline_100"],
+    "all_main_effects": ["offense_strength", "defense_strength", "offense_side", "surface_type", "roof_status",
+                         "weather_exposure", "temperature_f", "wind_mph", "wind_from_east_mph",
+                         "wind_from_north_mph", "rain_reported", "snow_reported", "sun_east", "sun_north", "sun_up"]
+  }
+}
