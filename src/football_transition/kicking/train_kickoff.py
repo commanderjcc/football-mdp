@@ -10,10 +10,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_transition.explainable.evaluation import paired_game_bootstrap
-from football_transition.explainable.tracking import digest
+from football_transition.core.chronology import order_plays
+from football_transition.core.evaluation import paired_game_bootstrap
 from football_transition.mdp_optimized.weather.nflverse_game_weather import game_weather
-from football_transition.predictive.chronology import order_plays
+from football_transition.tracking import digest
 
 from .kickoff import CLOCK_GRID, KickoffEndpoint, KickoffModel, historical_rate, history_key, support
 from .model import WEATHER_TERMS, weather_terms
