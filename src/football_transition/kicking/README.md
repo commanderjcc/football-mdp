@@ -88,7 +88,8 @@ means 55. A touchback transfers possession to the receiving side. Scoring
 endpoints have `possession=None`, `yardline_100=None`, and signed
 `kicking_points` (+6/−6 for touchdowns, +2/−2 for safeties). External rules
 administer the subsequent try/kickoff; the endpoint does not award a new first
-down after a score. This is a physical endpoint law, without clock duration.
+down after a score. `probabilities` and `sample` retain the endpoint-only
+interface; the clock APIs below return the coupled endpoint/clock law.
 
 **Rules are explicit rather than inferred from the prediction date.** Traditional
 supports receiving touchbacks at the 25 (and 20 after a safety); dynamic-2024
@@ -144,3 +145,81 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python \
   -m football_transition.kicking.train_kickoff --raw-root data/raw \
   --output src/football_transition/kicking/kickoff_model.json
 ```
+
+
+## Game-clock interactions
+
+Use `sample_transition` for a coupled endpoint and game-clock draw, or
+`transition_probabilities` for the full discrete law. The inputs match the
+endpoint API with the addition of the current **period** clock:
+
+```python
+transition = model.sample_transition(
+    rng=np.random.default_rng(42), quarter_seconds_remaining=8, **inputs,
+)
+print(transition.endpoint)
+print(transition.game_clock_seconds)  # seconds deducted, capped at time remaining
+print(transition.next_clock_seconds)
+print(transition.period_expired)
+print(transition.clock_running)       # False: clean kickoffs stop the clock
+
+joint = model.transition_probabilities(quarter_seconds_remaining=8, **inputs)
+p_expired = sum(p for t, p in joint.items() if t.period_expired is True)
+p_unknown_clock = sum(p for t, p in joint.items() if t.game_clock_seconds is None)
+```
+
+The caller supplies integer seconds from 1 to 900. This covers the current
+period's clock without inferring the quarter, half or overtime rules. If a draw
+uses more seconds than remain, `game_clock_seconds` equals the remaining time,
+`next_clock_seconds=0`, and `period_expired=True`. **The physical return still
+finishes**: clock expiration never truncates field position or erases a score.
+The caller handles the try, new period, halftime/game end and next restart.
+Between-play decisions and runoff are not included. Timing strategy, deliberately
+wasting time, declared-onside eligibility, and tactical clock dependence of the
+spatial law are not estimated by this extension.
+
+Timing is conditional on the generated event, possession/scoring identity,
+resulting field position, action/rules, and the same weather/history/location
+context. Thus a return's duration is coupled to its endpoint. The head uses
+same-event historical timing donors with field-position width 20 yards, mixed
+with 20% matched-event timing counts. A fixed 0.1-total-count geometric prior
+(proportional to `exp(-seconds/5)` on integer seconds 0–900) protects unseen
+integer durations without a hard tail cutoff. This prior is an assumption,
+not observed evidence for very long plays.
+
+`clock_probabilities(endpoint, **inputs)` exposes the uncapped conditional
+integer timing distribution; use the transition API to apply the current clock.
+Touchbacks usually have zero game-clock consumption. The model preserves the
+rare recorded nonzero touchback observations rather than forcing every
+`touchback` endpoint to zero. Game-clock seconds do not measure ball flight or
+wall-clock/live-play duration.
+
+The timing labels use the immediate next raw record in verified chronology,
+within the same period, only where clocks are valid, their difference is a
+nonnegative integer, and the next clock is positive. Penalty narratives,
+review/aborted records and period-end censoring have no timing label. An
+administrative record's clock can provide the immediate post-kick reading even
+when the endpoint lookup separately skips it. Quarter boundaries are never
+subtracted. Of 11,053 endpoint donors, 11,032 have timing labels.
+
+At least one observed timing donor in the same action/rule/event/possession/score
+cell is required. An unsupported cell returns `None` from `clock_probabilities`;
+its joint transition keeps its probability with clock fields and expiration
+`None`. **Unknown timing is not zero**, and callers should inspect that mass
+before treating the distribution as a complete clock model. This matters for
+rare prior-only scoring/safety outcomes and previously unseen onside scores.
+Version-1 endpoint-only artifacts also return unknown timing until refitted.
+
+On the same already examined late-2024 assessment, 1,432 of 1,438 endpoints have
+supported timing labels (three period-end censorings, two review/penalty
+narratives and one unseen event cell are excluded). Timing integer log loss is
+0.61712 versus 1.24791 for action/rule timing counts; CRPS is 0.26141 versus
+1.44944 seconds. The paired timing log-loss difference is −0.63079 nats with a
+game-bootstrap 95% interval [−0.67163, −0.59251]. These scores condition on the
+observed endpoint and on timing availability; they do not validate the full
+law for every outcome. The 25 scored onsides have worse timing log loss than
+the control (1.37363 versus 1.17731), despite better aggregate timing scores.
+No timing specification was tuned on these results. The exact-position
+limitations above remain. Period-end donor observations are censored, so capping
+uncensored draws is a rules approximation whose transport to the last few
+seconds is not separately validated.

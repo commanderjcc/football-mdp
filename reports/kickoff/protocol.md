@@ -32,3 +32,31 @@ losses and game-bootstrap 95% differences. No tuning or winner selection from
 these results. Refit the requested full specification through 2024 afterward.
 Explicit rule selection is required: no claim of validity for the 2025/2026 rule
 changes. No new dependency, external hosted training, or raw PBP redistribution.
+
+## Requested clock extension (declared before timing fits)
+
+Add a separately scored game-clock head, keeping the physical endpoint law and
+split fixed. A clean kickoff guarantees a clock stop. Label integer consumption
+from the immediate next ordered raw clock reading only when the quarter is the
+same, both clocks are valid, the next clock is positive, and the difference is
+nonnegative; exclude replay/aborted/penalty narratives. Censored period ends
+stay missing, never zero. These are game-clock seconds, not elapsed wall time.
+
+Condition timing on action/rules, generated event/possession/score identity,
+endpoint field coordinate (Gaussian width 20 yards), and the existing contextual
+kernel. Mix 20% matched event timing counts; add 0.1 total pseudocount with a
+fixed geometric integer prior proportional to exp(-seconds/5), 0..900. Require
+at least one observed timing donor in the matched action/rule/event cell;
+otherwise return unknown timing. Retain observed nonzero touchback clocks.
+No model search or tuning. Report timing coverage, integer log loss, CRPS,
+zero-time Brier and paired game-bootstrap comparison with action/rule timing
+counts on the same supported labels. Joint scores apply only to this subset.
+This is a new measurement on the already examined late-2024 assessment, not a
+new untouched holdout.
+
+At prediction, accept the current period clock, cap clock decrement at zero,
+and report whether the period expires. The physical endpoint still completes
+when time expires. Every clean kickoff ends with the clock stopped; the caller
+administers the next period, try and restart. Capping an uncensored timing draw
+is a rules approximation, not validation of duration transport near period end.
+Timing tactics and declared-onside eligibility remain separate from this head.

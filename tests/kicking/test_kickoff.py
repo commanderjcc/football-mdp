@@ -15,11 +15,12 @@ def raw_game(**kick_changes):
     kick.update(season=2024, week=1, game_date="2024-09-01", game_id="game", play_id=10,
                 play_type="kickoff", play_deleted=0, desc="kicks onside", kickoff_attempt=1,
                 yardline_100=35., posteam="R", defteam="K", qtr=1, penalty=0,
-                touchback=0, touchdown=0, safety=0, kicker_player_id="kicker", roof="dome", order_sequence=1, timeout=0)
+                touchback=0, touchdown=0, safety=0, kicker_player_id="kicker", roof="dome", order_sequence=1, timeout=0, quarter_seconds_remaining=900.,
+                replay_or_challenge=0, aborted_play=0)
     kick.update(kick_changes)
     nxt = dict.fromkeys(COLUMNS, None)
     nxt.update(game_id="game", play_id=20, play_type="run", down=1, posteam="K", qtr=1,
-               yardline_100=54., order_sequence=2, timeout=0)
+               yardline_100=54., order_sequence=2, timeout=0, quarter_seconds_remaining=894.)
     return pd.DataFrame([nxt, kick])  # Labels must not depend on input order.
 
 
@@ -138,3 +139,83 @@ def test_administrative_timeout_does_not_block_endpoint():
     frame, audit = prepare_kickoffs(pd.concat([raw, timeout], ignore_index=True))
     assert audit["included"] == 1
     assert support("dynamic_2024")[frame.iloc[0].label] == KickoffEndpoint("possession", "kicking", 54)
+
+
+def test_game_clock_label_uses_immediate_clock_not_endpoint_lookup():
+    raw = raw_game()
+    timeout = raw.loc[raw.play_id == 10].copy()
+    timeout[["play_id", "order_sequence", "play_type", "kickoff_attempt", "yardline_100",
+             "down", "timeout", "quarter_seconds_remaining"]] = [15, 1.5, "no_play", 0, np.nan, np.nan, 1, 896]
+    frame, audit = prepare_kickoffs(pd.concat([raw, timeout], ignore_index=True))
+    assert audit["included"] == 1
+    assert frame.iloc[0].clock_seconds == 4  # Next snap at 894 must not add two seconds.
+    assert support("dynamic_2024")[frame.iloc[0].label].yardline_100 == 54
+
+
+@pytest.mark.parametrize("case", ["period_end", "quarter_change", "negative", "fractional", "missing", "review"])
+def test_unidentified_clock_stays_missing(case):
+    raw = raw_game()
+    if case == "period_end":
+        raw.loc[raw.play_id == 20, "quarter_seconds_remaining"] = 0
+    elif case == "quarter_change":
+        raw.loc[raw.play_id == 20, "qtr"] = 2
+    elif case == "negative":
+        raw.loc[raw.play_id == 20, "quarter_seconds_remaining"] = 901
+    elif case == "fractional":
+        raw.loc[raw.play_id == 20, "quarter_seconds_remaining"] = 894.5
+    elif case == "missing":
+        raw.loc[raw.play_id == 20, "quarter_seconds_remaining"] = np.nan
+    else:
+        raw.loc[raw.play_id == 10, "replay_or_challenge"] = 1
+    frame, _ = prepare_kickoffs(raw)
+    assert len(frame) == 1 and pd.isna(frame.iloc[0].clock_seconds)
+    assert frame.iloc[0].clock_status != "observed"
+
+
+def timed_model():
+    rules = "dynamic_2024"
+    endpoints = support(rules)
+    observed = [KickoffEndpoint("touchback", "receiving", 70),
+                KickoffEndpoint("possession", "receiving", 80),
+                KickoffEndpoint("possession", "receiving", 20),
+                KickoffEndpoint("possession", "kicking", 55)]
+    group = {"features": [[35, 0, 0, 0, 0, .65]] * 4,
+             "labels": [endpoints.index(e) for e in observed], "clock_seconds": [0, 4, 12, 1]}
+    model = KickoffModel(date(2024, 1, 1), {"standard|dynamic_2024": group}, {})
+    context = {"kick_type": "standard", "rules": rules, "kick_from_own_yard": 35,
+               "game_date": date(2025, 1, 1)}
+    return model, context, observed
+
+
+def test_timing_is_coupled_to_endpoint_and_field_position():
+    model, context, observed = timed_model()
+    tb, short, long, recovery = [model.clock_probabilities(e, **context) for e in observed]
+    assert tb[0] > .9
+    assert recovery[1] > .9
+    assert short[4] > long[4] and long[12] > short[12]
+    assert sum(long.values()) == pytest.approx(1)
+    assert model.clock_probabilities(KickoffEndpoint("touchdown", None, None, -6), **context) is None
+
+
+def test_joint_clock_law_preserves_spatial_mass_and_marks_expiration():
+    model, context, observed = timed_model()
+    law = model.transition_probabilities(quarter_seconds_remaining=2, **context)
+    spatial = model.probabilities(**context)
+    assert sum(law.values()) == pytest.approx(1)
+    for endpoint, expected in spatial.items():
+        assert sum(p for t, p in law.items() if t.endpoint == endpoint) == pytest.approx(expected)
+    expired_return = next(t for t in law if t.endpoint == observed[2] and t.period_expired)
+    assert expired_return.endpoint.yardline_100 == 20  # Return completes after the clock reaches zero.
+    assert expired_return.game_clock_seconds == 2 and expired_return.next_clock_seconds == 0
+    zero_tb = next(t for t in law if t.endpoint == observed[0] and t.game_clock_seconds == 0)
+    assert zero_tb.next_clock_seconds == 2 and zero_tb.period_expired is False
+    unknown_td = next(t for t in law if t.endpoint.event == "touchdown")
+    assert unknown_td.game_clock_seconds is None and unknown_td.next_clock_seconds is None
+    assert unknown_td.period_expired is None
+    assert all(t.clock_running is False for t in law)
+    draw = model.sample_transition(rng=np.random.default_rng(17), quarter_seconds_remaining=2, **context)
+    assert draw in law
+    assert draw == model.sample_transition(rng=np.random.default_rng(17), quarter_seconds_remaining=2, **context)
+    for value in (0, -1, 901, 3.5, True):
+        with pytest.raises(ValueError):
+            model.sample_transition(rng=np.random.default_rng(1), quarter_seconds_remaining=value, **context)

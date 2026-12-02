@@ -15,7 +15,7 @@ from football_transition.explainable.tracking import digest
 from football_transition.mdp_optimized.weather.nflverse_game_weather import game_weather
 from football_transition.predictive.chronology import order_plays
 
-from .kickoff import KickoffEndpoint, KickoffModel, historical_rate, history_key, support
+from .kickoff import CLOCK_GRID, KickoffEndpoint, KickoffModel, historical_rate, history_key, support
 from .model import WEATHER_TERMS, weather_terms
 from .train import PBP_RELEASE
 
@@ -24,6 +24,7 @@ COLUMNS = [
     "desc", "kickoff_attempt", "yardline_100", "posteam", "defteam", "down", "qtr",
     "penalty", "touchback", "touchdown", "td_team", "safety", "kicker_player_id",
     "roof", "temp", "wind", "weather", "order_sequence", "timeout",
+    "quarter_seconds_remaining", "replay_or_challenge", "aborted_play",
 ]
 FEATURES = ["kick_from_own_yard", *WEATHER_TERMS, "historical_rate"]
 
@@ -41,6 +42,10 @@ def prepare_kickoffs(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     next_states = raw.loc[meaningful, ["game_id", "posteam", "yardline_100", "down", "qtr"]]
     pointers = pd.Series(np.where(meaningful, raw.index, np.nan), index=raw.index)
     following = pointers.groupby(raw.game_id).transform(lambda x: x.shift(-1).bfill())
+    # Kickoffs stop the game clock. Only immediate raw adjacency can identify
+    # consumption; endpoint lookup may separately skip administrative records.
+    next_clock = raw.groupby("game_id").quarter_seconds_remaining.shift(-1)
+    next_quarter = raw.groupby("game_id").qtr.shift(-1)
     rows, rejected = [], Counter()
     candidates = raw[raw.kickoff_attempt.eq(1)]
     for index, r in candidates.iterrows():
@@ -79,18 +84,35 @@ def prepare_kickoffs(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         if endpoint not in support(rules) or pd.isna(origin) or not 1 <= origin <= 99:
             rejected["unresolved_endpoint_or_origin"] += 1
             continue
+        current, after = r.quarter_seconds_remaining, next_clock[index]
+        duration = np.nan
+        clock_status = "observed"
+        if (r.replay_or_challenge == 1 or r.aborted_play == 1
+                or any(word in str(r.desc).lower() for word in ("penalt", "offsetting", "replay", "review", "challeng"))):
+            clock_status = "review_aborted_or_penalty_narrative"
+        elif r.qtr != next_quarter[index]:
+            clock_status = "period_boundary_or_no_next_record"
+        elif pd.isna(current) or pd.isna(after) or not (0 < current <= 900 and 0 <= after <= 900):
+            clock_status = "missing_or_invalid_clock"
+        elif after == 0:
+            clock_status = "period_end_censoring"
+        elif current < after or not float(current - after).is_integer():
+            clock_status = "negative_or_noninteger_change"
+        else:
+            duration = int(current - after)
         w = weather_terms(game_weather(roof=r.roof, temp=r.temp, wind=r.wind, weather=r.weather))
         rows.append({
             "game_id": r.game_id, "play_id": r.play_id, "season": int(r.season), "week": int(r.week),
             "game_date": date.fromisoformat(str(r.game_date)[:10]), "kind": kind, "rules": rules,
             "kicker": "" if pd.isna(r.kicker_player_id) else str(r.kicker_player_id).strip(),
             "kick_from_own_yard": float(origin), **dict(zip(WEATHER_TERMS, w, strict=True)),
-            "label": support(rules).index(endpoint),
+            "label": support(rules).index(endpoint), "clock_seconds": duration, "clock_status": clock_status,
             "success": int(endpoint.event == "touchback" if kind == "standard"
                            else endpoint.possession == "kicking" or endpoint.kicking_points > 0),
         })
     frame = pd.DataFrame(rows)
-    return frame, {"candidates": len(candidates), "included": len(frame), "excluded": dict(rejected), "chronology": chronology}
+    return frame, {"candidates": len(candidates), "included": len(frame), "excluded": dict(rejected), "chronology": chronology,
+                   "clock_labels": frame.clock_status.value_counts().to_dict() if len(frame) else {}}
 
 
 def add_history(frame: pd.DataFrame, histories: dict | None = None, *, update: bool = True) -> tuple[pd.DataFrame, dict]:
@@ -118,6 +140,7 @@ def fit(frame: pd.DataFrame) -> tuple[KickoffModel, pd.DataFrame]:
     for (kind, rules), part in encoded.groupby(["kind", "rules"]):
         groups[f"{kind}|{rules}"] = {
             "features": part[FEATURES].round(6).to_numpy().tolist(), "labels": part.label.tolist(),
+            "clock_seconds": [None if pd.isna(x) else int(x) for x in part.clock_seconds],
         }
     return KickoffModel(encoded.game_date.max(), groups, histories), encoded
 
@@ -154,9 +177,53 @@ def evaluate(model: KickoffModel, holdout: pd.DataFrame) -> dict:
     return {
         "attempts": len(encoded), "games": int(encoded.game_id.nunique()),
         "first_date": encoded.game_date.min().isoformat(), "scores": metrics,
+        "timing": evaluate_timing(model, encoded),
         "full_minus_action_rules": {"joint_log_loss_difference": comparison["point"],
                                     "game_bootstrap_95_interval": comparison["confidence_interval_95"]},
     }
+
+
+def evaluate_timing(model: KickoffModel, encoded: pd.DataFrame) -> dict:
+    scores = {"action_rules": [], "endpoint_context": []}
+    coverage = Counter()
+    for r in encoded.itertuples():
+        if pd.isna(r.clock_seconds):
+            coverage[r.clock_status] += 1
+            continue
+        endpoint = support(r.rules)[r.label]
+        query = np.array([getattr(r, x) for x in FEATURES])
+        conditional = model._clock_pmf(endpoint, r.kind, r.rules, query)
+        if conditional is None:
+            coverage["unsupported_event_cell"] += 1
+            continue
+        coverage["scored"] += 1
+        truth = int(r.clock_seconds)
+        spatial = model._predict(r.kind, r.rules, query, 6)[r.label]
+        for name, pmf in (("action_rules", model._clock_pmf(endpoint, r.kind, r.rules, query, conditional=False)),
+                          ("endpoint_context", conditional)):
+            nll = -np.log(pmf[truth])
+            scores[name].append({
+                "game_id": r.game_id, "play_id": r.play_id, "action": r.kind,
+                "joint_nll": float(nll), "joint_endpoint_clock_nll": float(nll - np.log(spatial)),
+                "crps_seconds": float(((pmf.cumsum() - (CLOCK_GRID >= truth)) ** 2).sum()),
+                "zero_time_brier": float((pmf[0] - (truth == 0)) ** 2),
+            })
+    frames = {name: pd.DataFrame(rows) for name, rows in scores.items()}
+    metrics = {}
+    for name, frame in frames.items():
+        if frame.empty:
+            metrics[name] = {"attempts": 0}
+            continue
+        columns = ["joint_nll", "crps_seconds", "zero_time_brier", "joint_endpoint_clock_nll"]
+        metrics[name] = {"attempts": len(frame), **frame[columns].mean().to_dict(),
+                         "by_action": {kind: {"attempts": len(g), **g[columns].mean().to_dict()}
+                                       for kind, g in frame.groupby("action")}}
+    paired = None
+    if not frames["endpoint_context"].empty:
+        comparison = paired_game_bootstrap(frames["endpoint_context"], frames["action_rules"])
+        paired = {"timing_log_loss_difference": comparison["point"],
+                  "game_bootstrap_95_interval": comparison["confidence_interval_95"]}
+    return {"coverage": dict(coverage), "scores": metrics, "endpoint_context_minus_action_rules": paired}
 
 
 def train(raw_root: Path, output: Path) -> None:
@@ -179,7 +246,7 @@ def train(raw_root: Path, output: Path) -> None:
     results = evaluate(model, holdout)
     fitted, _ = fit(full)
     artifact = {
-        "schema_version": 1, "history_through": fitted.history_through.isoformat(),
+        "schema_version": 2, "history_through": fitted.history_through.isoformat(),
         "fit_attempts": len(full), "feature_names": FEATURES, "groups": fitted.groups,
         "histories": fitted.histories, "sources": sources,
         "attrition": attrition, "holdout": {"training_attempts": len(training), **results},

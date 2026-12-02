@@ -21,6 +21,10 @@
         "source_order_fallback_games": [],
         "source_order_fallback_rows": 0
       },
+      "clock_labels": {
+        "observed": 2780,
+        "review_aborted_or_penalty_narrative": 4
+      },
       "excluded": {
         "penalty": 105,
         "unresolved_endpoint_or_origin": 23
@@ -47,6 +51,11 @@
         "raw_rows": 49434,
         "source_order_fallback_games": [],
         "source_order_fallback_rows": 0
+      },
+      "clock_labels": {
+        "observed": 2720,
+        "period_end_censoring": 3,
+        "review_aborted_or_penalty_narrative": 2
       },
       "excluded": {
         "penalty": 97,
@@ -75,6 +84,11 @@
         "source_order_fallback_games": [],
         "source_order_fallback_rows": 0
       },
+      "clock_labels": {
+        "observed": 2767,
+        "period_end_censoring": 1,
+        "review_aborted_or_penalty_narrative": 4
+      },
       "excluded": {
         "penalty": 58,
         "unresolved_endpoint_or_origin": 8
@@ -101,6 +115,11 @@
         "raw_rows": 49492,
         "source_order_fallback_games": [],
         "source_order_fallback_rows": 0
+      },
+      "clock_labels": {
+        "observed": 2765,
+        "period_end_censoring": 3,
+        "review_aborted_or_penalty_narrative": 4
       },
       "excluded": {
         "penalty": 161,
@@ -196,9 +215,72 @@
         "joint_log_loss": 2.099239713090108
       }
     },
+    "timing": {
+      "coverage": {
+        "period_end_censoring": 3,
+        "review_aborted_or_penalty_narrative": 2,
+        "scored": 1432,
+        "unsupported_event_cell": 1
+      },
+      "endpoint_context_minus_action_rules": {
+        "game_bootstrap_95_interval": [
+          -0.6716321379123442,
+          -0.5925080958749355
+        ],
+        "timing_log_loss_difference": -0.6307889016916952
+      },
+      "scores": {
+        "action_rules": {
+          "attempts": 1432,
+          "by_action": {
+            "onside": {
+              "attempts": 25,
+              "crps_seconds": 0.4069039548905927,
+              "joint_endpoint_clock_nll": 7.14950137441883,
+              "joint_nll": 1.1773059287151444,
+              "zero_time_brier": 0.03305694802099959
+            },
+            "standard": {
+              "attempts": 1407,
+              "crps_seconds": 1.4679627500964556,
+              "joint_endpoint_clock_nll": 3.259453560354353,
+              "joint_nll": 1.2491632745681713,
+              "zero_time_brier": 0.2240634007704796
+            }
+          },
+          "crps_seconds": 1.4494386789511018,
+          "joint_endpoint_clock_nll": 3.3273664062702824,
+          "joint_nll": 1.2479087817983907,
+          "zero_time_brier": 0.22072879091102635
+        },
+        "endpoint_context": {
+          "attempts": 1432,
+          "by_action": {
+            "onside": {
+              "attempts": 25,
+              "crps_seconds": 0.39543491358869154,
+              "joint_endpoint_clock_nll": 7.345829195859591,
+              "joint_nll": 1.3736337501559044,
+              "zero_time_brier": 0.023457099645653078
+            },
+            "standard": {
+              "attempts": 1407,
+              "crps_seconds": 0.25902949925280644,
+              "joint_endpoint_clock_nll": 2.613968199474092,
+              "joint_nll": 0.6036779136879108,
+              "zero_time_brier": 3.8311766017028976e-06
+            }
+          },
+          "crps_seconds": 0.26141087869302787,
+          "joint_endpoint_clock_nll": 2.696577504578588,
+          "joint_nll": 0.6171198801066956,
+          "zero_time_brier": 0.00041328069596363327
+        }
+      }
+    },
     "training_attempts": 9615
   },
-  "schema_version": 1,
+  "schema_version": 2,
   "sources": [
     {
       "season": 2021,
