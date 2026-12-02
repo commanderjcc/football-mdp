@@ -1,0 +1,934 @@
+{
+  "coverage": {
+    "stadium": {
+      "columns": [
+        "offense_side",
+        "surface_type",
+        "roof_status"
+      ],
+      "matched_by_season": {
+        "2021": {
+          "matched": 35060,
+          "rows": 35060
+        },
+        "2022": {
+          "matched": 34806,
+          "rows": 34806
+        },
+        "2023": {
+          "matched": 34955,
+          "rows": 34955
+        },
+        "2024": {
+          "matched": 34358,
+          "rows": 34358
+        }
+      },
+      "matched_cohort_rows": 139179,
+      "nonmissing": {
+        "offense_side": 139179,
+        "roof_status": 139179,
+        "surface_type": 139179
+      },
+      "table_rows": 198513
+    },
+    "strength": {
+      "columns": [
+        "offense_strength",
+        "defense_strength"
+      ],
+      "matched_by_season": {
+        "2021": {
+          "matched": 35060,
+          "rows": 35060
+        },
+        "2022": {
+          "matched": 34806,
+          "rows": 34806
+        },
+        "2023": {
+          "matched": 34955,
+          "rows": 34955
+        },
+        "2024": {
+          "matched": 34358,
+          "rows": 34358
+        }
+      },
+      "matched_cohort_rows": 139179,
+      "nonmissing": {
+        "defense_strength": 139179,
+        "offense_strength": 139179
+      },
+      "table_rows": 139233
+    },
+    "weather": {
+      "columns": [
+        "weather_exposure",
+        "temperature_f",
+        "wind_mph",
+        "wind_from_east_mph",
+        "wind_from_north_mph",
+        "rain_reported",
+        "snow_reported",
+        "sun_east",
+        "sun_north",
+        "sun_up"
+      ],
+      "matched_by_season": {
+        "2021": {
+          "matched": 35060,
+          "rows": 35060
+        },
+        "2022": {
+          "matched": 34806,
+          "rows": 34806
+        },
+        "2023": {
+          "matched": 34955,
+          "rows": 34955
+        },
+        "2024": {
+          "matched": 34358,
+          "rows": 34358
+        }
+      },
+      "matched_cohort_rows": 139179,
+      "nonmissing": {
+        "rain_reported": 77993,
+        "snow_reported": 73206,
+        "sun_east": 95400,
+        "sun_north": 95400,
+        "sun_up": 95400,
+        "temperature_f": 95277,
+        "weather_exposure": 139179,
+        "wind_from_east_mph": 89636,
+        "wind_from_north_mph": 89636,
+        "wind_mph": 95277
+      },
+      "table_rows": 139233
+    }
+  },
+  "features": {
+    "stadium": {
+      "parquet_sha256": "270bb965a4c95d65b4e0d0f1b61952bee6e0be6eed53b6728a813569fb0c1be1",
+      "source": {
+        "columns": [
+          "offense_side",
+          "surface_type",
+          "roof_status"
+        ],
+        "inputs": {
+          "nfldata-games-81c6000.csv": "d52d70465f4868b01f4a48d68a42c2b664f82a8c73664be2c4552ce3ae9dd195",
+          "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+          "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+          "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+          "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+        },
+        "note": null,
+        "rows": 198513,
+        "source": {
+          "module": "src/football_transition/mdp_optimized/stadium/nflverse_schedule.py",
+          "ref": "origin/t3/football-feature-stadium",
+          "sha": "fbdbd7a6efead5b9c836c236e27ed94b7da364cb"
+        }
+      }
+    },
+    "strength": {
+      "parquet_sha256": "acab078ba46c57c6a7b85e361b16adf1be7b98479012b360c4ef8ed909bcc4de",
+      "source": {
+        "columns": [
+          "offense_strength",
+          "defense_strength"
+        ],
+        "inputs": {
+          "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+          "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+          "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+          "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+        },
+        "note": null,
+        "rows": 139233,
+        "source": {
+          "module": "src/football_transition/mdp_optimized/team_strength/opponent_adjusted_rolling.py",
+          "ref": "origin/t3/football-feature-strength",
+          "sha": "0dad03ac79d5af268312f69094334534329f0c4e"
+        }
+      }
+    },
+    "weather": {
+      "parquet_sha256": "dd9a38c782b2c585fc1ea25dd583dabec808c1413791a992f69a5c7244ce3512",
+      "source": {
+        "columns": [
+          "weather_exposure",
+          "temperature_f",
+          "wind_mph",
+          "wind_from_east_mph",
+          "wind_from_north_mph",
+          "rain_reported",
+          "snow_reported",
+          "sun_east",
+          "sun_north",
+          "sun_up"
+        ],
+        "inputs": {
+          "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+          "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+          "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+          "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+          "venues.csv": "5e425737892d284a137ad5572d2b86b30243fff3f0305cd10aecf08b82c261cc"
+        },
+        "note": "The weather branch (#15) is being reworked; refresh this table and rerun the ablation when it lands.",
+        "rows": 139233,
+        "source": {
+          "module": "src/football_transition/mdp_optimized/weather/nflverse_game_weather_study.py",
+          "ref": "origin/t3/football-feature-weather",
+          "sha": "6aa4ec67358823c7dbaf18c15c219f465bfaa462"
+        }
+      }
+    }
+  },
+  "protocol": {
+    "base_kernel": {
+      "dropback": {
+        "config": {
+          "C": 10,
+          "max_iter": 300,
+          "n_knots": 11,
+          "prior_weight": 0.01,
+          "seed": 42,
+          "tol": 1e-05
+        },
+        "family": "spline"
+      },
+      "run": {
+        "config": {
+          "max_depth": 5,
+          "min_samples_leaf": 100,
+          "seed": 42,
+          "strength": 150
+        },
+        "family": "tree"
+      }
+    },
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 42
+    },
+    "fit_seasons": [
+      2021,
+      2022,
+      2023
+    ],
+    "holdout_season": 2024,
+    "offset_model": {
+      "C": 1.0,
+      "max_iter": 1000
+    },
+    "variants": {
+      "all_main_effects": [
+        "offense_strength",
+        "defense_strength",
+        "offense_side",
+        "surface_type",
+        "roof_status",
+        "weather_exposure",
+        "temperature_f",
+        "wind_mph",
+        "wind_from_east_mph",
+        "wind_from_north_mph",
+        "rain_reported",
+        "snow_reported",
+        "sun_east",
+        "sun_north",
+        "sun_up"
+      ],
+      "stadium": [
+        "offense_side",
+        "surface_type",
+        "roof_status"
+      ],
+      "strength": [
+        "offense_strength",
+        "defense_strength"
+      ],
+      "strength_x_field": [
+        "offense_strength",
+        "defense_strength",
+        "offense_strength:yardline_100",
+        "defense_strength:yardline_100"
+      ],
+      "weather": [
+        "weather_exposure",
+        "temperature_f",
+        "wind_mph",
+        "wind_from_east_mph",
+        "wind_from_north_mph",
+        "rain_reported",
+        "snow_reported",
+        "sun_east",
+        "sun_north",
+        "sun_up"
+      ],
+      "weather_x_roof": [
+        "weather_exposure",
+        "temperature_f",
+        "wind_mph",
+        "wind_from_east_mph",
+        "wind_from_north_mph",
+        "rain_reported",
+        "snow_reported",
+        "sun_east",
+        "sun_north",
+        "sun_up",
+        "roof_status",
+        "roof_status:temperature_f",
+        "roof_status:wind_mph"
+      ]
+    },
+    "version": 1
+  },
+  "protocol_sha256": "3790a525aafaa94ac4762b81ebb92a769edf16bcc751e31d39deb9a6a7b9db88",
+  "raw_inputs": {
+    "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+    "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+    "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f"
+  },
+  "result": {
+    "fit_actions": {
+      "dropback": 63845,
+      "run": 40976
+    },
+    "fit_games": 854,
+    "fit_plays": 104821,
+    "holdout_actions": {
+      "dropback": 20716,
+      "run": 13642
+    },
+    "holdout_games": 285,
+    "holdout_plays": 34358,
+    "variants": {
+      "all_main_effects": {
+        "encoded_columns": [
+          "offense_strength",
+          "defense_strength",
+          "offense_side=away",
+          "offense_side=home",
+          "offense_side=neutral",
+          "surface_type=grass",
+          "surface_type=turf",
+          "surface_type=unknown",
+          "roof_status=dome",
+          "roof_status=outdoors",
+          "roof_status=retractable_closed",
+          "roof_status=retractable_open",
+          "weather_exposure=exposed",
+          "weather_exposure=sheltered",
+          "weather_exposure=unknown",
+          "temperature_f",
+          "temperature_f__missing",
+          "wind_mph",
+          "wind_mph__missing",
+          "wind_from_east_mph",
+          "wind_from_east_mph__missing",
+          "wind_from_north_mph",
+          "wind_from_north_mph__missing",
+          "rain_reported",
+          "rain_reported__missing",
+          "snow_reported",
+          "snow_reported__missing",
+          "sun_east",
+          "sun_east__missing",
+          "sun_north",
+          "sun_north__missing",
+          "sun_up",
+          "sun_up__missing"
+        ],
+        "event_brier": 0.35677985027311115,
+        "event_nll": 0.6790065634989024,
+        "gain_rps": 0.11663761119320959,
+        "games": 285,
+        "joint_brier": 0.8722968859911548,
+        "joint_nll": 2.4491850013532157,
+        "n": 34358,
+        "offset_fit": {
+          "dropback": {
+            "coefficients": 4488,
+            "iterations": 446,
+            "objective_per_play": 2.4415528926118233
+          },
+          "run": {
+            "coefficients": 2805,
+            "iterations": 391,
+            "objective_per_play": 2.3694800064452672
+          }
+        },
+        "per_action": {
+          "dropback": {
+            "event_brier": 0.5481920555606092,
+            "event_nll": 1.028646171580478,
+            "gain_rps": 0.13022746582413258,
+            "joint_brier": 0.8597593917787392,
+            "joint_nll": 2.4749793810752805,
+            "n": 20716
+          },
+          "run": {
+            "event_brier": 0.06611167517152713,
+            "event_nll": 0.14806285135860625,
+            "gain_rps": 0.09600079631751678,
+            "joint_brier": 0.8913356435123688,
+            "joint_nll": 2.410015057772926,
+            "n": 13642
+          }
+        },
+        "terms": [
+          "offense_strength",
+          "defense_strength",
+          "offense_side",
+          "surface_type",
+          "roof_status",
+          "weather_exposure",
+          "temperature_f",
+          "wind_mph",
+          "wind_from_east_mph",
+          "wind_from_north_mph",
+          "rain_reported",
+          "snow_reported",
+          "sun_east",
+          "sun_north",
+          "sun_up"
+        ],
+        "vs_base": {
+          "ci95": [
+            -5.68730003867181e-05,
+            0.004446891894573744
+          ],
+          "decision": "inconclusive",
+          "delta_joint_nll": 0.002129945504409211,
+          "games": 285
+        },
+        "vs_base_by_action": {
+          "dropback": {
+            "ci95": [
+              -0.002709639223710333,
+              0.003212145000982768
+            ],
+            "decision": "inconclusive",
+            "delta_joint_nll": 0.00010161747278411795,
+            "games": 285
+          },
+          "run": {
+            "ci95": [
+              0.0021385864275820805,
+              0.008487720391763225
+            ],
+            "decision": "worsens",
+            "delta_joint_nll": 0.005210054249691825,
+            "games": 285
+          }
+        }
+      },
+      "base": {
+        "encoded_columns": [],
+        "event_brier": 0.35840304920774524,
+        "event_nll": 0.6804660927843089,
+        "gain_rps": 0.11701829071248025,
+        "games": 285,
+        "joint_brier": 0.8738496139108436,
+        "joint_nll": 2.447055055848806,
+        "n": 34358,
+        "offset_fit": {},
+        "per_action": {
+          "dropback": {
+            "event_brier": 0.5510063850154596,
+            "event_nll": 1.0327193022790937,
+            "gain_rps": 0.13081305351458294,
+            "joint_brier": 0.8624896966176434,
+            "joint_nll": 2.474877763602496,
+            "n": 20716
+          },
+          "run": {
+            "event_brier": 0.0659260880149135,
+            "event_nll": 0.14555350754065255,
+            "gain_rps": 0.09607031342114766,
+            "joint_brier": 0.8911001671028929,
+            "joint_nll": 2.404805003523235,
+            "n": 13642
+          }
+        },
+        "terms": []
+      },
+      "stadium": {
+        "encoded_columns": [
+          "offense_side=away",
+          "offense_side=home",
+          "offense_side=neutral",
+          "surface_type=grass",
+          "surface_type=turf",
+          "surface_type=unknown",
+          "roof_status=dome",
+          "roof_status=outdoors",
+          "roof_status=retractable_closed",
+          "roof_status=retractable_open"
+        ],
+        "event_brier": 0.3566035661847357,
+        "event_nll": 0.677734049459313,
+        "gain_rps": 0.11677951326170002,
+        "games": 285,
+        "joint_brier": 0.8721038592009714,
+        "joint_nll": 2.445140853643069,
+        "n": 34358,
+        "offset_fit": {
+          "dropback": {
+            "coefficients": 1360,
+            "iterations": 277,
+            "objective_per_play": 2.4507079091314106
+          },
+          "run": {
+            "coefficients": 850,
+            "iterations": 235,
+            "objective_per_play": 2.3785358646520165
+          }
+        },
+        "per_action": {
+          "dropback": {
+            "event_brier": 0.5483849925597478,
+            "event_nll": 1.0285405694111545,
+            "gain_rps": 0.13043363732083493,
+            "joint_brier": 0.8597866359138474,
+            "joint_nll": 2.471524450384801,
+            "n": 20716
+          },
+          "run": {
+            "event_brier": 0.06537471200025032,
+            "event_nll": 0.14501832835373116,
+            "gain_rps": 0.09604510232422464,
+            "joint_brier": 0.8908081252628436,
+            "joint_nll": 2.4050761571101757,
+            "n": 13642
+          }
+        },
+        "terms": [
+          "offense_side",
+          "surface_type",
+          "roof_status"
+        ],
+        "vs_base": {
+          "ci95": [
+            -0.003139865555229368,
+            -0.0006505276773160953
+          ],
+          "decision": "improves",
+          "delta_joint_nll": -0.0019142022057373012,
+          "games": 285
+        },
+        "vs_base_by_action": {
+          "dropback": {
+            "ci95": [
+              -0.005151261505171408,
+              -0.0015580411796327458
+            ],
+            "decision": "improves",
+            "delta_joint_nll": -0.0033533132176951246,
+            "games": 285
+          },
+          "run": {
+            "ci95": [
+              -0.0011862017353179307,
+              0.0018645430072792052
+            ],
+            "decision": "inconclusive",
+            "delta_joint_nll": 0.0002711535869410659,
+            "games": 285
+          }
+        }
+      },
+      "strength": {
+        "encoded_columns": [
+          "offense_strength",
+          "defense_strength"
+        ],
+        "event_brier": 0.35812493481186497,
+        "event_nll": 0.6801532662371724,
+        "gain_rps": 0.11681092548865447,
+        "games": 285,
+        "joint_brier": 0.8735182569136076,
+        "joint_nll": 2.445722458733317,
+        "n": 34358,
+        "offset_fit": {
+          "dropback": {
+            "coefficients": 272,
+            "iterations": 206,
+            "objective_per_play": 2.4549256798927934
+          },
+          "run": {
+            "coefficients": 170,
+            "iterations": 127,
+            "objective_per_play": 2.3812616676996483
+          }
+        },
+        "per_action": {
+          "dropback": {
+            "event_brier": 0.5506341710551256,
+            "event_nll": 1.0324454064904909,
+            "gain_rps": 0.13055120826430838,
+            "joint_brier": 0.8620961824554181,
+            "joint_nll": 2.4738431141220154,
+            "n": 20716
+          },
+          "run": {
+            "event_brier": 0.0657908681049755,
+            "event_nll": 0.14518156285880107,
+            "gain_rps": 0.09594567860546681,
+            "joint_brier": 0.8908631985992733,
+            "joint_nll": 2.4030199593173758,
+            "n": 13642
+          }
+        },
+        "terms": [
+          "offense_strength",
+          "defense_strength"
+        ],
+        "vs_base": {
+          "ci95": [
+            -0.0023676116957838896,
+            -0.00038523148162447206
+          ],
+          "decision": "improves",
+          "delta_joint_nll": -0.001332597115488877,
+          "games": 285
+        },
+        "vs_base_by_action": {
+          "dropback": {
+            "ci95": [
+              -0.002533856629385635,
+              0.0004373865067413465
+            ],
+            "decision": "inconclusive",
+            "delta_joint_nll": -0.00103464948048074,
+            "games": 285
+          },
+          "run": {
+            "ci95": [
+              -0.0031635897381518123,
+              -0.0004426079476270723
+            ],
+            "decision": "improves",
+            "delta_joint_nll": -0.001785044205858953,
+            "games": 285
+          }
+        }
+      },
+      "strength_x_field": {
+        "encoded_columns": [
+          "offense_strength",
+          "defense_strength",
+          "offense_strength:yardline_100",
+          "defense_strength:yardline_100"
+        ],
+        "event_brier": 0.3581106858042323,
+        "event_nll": 0.680251580322795,
+        "gain_rps": 0.11679859703888137,
+        "games": 285,
+        "joint_brier": 0.8735625712669121,
+        "joint_nll": 2.44659264313221,
+        "n": 34358,
+        "offset_fit": {
+          "dropback": {
+            "coefficients": 544,
+            "iterations": 273,
+            "objective_per_play": 2.453979170371018
+          },
+          "run": {
+            "coefficients": 340,
+            "iterations": 129,
+            "objective_per_play": 2.3801892148282313
+          }
+        },
+        "per_action": {
+          "dropback": {
+            "event_brier": 0.5506015304960243,
+            "event_nll": 1.0323969450363268,
+            "gain_rps": 0.13053174777007615,
+            "joint_brier": 0.8620958646307069,
+            "joint_nll": 2.474633034635769,
+            "n": 20716
+          },
+          "run": {
+            "event_brier": 0.06580454750814918,
+            "event_nll": 0.1455027623045036,
+            "gain_rps": 0.09594418049090961,
+            "joint_brier": 0.8909752889531479,
+            "joint_nll": 2.4040120280913273,
+            "n": 13642
+          }
+        },
+        "terms": [
+          "offense_strength",
+          "defense_strength",
+          "offense_strength:yardline_100",
+          "defense_strength:yardline_100"
+        ],
+        "vs_base": {
+          "ci95": [
+            -0.0015658721118392586,
+            0.0005962304441729044
+          ],
+          "decision": "inconclusive",
+          "delta_joint_nll": -0.0004624127165959326,
+          "games": 285
+        },
+        "vs_base_by_action": {
+          "dropback": {
+            "ci95": [
+              -0.0018594846298012149,
+              0.0013841633802683649
+            ],
+            "decision": "inconclusive",
+            "delta_joint_nll": -0.0002447289667272717,
+            "games": 285
+          },
+          "run": {
+            "ci95": [
+              -0.0022756345833601344,
+              0.0007455074864931748
+            ],
+            "decision": "inconclusive",
+            "delta_joint_nll": -0.0007929754319074104,
+            "games": 285
+          }
+        }
+      },
+      "weather": {
+        "encoded_columns": [
+          "weather_exposure=exposed",
+          "weather_exposure=sheltered",
+          "weather_exposure=unknown",
+          "temperature_f",
+          "temperature_f__missing",
+          "wind_mph",
+          "wind_mph__missing",
+          "wind_from_east_mph",
+          "wind_from_east_mph__missing",
+          "wind_from_north_mph",
+          "wind_from_north_mph__missing",
+          "rain_reported",
+          "rain_reported__missing",
+          "snow_reported",
+          "snow_reported__missing",
+          "sun_east",
+          "sun_east__missing",
+          "sun_north",
+          "sun_north__missing",
+          "sun_up",
+          "sun_up__missing"
+        ],
+        "event_brier": 0.3567082724908078,
+        "event_nll": 0.6785299034496596,
+        "gain_rps": 0.11678044923983076,
+        "games": 285,
+        "joint_brier": 0.8723412078199821,
+        "joint_nll": 2.4487659850529986,
+        "n": 34358,
+        "offset_fit": {
+          "dropback": {
+            "coefficients": 2856,
+            "iterations": 384,
+            "objective_per_play": 2.447465258439773
+          },
+          "run": {
+            "coefficients": 1785,
+            "iterations": 338,
+            "objective_per_play": 2.3747283019178176
+          }
+        },
+        "per_action": {
+          "dropback": {
+            "event_brier": 0.5480464924446765,
+            "event_nll": 1.0280614793087084,
+            "gain_rps": 0.13038895574133041,
+            "joint_brier": 0.8597377645935471,
+            "joint_nll": 2.47411507906035,
+            "n": 20716
+          },
+          "run": {
+            "event_brier": 0.06615244749708676,
+            "event_nll": 0.14775024317286342,
+            "gain_rps": 0.09611531064687762,
+            "joint_brier": 0.8914801119307305,
+            "joint_nll": 2.4102722281657165,
+            "n": 13642
+          }
+        },
+        "terms": [
+          "weather_exposure",
+          "temperature_f",
+          "wind_mph",
+          "wind_from_east_mph",
+          "wind_from_north_mph",
+          "rain_reported",
+          "snow_reported",
+          "sun_east",
+          "sun_north",
+          "sun_up"
+        ],
+        "vs_base": {
+          "ci95": [
+            -0.00016940123204354788,
+            0.00371280390200804
+          ],
+          "decision": "inconclusive",
+          "delta_joint_nll": 0.001710929204192459,
+          "games": 285
+        },
+        "vs_base_by_action": {
+          "dropback": {
+            "ci95": [
+              -0.003045859843064533,
+              0.001802745913842738
+            ],
+            "decision": "inconclusive",
+            "delta_joint_nll": -0.0007626845421459111,
+            "games": 285
+          },
+          "run": {
+            "ci95": [
+              0.0027416639871144727,
+              0.00835100015781706
+            ],
+            "decision": "worsens",
+            "delta_joint_nll": 0.005467224642481983,
+            "games": 285
+          }
+        }
+      },
+      "weather_x_roof": {
+        "encoded_columns": [
+          "weather_exposure=exposed",
+          "weather_exposure=sheltered",
+          "weather_exposure=unknown",
+          "temperature_f",
+          "temperature_f__missing",
+          "wind_mph",
+          "wind_mph__missing",
+          "wind_from_east_mph",
+          "wind_from_east_mph__missing",
+          "wind_from_north_mph",
+          "wind_from_north_mph__missing",
+          "rain_reported",
+          "rain_reported__missing",
+          "snow_reported",
+          "snow_reported__missing",
+          "sun_east",
+          "sun_east__missing",
+          "sun_north",
+          "sun_north__missing",
+          "sun_up",
+          "sun_up__missing",
+          "roof_status=dome",
+          "roof_status=outdoors",
+          "roof_status=retractable_closed",
+          "roof_status=retractable_open",
+          "roof_status=dome:temperature_f",
+          "roof_status=dome:temperature_f__missing",
+          "roof_status=outdoors:temperature_f",
+          "roof_status=outdoors:temperature_f__missing",
+          "roof_status=retractable_closed:temperature_f",
+          "roof_status=retractable_closed:temperature_f__missing",
+          "roof_status=retractable_open:temperature_f",
+          "roof_status=retractable_open:temperature_f__missing",
+          "roof_status=dome:wind_mph",
+          "roof_status=dome:wind_mph__missing",
+          "roof_status=outdoors:wind_mph",
+          "roof_status=outdoors:wind_mph__missing",
+          "roof_status=retractable_closed:wind_mph",
+          "roof_status=retractable_closed:wind_mph__missing",
+          "roof_status=retractable_open:wind_mph",
+          "roof_status=retractable_open:wind_mph__missing"
+        ],
+        "event_brier": 0.3567541472125705,
+        "event_nll": 0.6787440360624457,
+        "gain_rps": 0.11678729051004677,
+        "games": 285,
+        "joint_brier": 0.8723925005072722,
+        "joint_nll": 2.4493716270375323,
+        "n": 34358,
+        "offset_fit": {
+          "dropback": {
+            "coefficients": 5576,
+            "iterations": 399,
+            "objective_per_play": 2.4458480224235797
+          },
+          "run": {
+            "coefficients": 3485,
+            "iterations": 365,
+            "objective_per_play": 2.3728854757118523
+          }
+        },
+        "per_action": {
+          "dropback": {
+            "event_brier": 0.5481013700900011,
+            "event_nll": 1.028054836960644,
+            "gain_rps": 0.13040273645626457,
+            "joint_brier": 0.8598004958569003,
+            "joint_nll": 2.474740822134357,
+            "n": 20716
+          },
+          "run": {
+            "event_brier": 0.06618465086827677,
+            "event_nll": 0.14829963264600549,
+            "gain_rps": 0.09611161405337999,
+            "joint_brier": 0.8915140346178937,
+            "joint_nll": 2.4108473457279125,
+            "n": 13642
+          }
+        },
+        "terms": [
+          "weather_exposure",
+          "temperature_f",
+          "wind_mph",
+          "wind_from_east_mph",
+          "wind_from_north_mph",
+          "rain_reported",
+          "snow_reported",
+          "sun_east",
+          "sun_north",
+          "sun_up",
+          "roof_status",
+          "roof_status:temperature_f",
+          "roof_status:wind_mph"
+        ],
+        "vs_base": {
+          "ci95": [
+            0.00041218596203228876,
+            0.004311414889458614
+          ],
+          "decision": "worsens",
+          "delta_joint_nll": 0.002316571188726078,
+          "games": 285
+        },
+        "vs_base_by_action": {
+          "dropback": {
+            "ci95": [
+              -0.0024794202877745333,
+              0.0024079877315932186
+            ],
+            "decision": "inconclusive",
+            "delta_joint_nll": -0.00013694146813858287,
+            "games": 285
+          },
+          "run": {
+            "ci95": [
+              0.003286624405890525,
+              0.009083147154279278
+            ],
+            "decision": "worsens",
+            "delta_joint_nll": 0.006042342204677428,
+            "games": 285
+          }
+        }
+      }
+    }
+  }
+}
