@@ -1,7 +1,7 @@
 # Live-play timing labels
 
-Run `20261202T214025-2e6517489e` (`experiments/`, Git-ignored), from commit `de05c09`, dataset
-`7e3bc0171dfc…`. Reproduce with `uv run python reports/live-play-timing/validate.py`. Code:
+Run `20261202T215554-45774f8857` (`experiments/`, Git-ignored), from commit `0643942`, dataset
+`376fe819436b…`. Reproduce with `uv run python reports/live-play-timing/validate.py`. Code:
 `football_transition.core.live_time`. All tables are in the appendix. BDB-derived cells with
 fewer than 10 plays are suppressed.
 
@@ -244,17 +244,18 @@ First matching reason in `STATUS_ORDER`. 2021 has no `end_clock_time`.
 | clock_stop_reason | ready | running | snap | unknown |
 |---|---|---|---|---|
 | change_of_possession | 0 | 0 | 15472 | 0 |
+| fumble_out_of_bounds_restart_on_ready | 183 | 0 | 0 | 0 |
 | in_bounds | 0 | 112689 | 0 | 0 |
 | incomplete_pass | 0 | 0 | 29762 | 0 |
 | kickoff | 0 | 0 | 13716 | 0 |
-| out_of_bounds_in_window | 0 | 0 | 2597 | 0 |
-| out_of_bounds_restart_on_ready | 14011 | 0 | 0 | 0 |
+| out_of_bounds_in_window | 0 | 0 | 3248 | 0 |
+| out_of_bounds_restart_on_ready | 14036 | 0 | 0 | 0 |
 | penalty | 0 | 0 | 0 | 6257 |
 | period_expired | 0 | 0 | 248 | 0 |
 | score | 0 | 0 | 11597 | 0 |
 | try | 0 | 0 | 7160 | 0 |
 | two_minute_warning | 0 | 0 | 211 | 0 |
-| unknown_dead_ball_clock | 0 | 0 | 0 | 2843 |
+| unknown_dead_ball_clock | 0 | 0 | 0 | 1984 |
 
 #### Timestamp resolution (snap rows)
 
@@ -434,6 +435,7 @@ If missing timestamps were random, game-clock durations would match across the t
 
 | level_0 | level_1 | n | gc_median | gc_mean | gc_p90 |
 |---|---|---|---|---|---|
+| completion_out_of_bounds | missing | 44 | 6.00 | 8.02 | 11.70 |
 | completion_out_of_bounds | present | 1508 | 6.00 | 6.05 | 8.00 |
 | field_goal | missing | 644 | 4.00 | 3.84 | 5.00 |
 | field_goal | present | 2409 | 4.00 | 4.07 | 5.00 |
@@ -447,7 +449,7 @@ If missing timestamps were random, game-clock durations would match across the t
 | pass_touchdown | present | 2152 | 5.00 | 5.69 | 8.00 |
 | punt | missing | 1550 | 8.00 | 9.01 | 12.00 |
 | punt | present | 4328 | 9.00 | 9.40 | 13.00 |
-| run_out_of_bounds | missing | 1 | 5.00 | 5.00 | 5.00 |
+| run_out_of_bounds | missing | 9 | 6.00 | 6.78 | 8.40 |
 | run_out_of_bounds | present | 366 | 7.00 | 7.53 | 9.00 |
 | run_touchdown | missing | 142 | 5.00 | 6.02 | 10.00 |
 | run_touchdown | present | 1341 | 5.00 | 5.05 | 8.00 |
@@ -493,6 +495,10 @@ excess = next-snap game-clock difference minus timestamp live time. A stopped cl
 | change_of_possession | 3 | 1571 | snap | 0.49 | 2.0% |
 | change_of_possession | 4 | 2151 | snap | 0.44 | 2.6% |
 | change_of_possession | 5 | 36 | snap | 0.53 | 0.0% |
+| fumble_out_of_bounds_restart_on_ready | 1 | 28 | ready | 30.07 | 100.0% |
+| fumble_out_of_bounds_restart_on_ready | 2 | 39 | ready | 30.22 | 94.9% |
+| fumble_out_of_bounds_restart_on_ready | 3 | 28 | ready | 28.87 | 96.4% |
+| fumble_out_of_bounds_restart_on_ready | 4 | 25 | ready | 24.96 | 96.0% |
 | in_bounds | 1 | 18385 | running | 34.26 | 100.0% |
 | in_bounds | 2 | 18223 | running | 33.96 | 99.6% |
 | in_bounds | 3 | 18147 | running | 34.54 | 100.0% |
@@ -508,13 +514,13 @@ excess = next-snap game-clock difference minus timestamp live time. A stopped cl
 | kickoff | 3 | 2625 | snap | -3.98 | 0.0% |
 | kickoff | 4 | 2204 | snap | -4.00 | 0.0% |
 | kickoff | 5 | 67 | snap | -4.07 | 0.0% |
-| out_of_bounds_in_window | 2 | 1129 | snap | 0.19 | 1.9% |
-| out_of_bounds_in_window | 4 | 1111 | snap | 0.32 | 3.3% |
+| out_of_bounds_in_window | 2 | 1124 | snap | 0.19 | 1.5% |
+| out_of_bounds_in_window | 4 | 1103 | snap | 0.31 | 2.6% |
 | out_of_bounds_in_window | 5 | 17 | snap | 0.28 | 5.9% |
-| out_of_bounds_restart_on_ready | 1 | 2880 | ready | 30.32 | 99.9% |
-| out_of_bounds_restart_on_ready | 2 | 2481 | ready | 30.57 | 99.4% |
-| out_of_bounds_restart_on_ready | 3 | 2750 | ready | 30.80 | 99.8% |
-| out_of_bounds_restart_on_ready | 4 | 1912 | ready | 30.43 | 99.5% |
+| out_of_bounds_restart_on_ready | 1 | 2852 | ready | 30.33 | 99.9% |
+| out_of_bounds_restart_on_ready | 2 | 2447 | ready | 30.56 | 99.4% |
+| out_of_bounds_restart_on_ready | 3 | 2722 | ready | 30.82 | 99.8% |
+| out_of_bounds_restart_on_ready | 4 | 1895 | ready | 30.43 | 99.5% |
 | out_of_bounds_restart_on_ready | 5 | 67 | ready | 28.74 | 100.0% |
 | score | 1 | 2 | snap | -0.07 | 0.0% |
 | score | 2 | 18 | snap | -0.01 | 0.0% |
@@ -532,22 +538,22 @@ Checks the 2:00 (Q2) / 5:00 (Q4) window edges and the overtime assumption (Q5 tr
 
 | level_0 | level_1 | n | median_excess | share_excess_gt_3s |
 |---|---|---|---|---|
-| 1 | (-1, 120] | 256 | 30.50 | 99.6% |
-| 1 | (120, 300] | 555 | 30.54 | 100.0% |
-| 1 | (300, 420] | 381 | 30.96 | 100.0% |
-| 1 | (420, 900] | 1688 | 30.16 | 99.8% |
-| 2 | (-1, 120] | 1129 | 0.19 | 1.9% |
-| 2 | (120, 300] | 518 | 29.78 | 98.5% |
-| 2 | (300, 420] | 394 | 30.63 | 99.7% |
-| 2 | (420, 900] | 1569 | 30.76 | 99.6% |
-| 3 | (-1, 120] | 284 | 30.20 | 100.0% |
-| 3 | (120, 300] | 561 | 31.12 | 100.0% |
-| 3 | (300, 420] | 388 | 31.02 | 99.7% |
-| 3 | (420, 900] | 1517 | 30.78 | 99.7% |
-| 4 | (-1, 120] | 493 | 0.21 | 2.2% |
-| 4 | (120, 300] | 618 | 0.42 | 4.2% |
-| 4 | (300, 420] | 348 | 30.24 | 100.0% |
-| 4 | (420, 900] | 1564 | 30.46 | 99.4% |
+| 1 | (-1, 120] | 251 | 30.46 | 99.6% |
+| 1 | (120, 300] | 553 | 30.54 | 100.0% |
+| 1 | (300, 420] | 379 | 31.00 | 100.0% |
+| 1 | (420, 900] | 1669 | 30.16 | 99.8% |
+| 2 | (-1, 120] | 1124 | 0.19 | 1.5% |
+| 2 | (120, 300] | 515 | 29.79 | 98.4% |
+| 2 | (300, 420] | 389 | 30.63 | 99.7% |
+| 2 | (420, 900] | 1543 | 30.76 | 99.7% |
+| 3 | (-1, 120] | 280 | 30.21 | 100.0% |
+| 3 | (120, 300] | 553 | 31.10 | 100.0% |
+| 3 | (300, 420] | 384 | 31.05 | 99.7% |
+| 3 | (420, 900] | 1505 | 30.78 | 99.7% |
+| 4 | (-1, 120] | 490 | 0.19 | 1.6% |
+| 4 | (120, 300] | 613 | 0.42 | 3.4% |
+| 4 | (300, 420] | 347 | 30.23 | 100.0% |
+| 4 | (420, 900] | 1548 | 30.48 | 99.4% |
 | 5 | (-1, 120] | 4 | 0.60 | 0.0% |
 | 5 | (120, 300] | 13 | 0.16 | 7.7% |
 | 5 | (300, 420] | 24 | 25.05 | 100.0% |
@@ -555,7 +561,7 @@ Checks the 2:00 (Q2) / 5:00 (Q4) window edges and the overtime assumption (Q5 tr
 
 #### BDB 2025 (2022 weeks 1-9) coverage
 
-Snap = first of ['ball_snap', 'snap_direct']. Dead ball = last of ['tackle', 'out_of_bounds', 'touchdown', 'pass_outcome_incomplete', 'pass_outcome_touchdown', 'autoevent_passinterrupted', 'qb_sack', 'qb_spike', 'safety', 'touchback'] after the snap, else last of ['qb_slide', 'qb_kneel']. 7 BDB plays carry only an auto-detected snap and are omitted. BDB `playNullifiedByPenalty` is N on every play; penalties are excluded via the pbp status. Cells with n < 10 are suppressed in all BDB tables.
+Snap = first of ['ball_snap', 'snap_direct']. Dead ball = last of ['tackle', 'out_of_bounds', 'touchdown', 'pass_outcome_incomplete', 'pass_outcome_touchdown', 'autoevent_passinterrupted', 'qb_sack', 'qb_spike', 'safety', 'touchback'] after the snap, else last of ['qb_slide', 'qb_kneel']. `bdb_plays` counts tracked plays with a recognised snap event. BDB `playNullifiedByPenalty` is N on every play; penalties are excluded via the pbp status. Cells with n < 10 are suppressed in all BDB tables.
 
 | index | plays |
 |---|---|
@@ -762,7 +768,7 @@ Penalty plays often stop the clock for enforcement and the next record may be th
 | live_label_status | n | median | mean | mae | sd | p05 | p25 | p75 | p95 | within_0.5s | within_1s | within_2s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | penalty | 598 | -0.19 | -0.79 | 1.16 | 3.02 | -2.94 | -0.77 | 0.24 | 0.78 | 51.8% | 80.3% | 92.5% |
-| replay_review | 673 | 0.26 | -0.49 | 1.46 | 3.92 | -3.26 | -0.49 | 0.77 | 1.54 | 38.6% | 66.9% | 89.2% |
+| replay_review | 666 | 0.27 | -0.42 | 1.39 | 3.78 | -2.83 | -0.47 | 0.77 | 1.54 | 38.7% | 67.3% | 89.6% |
 
 #### Kneels and spikes: live time
 
