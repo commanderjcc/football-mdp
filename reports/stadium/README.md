@@ -53,6 +53,6 @@ The free inputs are Lee Sharpe and nflverse's pinned [schedules CSV](https://raw
 ```sh
 curl -fL https://raw.githubusercontent.com/nflverse/nfldata/81c60000ecd20918433c453517e32a9bbb7e3237/data/games.csv -o /tmp/nflverse-stadium-games.csv
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python \
-  -m football_transition.explainable.stadium_probe \
+  -m football_transition.mdp_optimized.stadium.nflverse_schedule_probe \
   --raw-dir /path/to/nflverse/parquets --schedule /tmp/nflverse-stadium-games.csv
 ```
