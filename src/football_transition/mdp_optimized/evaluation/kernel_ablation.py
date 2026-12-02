@@ -282,20 +282,24 @@ def run_ablation(frame: pd.DataFrame, protocol: Protocol) -> dict[str, Any]:
     for name, terms in {"base": (), **protocol.variants}.items():
         probabilities = np.zeros((len(test), len(classes)))
         fitted: dict[str, Any] = {}
-        encoder = TermEncoder(terms).fit(train) if terms else None
+        encoded_columns: list[str] = []
         for action, piece in pieces.items():
-            if encoder is None:
+            if not terms:
                 p = np.exp(piece["test_log"])
             else:
-                x_fit = encoder.transform(train.loc[piece["fit_rows"]])
-                weights, info = fit_offset_multinomial(piece["fit_log"], x_fit, piece["y"],
+                # Each action has its own coefficients, so its encoding (and centering) uses its own
+                # training rows. Pooled means would leave a per-action constant that acts as an intercept.
+                fit_frame = train.loc[piece["fit_rows"]]
+                encoder = TermEncoder(terms).fit(fit_frame)
+                weights, info = fit_offset_multinomial(piece["fit_log"], encoder.transform(fit_frame), piece["y"],
                                                        c=protocol.ridge_c, max_iter=protocol.max_iter)
                 p = offset_softmax(piece["test_log"], encoder.transform(test.loc[piece["test_rows"]]), weights)
-                fitted[action] = {**info, "coefficients": int(weights.size)}
+                fitted[action] = {**info, "coefficients": int(weights.size), "encoded_columns": encoder.names_}
+                encoded_columns += [name for name in encoder.names_ if name not in encoded_columns]
             probabilities[np.ix_(piece["test_rows"], piece["columns"])] = p
         metrics, scores = evaluate(_Precomputed(classes, probabilities), test)
         metrics.pop("event_reliability")
-        record: dict[str, Any] = {"terms": list(terms), "encoded_columns": encoder.names_ if encoder else [],
+        record: dict[str, Any] = {"terms": list(terms), "encoded_columns": encoded_columns,
                                   "offset_fit": fitted, **metrics}
         if base_scores is None:
             base_scores = scores

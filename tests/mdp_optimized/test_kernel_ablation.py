@@ -102,6 +102,13 @@ def test_constant_categorical_cannot_recalibrate_the_base():
     np.testing.assert_allclose(offset_softmax(base[:1], encoder.transform(frame.iloc[:1]), weights), [[0.5, 0.5]])
 
 
+def test_feature_constant_within_each_action_leaves_the_kernel_unchanged():
+    frame = synthetic_cohort(games_per_season=6).assign(side=lambda f: np.where(f.action.eq("run"), "a", "b"))
+    protocol = Protocol.from_dict({**SPEC, "variants": {"side": ["side"]}})
+    variants = run_ablation(frame, protocol)["variants"]
+    assert variants["side"]["joint_nll"] == pytest.approx(variants["base"]["joint_nll"], abs=1e-12)
+
+
 def test_offset_model_keeps_base_without_signal_and_respects_impossible_outcomes():
     rng = np.random.default_rng(1)
     n = 2000

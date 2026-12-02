@@ -345,40 +345,110 @@
           "sun_up",
           "sun_up__missing"
         ],
-        "event_brier": 0.3581547778757,
-        "event_nll": 0.6827873485631364,
-        "gain_rps": 0.11683848981698453,
+        "event_brier": 0.35817114383693993,
+        "event_nll": 0.6827965719711956,
+        "gain_rps": 0.11684186478459162,
         "games": 285,
-        "joint_brier": 0.8735948677247019,
-        "joint_nll": 2.4520983803230316,
+        "joint_brier": 0.8736046789244624,
+        "joint_nll": 2.4521073387397996,
         "n": 34358,
         "offset_fit": {
           "dropback": {
             "coefficients": 4488,
-            "iterations": 406,
-            "objective_per_play": 2.4448384204538813
+            "encoded_columns": [
+              "offense_strength",
+              "defense_strength",
+              "offense_side=away",
+              "offense_side=home",
+              "offense_side=neutral",
+              "surface_type=grass",
+              "surface_type=turf",
+              "surface_type=unknown",
+              "roof_status=dome",
+              "roof_status=outdoors",
+              "roof_status=retractable_closed",
+              "roof_status=retractable_open",
+              "weather_exposure=exposed",
+              "weather_exposure=sheltered",
+              "weather_exposure=unknown",
+              "temperature_f",
+              "temperature_f__missing",
+              "wind_mph",
+              "wind_mph__missing",
+              "wind_from_east_mph",
+              "wind_from_east_mph__missing",
+              "wind_from_north_mph",
+              "wind_from_north_mph__missing",
+              "rain_reported",
+              "rain_reported__missing",
+              "snow_reported",
+              "snow_reported__missing",
+              "sun_east",
+              "sun_east__missing",
+              "sun_north",
+              "sun_north__missing",
+              "sun_up",
+              "sun_up__missing"
+            ],
+            "iterations": 382,
+            "objective_per_play": 2.4448795422202614
           },
           "run": {
             "coefficients": 2805,
-            "iterations": 323,
-            "objective_per_play": 2.3712398198636335
+            "encoded_columns": [
+              "offense_strength",
+              "defense_strength",
+              "offense_side=away",
+              "offense_side=home",
+              "offense_side=neutral",
+              "surface_type=grass",
+              "surface_type=turf",
+              "surface_type=unknown",
+              "roof_status=dome",
+              "roof_status=outdoors",
+              "roof_status=retractable_closed",
+              "roof_status=retractable_open",
+              "weather_exposure=exposed",
+              "weather_exposure=sheltered",
+              "weather_exposure=unknown",
+              "temperature_f",
+              "temperature_f__missing",
+              "wind_mph",
+              "wind_mph__missing",
+              "wind_from_east_mph",
+              "wind_from_east_mph__missing",
+              "wind_from_north_mph",
+              "wind_from_north_mph__missing",
+              "rain_reported",
+              "rain_reported__missing",
+              "snow_reported",
+              "snow_reported__missing",
+              "sun_east",
+              "sun_east__missing",
+              "sun_north",
+              "sun_north__missing",
+              "sun_up",
+              "sun_up__missing"
+            ],
+            "iterations": 298,
+            "objective_per_play": 2.371154289937808
           }
         },
         "per_action": {
           "dropback": {
-            "event_brier": 0.5502925228355313,
-            "event_nll": 1.034656489611597,
-            "gain_rps": 0.1305594352654058,
-            "joint_brier": 0.8617962295193407,
-            "joint_nll": 2.4800164731445467,
+            "event_brier": 0.5503198211367261,
+            "event_nll": 1.0347517727631803,
+            "gain_rps": 0.13056689377339512,
+            "joint_brier": 0.8618172232891189,
+            "joint_nll": 2.4801192419377776,
             "n": 20716
           },
           "run": {
-            "event_brier": 0.06638483764788401,
-            "event_nll": 0.14845798879478028,
-            "gain_rps": 0.09600260754829257,
-            "joint_brier": 0.8915116386572824,
-            "joint_nll": 2.4097034814159426,
+            "event_brier": 0.06638460235164659,
+            "event_nll": 0.14833652655213972,
+            "gain_rps": 0.09599978147334304,
+            "joint_brier": 0.8915044686137878,
+            "joint_nll": 2.409569984491938,
             "n": 13642
           }
         },
@@ -401,30 +471,30 @@
         ],
         "vs_base": {
           "ci95": [
-            0.0025600980720291724,
-            0.0082907504397998
+            0.0025805204525759223,
+            0.008357211319239067
           ],
           "decision": "worsens",
-          "delta_joint_nll": 0.005043324474225807,
+          "delta_joint_nll": 0.005052282890993151,
           "games": 285
         },
         "vs_base_by_action": {
           "dropback": {
             "ci95": [
-              0.0016205430210355094,
-              0.01001641694674622
+              0.0016861994466234984,
+              0.010166520893585928
             ],
             "decision": "worsens",
-            "delta_joint_nll": 0.0051387095420509345,
+            "delta_joint_nll": 0.005241478335281574,
             "games": 285
           },
           "run": {
             "ci95": [
-              0.0023424369646490757,
-              0.007858080644977705
+              0.0021859932993152785,
+              0.007688784937496622
             ],
             "decision": "worsens",
-            "delta_joint_nll": 0.004898477892708041,
+            "delta_joint_nll": 0.004764980968703239,
             "games": 285
           }
         }
@@ -472,40 +542,64 @@
           "roof_status=retractable_closed",
           "roof_status=retractable_open"
         ],
-        "event_brier": 0.35852565020234345,
-        "event_nll": 0.6814468636656605,
-        "gain_rps": 0.11703608657604092,
+        "event_brier": 0.3585238395408004,
+        "event_nll": 0.6814487787470915,
+        "gain_rps": 0.11703575036427014,
         "games": 285,
-        "joint_brier": 0.8739376731508355,
-        "joint_nll": 2.448870301525575,
+        "joint_brier": 0.8739354571281901,
+        "joint_nll": 2.4488739467494756,
         "n": 34358,
         "offset_fit": {
           "dropback": {
             "coefficients": 1360,
-            "iterations": 200,
-            "objective_per_play": 2.4545141792503635
+            "encoded_columns": [
+              "offense_side=away",
+              "offense_side=home",
+              "offense_side=neutral",
+              "surface_type=grass",
+              "surface_type=turf",
+              "surface_type=unknown",
+              "roof_status=dome",
+              "roof_status=outdoors",
+              "roof_status=retractable_closed",
+              "roof_status=retractable_open"
+            ],
+            "iterations": 207,
+            "objective_per_play": 2.4545059818950077
           },
           "run": {
             "coefficients": 850,
-            "iterations": 154,
-            "objective_per_play": 2.3801712609771637
+            "encoded_columns": [
+              "offense_side=away",
+              "offense_side=home",
+              "offense_side=neutral",
+              "surface_type=grass",
+              "surface_type=turf",
+              "surface_type=unknown",
+              "roof_status=dome",
+              "roof_status=outdoors",
+              "roof_status=retractable_closed",
+              "roof_status=retractable_open"
+            ],
+            "iterations": 149,
+            "objective_per_play": 2.3801787257852878
           }
         },
         "per_action": {
           "dropback": {
-            "event_brier": 0.5512858657066226,
-            "event_nll": 1.0339962370252098,
-            "gain_rps": 0.13085514585384458,
-            "joint_brier": 0.8626358473950626,
-            "joint_nll": 2.4769815939663555,
+            "event_brier": 0.551277609871879,
+            "event_nll": 1.0339919399167095,
+            "gain_rps": 0.13085427485307422,
+            "joint_brier": 0.8626285472826494,
+            "joint_nll": 2.476979689428552,
             "n": 20716
           },
           "run": {
-            "event_brier": 0.06581046002592886,
-            "event_nll": 0.14608454006820992,
-            "gain_rps": 0.09605121397679005,
-            "joint_brier": 0.8911000116903891,
-            "joint_nll": 2.406182020173632,
+            "event_brier": 0.06581843665422778,
+            "event_nll": 0.14609588864374853,
+            "gain_rps": 0.09605168986653768,
+            "joint_brier": 0.8911055160902353,
+            "joint_nll": 2.406194092964126,
             "n": 13642
           }
         },
@@ -516,30 +610,30 @@
         ],
         "vs_base": {
           "ci95": [
-            0.0009756526068337815,
-            0.0027086884887425906
+            0.0009817728937044187,
+            0.002710376100090738
           ],
           "decision": "worsens",
-          "delta_joint_nll": 0.0018152456767688038,
+          "delta_joint_nll": 0.0018188909006699684,
           "games": 285
         },
         "vs_base_by_action": {
           "dropback": {
             "ci95": [
-              0.0009818251731679702,
-              0.0032986854540495766
+              0.0009944461855281087,
+              0.0032929379176148345
             ],
             "decision": "worsens",
-            "delta_joint_nll": 0.0021038303638591287,
+            "delta_joint_nll": 0.0021019258260561733,
             "games": 285
           },
           "run": {
             "ci95": [
-              0.00013495618696989528,
-              0.0026160217302216935
+              0.0001616075610234664,
+              0.0026142234124200358
             ],
             "decision": "worsens",
-            "delta_joint_nll": 0.0013770166503970708,
+            "delta_joint_nll": 0.0013890894408912977,
             "games": 285
           }
         }
@@ -549,40 +643,48 @@
           "offense_strength",
           "defense_strength"
         ],
-        "event_brier": 0.3581245299462165,
-        "event_nll": 0.6801505773747136,
-        "gain_rps": 0.11681075336946216,
+        "event_brier": 0.358125698186255,
+        "event_nll": 0.680124423539676,
+        "gain_rps": 0.11681314387288902,
         "games": 285,
-        "joint_brier": 0.8735179215567875,
-        "joint_nll": 2.445717813258249,
+        "joint_brier": 0.8735212175934821,
+        "joint_nll": 2.445688199164728,
         "n": 34358,
         "offset_fit": {
           "dropback": {
             "coefficients": 272,
-            "iterations": 197,
-            "objective_per_play": 2.4549258044683886
+            "encoded_columns": [
+              "offense_strength",
+              "defense_strength"
+            ],
+            "iterations": 142,
+            "objective_per_play": 2.4549930134525115
           },
           "run": {
             "coefficients": 170,
-            "iterations": 127,
-            "objective_per_play": 2.381261667729649
+            "encoded_columns": [
+              "offense_strength",
+              "defense_strength"
+            ],
+            "iterations": 176,
+            "objective_per_play": 2.381124773397254
           }
         },
         "per_action": {
           "dropback": {
-            "event_brier": 0.5506335006659877,
-            "event_nll": 1.0324409481167984,
-            "gain_rps": 0.13055092305945645,
-            "joint_brier": 0.8620956291367208,
-            "joint_nll": 2.473835411846259,
+            "event_brier": 0.5506677327542675,
+            "event_nll": 1.0324751846703513,
+            "gain_rps": 0.13055902762532232,
+            "joint_brier": 0.8621266903413515,
+            "joint_nll": 2.4738696264977387,
             "n": 20716
           },
           "run": {
-            "event_brier": 0.06579086644887151,
-            "event_nll": 0.14518156107996005,
-            "gain_rps": 0.095945678212013,
-            "joint_brier": 0.8908631942275179,
-            "joint_nll": 2.403019955733749,
+            "event_brier": 0.06574182572540281,
+            "event_nll": 0.14506370168195187,
+            "gain_rps": 0.09593939165067758,
+            "joint_brier": 0.8908243275887271,
+            "joint_nll": 2.4028934147760284,
             "n": 13642
           }
         },
@@ -592,30 +694,30 @@
         ],
         "vs_base": {
           "ci95": [
-            -0.0023730220601733353,
-            -0.00038789314577526935
+            -0.002395518113221983,
+            -0.00041239955634410954
           ],
           "decision": "improves",
-          "delta_joint_nll": -0.001337242590557358,
+          "delta_joint_nll": -0.0013668566840778311,
           "games": 285
         },
         "vs_base_by_action": {
           "dropback": {
             "ci95": [
-              -0.0025419996457732093,
-              0.0004285441736472951
+              -0.00249077419080036,
+              0.0004373716895787206
             ],
             "decision": "inconclusive",
-            "delta_joint_nll": -0.0010423517562369823,
+            "delta_joint_nll": -0.0010081371047575881,
             "games": 285
           },
           "run": {
             "ci95": [
-              -0.003163604825318235,
-              -0.00044262214608270875
+              -0.0033204594552937103,
+              -0.0005308441036936584
             ],
             "decision": "improves",
-            "delta_joint_nll": -0.0017850477894857343,
+            "delta_joint_nll": -0.0019115887472062694,
             "games": 285
           }
         }
@@ -627,40 +729,52 @@
           "offense_strength:yardline_100",
           "defense_strength:yardline_100"
         ],
-        "event_brier": 0.3580197961257619,
-        "event_nll": 0.6800192939110862,
-        "gain_rps": 0.11678486391488647,
+        "event_brier": 0.35823870257347207,
+        "event_nll": 0.6802871351855008,
+        "gain_rps": 0.11682835909865562,
         "games": 285,
-        "joint_brier": 0.8734775663613372,
-        "joint_nll": 2.4463723308292793,
+        "joint_brier": 0.8735956603733276,
+        "joint_nll": 2.4466279939236344,
         "n": 34358,
         "offset_fit": {
           "dropback": {
             "coefficients": 544,
-            "iterations": 333,
-            "objective_per_play": 2.453828763163122
+            "encoded_columns": [
+              "offense_strength",
+              "defense_strength",
+              "offense_strength:yardline_100",
+              "defense_strength:yardline_100"
+            ],
+            "iterations": 267,
+            "objective_per_play": 2.4538935975612195
           },
           "run": {
             "coefficients": 340,
-            "iterations": 124,
-            "objective_per_play": 2.380119560352685
+            "encoded_columns": [
+              "offense_strength",
+              "defense_strength",
+              "offense_strength:yardline_100",
+              "defense_strength:yardline_100"
+            ],
+            "iterations": 180,
+            "objective_per_play": 2.3799380097798983
           }
         },
         "per_action": {
           "dropback": {
-            "event_brier": 0.5504776407926675,
-            "event_nll": 1.0320456354153222,
-            "gain_rps": 0.13050929505275174,
-            "joint_brier": 0.8619719117093948,
-            "joint_nll": 2.474288083808719,
+            "event_brier": 0.5505071893597,
+            "event_nll": 1.0320536520667165,
+            "gain_rps": 0.1305157416009611,
+            "joint_brier": 0.8619969598571353,
+            "joint_nll": 2.474281742840883,
             "n": 20716
           },
           "run": {
-            "event_brier": 0.06576376987450715,
-            "event_nll": 0.14545121807163808,
-            "gain_rps": 0.09594368846759009,
-            "joint_brier": 0.89094942838814,
-            "joint_nll": 2.4039809850792375,
+            "event_brier": 0.06627022491158253,
+            "event_nll": 0.14611361490172486,
+            "gain_rps": 0.09604344369638614,
+            "joint_brier": 0.8912088167941924,
+            "joint_nll": 2.4046345133071765,
             "n": 13642
           }
         },
@@ -672,30 +786,30 @@
         ],
         "vs_base": {
           "ci95": [
-            -0.0017784664308825328,
-            0.00036837926494090825
+            -0.0015537873452257367,
+            0.0006732591091621504
           ],
           "decision": "inconclusive",
-          "delta_joint_nll": -0.0006827250195262074,
+          "delta_joint_nll": -0.000427061925171325,
           "games": 285
         },
         "vs_base_by_action": {
           "dropback": {
             "ci95": [
-              -0.002221510962239453,
-              0.0010231335294304542
+              -0.0021906587484182053,
+              0.0010012521060638094
             ],
             "decision": "inconclusive",
-            "delta_joint_nll": -0.0005896797937764335,
+            "delta_joint_nll": -0.0005960207616129861,
             "games": 285
           },
           "run": {
             "ci95": [
-              -0.0023334011856567744,
-              0.0007422800952175565
+              -0.0018822267933731429,
+              0.001539617244841112
             ],
             "decision": "inconclusive",
-            "delta_joint_nll": -0.0008240184439971296,
+            "delta_joint_nll": -0.00017049021605789255,
             "games": 285
           }
         }
@@ -724,40 +838,86 @@
           "sun_up",
           "sun_up__missing"
         ],
-        "event_brier": 0.3582123309979854,
-        "event_nll": 0.6824359358751013,
-        "gain_rps": 0.11699416771841255,
+        "event_brier": 0.3582165899215517,
+        "event_nll": 0.6824536421204835,
+        "gain_rps": 0.11699584283673203,
         "games": 285,
-        "joint_brier": 0.8737587714396384,
-        "joint_nll": 2.4522618893340864,
+        "joint_brier": 0.8737642274550672,
+        "joint_nll": 2.452281397657279,
         "n": 34358,
         "offset_fit": {
           "dropback": {
             "coefficients": 2856,
-            "iterations": 369,
-            "objective_per_play": 2.4509364167537036
+            "encoded_columns": [
+              "weather_exposure=exposed",
+              "weather_exposure=sheltered",
+              "weather_exposure=unknown",
+              "temperature_f",
+              "temperature_f__missing",
+              "wind_mph",
+              "wind_mph__missing",
+              "wind_from_east_mph",
+              "wind_from_east_mph__missing",
+              "wind_from_north_mph",
+              "wind_from_north_mph__missing",
+              "rain_reported",
+              "rain_reported__missing",
+              "snow_reported",
+              "snow_reported__missing",
+              "sun_east",
+              "sun_east__missing",
+              "sun_north",
+              "sun_north__missing",
+              "sun_up",
+              "sun_up__missing"
+            ],
+            "iterations": 351,
+            "objective_per_play": 2.4509467708230153
           },
           "run": {
             "coefficients": 1785,
-            "iterations": 282,
-            "objective_per_play": 2.3763986991383796
+            "encoded_columns": [
+              "weather_exposure=exposed",
+              "weather_exposure=sheltered",
+              "weather_exposure=unknown",
+              "temperature_f",
+              "temperature_f__missing",
+              "wind_mph",
+              "wind_mph__missing",
+              "wind_from_east_mph",
+              "wind_from_east_mph__missing",
+              "wind_from_north_mph",
+              "wind_from_north_mph__missing",
+              "rain_reported",
+              "rain_reported__missing",
+              "snow_reported",
+              "snow_reported__missing",
+              "sun_east",
+              "sun_east__missing",
+              "sun_north",
+              "sun_north__missing",
+              "sun_up",
+              "sun_up__missing"
+            ],
+            "iterations": 290,
+            "objective_per_play": 2.3764003821634976
           }
         },
         "per_action": {
           "dropback": {
-            "event_brier": 0.5502614356968771,
-            "event_nll": 1.0340365946992045,
-            "gain_rps": 0.13073715225794302,
-            "joint_brier": 0.8619068830958821,
-            "joint_nll": 2.4796469924425364,
+            "event_brier": 0.5502768882911769,
+            "event_nll": 1.034096316610915,
+            "gain_rps": 0.13074049687024086,
+            "joint_brier": 0.8619199930636339,
+            "joint_nll": 2.4797082106130133,
             "n": 20716
           },
           "run": {
-            "event_brier": 0.066576995054411,
-            "event_nll": 0.1485142786254223,
-            "gain_rps": 0.09612481808339474,
-            "joint_brier": 0.8917564051391877,
-            "joint_nll": 2.4106763596467484,
+            "event_brier": 0.06656425587777845,
+            "event_nll": 0.1484681821627223,
+            "gain_rps": 0.09612395799886603,
+            "joint_brier": 0.8917502382784752,
+            "joint_nll": 2.4106325296620454,
             "n": 13642
           }
         },
@@ -775,30 +935,30 @@
         ],
         "vs_base": {
           "ci95": [
-            0.0029955929128479184,
-            0.008255614210168282
+            0.0029959744686785584,
+            0.008311401855299494
           ],
           "decision": "worsens",
-          "delta_joint_nll": 0.005206833485280082,
+          "delta_joint_nll": 0.0052263418084731944,
           "games": 285
         },
         "vs_base_by_action": {
           "dropback": {
             "ci95": [
-              0.0016470727964877708,
-              0.00937819449580661
+              0.001681501041286455,
+              0.00953370623853461
             ],
             "decision": "worsens",
-            "delta_joint_nll": 0.004769228840040329,
+            "delta_joint_nll": 0.004830447010517016,
             "games": 285
           },
           "run": {
             "ci95": [
-              0.00367438267743616,
-              0.008548121793407991
+              0.003645334539943557,
+              0.008485020603216074
             ],
             "decision": "worsens",
-            "delta_joint_nll": 0.005871356123513971,
+            "delta_joint_nll": 0.0058275261388104046,
             "games": 285
           }
         }
@@ -847,40 +1007,126 @@
           "roof_status=retractable_open:wind_mph",
           "roof_status=retractable_open:wind_mph__missing"
         ],
-        "event_brier": 0.35821995349659264,
-        "event_nll": 0.6826021368777695,
-        "gain_rps": 0.11699861559905513,
+        "event_brier": 0.35822527714783764,
+        "event_nll": 0.6826271042409122,
+        "gain_rps": 0.1170007363417575,
         "games": 285,
-        "joint_brier": 0.8737702533471563,
-        "joint_nll": 2.4526422535762835,
+        "joint_brier": 0.8737763694145716,
+        "joint_nll": 2.452677116822097,
         "n": 34358,
         "offset_fit": {
           "dropback": {
             "coefficients": 5576,
-            "iterations": 399,
-            "objective_per_play": 2.449383716976764
+            "encoded_columns": [
+              "weather_exposure=exposed",
+              "weather_exposure=sheltered",
+              "weather_exposure=unknown",
+              "temperature_f",
+              "temperature_f__missing",
+              "wind_mph",
+              "wind_mph__missing",
+              "wind_from_east_mph",
+              "wind_from_east_mph__missing",
+              "wind_from_north_mph",
+              "wind_from_north_mph__missing",
+              "rain_reported",
+              "rain_reported__missing",
+              "snow_reported",
+              "snow_reported__missing",
+              "sun_east",
+              "sun_east__missing",
+              "sun_north",
+              "sun_north__missing",
+              "sun_up",
+              "sun_up__missing",
+              "roof_status=dome",
+              "roof_status=outdoors",
+              "roof_status=retractable_closed",
+              "roof_status=retractable_open",
+              "roof_status=dome:temperature_f",
+              "roof_status=dome:temperature_f__missing",
+              "roof_status=outdoors:temperature_f",
+              "roof_status=outdoors:temperature_f__missing",
+              "roof_status=retractable_closed:temperature_f",
+              "roof_status=retractable_closed:temperature_f__missing",
+              "roof_status=retractable_open:temperature_f",
+              "roof_status=retractable_open:temperature_f__missing",
+              "roof_status=dome:wind_mph",
+              "roof_status=dome:wind_mph__missing",
+              "roof_status=outdoors:wind_mph",
+              "roof_status=outdoors:wind_mph__missing",
+              "roof_status=retractable_closed:wind_mph",
+              "roof_status=retractable_closed:wind_mph__missing",
+              "roof_status=retractable_open:wind_mph",
+              "roof_status=retractable_open:wind_mph__missing"
+            ],
+            "iterations": 404,
+            "objective_per_play": 2.4493886777257634
           },
           "run": {
             "coefficients": 3485,
-            "iterations": 317,
-            "objective_per_play": 2.374619676402441
+            "encoded_columns": [
+              "weather_exposure=exposed",
+              "weather_exposure=sheltered",
+              "weather_exposure=unknown",
+              "temperature_f",
+              "temperature_f__missing",
+              "wind_mph",
+              "wind_mph__missing",
+              "wind_from_east_mph",
+              "wind_from_east_mph__missing",
+              "wind_from_north_mph",
+              "wind_from_north_mph__missing",
+              "rain_reported",
+              "rain_reported__missing",
+              "snow_reported",
+              "snow_reported__missing",
+              "sun_east",
+              "sun_east__missing",
+              "sun_north",
+              "sun_north__missing",
+              "sun_up",
+              "sun_up__missing",
+              "roof_status=dome",
+              "roof_status=outdoors",
+              "roof_status=retractable_closed",
+              "roof_status=retractable_open",
+              "roof_status=dome:temperature_f",
+              "roof_status=dome:temperature_f__missing",
+              "roof_status=outdoors:temperature_f",
+              "roof_status=outdoors:temperature_f__missing",
+              "roof_status=retractable_closed:temperature_f",
+              "roof_status=retractable_closed:temperature_f__missing",
+              "roof_status=retractable_open:temperature_f",
+              "roof_status=retractable_open:temperature_f__missing",
+              "roof_status=dome:wind_mph",
+              "roof_status=dome:wind_mph__missing",
+              "roof_status=outdoors:wind_mph",
+              "roof_status=outdoors:wind_mph__missing",
+              "roof_status=retractable_closed:wind_mph",
+              "roof_status=retractable_closed:wind_mph__missing",
+              "roof_status=retractable_open:wind_mph",
+              "roof_status=retractable_open:wind_mph__missing"
+            ],
+            "iterations": 305,
+            "objective_per_play": 2.3746212565995175
           }
         },
         "per_action": {
           "dropback": {
-            "event_brier": 0.5502843664287086,
-            "event_nll": 1.0341132391502654,
-            "gain_rps": 0.13074900415022844,
-            "joint_brier": 0.8619263328543308,
-            "joint_nll": 2.4801519475772564,
+            "event_brier": 0.5503007479426888,
+            "event_nll": 1.0341860477192757,
+            "gain_rps": 0.13075308700210062,
+            "joint_brier": 0.8619403264789256,
+            "joint_nll": 2.480236309521918,
             "n": 20716
           },
           "run": {
-            "event_brier": 0.06656137130177407,
-            "event_nll": 0.14881647534155604,
-            "gain_rps": 0.09611802263423275,
-            "joint_brier": 0.8917557875011938,
-            "joint_nll": 2.4108675269288597,
+            "event_brier": 0.06654990308346752,
+            "event_nll": 0.1487687936487865,
+            "gain_rps": 0.0961171638245556,
+            "joint_brier": 0.891749941138281,
+            "joint_nll": 2.4108272241399757,
             "n": 13642
           }
         },
@@ -901,30 +1147,30 @@
         ],
         "vs_base": {
           "ci95": [
-            0.003346160650612713,
-            0.008663453346442251
+            0.003351830945974131,
+            0.00870985019346031
           ],
           "decision": "worsens",
-          "delta_joint_nll": 0.005587197727477619,
+          "delta_joint_nll": 0.005622060973290665,
           "games": 285
         },
         "vs_base_by_action": {
           "dropback": {
             "ci95": [
-              0.00215277692948592,
-              0.009798530903346047
+              0.0021752031513992617,
+              0.009961586560234721
             ],
             "decision": "worsens",
-            "delta_joint_nll": 0.005274183974760437,
+            "delta_joint_nll": 0.005358545919421946,
             "games": 285
           },
           "run": {
             "ci95": [
-              0.003820402618445757,
-              0.008672523957609738
+              0.003804341414504036,
+              0.008610515237228236
             ],
             "decision": "worsens",
-            "delta_joint_nll": 0.006062523405625189,
+            "delta_joint_nll": 0.006022220616740629,
             "games": 285
           }
         }
