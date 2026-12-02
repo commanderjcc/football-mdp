@@ -22,7 +22,7 @@ or field goals, and they show the largest gap to the game clock.
   the NGS marks, this measures scoreboard against NGS time. It cannot tell clock-operator lag apart
   from an NGS end mark that comes before the legal clock stop. Whole-second quantization only adds
   spread. To reproduce scoreboard seconds, apply an empirical calibration of about +0.25 s. It is
-  estimated on clock-stopping plays, or by venue (−0.06 to −0.53 s), and is not a measured operator
+  estimated on clock-stopping plays, or per venue (+0.06 to +0.53 s), and is not a measured operator
   lag. For the strategic agent the raw label is the better quantity.
 - **Fall back** to the game-clock difference (`clock_evidence`) on clock-stopping plays where the
   timestamp is missing. Missing timestamps are mainly 2021, 2022 (some venues), punts and field goals.
@@ -118,8 +118,8 @@ The two independent checks are the game clock and the timeouts.
   separate them.
 - Stable across seasons (−0.25 to −0.27), quarters and referees (−0.20 to −0.34).
 - By home team the median runs from −0.06 (MIN) to −0.53 s (JAX). In BDB, every venue's
-  timestamp-minus-tracking median is 0.00 ± 0.01. That is only 2022 weeks 1–9, but it points to
-  the stadium's clock stop, not the NGS marks, as the source of the venue spread. 169 of 1,118 games
+  timestamp-minus-tracking median is 0.00 ± 0.01 (2022 weeks 1–9 only). So the venue spread is a
+  scoreboard-versus-NGS difference; this data does not say which side causes it. 169 of 1,118 games
   have a per-game median beyond ±0.5 s; 2 are beyond ±1 s.
 
 **Running-clock plays (the plays the game clock cannot label).**

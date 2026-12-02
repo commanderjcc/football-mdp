@@ -227,3 +227,11 @@ def test_no_play_penalty_record_takes_timeout_before():
         {'clock': 280},
     ])
     assert out.timeout_before.tolist() == [False, False, True, False]
+
+
+def test_missing_quarter_on_administrative_row_does_not_fail_batch():
+    raw = frame([{}, {'play_type': None, 'desc': 'END GAME'}])
+    raw['qtr'] = pd.array([1, None], dtype='Int64')
+    out = live_time_labels(raw)
+    assert out.clock_restart.iloc[0] == 'running'
+    assert out.live_label_status.iloc[1] == 'not_a_snap'

@@ -176,7 +176,7 @@ def clock_restart(p: pd.DataFrame, seconds: pd.Series, remaining: pd.Series, *, 
     # only a runner out of bounds stops the clock until the snap there.
     fumble_out = _flag(p, 'fumble_out_of_bounds')
     out_of_bounds = _flag(p, 'out_of_bounds') & ~fumble_out
-    limit = pd.Series(np.select([qtr.eq(2), qtr.isin([4, 5])], [120, 300], default=np.nan), index=p.index)
+    limit = pd.Series(np.select([qtr.isin([2]), qtr.isin([4, 5])], [120, 300], default=np.nan), index=p.index)
     window = dead_clock.le(limit) | remaining.le(limit)  # dead-ball clock <= snap clock
     warning_quarter = qtr.isin([2, 4, 5])
     crosses_warning = warning_quarter & remaining.gt(120) & dead_clock.le(120)
