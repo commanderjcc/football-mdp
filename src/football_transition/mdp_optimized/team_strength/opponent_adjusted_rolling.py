@@ -78,7 +78,7 @@ class PregameStrengths:
 def _fit_action(
     pairs: pd.DataFrame, league: float,
 ) -> tuple[dict[str, TeamRating], dict[str, TeamRating]]:
-    """Solve the weighted ridge equations from matchup counts and yard sums."""
+    """Solve the weighted ridge equations from matchup counts and target sums."""
     offenses = pd.Index(pairs.posteam.unique())
     defenses = pd.Index(pairs.defteam.unique())
     offense_index = offenses.get_indexer(pairs.posteam)
@@ -110,12 +110,18 @@ def _fit_action(
     return offense, defense
 
 
-def pregame_strengths(history: pd.DataFrame, game_date: date | str) -> PregameStrengths:
+def pregame_strengths(
+    history: pd.DataFrame,
+    game_date: date | str,
+    target: str = "yards_gained",
+    seeds: Mapping[Action, float] = LEAGUE_SEEDS,
+) -> PregameStrengths:
     """Fit from prepared plays on dates strictly before the requested game date.
 
     Current and future rows may be present in history and cannot enter the fit.
-    Unknown yardage never updates the league or team ratings. Known yards with
-    unknown team labels update only the league average.
+    An unknown target never updates the league or team ratings. A known target
+    with unknown team labels updates only the league average. The default
+    target is yards gained; sibling strategies reuse the fit with other targets.
     """
     day = pd.Timestamp(game_date).normalize()
     dates = pd.to_datetime(history.game_date).dt.normalize()
@@ -123,17 +129,17 @@ def pregame_strengths(history: pd.DataFrame, game_date: date | str) -> PregameSt
         raise ValueError("Pregame strength requires known calendar dates")
     if dates.groupby(history.game_id).nunique().gt(1).any():
         raise ValueError("A game must have one calendar date")
-    eligible = dates.lt(day) & history.yards_gained.notna()
-    past = history.loc[eligible, ["action", "posteam", "defteam", "yards_gained"]].copy()
+    eligible = dates.lt(day) & history[target].notna()
+    past = history.loc[eligible, ["action", "posteam", "defteam", target]].copy()
     past["weight"] = np.exp2(-(day - dates.loc[eligible]).dt.days / HALF_LIFE_DAYS)
-    past["weighted_yards"] = past.weight * past.yards_gained
+    past["weighted_yards"] = past.weight * past[target]
     league: dict[Action, float] = {}
     offense: dict[tuple[Action, str], TeamRating] = {}
     defense: dict[tuple[Action, str], TeamRating] = {}
     for action in ACTIONS:
         plays = past.loc[past.action.eq(action)]
         weight = plays.weight.sum()
-        league[action] = float(plays.weighted_yards.sum() / weight) if weight else LEAGUE_SEEDS[action]
+        league[action] = float(plays.weighted_yards.sum() / weight) if weight else seeds[action]
         pairs = plays.groupby(["posteam", "defteam"])[["weight", "weighted_yards"]].sum().reset_index()
         if not pairs.empty:
             attack, prevention = _fit_action(pairs, league[action])
