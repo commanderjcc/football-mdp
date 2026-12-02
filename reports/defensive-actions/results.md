@@ -1,6 +1,6 @@
 # Defensive actions from NFL charting
 
-Big Data Bowl (BDB) charting gives enough evidence to assign one of four defensive proxy actions on 3,547 of 4,823 held-out snaps (73.5%). Most missing actions are on runs, where PFF usually charts coverage but rarely records initial rushers. A heavy box settles 758 of 1,945 held-out runs. The other 1,187 have a box no larger than the blockers and no rush flags, so they stay unknown. Keep the individual attributes for analysis. Support is too uneven to estimate a complete intended-action transition kernel from these labels.
+Big Data Bowl (BDB) charting gives enough evidence to assign one of four defensive proxy actions on 3,547 of 4,823 held-out snaps (73.5%). Most missing actions are on runs, where PFF usually charts coverage but rarely records initial rushers. 758 of 1,945 held-out runs now get labels: 748 aggressive and 10 balanced. The other 1,187 stay unknown because required evidence is incomplete. 1,168 have a box no larger than the blockers and no complete rush flags, 14 lack a box count, four heavy-box runs lack a known PFF Prevent status, and one lacks a man/zone family. Keep the individual attributes for analysis. Support is too uneven to estimate a complete intended-action transition kernel from these labels.
 
 ## Cohort
 
