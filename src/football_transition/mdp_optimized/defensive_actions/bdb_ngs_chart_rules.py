@@ -97,10 +97,14 @@ def defensive_evidence(plays: pd.DataFrame) -> pd.DataFrame:
     evidence["ftn_rushers"] = _count(evidence.n_pass_rushers)
     blitzers = _count(evidence.n_blitzers, minimum=0)
     evidence["ftn_blitz"] = blitzers.gt(0).where(~evidence.stratum.eq("run") | blitzers.gt(0))
+    return assign_actions(evidence, evidence.bdb_extra_rushers)
 
+
+def assign_actions(evidence: pd.DataFrame, extra_rushers: pd.Series) -> pd.DataFrame:
+    """Set the aggressive attribute and the exclusive action from an extra-rusher decision."""
     # Aggressive merges extra rushers and a heavy box. Kleene OR: one known positive part
     # suffices, while a negative needs both parts known negative.
-    evidence["aggressive"] = evidence.bdb_extra_rushers | evidence.heavy_box
+    evidence["aggressive"] = extra_rushers.astype("boolean") | evidence.heavy_box
     prevent = evidence.bdb_prevent
     aggressive = evidence.aggressive
     family = evidence.bdb_family
