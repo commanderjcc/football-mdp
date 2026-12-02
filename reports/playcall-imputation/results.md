@@ -1,6 +1,6 @@
 # Probabilistic play-call labels for 2021–2024 (issue #22, option 2)
 
-> **2026-12-02** · The [run-action PR](https://github.com/commanderjcc/test-football-model/pulls?q=is%3Apr+head%3At3%2Fmerge-run-actions) collapsed the five offensive actions to `run`, `screen`, `short_pass`, and `long_pass` (deep pass). Legacy five-class models yield `p_run` by summing `p_interior_run` and `p_outside_run`. Current BDB exports use `run` for fitting and retain nullable `run_direction` and `run_design` as research attributes. The recorded design and results below use the original five classes.
+> **2026-12-02** · This change collapsed the five offensive actions to `run`, `screen`, `short_pass`, and `long_pass` (deep pass). Legacy five-class models yield `p_run` by summing `p_interior_run` and `p_outside_run`. Current BDB exports use `run` for fitting and retain nullable `run_direction` and `run_design` as research attributes. The recorded design and results below use the original five classes. [PR #53](https://github.com/commanderjcc/test-football-model/pull/53)
 
 Every-season nflverse and FTN fields estimate the BDB defensive action well and the offensive action partly. On held-out 2022 weeks 7–9, the defensive model with FTN scores 0.353 log loss against 0.958 for the base rate, with 85.8% accuracy. The offensive model with FTN scores 0.620 against 1.510, with 63.6% accuracy. All four applied models pass the [protocol's](protocol.md) decision rule. All 138,808 clean snaps in 1,139 games from 2021–2024 now carry a probability for each action.
 

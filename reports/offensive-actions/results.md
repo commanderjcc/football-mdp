@@ -1,6 +1,6 @@
 # Five offensive action labels
 
-> **2026-12-02** · The [run-action PR](https://github.com/commanderjcc/test-football-model/pulls?q=is%3Apr+head%3At3%2Fmerge-run-actions) collapsed the five-action vocabulary to four. The MDP actions are `run`, `screen`, `short_pass`, and `long_pass` (deep pass). BDB run direction and design remain available as research attributes. The recorded results below use the original vocabulary.
+> **2026-12-02** · This change collapsed the five-action vocabulary to four. The MDP actions are `run`, `screen`, `short_pass`, and `long_pass` (deep pass). BDB run direction and design remain available as research attributes. The recorded results below use the original vocabulary. [PR #53](https://github.com/commanderjcc/test-football-model/pull/53)
 
 The five-action interface can represent charted inside runs, outside runs and confirmed screens. For short/long, the owner proposed measuring how deep the route runners are when the ball crosses the line of scrimmage. That tracked label beats the route-vote rules at separating nflverse deep throws on the held-out weeks. It meets the declared decision rule and replaces the route candidate as the short/long label. It still agrees with thrown depth less often than always guessing short, because it calls long whenever receivers are deep, including on checkdowns. It labels 170 of 188 held-out sacks and no scrambles. The route-vote results below are kept for comparison.
 

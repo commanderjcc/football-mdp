@@ -1,6 +1,6 @@
 # Offensive action audit input contract
 
-> **2026-12-02** · The [run-action PR](https://github.com/commanderjcc/test-football-model/pulls?q=is%3Apr+head%3At3%2Fmerge-run-actions) collapsed the five-action vocabulary to four. The MDP actions are `run`, `screen`, `short_pass`, and `long_pass` (deep pass). BDB run direction and design remain available as research attributes.
+> **2026-12-02** · This change collapsed the five-action vocabulary to four. The MDP actions are `run`, `screen`, `short_pass`, and `long_pass` (deep pass). BDB run direction and design remain available as research attributes. [PR #53](https://github.com/commanderjcc/test-football-model/pull/53)
 
 The audit runs from the repository root with Python 3.12+ and the locked project environment. The reusable labeler lives in `football_transition.mdp_optimized.offensive_actions.bdb_route_rules`. Its input family is run or dropback, with optional BDB charted run location, receiver-route multiset, positive FTN screen evidence and conditional/RPO evidence. Its output contains the baseline label, concept label, evidence status and nullable `run_direction`. The optional per-play parquet also contains nullable `run_design` from the PFF concept. Both research fields use `interior` and `outside` when charted. Absent labels use `None`. Each route entry represents one offensive player marked `wasRunningRoute=1`. Duplicate player/play keys fail validation.
 
