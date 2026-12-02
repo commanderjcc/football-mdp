@@ -8,10 +8,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from football_transition.offensive_actions import label_offensive_action
+from football_transition.mdp_optimized.offensive_actions.bdb_route_rules import label_offensive_action
 
 KEYS = ["gameId", "playId"]
-PROTOCOL = Path(__file__).resolve().parents[1] / "reports" / "offensive-actions"
+PROTOCOL = Path(__file__).resolve().parents[2] / "reports" / "offensive-actions"
 DEVELOPMENT = (1, 2, 3, 4, 5, 6)
 HOLDOUT = (7, 8, 9)
 SNAP_OFFSETS = (0, 6, 12, 18, 24)

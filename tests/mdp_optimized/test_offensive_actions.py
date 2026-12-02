@@ -4,7 +4,7 @@ from runpy import run_path
 import pandas as pd
 import pytest
 
-from football_transition.offensive_actions import label_offensive_action
+from football_transition.mdp_optimized.offensive_actions.bdb_route_rules import label_offensive_action
 
 
 @pytest.mark.parametrize(
@@ -50,8 +50,8 @@ def test_route_multiset_is_order_independent_and_can_abstain(routes, baseline, c
 
 @pytest.fixture(scope="module")
 def audit_script():
-    repo = Path(__file__).resolve().parents[1]
-    return run_path(str(repo / "scripts" / "audit_offensive_actions.py"))
+    repo = Path(__file__).resolve().parents[2]
+    return run_path(str(repo / "scripts" / "mdp_optimized" / "audit_offensive_actions.py"))
 
 
 def test_audit_label_projection_ignores_outcomes_and_target(audit_script):

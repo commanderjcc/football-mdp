@@ -1,6 +1,6 @@
 # Offensive action audit input contract
 
-The audit runs from the repository root with Python 3.12+ and the locked project environment. The reusable labeler lives in `football_transition.offensive_actions`. Its input family is run or dropback, with optional BDB charted run location, receiver-route multiset, positive FTN screen evidence and conditional/RPO evidence. Its output contains the baseline label, concept label and evidence status. Absent labels use `None`. Each route entry represents one offensive player marked `wasRunningRoute=1`. Duplicate player/play keys fail validation.
+The audit runs from the repository root with Python 3.12+ and the locked project environment. The reusable labeler lives in `football_transition.mdp_optimized.offensive_actions.bdb_route_rules`. Its input family is run or dropback, with optional BDB charted run location, receiver-route multiset, positive FTN screen evidence and conditional/RPO evidence. Its output contains the baseline label, concept label and evidence status. Absent labels use `None`. Each route entry represents one offensive player marked `wasRunningRoute=1`. Duplicate player/play keys fail validation.
 
 All data inputs are pinned by URL and SHA-256. The command verifies every hash before loading. BDB files are pinned to the Hugging Face source commit, tracking files to the inspected GitHub mirror commit. Mutable nflverse release URLs require exactly the recorded archived bytes. A changed release must be supplied from an archive or treated as a new experiment. [Pinned inputs](inputs.json)
 
@@ -32,14 +32,14 @@ PY
 Reproduce aggregate results and optionally save local per-play labels and masked review coordinates.
 
 ```sh
-uv run python scripts/audit_offensive_actions.py \
+uv run python scripts/mdp_optimized/audit_offensive_actions.py \
   --raw-root data/offensive-actions/raw \
   --pbp data/offensive-actions/raw/play_by_play_2022.parquet \
   --output reports/offensive-actions/metrics.json \
   --labels data/offensive-actions/labels.parquet \
   --blind-packet data/offensive-actions/blind-packet.csv \
   --blind-votes reports/offensive-actions/blind-votes.csv
-uv run pytest -q tests/test_offensive_actions.py
+uv run pytest -q tests/mdp_optimized/test_offensive_actions.py
 uv run ruff check .
 ```
 
