@@ -11,7 +11,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold
 
-from football_transition.explainable.presnap import defense_count, offense_counts
+from football_transition.core.presnap import defense_count, offense_counts
 
 PLAY_KEY = ["game_id", "play_id"]
 DEFENSIVE_ACTIONS = ("prevent", "aggressive", "balanced_man", "balanced_zone")
