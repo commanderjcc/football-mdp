@@ -13,9 +13,9 @@ Outputs per play-by-play row (chronologically ordered):
   capped at the clock remaining at the snap, and 0 on tries.
 - ``clock_restart`` / ``clock_running_at_dead``: clock state at the dead ball
   from NFL Rule 4 as a function of the outcome, in ``rules.ClockRestart`` terms.
-  ``ready`` (out of bounds outside the 2:00/5:00 windows) counts as running.
-- ``timeout_before``: a charged team timeout between the previous play record's
-  dead ball and this snap.
+  ``ready`` stops the clock at the dead ball until the ready-for-play signal.
+- ``timeout_before``: a charged team timeout between the previous snap's dead
+  ball and this snap, including through intervening no-play records.
 """
 from __future__ import annotations
 
@@ -38,11 +38,10 @@ LABEL_DEFINITION = {
                      "'ready' (stopped, restarts on the ready-for-play signal: out of bounds outside the "
                      "last 2:00 of the first half / last 5:00 of the second half), 'running'. "
                      'Missing where penalties or unknown timing make the rule ambiguous.',
-    'clock_running_at_dead': "clock_restart in {'running', 'ready'}: from the next-snap model's view "
-                             'the clock is running at the next ready for play.',
-    'timeout_before': 'A charged team timeout recorded after the previous play record (snap or '
-                      'no-play penalty) and before this one, in the same quarter: a "Timeout #n" row, or '
-                      'a timeout charged on the previous play itself (unsuccessful challenge).',
+    'clock_running_at_dead': "True only for clock_restart == 'running', missing if restart is unknown.",
+    'timeout_before': 'A charged team timeout assigned to the next snap in the same quarter: a "Timeout #n" '
+                      'row or a timeout charged after a snap or no-play penalty (unsuccessful challenge). '
+                      'Intervening no-play records do not consume the timeout.',
     'sources': ['https://nflreadr.nflverse.com/articles/dictionary_pbp.html',
                 'https://operations.nfl.com/the-rules/nfl-rulebook/ (Rule 4, Sections 3-4)'],
 }
@@ -69,7 +68,7 @@ def _timestamp(series: pd.Series) -> pd.Series:
 def _flag(frame: pd.DataFrame, column: str) -> pd.Series:
     if column not in frame:
         return pd.Series(False, index=frame.index)
-    return pd.to_numeric(frame[column], errors='coerce').eq(1)
+    return pd.to_numeric(frame[column], errors='coerce').eq(1).fillna(False).astype(bool)
 
 
 def _text(frame: pd.DataFrame, column: str) -> pd.Series:
@@ -96,11 +95,10 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     desc = _text(p, 'desc')
     snap = play_type.isin(SNAP_PLAY_TYPES)
     standalone_timeout, charged_after = timeout_records(p)
-    play_record = (snap | play_type.eq('no_play')) & ~standalone_timeout
-
-    # Timeouts between play records k and k+1 belong to play k+1, within the same quarter
+    timeout_recipient = snap & ~standalone_timeout
+    # Timeouts after snap k or during intervening no-play records belong to snap k+1
     # (a timeout before a period ends does not carry over to the next period's first snap).
-    ordinal = play_record.astype(int).groupby(p.game_id, sort=False).cumsum()
+    ordinal = timeout_recipient.astype(int).groupby(p.game_id, sort=False).cumsum()
     target = (ordinal + 1).where(standalone_timeout | charged_after)
     events = pd.DataFrame({'game_id': p.game_id, 'target': target, 'qtr': p.qtr,
                            'team': p.get('timeout_team', pd.Series(None, index=p.index))}).dropna(
@@ -108,7 +106,7 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     events = events.groupby(['game_id', 'target', 'qtr'], sort=False).team.agg(
         lambda teams: ','.join(dict.fromkeys(str(t) for t in teams if pd.notna(t))))
     lookup = pd.MultiIndex.from_arrays([p.game_id, ordinal.astype(float), p.qtr])
-    hit = lookup.isin(events.index) & play_record.to_numpy()
+    hit = lookup.isin(events.index) & timeout_recipient.to_numpy()
     timeout_team = pd.Series(events.reindex(lookup).to_numpy(), index=p.index).where(hit)
 
     start, end = _timestamp(p.time_of_day), _timestamp(p.end_clock_time)
@@ -129,7 +127,8 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
         'nonpositive_duration': seconds.le(0),
         'implausible_duration': seconds.gt(MAX_LIVE_SECONDS),
     }
-    status = np.select(list(conditions.values()), list(conditions), default='ok')
+    status = np.select([c.to_numpy(dtype=bool, na_value=False) for c in conditions.values()],
+                       list(conditions), default='ok')
     ok = status == 'ok'
     live = seconds.where(ok)
     game_clock = np.minimum(live, remaining).where(ok)
@@ -146,8 +145,8 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     out['clock_restart'] = restart
     out['clock_stop_reason'] = reason
     out['clock_running_at_dead'] = pd.array(
-        np.where(pd.isna(restart), None, np.isin(restart, ['running', 'ready'])), dtype='boolean')
-    out['timeout_before'] = hit & play_record.to_numpy()
+        np.where(pd.isna(restart), None, restart == 'running'), dtype='boolean')
+    out['timeout_before'] = hit
     out['timeout_before_team'] = timeout_team
     out['timeout_after_play'] = charged_after
     return out
@@ -201,7 +200,8 @@ def clock_restart(p: pd.DataFrame, seconds: pd.Series, remaining: pd.Series, *, 
         (out_of_bounds & window, 'snap', 'out_of_bounds_in_window'),
         (out_of_bounds, 'ready', 'out_of_bounds_restart_on_ready'),
     ]
-    restart = np.select([c.to_numpy() for c, _, _ in rules], [r for _, r, _ in rules], default='running')
-    reason = np.select([c.to_numpy() for c, _, _ in rules], [s for _, _, s in rules], default='in_bounds')
+    masks = [c.to_numpy(dtype=bool, na_value=False) for c, _, _ in rules]
+    restart = np.select(masks, [r for _, r, _ in rules], default='running')
+    reason = np.select(masks, [s for _, _, s in rules], default='in_bounds')
     restart = np.where(restart == '', None, restart).astype(object)
     return restart, reason

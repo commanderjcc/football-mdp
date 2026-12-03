@@ -292,21 +292,21 @@ def clock_stopping(p: pd.DataFrame) -> pd.DataFrame:
     return c
 
 
-def clock_flag(p: pd.DataFrame) -> None:
-    """Validate clock_restart: a stopped clock leaves next-row clock difference ~ live time."""
+def between_snap_runoff(p: pd.DataFrame) -> None:
+    """Compare between-snap runoff across clock restart states."""
     nxt = p.next_play_type.isin(['pass', 'run', 'punt', 'field_goal', 'qb_kneel', 'qb_spike']) & ~p.next_timeout
-    v = p[p.season.ge(2022) & p.timestamp_seconds.notna() & nxt & p.gc_next.notna() & p.next_clock.gt(0) &
+    v = p[p.season.ge(2022) & p.live_label_status.eq('ok') & nxt & p.gc_next.notna() & p.next_clock.gt(0) &
           p.clock_restart.notna()].copy()
-    v['excess'] = v.gc_next - v.timestamp_seconds
+    v['excess'] = v.gc_next - v.live_seconds
     rows = {}
     for (reason, q), g in v.groupby(['clock_stop_reason', 'qtr']):
         rows[(reason, int(q))] = {'n': len(g), 'restart': g.clock_restart.iloc[0],
                                   'median_excess': g.excess.median(), 'share_excess_gt_3s': (g.excess > 3).mean()}
-    table('clock_flag', 'Clock-running flag vs observed runoff to the next snap (2022-2025)',
+    table('between_snap_runoff', 'Between-snap runoff by clock restart state (2022-2025)',
           pd.DataFrame.from_dict(rows, orient='index'),
-          'excess = next-snap game-clock difference minus timestamp live time. A stopped clock ("snap") '
-          'should give excess ~0; a running or ready-restarted clock gives the between-play runoff. Next '
-          'record must be a scrimmage snap (no timeout row between), same quarter, clock > 0.')
+          'excess = next-snap game-clock difference minus usable timestamp live time (status `ok`). '
+          'It should be near zero for `snap` and measures between-play runoff for both `running` and `ready`. '
+          'The next record must be a scrimmage snap in the same quarter with clock > 0.')
     oob = v[v.clock_stop_reason.isin(['out_of_bounds_in_window', 'out_of_bounds_restart_on_ready'])]
     oob = oob.assign(dead_bin=pd.cut(oob.dead_clock, [-1, 120, 300, 420, 900]))
     rows = {(int(q), str(b)): {'n': len(g), 'median_excess': g.excess.median(),
@@ -469,7 +469,7 @@ def analyse() -> str:
     coverage(p)
     resolution(p)
     stops = clock_stopping(p)
-    clock_flag(p)
+    between_snap_runoff(p)
     tracking(p, bdb)
     obvious_timeouts(p, bdb)
     edge_cases(p, stops)

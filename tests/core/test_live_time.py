@@ -101,7 +101,7 @@ def test_out_of_bounds_windows_use_dead_ball_clock(qtr, clock, live, restart, re
     out = label([{'qtr': qtr, 'clock': clock, 'start': 0, 'end': live, 'out_of_bounds': 1}])
     assert out.clock_restart.iloc[0] == restart
     assert out.clock_stop_reason.iloc[0] == reason
-    assert bool(out.clock_running_at_dead.iloc[0]) == (restart != 'snap')
+    assert not out.clock_running_at_dead.iloc[0]
 
 
 @pytest.mark.parametrize('row, reason', [
@@ -129,6 +129,7 @@ def test_fumble_out_of_bounds_restarts_on_ready_inside_window():
                   'out_of_bounds': 1}])
     assert out.clock_restart.iloc[0] == 'ready'
     assert out.clock_stop_reason.iloc[0] == 'fumble_out_of_bounds_restart_on_ready'
+    assert not out.clock_running_at_dead.iloc[0]
 
 
 @pytest.mark.parametrize('qtr, clock, restart', [(2, 200, 'ready'), (2, 100, 'snap'), (4, 320, None)])
@@ -219,14 +220,27 @@ def test_timeout_before_try_and_kickoff():
     assert out.timeout_before.tolist() == [False, False, True, False, True]
 
 
-def test_no_play_penalty_record_takes_timeout_before():
+def test_timeout_before_carries_through_no_play_penalties_to_the_next_snap():
     out = label([
         {'clock': 300},
         {'play_type': 'no_play', 'desc': 'Timeout #1 by KC at 04:52.', 'timeout': 1, 'timeout_team': 'KC'},
         {'play_type': 'no_play', 'desc': 'PENALTY on KC, False Start', 'penalty': 1},
-        {'clock': 280},
+        {'play_type': 'no_play', 'desc': 'PENALTY on BUF, Encroachment', 'penalty': 1},
+        {'play_type': 'punt', 'clock': 280},
+        {'clock': 270},
     ])
-    assert out.timeout_before.tolist() == [False, False, True, False]
+    assert out.timeout_before.tolist() == [False, False, False, False, True, False]
+    assert out.timeout_before_team.iloc[4] == 'KC'
+    assert out.timeout_before_team[~out.timeout_before].isna().all()
+
+
+def test_missing_nullable_penalty_flag_still_allows_description_fallback():
+    raw = frame([{}, {'desc': 'PENALTY on KC, Holding'}, {}])
+    raw['penalty'] = pd.array([None, None, 1], dtype='Int64')
+    out = live_time_labels(raw)
+    assert out.live_label_status.tolist() == ['ok', 'penalty', 'penalty']
+    assert out.clock_restart.iloc[0] == 'running'
+    assert out.clock_restart.iloc[1:].isna().all()
 
 
 def test_missing_quarter_on_administrative_row_does_not_fail_batch():
