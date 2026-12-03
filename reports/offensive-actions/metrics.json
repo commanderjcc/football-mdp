@@ -1,0 +1,722 @@
+{
+  "blinded_diagnostic": {
+    "baseline_agreements": 6,
+    "concept_agreements": 4,
+    "matched_plays": 7,
+    "outcomes": {
+      "sack": 8,
+      "throw": 16
+    },
+    "reviewed": 24,
+    "sack_votes": {
+      "long_pass": 5,
+      "unknown": 3
+    },
+    "votes": {
+      "long_pass": 9,
+      "short_pass": 3,
+      "unknown": 12
+    }
+  },
+  "depth_eligible_by_outcome": {
+    "sack": 149,
+    "throw": 1702
+  },
+  "development": {
+    "baseline": {
+      "interior_run": 1903,
+      "long_pass": 4068,
+      "outside_run": 1392,
+      "screen": 457,
+      "short_pass": 938,
+      "unknown": 1954
+    },
+    "concept": {
+      "interior_run": 1903,
+      "long_pass": 1302,
+      "outside_run": 1392,
+      "screen": 457,
+      "short_pass": 2143,
+      "unknown": 3515
+    },
+    "evidence": {
+      "ambiguous_depth": 1561,
+      "charted_run_location": 3295,
+      "conditional_call": 1310,
+      "ftn_screen": 457,
+      "insufficient_routes": 233,
+      "quick_concept": 2143,
+      "unconfirmed_screen": 411,
+      "vertical_concept": 1302
+    },
+    "family_disagreements": 0,
+    "ftn_matched": 10712,
+    "games": 94,
+    "observed_outcomes": {
+      "run": {
+        "charted_route_sets": 0,
+        "charted_screens": 0,
+        "concept": {
+          "interior_run": 1903,
+          "outside_run": 1392,
+          "unknown": 838
+        },
+        "evidence": {
+          "charted_run_location": 3295,
+          "conditional_call": 838
+        },
+        "plays": 4133,
+        "route_screens": 0
+      },
+      "sack": {
+        "charted_route_sets": 399,
+        "charted_screens": 0,
+        "concept": {
+          "long_pass": 95,
+          "short_pass": 146,
+          "unknown": 158
+        },
+        "evidence": {
+          "ambiguous_depth": 116,
+          "conditional_call": 13,
+          "quick_concept": 146,
+          "unconfirmed_screen": 29,
+          "vertical_concept": 95
+        },
+        "plays": 399,
+        "route_screens": 34
+      },
+      "scramble": {
+        "charted_route_sets": 0,
+        "charted_screens": 0,
+        "concept": {
+          "unknown": 244
+        },
+        "evidence": {
+          "conditional_call": 11,
+          "insufficient_routes": 233
+        },
+        "plays": 244,
+        "route_screens": 0
+      },
+      "throw": {
+        "charted_route_sets": 5936,
+        "charted_screens": 584,
+        "concept": {
+          "long_pass": 1207,
+          "screen": 457,
+          "short_pass": 1997,
+          "unknown": 2275
+        },
+        "evidence": {
+          "ambiguous_depth": 1445,
+          "conditional_call": 448,
+          "ftn_screen": 457,
+          "quick_concept": 1997,
+          "unconfirmed_screen": 382,
+          "vertical_concept": 1207
+        },
+        "plays": 5936,
+        "route_screens": 948
+      }
+    },
+    "player_join": {
+      "passer": {
+        "on_bdb_offense": 6335,
+        "pbp_id": 6335
+      },
+      "receiver": {
+        "on_bdb_offense": 5723,
+        "pbp_id": 5723
+      },
+      "rusher": {
+        "on_bdb_offense": 4377,
+        "pbp_id": 4377
+      }
+    },
+    "plays": 10712,
+    "turnovers": 197
+  },
+  "holdout": {
+    "baseline": {
+      "interior_run": 883,
+      "long_pass": 1731,
+      "outside_run": 672,
+      "screen": 207,
+      "short_pass": 373,
+      "unknown": 945
+    },
+    "concept": {
+      "interior_run": 883,
+      "long_pass": 541,
+      "outside_run": 672,
+      "screen": 207,
+      "short_pass": 919,
+      "unknown": 1589
+    },
+    "evidence": {
+      "ambiguous_depth": 644,
+      "charted_run_location": 1555,
+      "conditional_call": 597,
+      "ftn_screen": 207,
+      "insufficient_routes": 127,
+      "quick_concept": 919,
+      "unconfirmed_screen": 221,
+      "vertical_concept": 541
+    },
+    "family_disagreements": 0,
+    "ftn_matched": 4811,
+    "games": 42,
+    "observed_outcomes": {
+      "run": {
+        "charted_route_sets": 0,
+        "charted_screens": 0,
+        "concept": {
+          "interior_run": 883,
+          "outside_run": 672,
+          "unknown": 378
+        },
+        "evidence": {
+          "charted_run_location": 1555,
+          "conditional_call": 378
+        },
+        "plays": 1933,
+        "route_screens": 0
+      },
+      "sack": {
+        "charted_route_sets": 188,
+        "charted_screens": 0,
+        "concept": {
+          "long_pass": 49,
+          "short_pass": 58,
+          "unknown": 81
+        },
+        "evidence": {
+          "ambiguous_depth": 57,
+          "conditional_call": 8,
+          "quick_concept": 58,
+          "unconfirmed_screen": 16,
+          "vertical_concept": 49
+        },
+        "plays": 188,
+        "route_screens": 17
+      },
+      "scramble": {
+        "charted_route_sets": 0,
+        "charted_screens": 0,
+        "concept": {
+          "unknown": 132
+        },
+        "evidence": {
+          "conditional_call": 6,
+          "insufficient_routes": 126
+        },
+        "plays": 132,
+        "route_screens": 0
+      },
+      "throw": {
+        "charted_route_sets": 2558,
+        "charted_screens": 278,
+        "concept": {
+          "long_pass": 492,
+          "screen": 207,
+          "short_pass": 861,
+          "unknown": 998
+        },
+        "evidence": {
+          "ambiguous_depth": 587,
+          "conditional_call": 205,
+          "ftn_screen": 207,
+          "insufficient_routes": 1,
+          "quick_concept": 861,
+          "unconfirmed_screen": 205,
+          "vertical_concept": 492
+        },
+        "plays": 2558,
+        "route_screens": 465
+      }
+    },
+    "player_join": {
+      "passer": {
+        "on_bdb_offense": 2746,
+        "pbp_id": 2746
+      },
+      "receiver": {
+        "on_bdb_offense": 2466,
+        "pbp_id": 2466
+      },
+      "rusher": {
+        "on_bdb_offense": 2065,
+        "pbp_id": 2065
+      }
+    },
+    "plays": 4811,
+    "turnovers": 81
+  },
+  "holdout_depth": {
+    "pooled": {
+      "assigned": {
+        "baseline": 520,
+        "concept": 331
+      },
+      "correct_counting_unknown_as_miss": {
+        "baseline": 113,
+        "concept": 196
+      },
+      "delta_counting_unknown_as_miss_95ci": [
+        0.11130251276010994,
+        0.20594189194200316
+      ],
+      "matched_by_reference": {
+        "long_pass": {
+          "baseline_correct": 27,
+          "concept_correct": 11,
+          "plays": 30
+        },
+        "short_pass": {
+          "baseline_correct": 55,
+          "concept_correct": 185,
+          "plays": 301
+        }
+      },
+      "matched_correct": {
+        "baseline": 82,
+        "concept": 196
+      },
+      "matched_delta_95ci": [
+        0.27631265664160404,
+        0.40793486047344596
+      ],
+      "matched_games": 41,
+      "matched_plays": 331,
+      "matched_reference_counts": {
+        "long_pass": 30,
+        "short_pass": 301
+      },
+      "reference_counts": {
+        "long_pass": 38,
+        "short_pass": 483
+      },
+      "reference_games": 42,
+      "reference_plays": 521
+    },
+    "sack": {
+      "assigned": {
+        "baseline": 58,
+        "concept": 37
+      },
+      "correct_counting_unknown_as_miss": {
+        "baseline": 16,
+        "concept": 21
+      },
+      "delta_counting_unknown_as_miss_95ci": [
+        -0.05084745762711865,
+        0.20754716981132076
+      ],
+      "matched_by_reference": {
+        "long_pass": {
+          "baseline_correct": 4,
+          "concept_correct": 2,
+          "plays": 4
+        },
+        "short_pass": {
+          "baseline_correct": 8,
+          "concept_correct": 19,
+          "plays": 33
+        }
+      },
+      "matched_correct": {
+        "baseline": 12,
+        "concept": 21
+      },
+      "matched_delta_95ci": [
+        0.0625,
+        0.4
+      ],
+      "matched_games": 21,
+      "matched_plays": 37,
+      "matched_reference_counts": {
+        "long_pass": 4,
+        "short_pass": 33
+      },
+      "reference_counts": {
+        "long_pass": 5,
+        "short_pass": 53
+      },
+      "reference_games": 29,
+      "reference_plays": 58
+    },
+    "throw": {
+      "assigned": {
+        "baseline": 462,
+        "concept": 294
+      },
+      "correct_counting_unknown_as_miss": {
+        "baseline": 97,
+        "concept": 175
+      },
+      "delta_counting_unknown_as_miss_95ci": [
+        0.11521714085353636,
+        0.22195744191273264
+      ],
+      "matched_by_reference": {
+        "long_pass": {
+          "baseline_correct": 23,
+          "concept_correct": 9,
+          "plays": 26
+        },
+        "short_pass": {
+          "baseline_correct": 47,
+          "concept_correct": 166,
+          "plays": 268
+        }
+      },
+      "matched_correct": {
+        "baseline": 70,
+        "concept": 175
+      },
+      "matched_delta_95ci": [
+        0.2837370242214533,
+        0.4259927797833935
+      ],
+      "matched_games": 41,
+      "matched_plays": 294,
+      "matched_reference_counts": {
+        "long_pass": 26,
+        "short_pass": 268
+      },
+      "reference_counts": {
+        "long_pass": 33,
+        "short_pass": 430
+      },
+      "reference_games": 42,
+      "reference_plays": 463
+    }
+  },
+  "holdout_runs": {
+    "agreement": 921,
+    "agreement_95ci": [
+      0.5664513964061485,
+      0.6191381800821019
+    ],
+    "bdb_location": {
+      "interior_run": 883,
+      "outside_run": 672
+    },
+    "games": 42,
+    "matched_plays": 1553,
+    "pairs": {
+      "interior_run": {
+        "interior_run": 480,
+        "outside_run": 402
+      },
+      "outside_run": {
+        "interior_run": 230,
+        "outside_run": 441
+      }
+    },
+    "pbp_gap_rule": {
+      "interior_run": 710,
+      "outside_run": 843,
+      "unknown": 2
+    }
+  },
+  "holdout_screens": {
+    "fn": 50,
+    "fp": 237,
+    "game_95ci": {
+      "precision": [
+        0.44306352700684015,
+        0.5380957719410634
+      ],
+      "recall": [
+        0.7708316029900333,
+        0.8673835125448028
+      ]
+    },
+    "games": 42,
+    "matched_throws": 2558,
+    "precision": 0.49032258064516127,
+    "recall": 0.8201438848920863,
+    "tn": 2043,
+    "tp": 228
+  },
+  "joined": {
+    "bdb_games": 136,
+    "bdb_plays_joined_to_pbp": 16124,
+    "eligible": 15523
+  },
+  "tracked_depth": {
+    "development_fit": {
+      "accuracy": 0.6547049441786283,
+      "always_short_accuracy": 0.807615629984051,
+      "balanced_accuracy": 0.6808384803598677,
+      "crossing_throws": 4403,
+      "deep": 965,
+      "deep_mean_depth_quartiles": [
+        8.250001678466798,
+        10.482497558593808,
+        13.075999084472699
+      ],
+      "mean_depth_auc": 0.7361186325131772,
+      "measured_throws": 5016,
+      "median_crossing_frames": 32.0,
+      "short_mean_depth_quartiles": [
+        5.446998703003052,
+        7.444000457763702,
+        9.81633379109703
+      ],
+      "threshold_yards": 8.6,
+      "throws": 5030,
+      "time_point_sources": {
+        "arrival_behind_line": 613,
+        "ball_crossing": 4403
+      }
+    },
+    "development_labels": {
+      "interior_run": 1903,
+      "long_pass": 2320,
+      "outside_run": 1392,
+      "screen": 457,
+      "short_pass": 3061,
+      "unknown": 1579
+    },
+    "holdout_evidence": {
+      "charted_run_location": 1555,
+      "conditional_call": 597,
+      "ftn_screen": 207,
+      "missing_tracked_depth": 189,
+      "tracked_depth": 2263
+    },
+    "holdout_labels": {
+      "interior_run": 883,
+      "long_pass": 1030,
+      "outside_run": 672,
+      "screen": 207,
+      "short_pass": 1233,
+      "unknown": 786
+    },
+    "holdout_movement_reference": {
+      "pooled": {
+        "by_reference": {
+          "long_pass": {
+            "long_pass": 38
+          },
+          "short_pass": {
+            "long_pass": 235,
+            "short_pass": 237,
+            "unknown": 11
+          }
+        },
+        "reference_plays": 521,
+        "tracked_agreements": 275,
+        "tracked_assigned": 510
+      },
+      "sack": {
+        "by_reference": {
+          "long_pass": {
+            "long_pass": 5
+          },
+          "short_pass": {
+            "long_pass": 21,
+            "short_pass": 32
+          }
+        },
+        "reference_plays": 58,
+        "tracked_agreements": 37,
+        "tracked_assigned": 58
+      },
+      "throw": {
+        "by_reference": {
+          "long_pass": {
+            "long_pass": 33
+          },
+          "short_pass": {
+            "long_pass": 214,
+            "short_pass": 205,
+            "unknown": 11
+          }
+        },
+        "reference_plays": 463,
+        "tracked_agreements": 238,
+        "tracked_assigned": 452
+      }
+    },
+    "holdout_no_throw": {
+      "sack": {
+        "plays": 188,
+        "seconds_to_time_point_quartiles": [
+          3.2,
+          3.2,
+          3.2
+        ],
+        "time_point": 177,
+        "time_point_sources": {
+          "cap": 161,
+          "event_before_cap": 16
+        },
+        "tracked": {
+          "long_pass": 85,
+          "short_pass": 85,
+          "unknown": 18
+        },
+        "tracked_by_source": {
+          "cap": {
+            "long_pass": 79,
+            "short_pass": 76,
+            "unknown": 6
+          },
+          "event_before_cap": {
+            "long_pass": 6,
+            "short_pass": 9,
+            "unknown": 1
+          }
+        },
+        "tracked_evidence": {
+          "conditional_call": 8,
+          "missing_tracked_depth": 10,
+          "tracked_depth": 170
+        },
+        "with_route_runners": 177
+      },
+      "scramble": {
+        "plays": 132,
+        "seconds_to_time_point_quartiles": [
+          3.1,
+          3.2,
+          3.2
+        ],
+        "time_point": 132,
+        "time_point_sources": {
+          "cap": 97,
+          "event_before_cap": 35
+        },
+        "tracked": {
+          "unknown": 132
+        },
+        "tracked_by_source": {
+          "cap": {
+            "unknown": 97
+          },
+          "event_before_cap": {
+            "unknown": 35
+          }
+        },
+        "tracked_evidence": {
+          "conditional_call": 6,
+          "missing_tracked_depth": 126
+        },
+        "with_route_runners": 0
+      }
+    },
+    "holdout_throws": {
+      "air_yards_15_agreement": {
+        "correct": 1304,
+        "plays": 2093
+      },
+      "all_throws": {
+        "always_short": {
+          "assigned": 2146,
+          "balanced_accuracy_on_assigned": 0.5,
+          "correct": 1709,
+          "deep_called_long": 0,
+          "short_called_short": 1709
+        },
+        "baseline": {
+          "assigned": 1940,
+          "balanced_accuracy_on_assigned": 0.5542181215530715,
+          "correct": 672,
+          "deep_called_long": 362,
+          "short_called_short": 310
+        },
+        "concept": {
+          "assigned": 1353,
+          "balanced_accuracy_on_assigned": 0.6049196174196174,
+          "correct": 878,
+          "deep_called_long": 145,
+          "short_called_short": 733
+        },
+        "tracked": {
+          "assigned": 2093,
+          "balanced_accuracy_on_assigned": 0.6410663841807909,
+          "correct": 1295,
+          "deep_called_long": 280,
+          "short_called_short": 1015
+        }
+      },
+      "all_throws_delta_95ci": {
+        "tracked_minus_always_short": [
+          -0.21915965131005247,
+          -0.16551956641709792
+        ],
+        "tracked_minus_baseline": [
+          0.2610483372595418,
+          0.3200004755111745
+        ],
+        "tracked_minus_concept": [
+          0.16280142858715152,
+          0.2264981535812594
+        ]
+      },
+      "deep": 437,
+      "games": 42,
+      "matched_with_concept": {
+        "always_short": {
+          "assigned": 1320,
+          "balanced_accuracy_on_assigned": 0.5,
+          "correct": 1063,
+          "deep_called_long": 0,
+          "short_called_short": 1063
+        },
+        "baseline": {
+          "assigned": 1320,
+          "balanced_accuracy_on_assigned": 0.5787452734533715,
+          "correct": 484,
+          "deep_called_long": 238,
+          "short_called_short": 246
+        },
+        "concept": {
+          "assigned": 1320,
+          "balanced_accuracy_on_assigned": 0.6051370652766745,
+          "correct": 860,
+          "deep_called_long": 136,
+          "short_called_short": 724
+        },
+        "deep": 257,
+        "delta_95ci": {
+          "tracked_minus_always_short": [
+            -0.19076034186876215,
+            -0.12776007865590128
+          ],
+          "tracked_minus_baseline": [
+            0.24654324461000432,
+            0.31011295449523196
+          ],
+          "tracked_minus_concept": [
+            -0.03916023262096716,
+            0.027883054976253475
+          ]
+        },
+        "plays": 1320,
+        "tracked": {
+          "assigned": 1320,
+          "balanced_accuracy_on_assigned": 0.6736568920645263,
+          "correct": 852,
+          "deep_called_long": 185,
+          "short_called_short": 667
+        }
+      },
+      "mean_depth_auc": 0.6996447307736654,
+      "throws": 2146,
+      "time_point_sources": {
+        "arrival_behind_line": 295,
+        "ball_crossing": 1798,
+        "unknown": 53
+      }
+    }
+  },
+  "tracking_windows_by_outcome": {
+    "sack": 140,
+    "throw": 1084
+  }
+}

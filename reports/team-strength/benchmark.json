@@ -1,0 +1,396 @@
+{
+  "actual_snapshot_download_time": null,
+  "effects": {
+    "dropback": {
+      "comparisons_yards_squared": {
+        "both_adjusted_minus_both_unadjusted": {
+          "ci_95": [
+            -0.03552241706369016,
+            0.011823664355630856
+          ],
+          "mse_delta": -0.011122055268960247
+        },
+        "both_adjusted_minus_league": {
+          "ci_95": [
+            -0.38630784310515653,
+            -0.06602930434031702
+          ],
+          "mse_delta": -0.2229253165612501
+        },
+        "both_unadjusted_minus_league": {
+          "ci_95": [
+            -0.37393249182499255,
+            -0.05436528864910667
+          ],
+          "mse_delta": -0.21180326129228982
+        },
+        "defense_only_minus_league": {
+          "ci_95": [
+            -0.004383636757085957,
+            0.15207331901386736
+          ],
+          "mse_delta": 0.07526371650990933
+        },
+        "offense_only_minus_league": {
+          "ci_95": [
+            -0.42341477404419686,
+            -0.1369229876584912
+          ],
+          "mse_delta": -0.27961073691126026
+        }
+      },
+      "defense_cold_start": 0,
+      "fumble_lost": {
+        "missing": 0,
+        "positive": 141
+      },
+      "games": 285,
+      "interception": {
+        "missing": 0,
+        "positive": 391
+      },
+      "missing_defense": 0,
+      "missing_offense": 0,
+      "missing_yards": 0,
+      "models": {
+        "both_adjusted": {
+          "mae_yards": 6.904923319791872,
+          "rmse_yards": 9.724763324462801
+        },
+        "both_unadjusted": {
+          "mae_yards": 6.904332409670847,
+          "rmse_yards": 9.725335149602081
+        },
+        "defense_only": {
+          "mae_yards": 6.918026408972693,
+          "rmse_yards": 9.740082687014928
+        },
+        "league": {
+          "mae_yards": 6.916739592362435,
+          "rmse_yards": 9.736218312742274
+        },
+        "offense_only": {
+          "mae_yards": 6.905830751469612,
+          "rmse_yards": 9.721848399171156
+        }
+      },
+      "offense_cold_start": 0,
+      "plays": 20725,
+      "qb_scramble": {
+        "missing": 0,
+        "positive": 1079
+      },
+      "sack": {
+        "missing": 0,
+        "positive": 1382
+      }
+    },
+    "pooled": {
+      "comparisons_yards_squared": {
+        "both_adjusted_minus_both_unadjusted": {
+          "ci_95": [
+            -0.022445979635254642,
+            0.00686297195483259
+          ],
+          "mse_delta": -0.007592557389312896
+        },
+        "both_adjusted_minus_league": {
+          "ci_95": [
+            -0.2791190201802065,
+            -0.07438600263082493
+          ],
+          "mse_delta": -0.17563425607304423
+        },
+        "both_unadjusted_minus_league": {
+          "ci_95": [
+            -0.27281615331986764,
+            -0.0676908585071459
+          ],
+          "mse_delta": -0.1680416986837313
+        },
+        "defense_only_minus_league": {
+          "ci_95": [
+            -0.009736732879754788,
+            0.0909026919762279
+          ],
+          "mse_delta": 0.03975855595043571
+        },
+        "offense_only_minus_league": {
+          "ci_95": [
+            -0.2948645890419927,
+            -0.11807727901296287
+          ],
+          "mse_delta": -0.20531865662437146
+        }
+      },
+      "defense_cold_start": 0,
+      "fumble_lost": {
+        "missing": 0,
+        "positive": 241
+      },
+      "games": 285,
+      "interception": {
+        "missing": 0,
+        "positive": 391
+      },
+      "missing_defense": 0,
+      "missing_offense": 0,
+      "missing_yards": 0,
+      "models": {
+        "both_adjusted": {
+          "mae_yards": 5.670153940905454,
+          "rmse_yards": 8.540287997135971
+        },
+        "both_unadjusted": {
+          "mae_yards": 5.670082631853678,
+          "rmse_yards": 8.54073249969896
+        },
+        "defense_only": {
+          "mae_yards": 5.677862216454991,
+          "rmse_yards": 8.55288909585809
+        },
+        "league": {
+          "mae_yards": 5.678875341971011,
+          "rmse_yards": 8.5505645035926
+        },
+        "offense_only": {
+          "mae_yards": 5.671241011337306,
+          "rmse_yards": 8.538549916319129
+        }
+      },
+      "offense_cold_start": 0,
+      "plays": 34367,
+      "qb_scramble": {
+        "missing": 0,
+        "positive": 1079
+      },
+      "sack": {
+        "missing": 0,
+        "positive": 1382
+      }
+    },
+    "run": {
+      "comparisons_yards_squared": {
+        "both_adjusted_minus_both_unadjusted": {
+          "ci_95": [
+            -0.01133157396171932,
+            0.007545181243500698
+          ],
+          "mse_delta": -0.0022305251685484084
+        },
+        "both_adjusted_minus_league": {
+          "ci_95": [
+            -0.17590623408275277,
+            -0.03333678184965193
+          ],
+          "mse_delta": -0.10378942183920149
+        },
+        "both_unadjusted_minus_league": {
+          "ci_95": [
+            -0.1757320803377861,
+            -0.028776569569788135
+          ],
+          "mse_delta": -0.10155889667065307
+        },
+        "defense_only_minus_league": {
+          "ci_95": [
+            -0.05451444786779247,
+            0.029116992020449966
+          ],
+          "mse_delta": -0.014181075525526714
+        },
+        "offense_only_minus_league": {
+          "ci_95": [
+            -0.15033274742441735,
+            -0.03595477087874276
+          ],
+          "mse_delta": -0.09245372743907768
+        }
+      },
+      "defense_cold_start": 0,
+      "fumble_lost": {
+        "missing": 0,
+        "positive": 100
+      },
+      "games": 285,
+      "interception": {
+        "missing": 0,
+        "positive": 0
+      },
+      "missing_defense": 0,
+      "missing_offense": 0,
+      "missing_yards": 0,
+      "models": {
+        "both_adjusted": {
+          "mae_yards": 3.794285638792785,
+          "rmse_yards": 6.330028905045949
+        },
+        "both_unadjusted": {
+          "mae_yards": 3.795003710488713,
+          "rmse_yards": 6.3302050886117245
+        },
+        "defense_only": {
+          "mae_yards": 3.7937980843680976,
+          "rmse_yards": 6.337102988356027
+        },
+        "league": {
+          "mae_yards": 3.7983052943707842,
+          "rmse_yards": 6.338221782215925
+        },
+        "offense_only": {
+          "mae_yards": 3.795645617389053,
+          "rmse_yards": 6.33092423214157
+        }
+      },
+      "offense_cold_start": 0,
+      "plays": 13642,
+      "qb_scramble": {
+        "missing": 0,
+        "positive": 0
+      },
+      "sack": {
+        "missing": 0,
+        "positive": 0
+      }
+    }
+  },
+  "inputs": {
+    "2021": {
+      "cohort": {
+        "fumble_lost": {
+          "missing": 0,
+          "positive": 240
+        },
+        "games": 285,
+        "interception": {
+          "missing": 0,
+          "positive": 447
+        },
+        "missing_defense": 0,
+        "missing_offense": 0,
+        "missing_yards": 0,
+        "plays": 35074,
+        "qb_scramble": {
+          "missing": 0,
+          "positive": 899
+        },
+        "sack": {
+          "missing": 0,
+          "positive": 1305
+        }
+      },
+      "raw_records": 49922,
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet"
+    },
+    "2022": {
+      "cohort": {
+        "fumble_lost": {
+          "missing": 0,
+          "positive": 258
+        },
+        "games": 284,
+        "interception": {
+          "missing": 0,
+          "positive": 422
+        },
+        "missing_defense": 0,
+        "missing_offense": 0,
+        "missing_yards": 0,
+        "plays": 34823,
+        "qb_scramble": {
+          "missing": 0,
+          "positive": 908
+        },
+        "sack": {
+          "missing": 0,
+          "positive": 1344
+        }
+      },
+      "raw_records": 49434,
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
+    },
+    "2023": {
+      "cohort": {
+        "fumble_lost": {
+          "missing": 0,
+          "positive": 272
+        },
+        "games": 285,
+        "interception": {
+          "missing": 0,
+          "positive": 428
+        },
+        "missing_defense": 0,
+        "missing_offense": 0,
+        "missing_yards": 0,
+        "plays": 34969,
+        "qb_scramble": {
+          "missing": 0,
+          "positive": 1041
+        },
+        "sack": {
+          "missing": 0,
+          "positive": 1450
+        }
+      },
+      "raw_records": 49665,
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
+    },
+    "2024": {
+      "cohort": {
+        "fumble_lost": {
+          "missing": 0,
+          "positive": 241
+        },
+        "games": 285,
+        "interception": {
+          "missing": 0,
+          "positive": 391
+        },
+        "missing_defense": 0,
+        "missing_offense": 0,
+        "missing_yards": 0,
+        "plays": 34367,
+        "qb_scramble": {
+          "missing": 0,
+          "positive": 1079
+        },
+        "sack": {
+          "missing": 0,
+          "positive": 1382
+        }
+      },
+      "raw_records": 49492,
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
+    }
+  },
+  "protocol": {
+    "game_bootstrap": {
+      "replicates": 2000,
+      "seed": 42
+    },
+    "half_life_days": 180,
+    "history_seasons": [
+      2021,
+      2022,
+      2023
+    ],
+    "holdout_dates": [
+      "2024-09-05",
+      "2025-02-09"
+    ],
+    "holdout_source_season": 2024,
+    "last_history_date_at_first_forecast": "2024-02-11",
+    "league_yards_seeds": {
+      "dropback": 6.0,
+      "run": 4.5
+    },
+    "prior_plays_per_role_and_action": 200
+  },
+  "source": "nflverse / nflfastR public NFL play-by-play",
+  "terms": "https://nflverse.nflverse.com/#data"
+}

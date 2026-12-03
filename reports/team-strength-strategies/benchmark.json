@@ -1,0 +1,1465 @@
+{
+  "cohort": {
+    "2022": {
+      "plays": 34823,
+      "scored": 34806
+    },
+    "2023": {
+      "plays": 34969,
+      "scored": 34955
+    },
+    "2024": {
+      "plays": 34367,
+      "scored": 34358
+    }
+  },
+  "decision": {
+    "beats_league": [
+      "yards_ridge",
+      "epa_ridge",
+      "success_ridge",
+      "market_implied",
+      "rare_event_rates"
+    ],
+    "beats_yards_ridge": [],
+    "recommended": "yards_ridge"
+  },
+  "effects": {
+    "dropback": {
+      "comparisons": {
+        "epa_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0013180028795641426,
+              0.0002812340257932677
+            ],
+            "difference": -0.0005361469777306698,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.002524006084130317,
+              -0.0004478701403314342
+            ],
+            "difference": -0.0014797335322080706,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.36666145444668413,
+              -0.08945369430195406
+            ],
+            "difference": -0.2248059458911634,
+            "upper_below_zero": true
+          }
+        },
+        "epa_ridge_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0005118826135102947,
+              0.00019683275047848453
+            ],
+            "difference": -0.00017055322938290123,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.00030884442689438373,
+              0.0007540498797834907
+            ],
+            "difference": 0.0002085082789091573,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.052953622747457296,
+              0.08950169132796135
+            ],
+            "difference": 0.016320416045385266,
+            "upper_below_zero": false
+          }
+        },
+        "market_implied_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0018556567787984056,
+              -0.0003542210959368969
+            ],
+            "difference": -0.001118262998727342,
+            "upper_below_zero": true
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0032393547178170734,
+              -0.0011236869096355332
+            ],
+            "difference": -0.002159688758170973,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.5061532414556441,
+              -0.1898158549319978
+            ],
+            "difference": -0.3470521943755489,
+            "upper_below_zero": true
+          }
+        },
+        "market_implied_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0014253955294368527,
+              -7.3550522773861e-05
+            ],
+            "difference": -0.0007526692503795737,
+            "upper_below_zero": true
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0013559236961587905,
+              0.00044672965192134735
+            ],
+            "difference": -0.0004714469470537448,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.22393560959927689,
+              0.012927622153951726
+            ],
+            "difference": -0.10592583243900024,
+            "upper_below_zero": false
+          }
+        },
+        "rare_event_rates_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0016222978390546584,
+              2.292860398795041e-05
+            ],
+            "difference": -0.0007901010052448753,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.002751238088373913,
+              -0.000345029443194568
+            ],
+            "difference": -0.0015698434229749279,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.333469468715921,
+              -0.06955079838461158
+            ],
+            "difference": -0.20003566988692725,
+            "upper_below_zero": true
+          }
+        },
+        "rare_event_rates_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0010709795916700818,
+              0.000225877220471903
+            ],
+            "difference": -0.0004245072568971067,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0007361037809560236,
+              0.0009390357691848212
+            ],
+            "difference": 0.00011839838814229992,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.029018660996335745,
+              0.11395987783670247
+            ],
+            "difference": 0.04109069204962141,
+            "upper_below_zero": false
+          }
+        },
+        "success_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0018372421480773,
+              -2.9815466080259522e-05
+            ],
+            "difference": -0.0009424150240551577,
+            "upper_below_zero": true
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0026707339111838135,
+              -0.0005931581655609022
+            ],
+            "difference": -0.0016400939274556175,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.305360027117471,
+              -0.05143682084487604
+            ],
+            "difference": -0.17632916062721918,
+            "upper_below_zero": true
+          }
+        },
+        "success_ridge_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0011532709404254535,
+              -6.259138641726811e-05
+            ],
+            "difference": -0.000576821275707389,
+            "upper_below_zero": true
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0006543479456267567,
+              0.0006911771069448945
+            ],
+            "difference": 4.8147883661610625e-05,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.021916246190227643,
+              0.15012988560323778
+            ],
+            "difference": 0.06479720130932952,
+            "upper_below_zero": false
+          }
+        },
+        "yards_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0011690500346912545,
+              0.0004909129693972707
+            ],
+            "difference": -0.0003655937483477687,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.002852652938323177,
+              -0.0005046016940340097
+            ],
+            "difference": -0.001688241811117228,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.40502899648580326,
+              -0.08548156475547118
+            ],
+            "difference": -0.24112636193654868,
+            "upper_below_zero": true
+          }
+        },
+        "yards_ridge_native_minus_league": {
+          "mse_yards": {
+            "ci95": [
+              -0.38751779713120627,
+              -0.06407232522750048
+            ],
+            "difference": -0.22222312266970645,
+            "upper_below_zero": true
+          }
+        }
+      },
+      "games": 285,
+      "models": {
+        "epa_ridge": {
+          "event_nll": 1.0302362315578262,
+          "joint_nll": 2.5320399267630025,
+          "rmse_yards": 9.72487150858962
+        },
+        "league": {
+          "event_nll": 1.030772378535557,
+          "joint_nll": 2.53351966029521,
+          "rmse_yards": 9.736422947082225
+        },
+        "market_implied": {
+          "event_nll": 1.0296541155368295,
+          "joint_nll": 2.531359971537039,
+          "rmse_yards": 9.718584238977083
+        },
+        "rare_event_rates": {
+          "event_nll": 1.0299822775303122,
+          "joint_nll": 2.531949816872235,
+          "rmse_yards": 9.72614497807751
+        },
+        "success_ridge": {
+          "event_nll": 1.0298299635115018,
+          "joint_nll": 2.5318795663677545,
+          "rmse_yards": 9.72736360191404
+        },
+        "yards_ridge": {
+          "event_nll": 1.030406784787209,
+          "joint_nll": 2.531831418484093,
+          "rmse_yards": 9.724032365358147
+        },
+        "yards_ridge_native": {
+          "rmse_yards": 9.725004302405198
+        }
+      },
+      "plays": 20716
+    },
+    "pooled": {
+      "comparisons": {
+        "epa_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0007310345837741487,
+              0.000289219866319442
+            ],
+            "difference": -0.0002371546296090885,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0020721265669795554,
+              -0.0006438972081098873
+            ],
+            "difference": -0.0013647557383653732,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.2543208767482743,
+              -0.08366495417001366
+            ],
+            "difference": -0.16891670708671733,
+            "upper_below_zero": true
+          }
+        },
+        "epa_ridge_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0002064095975858741,
+              0.00030740062550981576
+            ],
+            "difference": 4.096609673468037e-05,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.00031312948646003175,
+              0.0005604448257018955
+            ],
+            "difference": 0.00011310395554809397,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.03084761145886362,
+              0.06062285816751538
+            ],
+            "difference": 0.013222653906060347,
+            "upper_below_zero": false
+          }
+        },
+        "market_implied_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0011901811402234925,
+              -0.0002797257387058589
+            ],
+            "difference": -0.0007426767024691117,
+            "upper_below_zero": true
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.002646530195131812,
+              -0.0011973957190752702
+            ],
+            "difference": -0.00192329005197021,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.3359496088466547,
+              -0.14598994005722837
+            ],
+            "difference": -0.23964885957746385,
+            "upper_below_zero": true
+          }
+        },
+        "market_implied_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0008877931521197204,
+              -2.9063822894840915e-05
+            ],
+            "difference": -0.000464555976125343,
+            "upper_below_zero": true
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0011322993884324006,
+              0.00022447704776943253
+            ],
+            "difference": -0.00044543035805674313,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.13026763945120898,
+              0.01299105264933485
+            ],
+            "difference": -0.05750949858468624,
+            "upper_below_zero": false
+          }
+        },
+        "rare_event_rates_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0011226320764349993,
+              -2.2420070967897705e-05
+            ],
+            "difference": -0.0005774127782756945,
+            "upper_below_zero": true
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0019312195327024315,
+              -0.0002953861260727184
+            ],
+            "difference": -0.0011382606594618659,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.22662719276707682,
+              -0.06727317492571308
+            ],
+            "difference": -0.14485627775862717,
+            "upper_below_zero": true
+          }
+        },
+        "rare_event_rates_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0007344585070907262,
+              0.0001350383392611357
+            ],
+            "difference": -0.00029929205193192555,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.000246381261588516,
+              0.000885300449553626
+            ],
+            "difference": 0.00033959903445160146,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.007396996376020057,
+              0.08376671316721494
+            ],
+            "difference": 0.037283083234150506,
+            "upper_below_zero": false
+          }
+        },
+        "success_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0011050008007655098,
+              1.2311093047098519e-05
+            ],
+            "difference": -0.0005530304396050794,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0022785555294843416,
+              -0.0008790399308990854
+            ],
+            "difference": -0.001565998037949607,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.21353048039015426,
+              -0.054152071982447696
+            ],
+            "difference": -0.13386242249440566,
+            "upper_below_zero": true
+          }
+        },
+        "success_ridge_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0006623670936693961,
+              8.260935982200425e-05
+            ],
+            "difference": -0.0002749097132613105,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0006213497321281578,
+              0.0004277702831507229
+            ],
+            "difference": -8.813834403613963e-05,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.007109072190454994,
+              0.10190939366062983
+            ],
+            "difference": 0.048276938498372,
+            "upper_below_zero": false
+          }
+        },
+        "yards_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0007825670034024969,
+              0.00025417499241272467
+            ],
+            "difference": -0.00027812072634376885,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.002251482595546448,
+              -0.0006421759108380583
+            ],
+            "difference": -0.0014778596939134673,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.2846863724022956,
+              -0.08259961225378083
+            ],
+            "difference": -0.18213936099277764,
+            "upper_below_zero": true
+          }
+        },
+        "yards_ridge_native_minus_league": {
+          "mse_yards": {
+            "ci95": [
+              -0.2781858052632244,
+              -0.07406688967904256
+            ],
+            "difference": -0.17519848367064514,
+            "upper_below_zero": true
+          }
+        }
+      },
+      "games": 285,
+      "models": {
+        "epa_ridge": {
+          "event_nll": 0.679207309183558,
+          "joint_nll": 2.505732233783574,
+          "rmse_yards": 8.540489431294978
+        },
+        "league": {
+          "event_nll": 0.6794444638131671,
+          "joint_nll": 2.5070969895219393,
+          "rmse_yards": 8.550372882696283
+        },
+        "market_implied": {
+          "event_nll": 0.678701787110698,
+          "joint_nll": 2.5051736994699696,
+          "rmse_yards": 8.536347437491663
+        },
+        "rare_event_rates": {
+          "event_nll": 0.6788670510348914,
+          "joint_nll": 2.5059587288624776,
+          "rmse_yards": 8.541897924664596
+        },
+        "success_ridge": {
+          "event_nll": 0.6788914333735621,
+          "joint_nll": 2.5055309914839894,
+          "rmse_yards": 8.542541425749924
+        },
+        "yards_ridge": {
+          "event_nll": 0.6791663430868232,
+          "joint_nll": 2.5056191298280255,
+          "rmse_yards": 8.539715280508782
+        },
+        "yards_ridge_native": {
+          "rmse_yards": 8.540121658938899
+        }
+      },
+      "plays": 34358
+    },
+    "run": {
+      "comparisons": {
+        "epa_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.00024677424811451283,
+              0.0006754741299575636
+            ],
+            "difference": 0.00021687890533349176,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0021337775585343628,
+              -0.00016989315766816954
+            ],
+            "difference": -0.0011901567076334192,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.1293949997251147,
+              -0.036659429248278926
+            ],
+            "difference": -0.08404634562410877,
+            "upper_below_zero": true
+          }
+        },
+        "epa_ridge_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              3.552233730678954e-05,
+              0.0007078887423248479
+            ],
+            "difference": 0.00036216785306453084,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0007250849622551089,
+              0.0006747486066145159
+            ],
+            "difference": -3.177186638034662e-05,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.023052437059385793,
+              0.0424068624670372
+            ],
+            "difference": 0.008518560629542616,
+            "upper_below_zero": false
+          }
+        },
+        "market_implied_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.00033973574866747917,
+              -3.1657053166189836e-06
+            ],
+            "difference": -0.0001723317594046417,
+            "upper_below_zero": true
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.002395381796193644,
+              -0.0007647777477136091
+            ],
+            "difference": -0.0015643078207977289,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.11473474035592825,
+              -0.03833376407406184
+            ],
+            "difference": -0.07655199081356348,
+            "upper_below_zero": true
+          }
+        },
+        "market_implied_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0004810419401569386,
+              0.0004724518649842252
+            ],
+            "difference": -2.704281167360264e-05,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0014210832559499614,
+              0.0005772950436429561
+            ],
+            "difference": -0.00040592297954465624,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.033669838237524743,
+              0.06396736394519216
+            ],
+            "difference": 0.016012915440087906,
+            "upper_below_zero": false
+          }
+        },
+        "rare_event_rates_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0008960887286765929,
+              0.00039910560330501073
+            ],
+            "difference": -0.0002544359926215711,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.001474886616782586,
+              0.000511138268523312
+            ],
+            "difference": -0.0004828825236359901,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.10636856296796819,
+              -0.015332736191037847
+            ],
+            "difference": -0.061063850890875696,
+            "upper_below_zero": true
+          }
+        },
+        "rare_event_rates_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.0005300510806735447,
+              0.0002987987766108627
+            ],
+            "difference": -0.00010914704489053205,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -1.5421198696862193e-05,
+              0.0013140732933021335
+            ],
+            "difference": 0.0006755023176170824,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.001642412179893285,
+              0.06514415642421509
+            ],
+            "difference": 0.03150105536277569,
+            "upper_below_zero": false
+          }
+        },
+        "success_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0002285648744646525,
+              0.0003064817025247021
+            ],
+            "difference": 3.826783421604817e-05,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.002429477626493262,
+              -0.0005182323553109451
+            ],
+            "difference": -0.0014534800459391605,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.11233673994794771,
+              -0.025622518592759384
+            ],
+            "difference": -0.06937474127762185,
+            "upper_below_zero": true
+          }
+        },
+        "success_ridge_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -0.00023163446207391132,
+              0.0006096400633941017
+            ],
+            "difference": 0.00018355678194708732,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0011511834423512514,
+              0.0005333295811646669
+            ],
+            "difference": -0.00029509520468608806,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.0158759214682032,
+              0.06292321707351858
+            ],
+            "difference": 0.023190164976029524,
+            "upper_below_zero": false
+          }
+        },
+        "yards_ridge_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0006647188619151711,
+              0.0003673681334206664
+            ],
+            "difference": -0.00014528894773103914,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.002105038036511877,
+              -0.00015853682350254472
+            ],
+            "difference": -0.0011583848412530726,
+            "upper_below_zero": true
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.14632716091463807,
+              -0.03472302775066744
+            ],
+            "difference": -0.0925649062536514,
+            "upper_below_zero": true
+          }
+        },
+        "yards_ridge_native_minus_league": {
+          "mse_yards": {
+            "ci95": [
+              -0.17135574717985577,
+              -0.030553423094617393
+            ],
+            "difference": -0.10378942183920155,
+            "upper_below_zero": true
+          }
+        }
+      },
+      "games": 285,
+      "models": {
+        "epa_ridge": {
+          "event_nll": 0.14615385984289364,
+          "joint_nll": 2.465782800580097,
+          "rmse_yards": 6.33158819056738
+        },
+        "league": {
+          "event_nll": 0.14593698093756013,
+          "joint_nll": 2.4669729572877297,
+          "rmse_yards": 6.338221782215925
+        },
+        "market_implied": {
+          "event_nll": 0.14576464917815551,
+          "joint_nll": 2.4654086494669327,
+          "rmse_yards": 6.332179985577072
+        },
+        "rare_event_rates": {
+          "event_nll": 0.1456825449449386,
+          "joint_nll": 2.466490074764094,
+          "rmse_yards": 6.333402838100979
+        },
+        "success_ridge": {
+          "event_nll": 0.1459752487717762,
+          "joint_nll": 2.465519477241791,
+          "rmse_yards": 6.3327466883871795
+        },
+        "yards_ridge": {
+          "event_nll": 0.1457916919898291,
+          "joint_nll": 2.4658145724464764,
+          "rmse_yards": 6.330915451520638
+        },
+        "yards_ridge_native": {
+          "rmse_yards": 6.330028905045949
+        }
+      },
+      "plays": 13642
+    }
+  },
+  "fits": {
+    "dropback": {
+      "epa_ridge": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 123,
+        "features": [
+          "epa_offense",
+          "epa_defense"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "epa_defense": -0.08375098249449792,
+            "epa_offense": 0.15306642754144073
+          },
+          "fumble_lost": {
+            "epa_defense": -0.1754044259545865,
+            "epa_offense": 0.1746695204783862
+          },
+          "incomplete": {
+            "epa_defense": 0.0006993276078971571,
+            "epa_offense": -0.0022923746624054224
+          },
+          "interception": {
+            "epa_defense": 0.027875008970079076,
+            "epa_offense": -0.0040103847513821315
+          },
+          "normal": {
+            "epa_defense": -0.0762570514303623,
+            "epa_offense": 0.13770924856333752
+          },
+          "offense_td": {
+            "epa_defense": 0.1093209783291138,
+            "epa_offense": 0.05219725831322779
+          },
+          "sack": {
+            "epa_defense": -0.02218416353160435,
+            "epa_offense": 0.039566466947057476
+          },
+          "safety": {
+            "epa_defense": 0.398020732826716,
+            "epa_offense": 0.6770118350138881
+          }
+        },
+        "yards_coefficients": {
+          "epa_defense": -5.22679363138754,
+          "epa_offense": 6.976606930859669
+        }
+      },
+      "league": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 113,
+        "features": [],
+        "gain_tilts": {
+          "defense_td": {},
+          "fumble_lost": {},
+          "incomplete": {},
+          "interception": {},
+          "normal": {},
+          "offense_td": {},
+          "sack": {},
+          "safety": {}
+        },
+        "yards_coefficients": {}
+      },
+      "market_implied": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 123,
+        "features": [
+          "implied_for",
+          "implied_against"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "implied_against": -0.06262054454944477,
+            "implied_for": -0.04374957817157644
+          },
+          "fumble_lost": {
+            "implied_against": -0.01141004443614569,
+            "implied_for": 0.234373946000249
+          },
+          "incomplete": {
+            "implied_against": -0.0005317933926745793,
+            "implied_for": -0.0010118470007248075
+          },
+          "interception": {
+            "implied_against": 0.04361090848040239,
+            "implied_for": 0.0116912128195704
+          },
+          "normal": {
+            "implied_against": 0.04568767982824396,
+            "implied_for": 0.18937458067667
+          },
+          "offense_td": {
+            "implied_against": -0.21184851781428934,
+            "implied_for": -0.06683811883182476
+          },
+          "sack": {
+            "implied_against": -0.09438904799195215,
+            "implied_for": 0.13517306713525878
+          },
+          "safety": {
+            "implied_against": -0.43419792504739013,
+            "implied_for": 0.6246246778588922
+          }
+        },
+        "yards_coefficients": {
+          "implied_against": 0.003585314777918284,
+          "implied_for": 0.15450209789874453
+        }
+      },
+      "rare_event_rates": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 166,
+        "features": [
+          "sack_offense",
+          "sack_defense",
+          "turnover_offense",
+          "turnover_defense",
+          "explosive_offense",
+          "explosive_defense"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "explosive_defense": 0.13632728271514394,
+            "explosive_offense": -0.08419538592774435,
+            "sack_defense": -0.10615091070623668,
+            "sack_offense": -0.24607336767308993,
+            "turnover_defense": 0.09691069474477876,
+            "turnover_offense": -0.15636194817186905
+          },
+          "fumble_lost": {
+            "explosive_defense": 0.11011009983806201,
+            "explosive_offense": 0.19196007248023989,
+            "sack_defense": 0.03550770553219413,
+            "sack_offense": -0.09967060132045838,
+            "turnover_defense": -0.21900220584525668,
+            "turnover_offense": 0.016373892621891692
+          },
+          "incomplete": {
+            "explosive_defense": -0.0008873861294728992,
+            "explosive_offense": -0.0020256119478370953,
+            "sack_defense": 0.00025040963582658306,
+            "sack_offense": 0.00473049005403132,
+            "turnover_defense": 0.0016193803125222916,
+            "turnover_offense": 0.0022715014550208274
+          },
+          "interception": {
+            "explosive_defense": -0.016762848462340774,
+            "explosive_offense": -0.039301137357187654,
+            "sack_defense": -0.044903665598321214,
+            "sack_offense": -0.03852439045322844,
+            "turnover_defense": 0.03443810930690371,
+            "turnover_offense": 0.04027938552363293
+          },
+          "normal": {
+            "explosive_defense": 0.08087341519099842,
+            "explosive_offense": 0.12075825525330462,
+            "sack_defense": -0.029129667021846085,
+            "sack_offense": -0.049694945889159486,
+            "turnover_defense": 0.03792882169717723,
+            "turnover_offense": -0.0023039188699437237
+          },
+          "offense_td": {
+            "explosive_defense": 0.014572836883217186,
+            "explosive_offense": 0.14765586550709553,
+            "sack_defense": 0.14612475557271534,
+            "sack_offense": 0.146277883162243,
+            "turnover_defense": -0.054536181685510325,
+            "turnover_offense": 0.03442846725455859
+          },
+          "sack": {
+            "explosive_defense": 0.18787781769294423,
+            "explosive_offense": -0.153755553733476,
+            "sack_defense": 0.33107825866674745,
+            "sack_offense": 0.09943071283957365,
+            "turnover_defense": -0.3204787239200131,
+            "turnover_offense": 0.22891228138109745
+          },
+          "safety": {
+            "explosive_defense": -0.14748267199557558,
+            "explosive_offense": -0.27118445123996865,
+            "sack_defense": 0.1696015083335404,
+            "sack_offense": -0.23704396120318982,
+            "turnover_defense": 0.24516454353793862,
+            "turnover_offense": -1.0067659310018624
+          }
+        },
+        "yards_coefficients": {
+          "explosive_defense": 1.78356380789941,
+          "explosive_offense": 2.2339014488643283,
+          "sack_defense": -0.44870797529895756,
+          "sack_offense": -0.9280499213369873,
+          "turnover_defense": -0.07797491263465481,
+          "turnover_offense": -0.36305753784422323
+        }
+      },
+      "success_ridge": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 120,
+        "features": [
+          "success_offense",
+          "success_defense"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "success_defense": -0.026755247952944754,
+            "success_offense": 0.1647003210615736
+          },
+          "fumble_lost": {
+            "success_defense": -0.08718837744898877,
+            "success_offense": 0.18054722090688133
+          },
+          "incomplete": {
+            "success_defense": -0.0012336120467405997,
+            "success_offense": -0.0012571064672277157
+          },
+          "interception": {
+            "success_defense": 0.05002640371653276,
+            "success_offense": 0.015243222533142083
+          },
+          "normal": {
+            "success_defense": -0.08095061975540249,
+            "success_offense": 0.10482228868505263
+          },
+          "offense_td": {
+            "success_defense": 0.1583182409320543,
+            "success_offense": 0.07172981717616746
+          },
+          "sack": {
+            "success_defense": 0.026034117723262935,
+            "success_offense": 0.16711975267101023
+          },
+          "safety": {
+            "success_defense": 0.1836290388693258,
+            "success_offense": 0.7662426743643582
+          }
+        },
+        "yards_coefficients": {
+          "success_defense": -11.964522537111893,
+          "success_offense": 14.792296037563796
+        }
+      },
+      "yards_ridge": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 123,
+        "features": [
+          "yards_offense",
+          "yards_defense"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "yards_defense": -0.10140554709366875,
+            "yards_offense": 0.09166682688821323
+          },
+          "fumble_lost": {
+            "yards_defense": -0.1603488310871302,
+            "yards_offense": 0.23886002498966455
+          },
+          "incomplete": {
+            "yards_defense": -0.0002757448724525304,
+            "yards_offense": -0.0018147590145907264
+          },
+          "interception": {
+            "yards_defense": 0.0077170035106700775,
+            "yards_offense": -0.009766790645246742
+          },
+          "normal": {
+            "yards_defense": -0.09808323079387436,
+            "yards_offense": 0.14211699801357539
+          },
+          "offense_td": {
+            "yards_defense": 0.09074798349657857,
+            "yards_offense": 0.08605881205220513
+          },
+          "sack": {
+            "yards_defense": -0.018667339976379257,
+            "yards_offense": 0.016415863412002227
+          },
+          "safety": {
+            "yards_defense": 0.19299056957310343,
+            "yards_offense": 0.2221025072780688
+          }
+        },
+        "yards_coefficients": {
+          "yards_defense": -0.8247062742028951,
+          "yards_offense": 1.0525893668722046
+        }
+      }
+    },
+    "run": {
+      "epa_ridge": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 43,
+        "features": [
+          "epa_offense",
+          "epa_defense"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "epa_defense": 0.010936566118638939,
+            "epa_offense": -0.25267300974964213
+          },
+          "fumble_lost": {
+            "epa_defense": -0.030522413803029343,
+            "epa_offense": 0.10185088237872954
+          },
+          "normal": {
+            "epa_defense": -0.09350070904827947,
+            "epa_offense": 0.07423817686592737
+          },
+          "offense_td": {
+            "epa_defense": -0.1279483535178497,
+            "epa_offense": 0.12925379509748808
+          },
+          "safety": {
+            "epa_defense": 0.6150956592573882,
+            "epa_offense": 0.06771053820275456
+          }
+        },
+        "yards_coefficients": {
+          "epa_defense": -6.32139670228359,
+          "epa_offense": 4.349873133393582
+        }
+      },
+      "league": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 27,
+        "features": [],
+        "gain_tilts": {
+          "defense_td": {},
+          "fumble_lost": {},
+          "normal": {},
+          "offense_td": {},
+          "safety": {}
+        },
+        "yards_coefficients": {}
+      },
+      "market_implied": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 36,
+        "features": [
+          "implied_for",
+          "implied_against"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "implied_against": -0.1447672888633667,
+            "implied_for": -0.07142670113718594
+          },
+          "fumble_lost": {
+            "implied_against": -0.049016580395173336,
+            "implied_for": 0.10831333751715366
+          },
+          "normal": {
+            "implied_against": 0.04675661377855247,
+            "implied_for": 0.14608818381325817
+          },
+          "offense_td": {
+            "implied_against": -0.12032358238255357,
+            "implied_for": 0.07560900422242668
+          },
+          "safety": {
+            "implied_against": 0.08426563711828926,
+            "implied_for": -0.3093160711897699
+          }
+        },
+        "yards_coefficients": {
+          "implied_against": 0.010868519140563079,
+          "implied_for": 0.05000121819514882
+        }
+      },
+      "rare_event_rates": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 48,
+        "features": [
+          "turnover_offense",
+          "turnover_defense",
+          "explosive_offense",
+          "explosive_defense"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "explosive_defense": -0.16741791605668582,
+            "explosive_offense": -0.2833321123717412,
+            "turnover_defense": 0.20914847310833437,
+            "turnover_offense": 0.029510563654716594
+          },
+          "fumble_lost": {
+            "explosive_defense": -0.27770168438424986,
+            "explosive_offense": 0.11396424201218286,
+            "turnover_defense": -0.07312495784347758,
+            "turnover_offense": -0.1297471024042666
+          },
+          "normal": {
+            "explosive_defense": 0.05843119239312269,
+            "explosive_offense": 0.04373340119311631,
+            "turnover_defense": 0.001680761216305653,
+            "turnover_offense": -0.011337898423771508
+          },
+          "offense_td": {
+            "explosive_defense": 0.17891810658348506,
+            "explosive_offense": 0.2175986010904034,
+            "turnover_defense": -0.06165183330622867,
+            "turnover_offense": 0.13995050253563648
+          },
+          "safety": {
+            "explosive_defense": 0.14332970739278464,
+            "explosive_offense": -0.35510700461743316,
+            "turnover_defense": -0.09813574771954411,
+            "turnover_offense": -0.0062901028521410544
+          }
+        },
+        "yards_coefficients": {
+          "explosive_defense": 1.2438633065178741,
+          "explosive_offense": 1.1815205869783656,
+          "turnover_defense": 0.028911298841140964,
+          "turnover_offense": -0.01174702129238427
+        }
+      },
+      "success_ridge": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 44,
+        "features": [
+          "success_offense",
+          "success_defense"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "success_defense": 0.4386290402526997,
+            "success_offense": -0.17667896524531962
+          },
+          "fumble_lost": {
+            "success_defense": -0.11267980359707676,
+            "success_offense": 0.2026149794599504
+          },
+          "normal": {
+            "success_defense": -0.11027590426294237,
+            "success_offense": 0.09362911899532049
+          },
+          "offense_td": {
+            "success_defense": -0.10951519566557935,
+            "success_offense": 0.08571450875032813
+          },
+          "safety": {
+            "success_defense": 0.3885630311055615,
+            "success_offense": -0.052644352252040914
+          }
+        },
+        "yards_coefficients": {
+          "success_defense": -9.348859043403397,
+          "success_offense": 5.607446289931933
+        }
+      },
+      "yards_ridge": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 39,
+        "features": [
+          "yards_offense",
+          "yards_defense"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "yards_defense": 0.02610822564348737,
+            "yards_offense": -0.29298157974698197
+          },
+          "fumble_lost": {
+            "yards_defense": 0.07328689984549501,
+            "yards_offense": 0.03422116188427559
+          },
+          "normal": {
+            "yards_defense": -0.09570433484806702,
+            "yards_offense": 0.0641810751967335
+          },
+          "offense_td": {
+            "yards_defense": -0.12471999600082276,
+            "yards_offense": 0.23343712420555282
+          },
+          "safety": {
+            "yards_defense": 0.47588865662565877,
+            "yards_offense": -0.05217253699254005
+          }
+        },
+        "yards_coefficients": {
+          "yards_defense": -0.8456640742116333,
+          "yards_offense": 0.7307744699634059
+        }
+      }
+    }
+  },
+  "holdout_cold_start_plays": {
+    "epa": 0,
+    "success": 0,
+    "yards": 0
+  },
+  "holdout_events": {
+    "defense_td": 45,
+    "fumble_lost": 224,
+    "incomplete": 5917,
+    "interception": 353,
+    "normal": 25137,
+    "offense_td": 1368,
+    "sack": 1300,
+    "safety": 14
+  },
+  "inputs": {
+    "2021": {
+      "games": 285,
+      "missing_market_line": 0,
+      "raw_records": 49922,
+      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "strength_cohort": 35074,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet"
+    },
+    "2022": {
+      "games": 284,
+      "missing_market_line": 0,
+      "raw_records": 49434,
+      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "strength_cohort": 34823,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
+    },
+    "2023": {
+      "games": 285,
+      "missing_market_line": 0,
+      "raw_records": 49665,
+      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "strength_cohort": 34969,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
+    },
+    "2024": {
+      "games": 285,
+      "missing_market_line": 0,
+      "raw_records": 49492,
+      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "strength_cohort": 34367,
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
+    }
+  },
+  "protocol": {
+    "burn_in_seasons": [
+      2021
+    ],
+    "explosive_yards": {
+      "dropback": 20,
+      "run": 10
+    },
+    "field_band_edges": [
+      0,
+      5,
+      10,
+      20,
+      50,
+      80,
+      95,
+      99
+    ],
+    "gain_prior_plays": 50,
+    "game_bootstrap": {
+      "replicates": 2000,
+      "seed": 20241201
+    },
+    "half_life_days": 180,
+    "holdout_dates": [
+      "2024-09-05",
+      "2025-02-09"
+    ],
+    "holdout_season": 2024,
+    "l2_c": 1.0,
+    "last_history_date_at_first_forecast": "2024-02-11",
+    "rate_prior_plays": 200,
+    "ridge_prior_plays": 200,
+    "table_mix": 0.01,
+    "table_pseudocount": 0.5,
+    "tilt_l2": 1.0,
+    "train_seasons": [
+      2022,
+      2023
+    ]
+  },
+  "source": "nflverse / nflfastR public NFL play-by-play",
+  "terms": "https://nflverse.nflverse.com/#data"
+}
