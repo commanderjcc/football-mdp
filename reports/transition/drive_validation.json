@@ -1,0 +1,79 @@
+{
+  "season": 2024,
+  "cohort": "KICKOFF-start drives, Q1/Q3, first-down snap",
+  "kernel": "EmpiricalScrimmageKernel seasons 2021-2023",
+  "policy": "baseline_policy",
+  "between_play_runoff_placeholder": 30.0,
+  "reps": 3,
+  "seed": 2024,
+  "empirical_drives": 1519,
+  "simulated_drives": 4557,
+  "rates": [
+    {
+      "result": "touchdown",
+      "empirical": 0.2521395655036208,
+      "simulated": 0.1889400921658986,
+      "difference": -0.06319947333772222,
+      "empirical_se": 0.011141711066290694
+    },
+    {
+      "result": "field_goal",
+      "empirical": 0.15734035549703754,
+      "simulated": 0.15777924072854949,
+      "difference": 0.00043888523151194847,
+      "empirical_se": 0.009342589661650556
+    },
+    {
+      "result": "punt",
+      "empirical": 0.3989466754443713,
+      "simulated": 0.5220539828834759,
+      "difference": 0.12310730743910464,
+      "empirical_se": 0.012564205759099195
+    },
+    {
+      "result": "turnover",
+      "empirical": 0.11389071757735353,
+      "simulated": 0.0934825543120474,
+      "difference": -0.02040816326530613,
+      "empirical_se": 0.008150962980910566
+    },
+    {
+      "result": "downs",
+      "empirical": 0.04739960500329164,
+      "simulated": 0.006144393241167435,
+      "difference": -0.04125521176212421,
+      "empirical_se": 0.005452100503519386
+    },
+    {
+      "result": "other",
+      "empirical": 0.030283080974325215,
+      "simulated": 0.031599736668861095,
+      "difference": 0.00131665569453588,
+      "empirical_se": 0.004396870032605678
+    }
+  ],
+  "simulated_detail": {
+    "punt": 2379,
+    "field_goal": 719,
+    "interception": 239,
+    "fumble_lost": 148,
+    "touchdown": 861,
+    "downs": 28,
+    "opp_touchdown": 39,
+    "missed_field_goal": 143,
+    "safety": 1
+  },
+  "empirical_nflverse_results": {
+    "Punt": 606,
+    "Touchdown": 383,
+    "Field goal": 239,
+    "Turnover": 162,
+    "Turnover on downs": 72,
+    "Missed field goal": 46,
+    "Opp touchdown": 11
+  },
+  "mean_plays": {
+    "empirical": 6.429229756418697,
+    "simulated": 6.540048277375466
+  }
+}
