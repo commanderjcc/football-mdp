@@ -24,9 +24,9 @@ N_BANDS = len(FIELD_BANDS) - 1
 # (inclusive bounds) used by the field-position study. A bin spreads its mass
 # uniformly over its integer yards, so the touchdown and safety probabilities
 # are exact tail sums at any yardline.
-GAIN_MIN, GAIN_MAX = -30, 99
+GAIN_MIN, GAIN_MAX = -99, 99
 GAIN_BINS = (
-    (-30, -11), (-10, -6), (-5, -2), (-1, -1), (0, 0), (1, 1), (2, 2), (3, 3), (4, 4),
+    (-99, -11), (-10, -6), (-5, -2), (-1, -1), (0, 0), (1, 1), (2, 2), (3, 3), (4, 4),
     (5, 6), (7, 9), (10, 14), (15, 19), (20, 29), (30, 39), (40, 59), (60, 99),
 )
 N_BINS = len(GAIN_BINS)
