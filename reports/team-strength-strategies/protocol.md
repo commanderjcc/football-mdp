@@ -95,3 +95,29 @@ while improving event NLL. The factorized, tilt-based model replaced it.
 - Intervals are not adjusted for the five comparisons. Action splits, event
   NLL and yards results are descriptive and do not change the
   recommendation.
+
+## Addendum: game-dominance rating (added after 2024 was scored)
+
+`dominance_rating` (module `game_dominance`) was added on 2026-12-02, after
+the results above were published. The 2024 holdout had already been scored,
+so its result is descriptive only. It is excluded from the decision rule
+(`PREREGISTERED` in the script), and the five pre-registered comparisons
+and the recommendation are unchanged.
+
+- **Per-game input.** Game dominance from the Arctic/dominance project: 0.5
+  plus the area of the lead the eventual winner never gave back, from an
+  in-game home win-probability network, reported from the home side. The
+  port reproduces dominance's per-game values for 2023–2025 within 1.3e-6
+  using dominance's published network.
+- **Network.** Retrained with dominance's own trainer on 2016–2020 only, so
+  no result from the 2021 burn-in onward reaches it. dominance's published
+  network is trained through 2025 and is not used.
+- **Rating.** Before each calendar date, a weighted ridge fits
+  `logit(dominance) ~ home_advantage + strength_home − strength_away` on
+  games from strictly earlier dates, with the shared 180-day half-life, an
+  unpenalized home term, and a penalty worth 4 current-weight games per team.
+  These settings were chosen before any run and were not tuned.
+- **Features.** The posteam's rating and its opponent's rating
+  (`dominance_for`, `dominance_against`), scored by the same kernel.
+- dominance's PyMC weekly strengths are not used. They are a full-season
+  smoother, so a week's strength already reflects later games.

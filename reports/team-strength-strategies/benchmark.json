@@ -27,6 +27,58 @@
   "effects": {
     "dropback": {
       "comparisons": {
+        "dominance_rating_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.0005419114455248993,
+              0.0007562764113322207
+            ],
+            "difference": 0.00010656587168355262,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.001691589532032486,
+              2.428407666503936e-05
+            ],
+            "difference": -0.0008300704660527818,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.29515613106817956,
+              -0.0641051708155116
+            ],
+            "difference": -0.17603034570635145,
+            "upper_below_zero": true
+          }
+        },
+        "dominance_rating_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -9.444702684993348e-05,
+              0.0010901310247488736
+            ],
+            "difference": 0.00047215962003132125,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              8.177828609365487e-05,
+              0.00170100219835346
+            ],
+            "difference": 0.0008581713450644462,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.040654958220764384,
+              0.17550712559103698
+            ],
+            "difference": 0.06509601623019722,
+            "upper_below_zero": false
+          }
+        },
         "epa_ridge_minus_league": {
           "event_nll": {
             "ci95": [
@@ -274,6 +326,11 @@
       },
       "games": 285,
       "models": {
+        "dominance_rating": {
+          "event_nll": 1.0308789444072404,
+          "joint_nll": 2.5326895898291575,
+          "rmse_yards": 9.727378961403886
+        },
         "epa_ridge": {
           "event_nll": 1.0302362315578262,
           "joint_nll": 2.5320399267630025,
@@ -312,6 +369,58 @@
     },
     "pooled": {
       "comparisons": {
+        "dominance_rating_minus_league": {
+          "event_nll": {
+            "ci95": [
+              -0.00020558918051248164,
+              0.0006155293817379526
+            ],
+            "difference": 0.00019641174229815509,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.0011553251742461672,
+              1.5263392926282886e-05
+            ],
+            "difference": -0.0005657762583341696,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.19322832251600666,
+              -0.0531585075097653
+            ],
+            "difference": -0.1211778932734388,
+            "upper_below_zero": true
+          }
+        },
+        "dominance_rating_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              8.720786754482358e-05,
+              0.0008798119066865155
+            ],
+            "difference": 0.000474532468641924,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              0.0002952266655801852,
+              0.0015413851885184894
+            ],
+            "difference": 0.0009120834355792977,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.006782976787268494,
+              0.12879888024025815
+            ],
+            "difference": 0.060961467719338885,
+            "upper_below_zero": false
+          }
+        },
         "epa_ridge_minus_league": {
           "event_nll": {
             "ci95": [
@@ -559,6 +668,11 @@
       },
       "games": 285,
       "models": {
+        "dominance_rating": {
+          "event_nll": 0.6796408755554654,
+          "joint_nll": 2.506531213263605,
+          "rmse_yards": 8.543283826484668
+        },
         "epa_ridge": {
           "event_nll": 0.679207309183558,
           "joint_nll": 2.505732233783574,
@@ -597,6 +711,58 @@
     },
     "run": {
       "comparisons": {
+        "dominance_rating_minus_league": {
+          "event_nll": {
+            "ci95": [
+              3.5120129366671126e-05,
+              0.0006607822854861325
+            ],
+            "difference": 0.0003328467998888387,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              -0.000808301506644777,
+              0.0005135827058822385
+            ],
+            "difference": -0.00016443343418090977,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              -0.06379711614396444,
+              -0.012018164004466774
+            ],
+            "difference": -0.0378819392637467,
+            "upper_below_zero": true
+          }
+        },
+        "dominance_rating_minus_yards_ridge": {
+          "event_nll": {
+            "ci95": [
+              -1.202320299100901e-06,
+              0.0009614883987219968
+            ],
+            "difference": 0.00047813574761987787,
+            "upper_below_zero": false
+          },
+          "joint_nll": {
+            "ci95": [
+              1.1329591434950212e-05,
+              0.0019667093998026555
+            ],
+            "difference": 0.0009939514070721627,
+            "upper_below_zero": false
+          },
+          "mse_yards": {
+            "ci95": [
+              0.003061652872334142,
+              0.10643310997327265
+            ],
+            "difference": 0.0546829669899047,
+            "upper_below_zero": false
+          }
+        },
         "epa_ridge_minus_league": {
           "event_nll": {
             "ci95": [
@@ -844,6 +1010,11 @@
       },
       "games": 285,
       "models": {
+        "dominance_rating": {
+          "event_nll": 0.14626982773744898,
+          "joint_nll": 2.4668085238535493,
+          "rmse_yards": 6.335232704588891
+        },
         "epa_ridge": {
           "event_nll": 0.14615385984289364,
           "joint_nll": 2.465782800580097,
@@ -883,6 +1054,52 @@
   },
   "fits": {
     "dropback": {
+      "dominance_rating": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 124,
+        "features": [
+          "dominance_for",
+          "dominance_against"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "dominance_against": 0.040922294303428475,
+            "dominance_for": 0.14067107586078526
+          },
+          "fumble_lost": {
+            "dominance_against": -0.19951114310788565,
+            "dominance_for": 0.17551621499274683
+          },
+          "incomplete": {
+            "dominance_against": -0.0007194352840453976,
+            "dominance_for": -0.002504799557054218
+          },
+          "interception": {
+            "dominance_against": -0.034966766443273345,
+            "dominance_for": -0.027551593451303227
+          },
+          "normal": {
+            "dominance_against": -0.038458927600552945,
+            "dominance_for": 0.11443655546930247
+          },
+          "offense_td": {
+            "dominance_against": -0.04873038309084251,
+            "dominance_for": 0.10243394126964127
+          },
+          "sack": {
+            "dominance_against": -0.009370336751115689,
+            "dominance_for": 0.17182708100392824
+          },
+          "safety": {
+            "dominance_against": -0.11735832519208701,
+            "dominance_for": 0.586887746989089
+          }
+        },
+        "yards_coefficients": {
+          "dominance_against": -0.6395731509535113,
+          "dominance_for": 1.7202622921560637
+        }
+      },
       "epa_ridge": {
         "event_converged": true,
         "event_lbfgs_iterations": 123,
@@ -1171,6 +1388,40 @@
       }
     },
     "run": {
+      "dominance_rating": {
+        "event_converged": true,
+        "event_lbfgs_iterations": 42,
+        "features": [
+          "dominance_for",
+          "dominance_against"
+        ],
+        "gain_tilts": {
+          "defense_td": {
+            "dominance_against": 0.10181737852933312,
+            "dominance_for": -0.20884377532243054
+          },
+          "fumble_lost": {
+            "dominance_against": -0.12009203359020741,
+            "dominance_for": 0.05204374149010928
+          },
+          "normal": {
+            "dominance_against": -0.04084142890394007,
+            "dominance_for": 0.08890130943224558
+          },
+          "offense_td": {
+            "dominance_against": -0.08550656445254941,
+            "dominance_for": -0.00985529439134933
+          },
+          "safety": {
+            "dominance_against": 0.2525567293407563,
+            "dominance_for": -0.08100536920993387
+          }
+        },
+        "yards_coefficients": {
+          "dominance_against": -0.3594984115306111,
+          "dominance_for": 0.41593978797597303
+        }
+      },
       "epa_ridge": {
         "event_converged": true,
         "event_lbfgs_iterations": 43,
@@ -1423,6 +1674,7 @@
     "burn_in_seasons": [
       2021
     ],
+    "dominance_prior_games": 4.0,
     "explosive_yards": {
       "dropback": 20,
       "run": 10
