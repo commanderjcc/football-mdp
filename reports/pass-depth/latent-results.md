@@ -1,5 +1,9 @@
 # Latent short/deep pass calls
 
+The tables below record the original latent audit. The December 2026 owner
+decision added a [timing rule](nonthrow-timing.md) for sacks and scrambles.
+The current export includes both the original probabilities and the timing labels.
+
 ## Findings
 
 The default assigns 29.0% deep mass across 98,103 candidate dropbacks at the
@@ -148,7 +152,7 @@ routes designed deep (15+ yards) or short?** Record “unclear” when film
 cannot distinguish the primary concept. The unblinding file is
 `data/pass-depth-film/key.csv`. The committed list contains IDs only.
 Independent charting of throws and checkdowns and resolution of the FTN
-read mapping remain open under #55.
+read mapping were part of the original #55 film plan.
 
 ## Coverage
 

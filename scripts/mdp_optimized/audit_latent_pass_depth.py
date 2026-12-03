@@ -6,6 +6,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from audit_nonthrow_pass_depth import (
+    audit_coverage,
+    audit_live_time,
+    audit_rates,
+    audit_throw_time,
+    load_live_times,
+)
 from audit_pass_depth import (
     JOIN,
     KEYS,
@@ -18,6 +25,7 @@ from audit_pass_depth import (
     pct,
     table,
 )
+from scipy.special import expit
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
@@ -30,6 +38,10 @@ from football_transition.mdp_optimized.offensive_actions.bdb_tracking_skill_play
 from football_transition.mdp_optimized.offensive_actions.latent_pass_depth import (
     Evidence,
     fit_latent_pass_depth,
+)
+from football_transition.mdp_optimized.offensive_actions.nonthrow_pass_depth import (
+    fit_scramble_run_duration,
+    label_nonthrows,
 )
 from football_transition.mdp_optimized.offensive_actions.pass_depth import (
     anchor_throws,
@@ -346,7 +358,8 @@ def main() -> None:
     rpo = all_rows.is_rpo.eq(True) | all_rows.pff_runPassOption.eq(1)
     all_rows["eligibility"] = np.select([rpo, all_rows.is_screen_pass.eq(True)], ["known_rpo", "known_screen"],
                                        default="short_deep_candidate")
-    rows = all_rows.loc[all_rows.eligibility.eq("short_deep_candidate")].reset_index(drop=True)
+    candidate = all_rows.eligibility.eq("short_deep_candidate")
+    rows = all_rows.loc[candidate].reset_index(drop=True)
     transfer_evidence = encode_evidence(rows)
     timing, trajectory = transfer_evidence
     read = read_sensitivity_evidence(rows)
@@ -444,6 +457,23 @@ def main() -> None:
         export = export.merge(rows[JOIN].assign(**{column: p}), on=JOIN, how="left", validate="1:1")
         if threshold == 15:
             write_film(rows, p, args.output, args.film_ids)
+            # Label the nonthrows in excluded screen/RPO rows for coverage too.
+            # Keep their plays out of the prior fit and its tendency history.
+            prior_input = all_rows.assign(outcome=all_rows.outcome.where(candidate, "other"))
+            design = design_matrix(prior_features(prior_input, threshold), anchor_throws(prior_input, "code_1"))
+            excluded_prior = pd.Series(expit(design[~candidate] @ fit.coefficients), index=all_rows.index[~candidate])
+
+    print("## Nonthrow timing rule\n")
+    audit_throw_time(rows)
+    inputs = all_rows.merge(load_live_times(args.pbp_root, YEARS), on=JOIN, how="left", validate="1:1")
+    inputs["p_deep"] = export.p_deep.combine_first(excluded_prior)
+    run_duration = fit_scramble_run_duration(inputs.loc[candidate])
+    labels = label_nonthrows(inputs, run_duration)
+    audit_live_time(inputs.loc[candidate], run_duration)
+    audit_coverage(inputs, labels)
+    audit_rates(inputs.loc[candidate], run_duration)
+    export = export.join(labels.drop(columns="timing_source"))
+    export.loc[labels.index, "timing_source"] = labels.timing_source
     export.to_parquet(args.output / "posteriors.parquet", index=False)
 
 
