@@ -40,10 +40,11 @@ def step(state, call, defense_call, home_offense, sample_clean_play, rng, accept
 For eligible live outcomes, the default accepts an enforcement if it is
 strictly better for the non-offending team by score differential, possession,
 new first down and net yards, in that order. The optional value hook receives
-`(enforced_state, clean_state)` and returns whether to accept. Defensive fouls
-are declined when the sampled endpoint changes the score or possession,
-including turnover on downs, per the composition approximation. Post-play
-enforcement onto a score or possession change is also treated as declined.
+`(enforced_state, clean_state)` and returns whether to accept. A score stands
+against a defensive foul, since enforcement on the try or kickoff is out of
+scope. A defensive foul on a turnover, such as DPI on an interception, is
+weighed like any other, so the offense normally accepts it and keeps the ball.
+Post-play enforcement onto a possession change is treated as declined.
 The caller can use `enforce_foul` directly for known single-foul administration.
 
 ## Foul catalogue and labels
@@ -76,11 +77,10 @@ first downs earned through displacement.
 The model uses half the distance from the enforcement spot if a standard
 penalty exceeds it. DPI follows a spot rule, with end-zone DPI at the 1 or
 half the distance when snapped inside the 2. After an automatic first down
-the new series is first and 10 or first and goal. On a replay the model
-moves the line to gain with the enforced spot, keeping the same distance
-except for goal-to-go and first downs earned by the enforcement. This is
-the requested simulator convention. Under NFL rules the established line
-to gain generally stays fixed until a new series is awarded.
+the new series is first and 10 or first and goal. On a replay the line to
+gain stays fixed, as under NFL rules, so offensive holding on 2nd & 7 gives
+2nd & 17. A defensive foul whose yards reach the line to gain awards a first
+down.
 
 ## Fit and scope
 

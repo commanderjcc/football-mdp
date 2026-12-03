@@ -38,7 +38,10 @@ def resolve_snap(
     clean = play_state_after
     scored = clean.scores != state.scores
     changed = clean.offense != state.offense
-    if (scored or changed) and (foul.side == "defense" or foul.basis == "end_of_play"):
+    # A score stands against a defensive foul (try/kickoff enforcement is out of
+    # scope). An end-of-play foul needs a retained endpoint. A defensive foul on a
+    # turnover, such as DPI on an interception, is weighed like any other.
+    if (scored and foul.side == "defense") or (changed and foul.basis == "end_of_play"):
         return clean
 
     enforced = enforce_foul(

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from typing import Literal
 
 from football_transition.core.rules import GameState, PenaltyEnforcement, TransitionOutcome, apply_outcome
@@ -74,8 +74,8 @@ def enforce_foul(
     """Compute the enforcement spot, then use core rules for down, possession and clock.
 
     Core accepts a net gain and adjudicated down treatment. This layer supplies
-    both from the foul and endpoint. Replays follow the model's moving
-    line-to-gain convention, with the goal line as the furthest target.
+    both from the foul and endpoint. A replayed down keeps the original line
+    to gain (NFL Rule 14), so 2nd & 7 after offensive holding is 2nd & 17.
     """
     spot = state.yardline_100
     play_stands = foul.basis == "end_of_play"
@@ -109,7 +109,4 @@ def enforce_foul(
         state, "run", outcome,
         elapsed_seconds=0 if isinstance(foul, PresnapFoul) else play_elapsed_seconds,
     )
-    if replay:
-        distance = position if state.yards_to_go >= state.yardline_100 else min(state.yards_to_go, position)
-        result = replace(result, yards_to_go=distance)
     return result

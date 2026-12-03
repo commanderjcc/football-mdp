@@ -25,11 +25,11 @@ def test_dpi_spot_and_first_down(yardline, yards, spot):
     assert result.seconds_remaining == 896
 
 
-def test_holding_discards_play_and_replays_with_moving_line_to_gain():
+def test_holding_discards_play_and_replays_with_fixed_line_to_gain():
     state = GameState("BUF", "KC", 50, down=2, yards_to_go=7)
     clean = apply_outcome(state, "run", TransitionOutcome("normal", 20), elapsed_seconds=6)
     result = resolve_snap(state, "run", clean, 6, LIVE_FOULS["offense_holding_10"])
-    assert (result.yardline_100, result.down, result.yards_to_go) == (60, 2, 7)
+    assert (result.yardline_100, result.down, result.yards_to_go) == (60, 2, 17)
     assert result.seconds_remaining == 894
 
 
@@ -66,11 +66,23 @@ def test_presnap_whistle_uses_no_live_clock_and_awards_earned_first():
     assert result.seconds_remaining == state.seconds_remaining
 
 
-@pytest.mark.parametrize(("event", "gain"), [("offense_td", 35), ("interception", 10)])
-def test_defensive_fouls_keep_scoring_or_turnover_endpoints(event, gain):
+def test_defensive_foul_keeps_scoring_endpoint():
     state = GameState("BUF", "KC", 35)
-    clean = apply_outcome(state, "dropback", TransitionOutcome(event, gain), elapsed_seconds=3)
+    clean = apply_outcome(state, "dropback", TransitionOutcome("offense_td", 35), elapsed_seconds=3)
     assert resolve_snap(state, "deep_pass", clean, 3, LIVE_FOULS["defense_holding_5"]) == clean
+
+
+def test_offense_accepts_defensive_foul_on_interception():
+    state = GameState("BUF", "KC", 35)
+    clean = apply_outcome(state, "dropback", TransitionOutcome("interception", 10), elapsed_seconds=3)
+    result = resolve_snap(state, "deep_pass", clean, 3, LIVE_FOULS["defense_holding_5"])
+    assert (result.offense, result.yardline_100, result.down, result.yards_to_go) == ("BUF", 30, 1, 10)
+
+
+def test_defense_declines_offensive_holding_on_interception():
+    state = GameState("BUF", "KC", 35)
+    clean = apply_outcome(state, "dropback", TransitionOutcome("interception", 10), elapsed_seconds=3)
+    assert resolve_snap(state, "deep_pass", clean, 3, LIVE_FOULS["offense_holding_10"]) == clean
 
 
 def test_hazard_probabilities_and_caller_rng(tmp_path):
