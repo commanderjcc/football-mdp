@@ -1,0 +1,1661 @@
+{
+  "bdb_matchups": {
+    "deep_pass": {
+      "film_prevent": {
+        "endpoints": 4,
+        "games": 3,
+        "plays": 4
+      },
+      "prevent_observation": {
+        "endpoints": 73,
+        "games": 51,
+        "plays": 76
+      },
+      "revised": {
+        "endpoints": 72,
+        "games": 50,
+        "plays": 75
+      }
+    },
+    "run": {
+      "film_prevent": {
+        "endpoints": 3,
+        "games": 3,
+        "plays": 3
+      },
+      "prevent_observation": {
+        "endpoints": 7,
+        "games": 6,
+        "plays": 7
+      },
+      "revised": {
+        "endpoints": 8,
+        "games": 7,
+        "plays": 8
+      }
+    },
+    "screen": {
+      "film_prevent": {
+        "endpoints": 1,
+        "games": 1,
+        "plays": 1
+      },
+      "prevent_observation": {
+        "endpoints": 5,
+        "games": 5,
+        "plays": 5
+      },
+      "revised": {
+        "endpoints": 4,
+        "games": 4,
+        "plays": 4
+      }
+    },
+    "short_pass": {
+      "film_prevent": {
+        "endpoints": 3,
+        "games": 3,
+        "plays": 3
+      },
+      "prevent_observation": {
+        "endpoints": 32,
+        "games": 27,
+        "plays": 34
+      },
+      "revised": {
+        "endpoints": 31,
+        "games": 26,
+        "plays": 33
+      }
+    },
+    "unknown": {
+      "film_prevent": {
+        "endpoints": 0,
+        "games": 0,
+        "plays": 0
+      },
+      "prevent_observation": {
+        "endpoints": 0,
+        "games": 0,
+        "plays": 0
+      },
+      "revised": {
+        "endpoints": 0,
+        "games": 0,
+        "plays": 0
+      }
+    }
+  },
+  "film": {
+    "2022_2025_blinded": {
+      "judged": 28,
+      "metrics": {
+        "bdb_prevent": {
+          "assessed": 0,
+          "fn": 8,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 20,
+          "tp": 0
+        },
+        "old": {
+          "assessed": 0,
+          "fn": 8,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tn": 20,
+          "tp": 0
+        },
+        "portable": {
+          "assessed": 28,
+          "fn": 2,
+          "fp": 8,
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "tn": 12,
+          "tp": 6
+        },
+        "revised": {
+          "assessed": 28,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "tn": 19,
+          "tp": 6
+        },
+        "revised_portable": {
+          "assessed": 28,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "tn": 19,
+          "tp": 6
+        },
+        "tracking": {
+          "assessed": 28,
+          "fn": 2,
+          "fp": 8,
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "tn": 12,
+          "tp": 6
+        }
+      },
+      "reviewed": 30
+    },
+    "2022_bdb_disagreements": {
+      "judged": 12,
+      "metrics": {
+        "bdb_prevent": {
+          "assessed": 12,
+          "fn": 6,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.45454545454545453,
+          "tn": 1,
+          "tp": 5
+        },
+        "old": {
+          "assessed": 9,
+          "fn": 9,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.18181818181818182,
+          "tn": 1,
+          "tp": 2
+        },
+        "portable": {
+          "assessed": 12,
+          "fn": 9,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.18181818181818182,
+          "tn": 1,
+          "tp": 2
+        },
+        "revised": {
+          "assessed": 12,
+          "fn": 3,
+          "fp": 1,
+          "precision": 0.8888888888888888,
+          "recall": 0.7272727272727273,
+          "tn": 0,
+          "tp": 8
+        },
+        "revised_portable": {
+          "assessed": 12,
+          "fn": 10,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "tn": 1,
+          "tp": 1
+        },
+        "tracking": {
+          "assessed": 12,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.9,
+          "recall": 0.8181818181818182,
+          "tn": 0,
+          "tp": 9
+        }
+      },
+      "reviewed": 12
+    },
+    "all": {
+      "judged": 40,
+      "metrics": {
+        "bdb_prevent": {
+          "assessed": 12,
+          "fn": 14,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.2631578947368421,
+          "tn": 21,
+          "tp": 5
+        },
+        "old": {
+          "assessed": 9,
+          "fn": 17,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.10526315789473684,
+          "tn": 21,
+          "tp": 2
+        },
+        "portable": {
+          "assessed": 40,
+          "fn": 11,
+          "fp": 8,
+          "precision": 0.5,
+          "recall": 0.42105263157894735,
+          "tn": 13,
+          "tp": 8
+        },
+        "revised": {
+          "assessed": 40,
+          "fn": 5,
+          "fp": 2,
+          "precision": 0.875,
+          "recall": 0.7368421052631579,
+          "tn": 19,
+          "tp": 14
+        },
+        "revised_portable": {
+          "assessed": 40,
+          "fn": 12,
+          "fp": 1,
+          "precision": 0.875,
+          "recall": 0.3684210526315789,
+          "tn": 20,
+          "tp": 7
+        },
+        "tracking": {
+          "assessed": 40,
+          "fn": 4,
+          "fp": 9,
+          "precision": 0.625,
+          "recall": 0.7894736842105263,
+          "tn": 12,
+          "tp": 15
+        }
+      },
+      "reviewed": 42
+    }
+  },
+  "inputs_sha256": {
+    "film-gold-labels.csv": "3ac86ae844d90632afcb8809185d5f662021f18ed512cb36af32c8568cc4c157",
+    "ftn_charting_2022.parquet": "2846ef9bcc5f7298a5c783fb9a5edc85b3820c0b4943bf60a1217398e412985b",
+    "ftn_charting_2023.parquet": "162f0f48a8fca23f86a334c78e27f8daa7443e6b383beada0416b65c593b2c0e",
+    "ftn_charting_2024.parquet": "9396c95effac1a81cc30efcf9c4c87ab89855548ae605404318ae949d4356119",
+    "offense.parquet": "2060d9b342650abf6191e27b7cfbb698cc3d370af3944d150c7c92aaad58aec4",
+    "pbp_participation_2021.parquet": "bc16b14c7043e780f995f914331e2f7ebd6661d024e61a2c892d560af04d9af1",
+    "pbp_participation_2022.parquet": "5f8d349316bf68de487ee0eb926706e65f5a8e37078c1faa37cb07cda2bf9e5e",
+    "pbp_participation_2023.parquet": "b157736972248e6f71e0c5ad6c1010b71375a500a63944dc4956c65de263e5a6",
+    "pbp_participation_2024.parquet": "5e8cf1f6a11bb2be573c3db1533c28a5658907302d1ad45ca769a4ca35890d7c",
+    "pbp_participation_2025.parquet": "3b26b9487267f011fdbafbce133800ce964c963fdb8b27725abf65663cc46e0f",
+    "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+    "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+    "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+    "play_by_play_2025.parquet": "4137176d4fd558c95a9d857509452ac22c1b3d043a963471aff5fb66c666c7ce",
+    "player_play.csv": "4dfeba939d0b56e9fca6044c1df709879a22ed239389e155afba571915bd5852",
+    "players.csv": "dc2b5f923e84a16d789d999e88aea670b5495436ab88c24aef7b97b07d723626",
+    "plays.csv": "a103cbc3a1ddf7678cb6d77ea5f9919c4292b5d55c7876f7cad6cce3d62dca04",
+    "tracking_week_1.parquet": "4d52adbb1606ffe2b2b808568071aea00f01b168af900d2c32332950f6f66743",
+    "tracking_week_2.parquet": "19411e574108e6e19a5e51f8d1f308af46be1e39e0c13cc7bb35d33daf0217f3",
+    "tracking_week_3.parquet": "98b554b2a67f2dc9f245d1159fd6c0a6b9936cf09587034ed6f82db6f0510153",
+    "tracking_week_4.parquet": "d162269c8026d02dd9bc3f2802b00031898d50a549dba19f22d957d22ca30141",
+    "tracking_week_5.parquet": "082e0e5e994e6bc1b3197f7fd5d14a7a8103eed2e3ab60cf45c3ee26680e968e",
+    "tracking_week_6.parquet": "5e025f27edf76c145141ca826ecc6852e8feef18a9eaad2eb0e75ee6398c10bb",
+    "tracking_week_7.parquet": "aa6cd545ce24e1de4325729a18c1a1a6aa5039f6e4d3b1e1708e2055e8d892de",
+    "tracking_week_8.parquet": "25a6718ea4ffb21536cb6f5b2fd5f35fde661126aea03d5c1928fa371dc318d9",
+    "tracking_week_9.parquet": "b8c4675c2e58aa20c50f231dfcd75bf1a82a94512511c90ccbce1ebad04f0e08"
+  },
+  "pff_holdout": {
+    "old": {
+      "assessed": 2885,
+      "fn": 5,
+      "fp": 15,
+      "games": 42,
+      "plays": 4810,
+      "positive_games": 12,
+      "precision": {
+        "ci95": [
+          0.23529411764705882,
+          0.6296783625730992
+        ],
+        "defined_draws": 2000,
+        "point": 0.4642857142857143
+      },
+      "recall": {
+        "ci95": [
+          0.42857142857142855,
+          0.9285714285714286
+        ],
+        "defined_draws": 2000,
+        "point": 0.7222222222222222
+      },
+      "tp": 13
+    },
+    "portable": {
+      "assessed": 4809,
+      "fn": 8,
+      "fp": 53,
+      "games": 42,
+      "plays": 4810,
+      "positive_games": 12,
+      "precision": {
+        "ci95": [
+          0.04613636363636364,
+          0.2923275862068965
+        ],
+        "defined_draws": 2000,
+        "point": 0.15873015873015872
+      },
+      "recall": {
+        "ci95": [
+          0.25,
+          0.8
+        ],
+        "defined_draws": 2000,
+        "point": 0.5555555555555556
+      },
+      "tp": 10
+    },
+    "revised": {
+      "assessed": 4810,
+      "fn": 5,
+      "fp": 25,
+      "games": 42,
+      "plays": 4810,
+      "positive_games": 12,
+      "precision": {
+        "ci95": [
+          0.15997727272727272,
+          0.5357142857142857
+        ],
+        "defined_draws": 2000,
+        "point": 0.34210526315789475
+      },
+      "recall": {
+        "ci95": [
+          0.45454545454545453,
+          0.9333333333333333
+        ],
+        "defined_draws": 2000,
+        "point": 0.7222222222222222
+      },
+      "tp": 13
+    },
+    "revised_portable": {
+      "assessed": 4810,
+      "fn": 8,
+      "fp": 16,
+      "games": 42,
+      "plays": 4810,
+      "positive_games": 12,
+      "precision": {
+        "ci95": [
+          0.15384615384615385,
+          0.6071428571428571
+        ],
+        "defined_draws": 2000,
+        "point": 0.38461538461538464
+      },
+      "recall": {
+        "ci95": [
+          0.25,
+          0.8
+        ],
+        "defined_draws": 2000,
+        "point": 0.5555555555555556
+      },
+      "tp": 10
+    },
+    "tracking": {
+      "assessed": 4810,
+      "fn": 4,
+      "fp": 41,
+      "games": 42,
+      "plays": 4810,
+      "positive_games": 12,
+      "precision": {
+        "ci95": [
+          0.1224365355898457,
+          0.39396745230078545
+        ],
+        "defined_draws": 2000,
+        "point": 0.2545454545454545
+      },
+      "recall": {
+        "ci95": [
+          0.5211956521739131,
+          1.0
+        ],
+        "defined_draws": 2000,
+        "point": 0.7777777777777778
+      },
+      "tp": 14
+    }
+  },
+  "pooling": {
+    "development_selection": {
+      "games": 43,
+      "log_loss": {
+        "1.0": 2.8067698886914942,
+        "5.0": 2.5984071394953925,
+        "10.0": 2.5465867579579347,
+        "25.0": 2.5129547228240114,
+        "50.0": 2.5057530296755886,
+        "100.0": 2.5056505145728494
+      },
+      "scored_plays": 72,
+      "strength": 100.0
+    },
+    "film_run_leave_one_game_out": {
+      "difference": {
+        "ci95": [
+          0.003314964697910779,
+          0.023010397387828434
+        ],
+        "point": 0.013161713751035697
+      },
+      "donor_only": {
+        "ci95": [
+          1.6772449118777093,
+          6.805039288372471
+        ],
+        "point": 4.24127750292535
+      },
+      "eligible_plays": 6,
+      "games": 6,
+      "pooled": {
+        "ci95": [
+          1.6970702440757932,
+          6.811619052014656
+        ],
+        "point": 4.254439216676385
+      },
+      "scored_plays": 6
+    },
+    "holdout": {
+      "bdb_prevent": {
+        "passes": {
+          "difference": {
+            "ci95": [
+              -0.05191927790480904,
+              0.03674674174136768
+            ],
+            "point": -0.00557038881982355
+          },
+          "donor_only": {
+            "ci95": [
+              1.4897292247103062,
+              2.6602463258699514
+            ],
+            "point": 2.021144919672091
+          },
+          "eligible_plays": 17,
+          "games": 12,
+          "pooled": {
+            "ci95": [
+              1.4613245534363903,
+              2.6701142277863323
+            ],
+            "point": 2.0155745308522675
+          },
+          "scored_plays": 17
+        },
+        "runs": {
+          "difference": null,
+          "donor_only": null,
+          "eligible_plays": 0,
+          "games": 0,
+          "pooled": null,
+          "scored_plays": 0
+        }
+      },
+      "film_prevent": {
+        "passes": {
+          "difference": {
+            "ci95": [
+              -0.045457739598504805,
+              0.041560803211632344
+            ],
+            "point": 0.004165655330988963
+          },
+          "donor_only": {
+            "ci95": [
+              1.4037623676752675,
+              3.1411101319695787
+            ],
+            "point": 2.195668659885567
+          },
+          "eligible_plays": 8,
+          "games": 7,
+          "pooled": {
+            "ci95": [
+              1.370870461201834,
+              3.1613453212241716
+            ],
+            "point": 2.199834315216556
+          },
+          "scored_plays": 8
+        },
+        "runs": {
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "point": 0.0
+          },
+          "donor_only": {
+            "ci95": [
+              1.5136821990960077,
+              9.230142999272363
+            ],
+            "point": 4.266933731079885
+          },
+          "eligible_plays": 3,
+          "games": 3,
+          "pooled": {
+            "ci95": [
+              1.5136821990960077,
+              9.230142999272363
+            ],
+            "point": 4.266933731079885
+          },
+          "scored_plays": 3
+        }
+      },
+      "revised": {
+        "passes": {
+          "difference": {
+            "ci95": [
+              -0.04612117984941834,
+              0.01889860824012177
+            ],
+            "point": -0.014494149962696743
+          },
+          "donor_only": {
+            "ci95": [
+              1.5013500673982543,
+              2.1270757149023285
+            ],
+            "point": 1.824191348891346
+          },
+          "eligible_plays": 35,
+          "games": 19,
+          "pooled": {
+            "ci95": [
+              1.46995895686346,
+              2.1284601147288216
+            ],
+            "point": 1.8096971989286494
+          },
+          "scored_plays": 35
+        },
+        "runs": {
+          "difference": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "point": 0.0
+          },
+          "donor_only": {
+            "ci95": [
+              1.6495056480398271,
+              7.436851248172093
+            ],
+            "point": 3.7144442970277356
+          },
+          "eligible_plays": 4,
+          "games": 4,
+          "pooled": {
+            "ci95": [
+              1.6495056480398271,
+              7.436851248172093
+            ],
+            "point": 3.7144442970277356
+          },
+          "scored_plays": 4
+        }
+      }
+    },
+    "refit_pools": {
+      "1\u201325": {
+        "deep_pass": {
+          "assumption_only": false,
+          "film_endpoint_plays": 1,
+          "prevent_endpoint_plays": 1,
+          "prior_plays": 180,
+          "prior_weight": 0.9900990099009901,
+          "probabilities": {
+            "fumble_lost|b01": 0.005500550055005501,
+            "fumble_lost|b02": 0.005500550055005501,
+            "fumble_lost|b10": 0.005500550055005501,
+            "incomplete|b04": 0.4224422442244224,
+            "interception|b00": 0.005500550055005501,
+            "interception|b10": 0.005500550055005501,
+            "interception|b11": 0.005500550055005501,
+            "interception|b12": 0.005500550055005501,
+            "normal|b04": 0.005500550055005501,
+            "normal|b06": 0.016501650165016504,
+            "normal|b07": 0.055005500550055,
+            "normal|b08": 0.022002200220022004,
+            "normal|b09": 0.0605060506050605,
+            "normal|b10": 0.08250825082508251,
+            "normal|b11": 0.1265126512651265,
+            "normal|b12": 0.0275027502750275,
+            "normal|b13": 0.005500550055005501,
+            "offense_td|b10": 0.005500550055005501,
+            "offense_td|b11": 0.0275027502750275,
+            "offense_td|b12": 0.016501650165016504,
+            "offense_td|b13": 0.04400440044004401,
+            "sack|b01": 0.0275027502750275,
+            "sack|b02": 0.016501650165016504
+          }
+        },
+        "run": {
+          "assumption_only": true,
+          "film_endpoint_plays": 0,
+          "prevent_endpoint_plays": 0,
+          "prior_plays": 18,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "normal|b02": 0.1111111111111111,
+            "normal|b03": 0.05555555555555555,
+            "normal|b04": 0.05555555555555555,
+            "normal|b05": 0.05555555555555555,
+            "normal|b06": 0.05555555555555555,
+            "normal|b07": 0.2222222222222222,
+            "normal|b08": 0.05555555555555555,
+            "normal|b09": 0.05555555555555555,
+            "normal|b10": 0.2222222222222222,
+            "normal|b11": 0.1111111111111111
+          }
+        },
+        "screen": {
+          "assumption_only": true,
+          "film_endpoint_plays": 0,
+          "prevent_endpoint_plays": 0,
+          "prior_plays": 38,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "incomplete|b04": 0.13157894736842105,
+            "normal|b02": 0.13157894736842105,
+            "normal|b03": 0.026315789473684213,
+            "normal|b04": 0.07894736842105263,
+            "normal|b06": 0.026315789473684213,
+            "normal|b07": 0.026315789473684213,
+            "normal|b08": 0.052631578947368425,
+            "normal|b09": 0.10526315789473685,
+            "normal|b10": 0.3157894736842105,
+            "normal|b11": 0.052631578947368425,
+            "offense_td|b12": 0.026315789473684213,
+            "offense_td|b13": 0.026315789473684213
+          }
+        },
+        "short_pass": {
+          "assumption_only": true,
+          "film_endpoint_plays": 0,
+          "prevent_endpoint_plays": 0,
+          "prior_plays": 274,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "fumble_lost|b01": 0.0036496350364963502,
+            "fumble_lost|b10": 0.0072992700729927005,
+            "fumble_lost|b12": 0.0036496350364963502,
+            "incomplete|b04": 0.30656934306569344,
+            "interception|b01": 0.0036496350364963502,
+            "interception|b07": 0.0036496350364963502,
+            "interception|b11": 0.0036496350364963502,
+            "normal|b02": 0.0036496350364963502,
+            "normal|b03": 0.0072992700729927005,
+            "normal|b04": 0.010948905109489052,
+            "normal|b05": 0.01824817518248175,
+            "normal|b06": 0.043795620437956206,
+            "normal|b07": 0.032846715328467155,
+            "normal|b08": 0.029197080291970802,
+            "normal|b09": 0.11313868613138686,
+            "normal|b10": 0.13138686131386862,
+            "normal|b11": 0.12773722627737227,
+            "normal|b12": 0.014598540145985401,
+            "normal|b13": 0.014598540145985401,
+            "offense_td|b07": 0.0036496350364963502,
+            "offense_td|b09": 0.0036496350364963502,
+            "offense_td|b10": 0.0036496350364963502,
+            "offense_td|b11": 0.014598540145985401,
+            "offense_td|b12": 0.0364963503649635,
+            "offense_td|b13": 0.025547445255474456,
+            "sack|b00": 0.0072992700729927005,
+            "sack|b01": 0.01824817518248175,
+            "sack|b02": 0.0072992700729927005
+          }
+        }
+      },
+      "26\u201350": {
+        "deep_pass": {
+          "assumption_only": false,
+          "film_endpoint_plays": 2,
+          "prevent_endpoint_plays": 22,
+          "prior_plays": 455,
+          "prior_weight": 0.819672131147541,
+          "probabilities": {
+            "defense_td|b00": 0.005404431633939831,
+            "fumble_lost|b09": 0.0018014772113132769,
+            "fumble_lost|b12": 0.0018014772113132769,
+            "incomplete|b04": 0.39416321383534497,
+            "interception|b00": 0.0036029544226265538,
+            "interception|b02": 0.0018014772113132769,
+            "interception|b05": 0.0036029544226265538,
+            "interception|b09": 0.0018014772113132769,
+            "interception|b10": 0.0018014772113132769,
+            "interception|b12": 0.0018014772113132769,
+            "interception|b13": 0.0036029544226265538,
+            "interception|b15": 0.009998198522788687,
+            "normal|b02": 0.0018014772113132769,
+            "normal|b03": 0.0018014772113132769,
+            "normal|b04": 0.005404431633939831,
+            "normal|b05": 0.005404431633939831,
+            "normal|b06": 0.01801477211313277,
+            "normal|b07": 0.01801477211313277,
+            "normal|b08": 0.028012970635921456,
+            "normal|b09": 0.05764727076202486,
+            "normal|b10": 0.0946676274545127,
+            "normal|b11": 0.11727616645649433,
+            "normal|b12": 0.06665465681859124,
+            "normal|b13": 0.043235453071518645,
+            "normal|b14": 0.016213294901819494,
+            "normal|b15": 0.0072059088452531075,
+            "offense_td|b13": 0.0036029544226265538,
+            "offense_td|b14": 0.009007386056566384,
+            "offense_td|b15": 0.010808863267879661,
+            "sack|b00": 0.0018014772113132769,
+            "sack|b01": 0.04422626553774095,
+            "sack|b02": 0.014411817690506215,
+            "sack|b04": 0.0036029544226265538
+          }
+        },
+        "run": {
+          "assumption_only": false,
+          "film_endpoint_plays": 2,
+          "prevent_endpoint_plays": 2,
+          "prior_plays": 47,
+          "prior_weight": 0.9803921568627451,
+          "probabilities": {
+            "normal|b02": 0.020859407592824362,
+            "normal|b03": 0.041718815185648725,
+            "normal|b04": 0.041718815185648725,
+            "normal|b05": 0.10429703796412182,
+            "normal|b06": 0.0625782227784731,
+            "normal|b07": 0.08343763037129745,
+            "normal|b08": 0.0625782227784731,
+            "normal|b09": 0.19753858990404674,
+            "normal|b10": 0.17667918231122237,
+            "normal|b11": 0.1251564455569462,
+            "normal|b12": 0.08343763037129745
+          }
+        },
+        "screen": {
+          "assumption_only": false,
+          "film_endpoint_plays": 0,
+          "prevent_endpoint_plays": 1,
+          "prior_plays": 117,
+          "prior_weight": 0.9900990099009901,
+          "probabilities": {
+            "incomplete|b04": 0.10154861640010156,
+            "normal|b01": 0.008462384700008463,
+            "normal|b02": 0.07616146230007616,
+            "normal|b03": 0.03384953880003385,
+            "normal|b04": 0.03384953880003385,
+            "normal|b05": 0.042311923500042314,
+            "normal|b06": 0.0676990776000677,
+            "normal|b07": 0.042311923500042314,
+            "normal|b08": 0.059236692900059236,
+            "normal|b09": 0.15232292460015232,
+            "normal|b10": 0.14529914529914528,
+            "normal|b11": 0.12693577050012694,
+            "normal|b12": 0.042311923500042314,
+            "normal|b13": 0.05077430820005078,
+            "normal|b14": 0.016924769400016925
+          }
+        },
+        "short_pass": {
+          "assumption_only": false,
+          "film_endpoint_plays": 1,
+          "prevent_endpoint_plays": 7,
+          "prior_plays": 509,
+          "prior_weight": 0.9345794392523364,
+          "probabilities": {
+            "fumble_lost|b00": 0.003672217835962029,
+            "fumble_lost|b10": 0.0018361089179810145,
+            "fumble_lost|b11": 0.0018361089179810145,
+            "incomplete|b04": 0.2261718965169014,
+            "interception|b00": 0.0018361089179810145,
+            "interception|b02": 0.0018361089179810145,
+            "interception|b07": 0.0018361089179810145,
+            "interception|b08": 0.0018361089179810145,
+            "interception|b09": 0.0018361089179810145,
+            "interception|b11": 0.005508326753943044,
+            "normal|b02": 0.007344435671924058,
+            "normal|b03": 0.005508326753943044,
+            "normal|b04": 0.012852762425867104,
+            "normal|b05": 0.029542992490314522,
+            "normal|b06": 0.02386941593375319,
+            "normal|b07": 0.03488606944163928,
+            "normal|b08": 0.049574940785487395,
+            "normal|b09": 0.1415456364871564,
+            "normal|b10": 0.14321649560251914,
+            "normal|b11": 0.1397095275691754,
+            "normal|b12": 0.07193874740649615,
+            "normal|b13": 0.03121385160567725,
+            "normal|b14": 0.0018361089179810145,
+            "normal|b15": 0.0018361089179810145,
+            "offense_td|b13": 0.003672217835962029,
+            "offense_td|b14": 0.003672217835962029,
+            "sack|b00": 0.0018361089179810145,
+            "sack|b01": 0.03855828727760131,
+            "sack|b02": 0.007344435671924058,
+            "sack|b04": 0.0018361089179810145
+          }
+        }
+      },
+      "51\u201375": {
+        "deep_pass": {
+          "assumption_only": false,
+          "film_endpoint_plays": 1,
+          "prevent_endpoint_plays": 35,
+          "prior_plays": 843,
+          "prior_weight": 0.7407407407407407,
+          "probabilities": {
+            "defense_td|b00": 0.001757392030227143,
+            "fumble_lost|b00": 0.0008786960151135715,
+            "fumble_lost|b02": 0.0008786960151135715,
+            "fumble_lost|b13": 0.0008786960151135715,
+            "incomplete|b04": 0.3192302622907605,
+            "interception|b00": 0.0008786960151135715,
+            "interception|b02": 0.0026360880453407147,
+            "interception|b03": 0.001757392030227143,
+            "interception|b05": 0.0008786960151135715,
+            "interception|b09": 0.0008786960151135715,
+            "interception|b10": 0.001757392030227143,
+            "interception|b11": 0.0008786960151135715,
+            "interception|b12": 0.0026360880453407147,
+            "interception|b13": 0.0008786960151135715,
+            "interception|b14": 0.003514784060454286,
+            "interception|b15": 0.007407407407407408,
+            "normal|b01": 0.0008786960151135715,
+            "normal|b04": 0.0043934800755678575,
+            "normal|b05": 0.006150872105795,
+            "normal|b06": 0.007908264136022143,
+            "normal|b07": 0.010544352181362859,
+            "normal|b08": 0.02322393567945169,
+            "normal|b09": 0.06452264838978955,
+            "normal|b10": 0.11749923114098679,
+            "normal|b11": 0.12666403057862133,
+            "normal|b12": 0.08021615921971793,
+            "normal|b13": 0.09540881332103159,
+            "normal|b14": 0.03238873511708624,
+            "normal|b15": 0.014937832256930716,
+            "normal|b16": 0.001757392030227143,
+            "offense_td|b15": 0.003514784060454286,
+            "offense_td|b16": 0.005272176090681429,
+            "sack|b00": 0.001757392030227143,
+            "sack|b01": 0.04117569526822196,
+            "sack|b02": 0.01230174421159,
+            "sack|b04": 0.001757392030227143
+          }
+        },
+        "run": {
+          "assumption_only": false,
+          "film_endpoint_plays": 0,
+          "prevent_endpoint_plays": 4,
+          "prior_plays": 65,
+          "prior_weight": 0.9615384615384616,
+          "probabilities": {
+            "normal|b01": 0.014792899408284025,
+            "normal|b02": 0.014792899408284025,
+            "normal|b03": 0.014792899408284025,
+            "normal|b04": 0.10355029585798817,
+            "normal|b05": 0.053994082840236685,
+            "normal|b06": 0.02958579881656805,
+            "normal|b07": 0.09837278106508875,
+            "normal|b08": 0.1183431952662722,
+            "normal|b09": 0.20192307692307693,
+            "normal|b10": 0.17233727810650887,
+            "normal|b11": 0.14792899408284024,
+            "normal|b12": 0.02958579881656805
+          }
+        },
+        "screen": {
+          "assumption_only": false,
+          "film_endpoint_plays": 1,
+          "prevent_endpoint_plays": 3,
+          "prior_plays": 200,
+          "prior_weight": 0.970873786407767,
+          "probabilities": {
+            "defense_td|b00": 0.0048543689320388345,
+            "fumble_lost|b04": 0.0048543689320388345,
+            "fumble_lost|b08": 0.0048543689320388345,
+            "fumble_lost|b10": 0.0048543689320388345,
+            "incomplete|b04": 0.14563106796116504,
+            "normal|b01": 0.0048543689320388345,
+            "normal|b02": 0.043689320388349516,
+            "normal|b03": 0.019417475728155338,
+            "normal|b04": 0.04854368932038835,
+            "normal|b05": 0.038834951456310676,
+            "normal|b06": 0.06796116504854369,
+            "normal|b07": 0.06310679611650485,
+            "normal|b08": 0.043689320388349516,
+            "normal|b09": 0.13592233009708737,
+            "normal|b10": 0.14563106796116504,
+            "normal|b11": 0.1407766990291262,
+            "normal|b12": 0.02912621359223301,
+            "normal|b13": 0.03398058252427184,
+            "normal|b14": 0.019417475728155338
+          }
+        },
+        "short_pass": {
+          "assumption_only": false,
+          "film_endpoint_plays": 2,
+          "prevent_endpoint_plays": 21,
+          "prior_plays": 939,
+          "prior_weight": 0.8264462809917356,
+          "probabilities": {
+            "defense_td|b00": 0.0008801344845492391,
+            "fumble_lost|b09": 0.0008801344845492391,
+            "fumble_lost|b12": 0.0008801344845492391,
+            "incomplete|b04": 0.21857259789295805,
+            "interception|b00": 0.0026404034536477174,
+            "interception|b01": 0.0008801344845492391,
+            "interception|b02": 0.0008801344845492391,
+            "interception|b04": 0.0017602689690984783,
+            "interception|b05": 0.0008801344845492391,
+            "interception|b09": 0.0017602689690984783,
+            "interception|b10": 0.0008801344845492391,
+            "interception|b11": 0.0017602689690984783,
+            "interception|b12": 0.0026404034536477174,
+            "normal|b01": 0.0008801344845492391,
+            "normal|b02": 0.01442540420176203,
+            "normal|b03": 0.0026404034536477174,
+            "normal|b04": 0.01178500074811431,
+            "normal|b05": 0.016722555206435542,
+            "normal|b06": 0.019362958660083262,
+            "normal|b07": 0.028164303505575652,
+            "normal|b08": 0.04136632077381424,
+            "normal|b09": 0.1306031561622616,
+            "normal|b10": 0.1853211170666878,
+            "normal|b11": 0.14659519974652124,
+            "normal|b12": 0.04611024564553464,
+            "normal|b13": 0.06968024714176327,
+            "normal|b14": 0.00880134484549239,
+            "normal|b15": 0.0008801344845492391,
+            "offense_td|b16": 0.0008801344845492391,
+            "sack|b00": 0.004400672422746195,
+            "sack|b01": 0.023763631082829455,
+            "sack|b02": 0.007041075876393913,
+            "sack|b03": 0.0017602689690984783,
+            "sack|b04": 0.0035205379381969566
+          }
+        }
+      },
+      "76\u201399": {
+        "deep_pass": {
+          "assumption_only": false,
+          "film_endpoint_plays": 0,
+          "prevent_endpoint_plays": 15,
+          "prior_plays": 311,
+          "prior_weight": 0.8695652173913043,
+          "probabilities": {
+            "defense_td|b00": 0.002796029637914162,
+            "defense_td|b02": 0.008695652173913044,
+            "fumble_lost|b00": 0.002796029637914162,
+            "fumble_lost|b13": 0.005592059275828324,
+            "fumble_lost|b15": 0.002796029637914162,
+            "incomplete|b04": 0.3264923808192367,
+            "interception|b01": 0.002796029637914162,
+            "interception|b02": 0.002796029637914162,
+            "interception|b10": 0.002796029637914162,
+            "interception|b11": 0.002796029637914162,
+            "interception|b12": 0.002796029637914162,
+            "interception|b13": 0.005592059275828324,
+            "interception|b15": 0.008695652173913044,
+            "normal|b02": 0.002796029637914162,
+            "normal|b05": 0.011184118551656647,
+            "normal|b06": 0.013980148189570808,
+            "normal|b07": 0.016776177827484973,
+            "normal|b08": 0.011184118551656647,
+            "normal|b09": 0.07549280022368236,
+            "normal|b10": 0.10655668950090871,
+            "normal|b11": 0.1264364602264784,
+            "normal|b12": 0.08418845239759541,
+            "normal|b13": 0.08978051167342374,
+            "normal|b14": 0.02826785963931218,
+            "normal|b15": 0.005592059275828324,
+            "sack|b00": 0.002796029637914162,
+            "sack|b01": 0.03075632601705578,
+            "sack|b02": 0.011184118551656647,
+            "safety|b01": 0.002796029637914162,
+            "safety|b02": 0.002796029637914162
+          }
+        },
+        "run": {
+          "assumption_only": false,
+          "film_endpoint_plays": 4,
+          "prevent_endpoint_plays": 4,
+          "prior_plays": 25,
+          "prior_weight": 0.9615384615384616,
+          "probabilities": {
+            "fumble_lost|b02": 0.009615384615384616,
+            "normal|b03": 0.07692307692307693,
+            "normal|b04": 0.038461538461538464,
+            "normal|b05": 0.11538461538461539,
+            "normal|b06": 0.15384615384615385,
+            "normal|b07": 0.009615384615384616,
+            "normal|b08": 0.038461538461538464,
+            "normal|b09": 0.2403846153846154,
+            "normal|b10": 0.125,
+            "normal|b11": 0.11538461538461539,
+            "normal|b12": 0.07692307692307693
+          }
+        },
+        "screen": {
+          "assumption_only": false,
+          "film_endpoint_plays": 0,
+          "prevent_endpoint_plays": 1,
+          "prior_plays": 87,
+          "prior_weight": 0.9900990099009901,
+          "probabilities": {
+            "incomplete|b04": 0.13656538067599863,
+            "normal|b02": 0.10242403550699898,
+            "normal|b03": 0.022760896779333104,
+            "normal|b04": 0.04552179355866621,
+            "normal|b05": 0.04552179355866621,
+            "normal|b06": 0.04552179355866621,
+            "normal|b07": 0.05690224194833276,
+            "normal|b08": 0.022760896779333104,
+            "normal|b09": 0.15932627745533176,
+            "normal|b10": 0.1806077159440082,
+            "normal|b11": 0.11380448389666552,
+            "normal|b12": 0.022760896779333104,
+            "normal|b13": 0.03414134516899966,
+            "normal|b15": 0.011380448389666552
+          }
+        },
+        "short_pass": {
+          "assumption_only": false,
+          "film_endpoint_plays": 0,
+          "prevent_endpoint_plays": 4,
+          "prior_plays": 374,
+          "prior_weight": 0.9615384615384616,
+          "probabilities": {
+            "defense_td|b00": 0.007712875359934183,
+            "incomplete|b04": 0.20567667626491157,
+            "interception|b10": 0.0025709584533113944,
+            "interception|b11": 0.005141916906622789,
+            "interception|b13": 0.005141916906622789,
+            "interception|b14": 0.0025709584533113944,
+            "normal|b02": 0.007712875359934183,
+            "normal|b03": 0.005141916906622789,
+            "normal|b05": 0.012854792266556973,
+            "normal|b06": 0.030851501439736733,
+            "normal|b07": 0.05332167832167833,
+            "normal|b08": 0.061703002879473466,
+            "normal|b09": 0.11569313039901274,
+            "normal|b10": 0.16968325791855204,
+            "normal|b11": 0.16767791032496915,
+            "normal|b12": 0.04370629370629371,
+            "normal|b13": 0.04113533525298231,
+            "normal|b14": 0.005141916906622789,
+            "normal|b16": 0.005141916906622789,
+            "sack|b00": 0.005141916906622789,
+            "sack|b01": 0.028280542986425343,
+            "sack|b02": 0.007712875359934183,
+            "sack|b03": 0.005141916906622789,
+            "sack|b04": 0.0025709584533113944,
+            "safety|b02": 0.0025709584533113944
+          }
+        }
+      }
+    },
+    "refit_support": {
+      "deep_pass": {
+        "film_prevent": {
+          "endpoints": 4,
+          "games": 3,
+          "plays": 4
+        },
+        "prevent_observation": {
+          "endpoints": 73,
+          "games": 51,
+          "plays": 76
+        },
+        "revised": {
+          "endpoints": 72,
+          "games": 50,
+          "plays": 75
+        }
+      },
+      "run": {
+        "film_prevent": {
+          "endpoints": 6,
+          "games": 6,
+          "plays": 6
+        },
+        "prevent_observation": {
+          "endpoints": 10,
+          "games": 9,
+          "plays": 10
+        },
+        "revised": {
+          "endpoints": 10,
+          "games": 9,
+          "plays": 10
+        }
+      },
+      "screen": {
+        "film_prevent": {
+          "endpoints": 1,
+          "games": 1,
+          "plays": 1
+        },
+        "prevent_observation": {
+          "endpoints": 5,
+          "games": 5,
+          "plays": 5
+        },
+        "revised": {
+          "endpoints": 4,
+          "games": 4,
+          "plays": 4
+        }
+      },
+      "short_pass": {
+        "film_prevent": {
+          "endpoints": 3,
+          "games": 3,
+          "plays": 3
+        },
+        "prevent_observation": {
+          "endpoints": 32,
+          "games": 27,
+          "plays": 34
+        },
+        "revised": {
+          "endpoints": 31,
+          "games": 26,
+          "plays": 33
+        }
+      },
+      "unknown": {
+        "film_prevent": {
+          "endpoints": 0,
+          "games": 0,
+          "plays": 0
+        },
+        "prevent_observation": {
+          "endpoints": 0,
+          "games": 0,
+          "plays": 0
+        },
+        "revised": {
+          "endpoints": 0,
+          "games": 0,
+          "plays": 0
+        }
+      }
+    },
+    "uniform_support_weight": 0.01
+  },
+  "seasons": {
+    "2021": {
+      "assessed": 34921,
+      "eligible": 34968,
+      "support": {
+        "deep_pass": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 42,
+            "games": 37,
+            "plays": 46
+          },
+          "revised": {
+            "endpoints": 42,
+            "games": 37,
+            "plays": 46
+          }
+        },
+        "run": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 7,
+            "games": 7,
+            "plays": 7
+          },
+          "revised": {
+            "endpoints": 7,
+            "games": 7,
+            "plays": 7
+          }
+        },
+        "screen": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "revised": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          }
+        },
+        "short_pass": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 117,
+            "games": 76,
+            "plays": 120
+          },
+          "revised": {
+            "endpoints": 117,
+            "games": 76,
+            "plays": 120
+          }
+        },
+        "unknown": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 12,
+            "games": 11,
+            "plays": 12
+          },
+          "revised": {
+            "endpoints": 12,
+            "games": 11,
+            "plays": 12
+          }
+        }
+      },
+      "tracking_plays": 0
+    },
+    "2022": {
+      "assessed": 34710,
+      "eligible": 34712,
+      "support": {
+        "deep_pass": {
+          "film_prevent": {
+            "endpoints": 4,
+            "games": 3,
+            "plays": 4
+          },
+          "prevent_observation": {
+            "endpoints": 107,
+            "games": 77,
+            "plays": 111
+          },
+          "revised": {
+            "endpoints": 106,
+            "games": 76,
+            "plays": 110
+          }
+        },
+        "run": {
+          "film_prevent": {
+            "endpoints": 3,
+            "games": 3,
+            "plays": 3
+          },
+          "prevent_observation": {
+            "endpoints": 13,
+            "games": 12,
+            "plays": 13
+          },
+          "revised": {
+            "endpoints": 14,
+            "games": 13,
+            "plays": 14
+          }
+        },
+        "screen": {
+          "film_prevent": {
+            "endpoints": 1,
+            "games": 1,
+            "plays": 1
+          },
+          "prevent_observation": {
+            "endpoints": 9,
+            "games": 9,
+            "plays": 9
+          },
+          "revised": {
+            "endpoints": 8,
+            "games": 8,
+            "plays": 8
+          }
+        },
+        "short_pass": {
+          "film_prevent": {
+            "endpoints": 4,
+            "games": 4,
+            "plays": 4
+          },
+          "prevent_observation": {
+            "endpoints": 81,
+            "games": 66,
+            "plays": 85
+          },
+          "revised": {
+            "endpoints": 79,
+            "games": 64,
+            "plays": 83
+          }
+        },
+        "unknown": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 11,
+            "games": 9,
+            "plays": 12
+          },
+          "revised": {
+            "endpoints": 11,
+            "games": 9,
+            "plays": 12
+          }
+        }
+      },
+      "tracking_plays": 15524
+    },
+    "2023": {
+      "assessed": 34871,
+      "eligible": 34874,
+      "support": {
+        "deep_pass": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 60,
+            "games": 49,
+            "plays": 66
+          },
+          "revised": {
+            "endpoints": 60,
+            "games": 49,
+            "plays": 66
+          }
+        },
+        "run": {
+          "film_prevent": {
+            "endpoints": 2,
+            "games": 2,
+            "plays": 2
+          },
+          "prevent_observation": {
+            "endpoints": 16,
+            "games": 13,
+            "plays": 16
+          },
+          "revised": {
+            "endpoints": 15,
+            "games": 12,
+            "plays": 15
+          }
+        },
+        "screen": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 8,
+            "games": 9,
+            "plays": 9
+          },
+          "revised": {
+            "endpoints": 8,
+            "games": 9,
+            "plays": 9
+          }
+        },
+        "short_pass": {
+          "film_prevent": {
+            "endpoints": 1,
+            "games": 1,
+            "plays": 1
+          },
+          "prevent_observation": {
+            "endpoints": 85,
+            "games": 56,
+            "plays": 85
+          },
+          "revised": {
+            "endpoints": 85,
+            "games": 56,
+            "plays": 85
+          }
+        },
+        "unknown": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 27,
+            "games": 24,
+            "plays": 27
+          },
+          "revised": {
+            "endpoints": 27,
+            "games": 24,
+            "plays": 27
+          }
+        }
+      },
+      "tracking_plays": 0
+    },
+    "2024": {
+      "assessed": 34232,
+      "eligible": 34254,
+      "support": {
+        "deep_pass": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 57,
+            "games": 51,
+            "plays": 61
+          },
+          "revised": {
+            "endpoints": 57,
+            "games": 51,
+            "plays": 61
+          }
+        },
+        "run": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 9,
+            "games": 9,
+            "plays": 9
+          },
+          "revised": {
+            "endpoints": 10,
+            "games": 9,
+            "plays": 10
+          }
+        },
+        "screen": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 5,
+            "games": 5,
+            "plays": 5
+          },
+          "revised": {
+            "endpoints": 5,
+            "games": 5,
+            "plays": 5
+          }
+        },
+        "short_pass": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 105,
+            "games": 61,
+            "plays": 106
+          },
+          "revised": {
+            "endpoints": 105,
+            "games": 61,
+            "plays": 106
+          }
+        },
+        "unknown": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 19,
+            "games": 17,
+            "plays": 20
+          },
+          "revised": {
+            "endpoints": 19,
+            "games": 17,
+            "plays": 20
+          }
+        }
+      },
+      "tracking_plays": 0
+    },
+    "2025": {
+      "assessed": 33875,
+      "eligible": 33888,
+      "support": {
+        "deep_pass": {
+          "film_prevent": {
+            "endpoints": 2,
+            "games": 2,
+            "plays": 2
+          },
+          "prevent_observation": {
+            "endpoints": 55,
+            "games": 43,
+            "plays": 56
+          },
+          "revised": {
+            "endpoints": 55,
+            "games": 43,
+            "plays": 56
+          }
+        },
+        "run": {
+          "film_prevent": {
+            "endpoints": 1,
+            "games": 1,
+            "plays": 1
+          },
+          "prevent_observation": {
+            "endpoints": 16,
+            "games": 14,
+            "plays": 16
+          },
+          "revised": {
+            "endpoints": 16,
+            "games": 14,
+            "plays": 16
+          }
+        },
+        "screen": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "revised": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          }
+        },
+        "short_pass": {
+          "film_prevent": {
+            "endpoints": 1,
+            "games": 1,
+            "plays": 1
+          },
+          "prevent_observation": {
+            "endpoints": 63,
+            "games": 55,
+            "plays": 67
+          },
+          "revised": {
+            "endpoints": 63,
+            "games": 55,
+            "plays": 67
+          }
+        },
+        "unknown": {
+          "film_prevent": {
+            "endpoints": 0,
+            "games": 0,
+            "plays": 0
+          },
+          "prevent_observation": {
+            "endpoints": 16,
+            "games": 17,
+            "plays": 17
+          },
+          "revised": {
+            "endpoints": 16,
+            "games": 17,
+            "plays": 17
+          }
+        }
+      },
+      "tracking_plays": 0
+    }
+  }
+}

@@ -26,8 +26,9 @@ def pool_prevent(
 ) -> PooledPrevent | None:
     """Mix endpoint counts for the same offense action and field stratum.
 
-    Pass only chart-confirmed Prevent outcomes as observations. For runs the donor
-    must be light-box balanced zone (issue #20). No donor means no supported estimate.
+    The caller defines the Prevent observation cohort and reports its label source.
+    For runs the donor must be light-box balanced zone (issue #20).
+    No donor means no supported estimate.
     """
     if not isfinite(strength) or strength <= 0:
         raise ValueError("Prior strength must be finite and positive")

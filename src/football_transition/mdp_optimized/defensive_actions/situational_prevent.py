@@ -8,6 +8,7 @@ from football_transition.core.presnap import defense_count
 from football_transition.mdp_optimized.defensive_actions.bdb_ngs_chart_rules import PLAY_KEY
 
 SAFETY_POSITIONS = {"S", "FS", "SS", "SAF"}
+PREVENT_WINDOW_SECONDS = 60
 
 
 def snap_alignment(snaps: pd.DataFrame, plays: pd.DataFrame, positions: pd.Series) -> pd.DataFrame:
@@ -36,42 +37,67 @@ def _count(values: pd.Series) -> pd.Series:
     return values.where(values.between(1, 11) & values.eq(values.round())).astype("Int64")
 
 
-def detect_prevent(plays: pd.DataFrame) -> pd.Series:
-    """Apply the default light-box rule when all three inputs are available."""
+def legacy_detect_prevent(plays: pd.DataFrame) -> pd.Series:
+    """Apply the original light-box rule when all three inputs are available."""
     known = plays[["bdb_initial_rushers", "ngs_box", "ngs_db"]].notna().all(axis=1)
     called = plays.bdb_initial_rushers.le(3) & plays.ngs_box.le(4) & plays.ngs_db.ge(6)
     return called.astype("boolean").where(known).rename("prevent")
 
 
-def screen_prevent(plays: pd.DataFrame, *, use_tracking: bool = False) -> pd.Series:
-    """Return a nullable screen; missing alignment can leave a plausible snap unresolved.
-
-    The caller supplies clean ordinary snaps and optional FTN/NGS rush counts.
-    The charted coverage and the play result never enter this rule.
-    """
+def prevent_situation(
+    plays: pd.DataFrame, *, q2_seconds: int = PREVENT_WINDOW_SECONDS, q4_seconds: int = PREVENT_WINDOW_SECONDS,
+) -> pd.Series:
     quarter = plays.qtr.astype("Int64")
     clock = plays.half_seconds_remaining.astype("Float64")
     score = plays.score_differential.astype("Float64")  # offense minus defense
     distance = plays.yardline_100.astype("Float64")
-    late_half = quarter.eq(2) & clock.between(0, 90) & distance.ge(35)
-    late_game = quarter.eq(4) & clock.between(0, 120) & score.lt(0) & distance.ge(25)
-    situation = (late_half | late_game).where(distance.between(1, 99))
+    late_half = quarter.eq(2) & clock.between(0, q2_seconds) & distance.ge(35)
+    late_game = quarter.eq(4) & clock.between(0, q4_seconds) & score.lt(0) & distance.ge(25)
+    return (late_half | late_game).where(distance.between(1, 99))
 
+
+def screen_inputs(plays: pd.DataFrame) -> tuple[pd.Series, pd.Series, pd.Series]:
     box = _count(plays.defenders_in_box)
     personnel = {v: defense_count(v) for v in plays.defense_personnel.dropna().unique()}
     db = plays.defense_personnel.map(personnel).astype("Int64")
-    rushers = _count(plays.number_of_pass_rushers).fillna(_count(plays.n_pass_rushers))
-    # A very light box with dime personnel can decide even when no rush count is available.
-    # An observed 5+ is contrary evidence on the portable tier.
-    few = rushers.le(4)
-    portable = db.ge(6) & (box.le(4) | (box.le(5) & few)) & few.fillna(True)
-    if not use_tracking:
-        return (situation & portable).rename("prevent")
+    rushers = _count(plays.number_of_pass_rushers)
+    if "n_pass_rushers" in plays:
+        rushers = rushers.fillna(_count(plays.n_pass_rushers))
+    return box, db, rushers
 
+
+def tracking_alignment(
+    plays: pd.DataFrame, box: pd.Series, db: pd.Series, portable: pd.Series, *, revised: bool,
+) -> pd.Series:
+    if not {"on_line", "deep_safeties"}.issubset(plays.columns):
+        return portable
     on_line = plays.on_line.astype("Int64")
     deep_safeties = plays.deep_safeties.astype("Int64")
     tracking = on_line.le(4) & (box.le(5) | box.isna()) & (
         (db.ge(6) & box.le(4)) | (deep_safeties.ge(2) & (db.ge(6) | box.le(5)))
     )
-    alignment = tracking.where(on_line.notna() & deep_safeties.notna(), portable)
-    return (situation & alignment).rename("prevent")
+    if revised and "bdb_initial_rushers" in plays:
+        tracking &= _count(plays.bdb_initial_rushers).le(4).fillna(True)
+    return tracking.where(on_line.notna() & deep_safeties.notna(), portable)
+
+
+def legacy_screen_prevent(plays: pd.DataFrame, *, use_tracking: bool = False) -> pd.Series:
+    """Reproduce the original portable and tracking-assisted screens."""
+    box, db, rushers = screen_inputs(plays)
+    few = rushers.le(4)
+    portable = db.ge(6) & (box.le(4) | (box.le(5) & few)) & few.fillna(True)
+    alignment = tracking_alignment(plays, box, db, portable, revised=False) if use_tracking else portable
+    return (prevent_situation(plays, q2_seconds=90, q4_seconds=120) & alignment).rename("prevent")
+
+
+def screen_prevent(plays: pd.DataFrame, *, use_tracking: bool = False) -> pd.Series:
+    """Label clean ordinary snaps from situation and alignment with nullable evidence."""
+    box, db, rushers = screen_inputs(plays)
+    portable = (db.ge(7) | (db.ge(6) & box.le(4))) & rushers.le(4).fillna(True)
+    alignment = tracking_alignment(plays, box, db, portable, revised=True) if use_tracking else portable
+    return (prevent_situation(plays) & alignment).rename("prevent")
+
+
+def detect_prevent(plays: pd.DataFrame) -> pd.Series:
+    """Use the revised tracking rule when aligned and the revised portable rule elsewhere."""
+    return screen_prevent(plays, use_tracking=True)

@@ -1,0 +1,31 @@
+game_id,play_id,quarter,clock,offense,defense,score,down_distance,description
+2021_06_TB_PHI,1983,2,00:53,PHI,TB,7-21,2&10,(:53) (Shotgun) 1-J.Hurts pass incomplete short left.
+2021_14_NO_NYJ,1967,2,00:13,NYJ,NO,3-10,2&25,(:13) (Shotgun) 2-Z.Wilson pass short left to 82-J.Crowder to NO 28 for 11 yards (5-K.Alexander).
+2023_02_NYG_ARI,4341,4,00:15,ARI,NYG,28-31,1&10,(:15) (Shotgun) 9-J.Dobbs pass short right to 14-Mi.Wilson ran ob at ARI 39 for 19 yards (37-T.Hawkins).
+2022_05_LAC_CLE,4076,4,00:47,CLE,LAC,28-30,1&10,"(:47) (No Huddle, Shotgun) 27-K.Hunt left tackle to LAC 35 for no gain (3-D.James)."
+2023_02_MIN_PHI,1815,2,00:34,PHI,MIN,10-7,1&10,(:34) (Shotgun) 35-B.Scott left guard to PHI 27 for 7 yards (40-I.Pace).
+2023_11_NYG_WAS,4346,4,00:06,WAS,NYG,19-31,1&10,(:06) (Shotgun) 38-D.Gore right end to NYG 38 for 23 yards (58-B.Okereke).
+2024_07_SEA_ATL,1935,2,00:30,SEA,ATL,10-7,1&10,"(:30) (No Huddle, Shotgun) 7-G.Smith pass short left to 87-N.Fant pushed ob at ATL 26 for 11 yards (31-J.Simmons)."
+2025_18_CLE_CIN,2054,2,00:13,CLE,CIN,14-12,3&10,(:13) (Shotgun) 38-T.Williams right tackle to CLE 37 for 7 yards (49-B.Carter; 99-M.Murphy).
+2025_18_NO_ATL,2314,2,00:01,ATL,NO,10-7,3&15,(:01) (Shotgun) 7-B.Robinson left tackle to ATL 46 for 4 yards (1-A.Taylor).
+2025_15_ARI_HOU,2193,2,00:17,HOU,ARI,23-7,2&7,(:17) (Shotgun) 33-D.Ogunbowale right guard to ARI 34 for 4 yards (25-Z.Collins).
+2025_11_CAR_ATL,1993,2,00:19,ATL,CAR,21-10,1&10,(:19) (Shotgun) 7-B.Robinson right end to ATL 32 for 3 yards (26-C.Smith-Wade).
+2023_13_KC_GB,3798,4,01:09,KC,GB,19-27,1&10,(1:09) (Shotgun) 15-P.Mahomes pass incomplete short left to 10-I.Pacheco.
+2024_17_CAR_TB,2262,2,00:06,CAR,TB,14-27,1&10,(:06) (Shotgun) 9-B.Young pass incomplete short left.
+2025_05_HOU_BAL,1873,2,00:16,BAL,HOU,3-24,1&10,(:16) (Shotgun) 15-C.Rush pass deep right to 10-D.Hopkins to HOU 42 for 17 yards (29-M.Stewart).
+2024_11_SEA_SF,1941,2,00:14,SF,SEA,7-6,2&10,(:14) (Shotgun) 23-C.McCaffrey up the middle to SF 40 for 11 yards (8-C.Bryant; 99-L.Williams).
+2021_17_CLE_PIT,2230,2,00:17,PIT,CLE,10-0,1&10,(:17) (Shotgun) 7-B.Roethlisberger pass short left to 88-P.Freiermuth pushed ob at PIT 49 for 4 yards (56-M.Smith).
+2023_09_DAL_PHI,2127,2,00:32,PHI,DAL,14-17,2&4,(:32) (Shotgun) 1-J.Hurts sacked at PHI 34 for -10 yards (11-M.Parsons). PHI-1-J.Hurts was injured during the play.
+2024_10_CIN_BAL,2281,2,00:21,BAL,CIN,7-14,3&7,"(:21) (Shotgun) 8-L.Jackson pass short left to 89-M.Andrews ran ob at BAL 47 for 14 yards (22-G.Stone). Penalty on CIN-57-G.Pratt, Defensive Holding, declined."
+2023_03_PIT_LV,2101,2,00:38,PIT,LV,13-7,1&10,(:38) (Shotgun) 22-N.Harris up the middle to PIT 26 for 6 yards (91-B.Nichols).
+2022_01_NO_ATL,4266,4,00:10,ATL,NO,26-27,3&10,(:10) (Shotgun) 1-M.Mariota pass short left to 84-C.Patterson to ATL 35 for 10 yards (56-D.Davis).
+2024_05_IND_JAX,1814,2,01:07,JAX,IND,10-10,3&6,"(1:07) (Shotgun) 16-T.Lawrence pass short middle to 85-B.Strange to JAX 46 for 12 yards (35-C.Lammons, 44-Z.Franklin)."
+2025_13_CHI_PHI,4206,4,01:04,PHI,CHI,15-24,1&20,(1:04) (Shotgun) 1-J.Hurts pass deep middle to 11-A.Brown to PHI 38 for 18 yards (26-N.Wright).
+2021_03_TB_LA,2131,2,00:16,TB,LA,7-14,2&16,(:16) (Shotgun) 12-T.Brady pass short middle to 10-S.Miller to LA 37 for 8 yards (41-K.Young).
+2021_19_PHI_TB,2117,2,00:37,TB,PHI,17-0,2&5,(:37) (Shotgun) 12-T.Brady pass short right to 87-R.Gronkowski pushed ob at TB 28 for 3 yards (3-S.Nelson).
+2025_14_NO_TB,1953,2,00:53,TB,NO,10-7,1&10,(:53) (Shotgun) 6-B.Mayfield pass incomplete short right to 14-C.Godwin (96-C.Granderson).
+2024_14_SEA_ARI,4272,4,00:53,ARI,SEA,18-30,1&10,"(:53) (No Huddle, Shotgun) 1-K.Murray pass incomplete short left to 85-T.McBride (99-L.Williams)."
+2025_10_JAX_HOU,2261,2,00:04,HOU,JAX,10-20,2&16,(:04) (Shotgun) 10-D.Mills pass deep right to 12-N.Collins pushed ob at JAX 7 for 54 yards (26-An.Johnson).
+2022_18_CLE_PIT,2065,2,00:21,CLE,PIT,7-10,3&3,(:21) (Shotgun) 4-D.Watson pass short middle to 12-M.Woods to CLE 47 for 15 yards (23-D.Kazee; 39-M.Fitzpatrick).
+2025_04_IND_LA,4413,4,01:00,IND,LA,20-27,1&15,(1:00) (Shotgun) 17-D.Jones pass deep left intended for 11-M.Pittman INTERCEPTED by 3-K.Curl at LA 44. 3-K.Curl ran ob at LA 44 for no gain.
+2023_03_IND_BAL,1856,2,01:14,IND,BAL,10-7,3&1,"(1:14) (No Huddle, Shotgun) 21-Z.Moss up the middle to BAL 43 for 2 yards (41-D.Worley; 0-R.Smith)."
