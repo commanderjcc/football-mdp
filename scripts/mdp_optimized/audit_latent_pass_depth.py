@@ -174,11 +174,8 @@ def encode_evidence(rows: pd.DataFrame) -> tuple[Evidence, ...]:
         np.searchsorted(DEPTH_EDGES, rows.second_deepest), -1,
     )
     n_time = len(TIME_EDGES) + 1
-    # Nonthrows never enter the evidence fit. At prediction, transfer the
-    # throw trajectory likelihood at the same elapsed bin and landmark.
+    # Nonthrow time supplies context for the trajectory-transfer sensitivity.
     trajectory_context = np.maximum(0, elapsed) * 2 + rows.offset.eq(25).to_numpy(int)
-    # Outcome and nonthrow timing have likelihood ratio one. Nonthrow time
-    # only determines the context for observed trajectory.
     return (
         Evidence("timing", np.where(throws, elapsed, -1), np.zeros(len(rows), dtype=int), (1, n_time)),
         Evidence("trajectory", depth, trajectory_context, (n_time * 2, len(DEPTH_EDGES) + 1)),
@@ -284,14 +281,38 @@ def outcome_audit(rows, scenarios, threshold):
           comparisons)
 
 
-def write_film(rows: pd.DataFrame, probability: np.ndarray, output: Path, ids_path: Path) -> None:
-    eligible = rows.loc[rows.outcome.isin(["sack", "scramble"])].assign(
-        p_deep=probability[rows.outcome.isin(["sack", "scramble"]).to_numpy()],
-    )
+def film_ranks(rows: pd.DataFrame, probability: np.ndarray) -> pd.Series:
     # Rank within season and outcome so the sample covers both events even
     # when the absolute probabilities differ sharply between them.
-    rank = eligible.groupby(["season", "outcome"]).p_deep.rank(method="first", pct=True)
-    eligible["stratum"] = pd.cut(rank, [0, 1/3, 2/3, 1], labels=["low", "middle", "high"])
+    return rows.assign(p_deep=probability).groupby(["season", "outcome"]).p_deep.rank(method="first", pct=True)
+
+
+def film_terciles(rank: pd.Series) -> pd.Series:
+    return pd.cut(rank, [0, 1/3, 2/3, 1], labels=["low", "middle", "high"])
+
+
+def trajectory_transfer_audit(rows, default, transfer, trajectory):
+    print("### Nonthrow trajectory-transfer sensitivity\n")
+    comparisons = []
+    for outcome, group in rows.loc[rows.season.eq(2022) & rows.outcome.isin(["sack", "scramble"])].groupby("outcome"):
+        idx = group.index
+        p, shifted = default[idx], transfer[idx]
+        rank, shifted_rank = film_ranks(group, p), film_ranks(group, shifted)
+        rank_shift = (shifted_rank - rank).abs()
+        comparisons.append([
+            outcome, len(group), (trajectory.code[idx] >= 0).sum(), pct(p.mean()), pct(shifted.mean()),
+            f"{100 * np.abs(shifted - p).max():.1f}", f"{100 * rank_shift.median():.1f}",
+            f"{100 * rank_shift.max():.1f}", film_terciles(rank).ne(film_terciles(shifted_rank)).sum(),
+        ])
+    table(["2022 outcome", "N", "With trajectory", "Default deep mass", "Transfer deep mass",
+           "Max probability shift (pp)", "Median rank shift (pp)", "Max rank shift (pp)", "Changed tercile"],
+          comparisons)
+
+
+def write_film(rows: pd.DataFrame, probability: np.ndarray, output: Path, ids_path: Path) -> None:
+    nonthrows = rows.outcome.isin(["sack", "scramble"])
+    eligible = rows.loc[nonthrows].assign(p_deep=probability[nonthrows])
+    eligible["stratum"] = film_terciles(film_ranks(eligible, eligible.p_deep.to_numpy()))
     sample = (
         eligible.groupby(["season", "outcome", "stratum"], observed=True).sample(n=1, random_state=5515)
         .sort_values(JOIN)
@@ -326,10 +347,11 @@ def main() -> None:
     all_rows["eligibility"] = np.select([rpo, all_rows.is_screen_pass.eq(True)], ["known_rpo", "known_screen"],
                                        default="short_deep_candidate")
     rows = all_rows.loc[all_rows.eligibility.eq("short_deep_candidate")].reset_index(drop=True)
-    evidence = encode_evidence(rows)
-    timing, trajectory = evidence
+    transfer_evidence = encode_evidence(rows)
+    timing, trajectory = transfer_evidence
     read = read_sensitivity_evidence(rows)
     throws = rows.outcome.eq("throw").to_numpy()
+    evidence = (timing, replace(trajectory, code=np.where(throws, trajectory.code, -1)))
     export = all_rows[JOIN + ["season", "season_type", "week", "outcome", "eligibility"]].copy()
     export["screen_rpo_charted"] = (
         (all_rows.is_screen_pass.notna() & all_rows.is_rpo.notna()) | rpo | all_rows.is_screen_pass.eq(True)
@@ -354,7 +376,7 @@ def main() -> None:
         [outcome, len(group), *group[["tracked_timing", "early", "late"]].sum()]
         for outcome, group in bdb.groupby("outcome")
     ])
-    for e in (timing, trajectory):
+    for e in evidence:
         export = export.merge(rows[JOIN].assign(**{f"used_{e.name}": (e.code >= 0) & ~is_anchor}), on=JOIN,
                               how="left", validate="1:1")
         export[f"used_{e.name}"] = export[f"used_{e.name}"].eq(True)
@@ -404,7 +426,12 @@ def main() -> None:
         for label, model in [("Default", fit), ("Read included", read_fit)]:
             status = "converged" if model.converged else "reached the iteration limit"
             print(f"{label} EM {status} after {model.iterations} iterations.\n")
+        if threshold == 15:
+            _, anchor_p, _ = fit_and_predict(features, evidence, anchors, is_anchor.to_numpy())
+            print(f"In a diagnostic refit using only anchors for the throw timing and trajectory tables, "
+                  f"deep mass rose from {pct(p.mean())} to {pct(anchor_p.mean())}.\n")
         table(["Fit or sensitivity", "Deep mass", "Short sack", "Deep sack", "Short scramble", "Deep scramble"], fits)
+        trajectory_transfer_audit(rows, p, fit.predict(x, transfer_evidence, anchors), trajectory)
         stress = {multiplier: stress_nonthrows(rows, p, multiplier) for multiplier in (0.5, 1.0, 2.0)}
         print("### Nonthrow-only allocation stress by season\n")
         outcome_audit(rows, stress, threshold)
