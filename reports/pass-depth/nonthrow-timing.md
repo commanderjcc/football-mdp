@@ -48,12 +48,12 @@ Run duration = 1.649 + 0.151 × nonnegative scramble yards (seconds, floored at 
 | Scrambles, held-out weeks | 313 | -0.00 | 0.85 | 1.12 | 34.5% | 8.3% |
 
 The scramble fit uses BDB `run` events on scrambles with positive observed
-run duration. Each week's validation prediction uses a fit on the other
+run duration, excluding fumbles and laterals. Each week's validation prediction uses a fit on the other
 eight weeks. The range of actual run paths at the same credited yardage
 contributes to the remaining error. Sack error is live time minus tracked
 sack time. Fumbles account for 40 of the 446 overlapping sacks and can
 extend the play by several seconds. Only the timestamp fallback excludes
-fumbles. BDB and participation still take precedence. Both feeds can rely on
+fumbles and laterals. BDB and participation still take precedence. Both feeds can rely on
 shared NGS event marks, so this measures timing agreement.
 
 ### Timing-source coverage

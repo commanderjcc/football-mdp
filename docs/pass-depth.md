@@ -36,9 +36,9 @@ Apply the first available source in this order.
 3. [Live-play time](../reports/live-play-timing/results.md) to the dead
    ball for sacks. For scrambles, subtract the estimated run duration
    from live time. Fit the duration on BDB scrambles with both timings
-   as a linear function of nonnegative rushing yards. A fumble can
-   extend play after the QB event, so discard the live-time proxy on
-   fumbles. An estimate must be positive to supply timing.
+   as a linear function of nonnegative rushing yards. A fumble or a
+   lateral can extend play after the QB event, so discard the live-time
+   proxy on both. An estimate must be positive to supply timing.
 4. The #64 pre-snap prior when all timing sources are missing. The
    displayed label uses the prior's more likely class, with ties labeled
    deep. The kernel keeps the full soft weights.
