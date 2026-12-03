@@ -1,5 +1,7 @@
 # Situational Prevent detection and transition support
 
+This report records the original charting comparison. See the [film recalibration report](film-results.md) for the current rules and results.
+
 The existing light-box/DB rule remains the better Prevent labeler at the tested thresholds and is the default. On the chronological holdout, tracking found one more PFF positive (14 vs. 13) and added 26 false positives (41 vs. 15). Against NGS, both found 10 positives, and tracking added 19 false positives (37 vs. 18). The tracking-assisted rule is a candidate screen for film review. [Issue #36](https://github.com/commanderjcc/test-football-model/issues/36)
 
 ## Detector
