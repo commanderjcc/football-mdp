@@ -8,7 +8,9 @@ from football_transition.core.presnap import defense_count
 from football_transition.mdp_optimized.defensive_actions.bdb_ngs_chart_rules import PLAY_KEY
 
 SAFETY_POSITIONS = {"S", "FS", "SS", "SAF"}
-PREVENT_WINDOW_SECONDS = 60
+PREVENT_WINDOW_SECONDS = 120
+PREVENT_SAFETY_DEPTH = 15
+PREVENT_MAX_LEAD: int | None = None
 
 
 def snap_alignment(snaps: pd.DataFrame, plays: pd.DataFrame, positions: pd.Series) -> pd.DataFrame:
@@ -22,14 +24,16 @@ def snap_alignment(snaps: pd.DataFrame, plays: pd.DataFrame, positions: pd.Serie
     depth = (defenders.x - defenders.ball_x) * defenders.playDirection.map({"left": -1, "right": 1})
     safety = defenders.nflId.map(positions).isin(SAFETY_POSITIONS)
     defenders = defenders.assign(
-        valid=depth.between(-120, 120), on_line=depth.abs().le(2), deep_safety=depth.ge(15) & safety,
+        valid=depth.between(-120, 120), on_line=depth.abs().le(2),
+        deep_safety=depth.ge(15) & safety, deep_safety_20=depth.ge(20) & safety,
     )
     counts = defenders.groupby(PLAY_KEY).agg(
         players=("nflId", "size"), unique=("nflId", "nunique"), valid=("valid", "sum"),
         on_line=("on_line", "sum"), deep_safeties=("deep_safety", "sum"),
+        deep_safeties_20=("deep_safety_20", "sum"),
     )
     complete = counts[["players", "unique", "valid"]].eq(11).all(axis=1)
-    return counts.loc[complete, ["on_line", "deep_safeties"]].astype("Int64").reset_index()
+    return counts.loc[complete, ["on_line", "deep_safeties", "deep_safeties_20"]].astype("Int64").reset_index()
 
 
 def _count(values: pd.Series) -> pd.Series:
@@ -46,13 +50,15 @@ def legacy_detect_prevent(plays: pd.DataFrame) -> pd.Series:
 
 def prevent_situation(
     plays: pd.DataFrame, *, q2_seconds: int = PREVENT_WINDOW_SECONDS, q4_seconds: int = PREVENT_WINDOW_SECONDS,
+    max_lead: int | None = PREVENT_MAX_LEAD,
 ) -> pd.Series:
     quarter = plays.qtr.astype("Int64")
     clock = plays.half_seconds_remaining.astype("Float64")
     score = plays.score_differential.astype("Float64")  # offense minus defense
     distance = plays.yardline_100.astype("Float64")
     late_half = quarter.eq(2) & clock.between(0, q2_seconds) & distance.ge(35)
-    late_game = quarter.eq(4) & clock.between(0, q4_seconds) & score.lt(0) & distance.ge(25)
+    protects_lead = score.lt(0) if max_lead is None else score.between(-max_lead, -1)
+    late_game = quarter.eq(4) & clock.between(0, q4_seconds) & protects_lead & distance.ge(25)
     return (late_half | late_game).where(distance.between(1, 99))
 
 
@@ -68,11 +74,13 @@ def screen_inputs(plays: pd.DataFrame) -> tuple[pd.Series, pd.Series, pd.Series]
 
 def tracking_alignment(
     plays: pd.DataFrame, box: pd.Series, db: pd.Series, portable: pd.Series, *, revised: bool,
+    safety_depth: int = 15,
 ) -> pd.Series:
-    if not {"on_line", "deep_safeties"}.issubset(plays.columns):
+    safety_column = {15: "deep_safeties", 20: "deep_safeties_20"}[safety_depth]
+    if not {"on_line", safety_column}.issubset(plays.columns):
         return portable
     on_line = plays.on_line.astype("Int64")
-    deep_safeties = plays.deep_safeties.astype("Int64")
+    deep_safeties = plays[safety_column].astype("Int64")
     tracking = on_line.le(4) & (box.le(5) | box.isna()) & (
         (db.ge(6) & box.le(4)) | (deep_safeties.ge(2) & (db.ge(6) | box.le(5)))
     )
@@ -87,15 +95,22 @@ def legacy_screen_prevent(plays: pd.DataFrame, *, use_tracking: bool = False) ->
     few = rushers.le(4)
     portable = db.ge(6) & (box.le(4) | (box.le(5) & few)) & few.fillna(True)
     alignment = tracking_alignment(plays, box, db, portable, revised=False) if use_tracking else portable
-    return (prevent_situation(plays, q2_seconds=90, q4_seconds=120) & alignment).rename("prevent")
+    return (prevent_situation(plays, q2_seconds=90, q4_seconds=120, max_lead=None) & alignment).rename("prevent")
 
 
-def screen_prevent(plays: pd.DataFrame, *, use_tracking: bool = False) -> pd.Series:
+def screen_prevent(
+    plays: pd.DataFrame, *, use_tracking: bool = False, window_seconds: int = PREVENT_WINDOW_SECONDS,
+    safety_depth: int = PREVENT_SAFETY_DEPTH, max_lead: int | None = PREVENT_MAX_LEAD,
+) -> pd.Series:
     """Label clean ordinary snaps from situation and alignment with nullable evidence."""
     box, db, rushers = screen_inputs(plays)
     portable = (db.ge(7) | (db.ge(6) & box.le(4))) & rushers.le(4).fillna(True)
-    alignment = tracking_alignment(plays, box, db, portable, revised=True) if use_tracking else portable
-    return (prevent_situation(plays) & alignment).rename("prevent")
+    alignment = (
+        tracking_alignment(plays, box, db, portable, revised=True, safety_depth=safety_depth)
+        if use_tracking else portable
+    )
+    situation = prevent_situation(plays, q2_seconds=window_seconds, q4_seconds=window_seconds, max_lead=max_lead)
+    return (situation & alignment).rename("prevent")
 
 
 def detect_prevent(plays: pd.DataFrame) -> pd.Series:

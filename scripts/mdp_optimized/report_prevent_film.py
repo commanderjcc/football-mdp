@@ -1,9 +1,10 @@
-"""Evaluate the film-informed Prevent labeler and draw a fresh blinded film sample."""
+"""Evaluate the fixed Prevent grid and report the default's matchup support and pooling."""
 
 from __future__ import annotations
 
 import argparse
 from dataclasses import asdict
+from itertools import product
 from pathlib import Path
 
 import pandas as pd
@@ -12,7 +13,9 @@ from report_prevent_detection import (
     ACTIONS,
     KEY,
     PASS_SUPPORT_WEIGHT,
+    REPLICATES,
     SEASONS,
+    SEED,
     SITUATION,
     WEEKS,
     bootstrap_detection,
@@ -32,6 +35,8 @@ from football_transition.mdp_optimized.defensive_actions.bdb_tracking_rushers im
 )
 from football_transition.mdp_optimized.defensive_actions.prevent_pooling import pool_prevent
 from football_transition.mdp_optimized.defensive_actions.situational_prevent import (
+    PREVENT_MAX_LEAD,
+    PREVENT_SAFETY_DEPTH,
     PREVENT_WINDOW_SECONDS,
     detect_prevent,
     legacy_detect_prevent,
@@ -51,6 +56,7 @@ MATCHUPS = (*ACTIONS, "unknown")
 FILM_SEED = 20261203
 FIELD_BANDS = ["1–25", "26–50", "51–75", "76–99"]
 FILM_CONTEXT = ["week", "time", "posteam", "defteam", "posteam_score", "defteam_score", "down", "ydstogo", "desc"]
+PREVENT_GRID = tuple(product((60, 90, 120), (15, 20), (None, 16)))
 
 
 def season_frame(pbp_path: Path, part_path: Path, ftn_path: Path, tracking: pd.DataFrame) -> pd.DataFrame:
@@ -90,6 +96,65 @@ def film_metrics(rows: pd.DataFrame) -> dict:
             **binary_counts(judged.film_prevent, prediction.fillna(False)),
         }
     return {"reviewed": len(rows), "judged": len(judged), "metrics": metrics}
+
+
+def grid_report(archive: pd.DataFrame, film: pd.DataFrame, bdb: pd.DataFrame) -> dict:
+    references = {
+        "film": (film, film.film_prevent),
+        "pff_2022_weeks_1_9": (bdb, bdb.bdb_prevent),
+    }
+    for year in (2021, 2022):
+        rows = archive.loc[archive.season.eq(year)]
+        coverage = rows.defense_coverage_type.astype("string")
+        references[f"ngs_{year}"] = (rows, coverage.eq("PREVENT"))
+
+    variants = []
+    for window, depth, max_lead in PREVENT_GRID:
+        options = {"window_seconds": window, "safety_depth": depth, "max_lead": max_lead}
+        called = screen_prevent(archive, use_tracking=True, **options)
+        calls = archive.assign(detected=called, detected_runs=called & archive.is_run)
+        counts = calls.groupby("season")[["detected", "detected_runs"]].sum().to_dict("index")
+        variants.append({
+            **options,
+            "metrics": {
+                name: bootstrap_detection(rows, truth, screen_prevent(rows, use_tracking=True, **options))
+                for name, (rows, truth) in references.items()
+            },
+            "seasons": {str(year): totals for year, totals in counts.items()},
+        })
+
+    for variant in variants:
+        baseline = next(
+            row for row in variants
+            if row["window_seconds"] == 60 and row["max_lead"] == variant["max_lead"]
+            and row["safety_depth"] == variant["safety_depth"]
+        )
+        precision = variant["metrics"]["ngs_2021"]["precision"]["point"]
+        baseline_precision = baseline["metrics"]["ngs_2021"]["precision"]["point"]
+        ratio = precision / baseline_precision if precision is not None and baseline_precision else None
+        variant["ngs_2021_precision_ratio_to_60s"] = ratio
+        film_precision = variant["metrics"]["film"]["precision"]["point"]
+        variant["passes"] = film_precision is not None and film_precision >= 0.75 and ratio is not None and ratio >= 2/3
+
+    # For a given window, retain the existing score and depth conditions where possible.
+    passing = [variant for variant in variants if variant["passes"]]
+    selected = min(
+        passing,
+        key=lambda row: (-row["window_seconds"], row["max_lead"] is not None, row["safety_depth"]),
+        default=None,
+    )
+    return {
+        "default": {
+            "window_seconds": PREVENT_WINDOW_SECONDS,
+            "safety_depth": PREVENT_SAFETY_DEPTH,
+            "max_lead": PREVENT_MAX_LEAD,
+        },
+        "selected": {
+            name: selected[name] for name in ("window_seconds", "safety_depth", "max_lead")
+        } if selected is not None else None,
+        "bootstrap": {"replicates": REPLICATES, "seed": SEED, "unit": "game"},
+        "variants": variants,
+    }
 
 
 def offense_and_field(frame: pd.DataFrame) -> pd.DataFrame:
@@ -187,8 +252,9 @@ def pooling(bdb: pd.DataFrame, archive: pd.DataFrame) -> dict:
 def draw_blinded(archive: pd.DataFrame, gold: pd.DataFrame) -> pd.DataFrame:
     reviewed = pd.MultiIndex.from_frame(gold[KEY])
     available = archive.loc[~pd.MultiIndex.from_frame(archive[KEY]).isin(reviewed)]
-    situation = prevent_situation(available).fillna(False)
-    extended = prevent_situation(available, q2_seconds=75, q4_seconds=75).fillna(False)
+    # Reproduce the archived round-2 strata around the previous 60-second cutoff.
+    situation = prevent_situation(available, q2_seconds=60, q4_seconds=60, max_lead=None).fillna(False)
+    extended = prevent_situation(available, q2_seconds=75, q4_seconds=75, max_lead=None).fillna(False)
     clock = available.half_seconds_remaining
     box, db, _ = screen_inputs(available)
     positive = available.revised.fillna(False)
@@ -197,7 +263,7 @@ def draw_blinded(archive: pd.DataFrame, gold: pd.DataFrame) -> pd.DataFrame:
         ("positive_run", positive & available.is_run & clock.lt(50), 6),
         ("positive_nonrun", positive & ~available.is_run & clock.lt(50), 6),
         ("in_window_negative", situation & negative & clock.lt(50) & (db.ge(5) | box.le(5)), 10),
-        ("inside_edge", situation & clock.between(50, PREVENT_WINDOW_SECONDS) & db.ge(5), 4),
+        ("inside_edge", situation & clock.between(50, 60) & db.ge(5), 4),
         ("outside_edge", extended & ~situation & db.ge(5), 4),
     ]
     parts = []
@@ -232,9 +298,13 @@ def write_film_sample(sample: pd.DataFrame, output: Path, key: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("nflverse-root", "ftn-root", "bdb-root", "offense-labels", "gold", "output", "blinded", "local-key"):
+    for name in ("nflverse-root", "ftn-root", "bdb-root", "offense-labels", "gold", "output"):
         parser.add_argument(f"--{name}", type=Path, required=True)
+    parser.add_argument("--blinded", type=Path)
+    parser.add_argument("--local-key", type=Path)
     args = parser.parse_args()
+    if (args.blinded is None) != (args.local_key is None):
+        parser.error("--blinded and --local-key must be supplied together")
     archived = {y: args.nflverse_root / f"play_by_play_{y}.parquet" for y in SEASONS}
     participation = {y: args.nflverse_root / f"pbp_participation_{y}.parquet" for y in SEASONS}
     ftn = {y: args.ftn_root / f"ftn_charting_{y}.parquet" for y in SEASONS}
@@ -272,6 +342,7 @@ def main() -> None:
     inputs.update(args.bdb_root / f"tracking_week_{w}.parquet" for w in WEEKS)
     write_json(args.output, {
         "inputs_sha256": {p.name: digest(p) for p in sorted(inputs) if p.is_file()},
+        "grid": grid_report(archive, film, bdb),
         "film": {
             "all": film_metrics(film),
             **{name: film_metrics(rows) for name, rows in film.groupby("sample")},
@@ -288,7 +359,8 @@ def main() -> None:
         "bdb_matchups": matchup_support(bdb),
         "pooling": pooling(bdb, archive),
     })
-    write_film_sample(draw_blinded(archive, gold), args.blinded, args.local_key)
+    if args.blinded is not None:
+        write_film_sample(draw_blinded(archive, gold), args.blinded, args.local_key)
 
 
 if __name__ == "__main__":
