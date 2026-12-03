@@ -1,0 +1,13 @@
+game_id,play_id,quarter,clock,score,stratum,old,tracking,pff_prevent
+2022_09_BUF_NYJ,1886,2,00:10,14-10,run,False,True,False
+2022_09_BAL_NO,3787,4,00:23,13-27,run,,True,False
+2022_09_LV_JAX,3850,4,00:25,20-27,run,,True,False
+2022_08_LV_NO,1804,2,00:53,17-0,run,,True,False
+2022_08_CIN_CLE,1929,2,00:16,8-0,throw,False,True,False
+2022_08_ARI_MIN,2016,2,00:18,14-10,throw,False,True,False
+2022_09_LV_JAX,1862,2,00:21,7-20,throw,False,True,False
+2022_09_SEA_ARI,2033,2,00:04,10-7,throw,False,True,True
+2022_07_TB_CAR,1653,2,00:05,0-7,throw,False,True,True
+2022_08_ARI_MIN,4545,4,00:10,26-34,sack,False,True,True
+2022_09_TEN_KC,4133,4,00:05,17-17,throw,True,False,True
+2022_08_MIA_DET,2242,2,00:06,24-17,throw,True,False,True

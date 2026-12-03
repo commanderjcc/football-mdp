@@ -4,8 +4,18 @@ import pytest
 from football_transition.mdp_optimized.defensive_actions.prevent_pooling import pool_prevent
 from football_transition.mdp_optimized.defensive_actions.situational_prevent import (
     detect_prevent,
+    screen_prevent,
     snap_alignment,
 )
+
+
+def test_default_prevent_uses_light_box_rule_and_preserves_missing_inputs():
+    plays = pd.DataFrame({
+        "bdb_initial_rushers": [3, 4, 3, 3, None],
+        "ngs_box": [4, 4, 5, 4, 4],
+        "ngs_db": [6, 6, 6, 5, 6],
+    })
+    assert detect_prevent(plays).tolist() == [True, False, False, False, pd.NA]
 
 
 def test_situational_screen_uses_context_and_alignment_with_nullable_evidence():
@@ -25,7 +35,7 @@ def test_situational_screen_uses_context_and_alignment_with_nullable_evidence():
         {**late, "n_pass_rushers": 0, "defenders_in_box": 4},
         {**late, "defenders_in_box": 6, "pff_passCoverage": "Prevent"},
     ])
-    assert detect_prevent(plays).tolist() == [True, False, False, True, False, False, pd.NA, True, False]
+    assert screen_prevent(plays).tolist() == [True, False, False, True, False, False, pd.NA, True, False]
 
 
 def test_snap_alignment_is_direction_relative_and_needs_all_defenders():
@@ -55,8 +65,8 @@ def test_tracking_detects_deep_shell_and_vetoes_a_crowded_line():
         base, {**base, "on_line": 5},
         {**base, "on_line": None, "deep_safeties": None, "defense_personnel": "3 DL, 2 LB, 6 DB"},
     ])
-    assert detect_prevent(plays).tolist() == [False, False, True]
-    assert detect_prevent(plays, use_tracking=True).tolist() == [True, False, True]
+    assert screen_prevent(plays).tolist() == [False, False, True]
+    assert screen_prevent(plays, use_tracking=True).tolist() == [True, False, True]
 
 
 def test_pool_preserves_donor_only_run_assumption_and_normalizes_pass_endpoints():

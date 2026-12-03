@@ -36,7 +36,14 @@ def _count(values: pd.Series) -> pd.Series:
     return values.where(values.between(1, 11) & values.eq(values.round())).astype("Int64")
 
 
-def detect_prevent(plays: pd.DataFrame, *, use_tracking: bool = False) -> pd.Series:
+def detect_prevent(plays: pd.DataFrame) -> pd.Series:
+    """Apply the default light-box rule when all three inputs are available."""
+    known = plays[["bdb_initial_rushers", "ngs_box", "ngs_db"]].notna().all(axis=1)
+    called = plays.bdb_initial_rushers.le(3) & plays.ngs_box.le(4) & plays.ngs_db.ge(6)
+    return called.astype("boolean").where(known).rename("prevent")
+
+
+def screen_prevent(plays: pd.DataFrame, *, use_tracking: bool = False) -> pd.Series:
     """Return a nullable screen; missing alignment can leave a plausible snap unresolved.
 
     The caller supplies clean ordinary snaps and optional FTN/NGS rush counts.

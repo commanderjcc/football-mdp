@@ -1,6 +1,6 @@
 # Situational Prevent detection and transition support
 
-The tracking-assisted screen found 14 of 18 charted Prevent calls on the chronological holdout. The old rule found 13 with fewer false positives. The new screen identifies plausible clips, including designed runs, but the holdout does not support replacing chart labels or treating its candidates as observed transition samples. Prevent remains a selectable defensive action in the reduced model specification. [Issue #36](https://github.com/commanderjcc/test-football-model/issues/36)
+The existing light-box/DB rule remains the better Prevent labeler at the tested thresholds and is the default. On the chronological holdout, tracking found one more PFF positive (14 vs. 13) and added 26 false positives (41 vs. 15). Against NGS, both found 10 positives, and tracking added 19 false positives (37 vs. 18). The tracking-assisted rule is a candidate screen for film review. [Issue #36](https://github.com/commanderjcc/test-football-model/issues/36)
 
 ## Detector
 
@@ -8,7 +8,7 @@ The thresholds are fixed football heuristics with no fitted parameters or holdou
 
 - **Portable rule.** Require six or more defensive backs and a box of at most four defenders, or a box of five with a known rush count of at most four. An observed five or more rushers rules it out. Use valid NGS rush counts first and FTN rush counts when NGS is unavailable. The box and personnel come from NGS throughout. Rush counts are post-snap proxies for front commitment and zeros are treated as unavailable.
 - **Tracking-assisted rule.** With a complete BDB snap, require at most four defenders within two longitudinal yards of the ball and no observed box larger than five. Require either the four-or-fewer box with six or more DBs, or at least two roster safeties 15 yards deep with a light box (at most five) or six or more DBs. Depth is measured toward the offense's target end zone from the ball at the snap. The portable rule covers plays without complete tracking.
-- **Old comparison.** At most three BDB initial rushers, at most four NGS box defenders and at least six NGS DBs. The existing chart-derived labels and exclusive action mapper stay available. [Defensive-action study](../defensive-actions/results.md)
+- **Default light-box/DB labeler.** At most three BDB initial rushers, at most four NGS box defenders and at least six NGS DBs. The rule abstains when any input is missing. PFF charting supplies the observed Prevent outcomes for the endpoint study. [Defensive-action study](../defensive-actions/results.md)
 
 Context is allowed to construct a retrospective **label**. The transition kernel itself must exclude decision-context inputs such as the clock, score, down, yards to go and timeouts. Field position is allowed. These detectors use coverage-independent evidence, but provider differences, post-snap rush assignments and situational selection limit inference about the intended call.
 
@@ -29,6 +29,8 @@ The evaluation uses the existing BDB 2022 release. Weeks 1–6 supply pooling ou
 | NGS, charted throws | Tracking-assisted | 10 / 37 / 2 | 21.3% (6.8–37.5) | 83.3% (50.0–100) |
 
 PFF is the primary reference. FTN supplies a rusher count and screen evidence, with no direct Prevent label in the FTN data. On 1,941 charted holdout runs, PFF has zero positives. Its labels disagree with the one portable candidate and all four tracking-assisted candidates, so run recall is undefined and the detections cannot validate that matchup. The aggregate JSON records denominator and assessment counts. [Results JSON](results.json)
+
+The film-review shortlist includes all four tracking-positive runs and eight other holdout disagreements. It prioritizes plays in the last 30 seconds of either half and includes three tracking-only calls that PFF labels negative and two default-only calls. Score is offense–defense at the snap, and blank fields indicate unavailable labels or abstentions. The charting column records PFF's Prevent status. [Film-review CSV](film-review.csv)
 
 ## Season coverage
 
@@ -54,11 +56,23 @@ The BDB offensive action export supplies FTN screens and tracking-based pass dep
 | Deep pass | 18 / 13 / 14 | 62 / 39 / 59 | 11 / 7 / 10 | 40 / 22 / 39 |
 | Unknown | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 2 / 2 / 2 |
 
-Pool development endpoint counts from charted Prevent with the empirical distribution for the same offensive action and field band against tracking-settled balanced zone. Add 50 times the donor probability to each observed joint event/gain-bin count and divide by the charted endpoint total plus 50. The prior contributes 84.7% to 100% of each estimate. The value 50 is a fixed sensitivity-study setting. An absent donor leaves a cell unresolved. These banded distributions are diagnostics for the endpoint law. A game-tree implementation needs legal endpoint support at the exact state and a full joint transition model.
+Pool development endpoint counts from charted Prevent with the empirical distribution for the same offensive action and field band against tracking-settled balanced zone. The prior strength is the number of donor pseudo-plays. Choose it from 1, 5, 10, 25, 50 and 100 by minimum leave-one-game-out log loss on charted Prevent pass endpoints in weeks 1–6, breaking ties in favor of more pooling. Refit on all of weeks 1–6 and score both the pooled and donor-only predictions on the same charted Prevent pass endpoints from weeks 7–9. Cells without a donor are unscored.
+
+For scoring, mix both predictions with 1% uniform mass over the fixed dropback event/gain-bin support to give unseen endpoints a finite loss. The JSON's per-cell estimates are the empirical pools before that scoring adjustment. The log loss is in natural-log units per play. The 95% intervals resample whole holdout games with scored plays and use the same draws for both models and their paired difference.
+
+Development selected 100 donor pseudo-plays, the top of the candidate grid, with log loss of 2.481 across 19 plays in 17 games. The balanced-zone donor supplies 91.7–100% of each fitted pass estimate before the scoring adjustment. Both predictions scored all 17 eligible holdout endpoints across 12 games.
+
+| Prediction | Holdout log loss | Game-bootstrap 95% CI |
+| --- | ---: | ---: |
+| Pooled Prevent | 2.0136 | 1.4646 to 2.6649 |
+| Balanced-zone donor only | 2.0188 | 1.4874 to 2.6594 |
+| Paired difference (pooled minus donor only) | −0.0052 | −0.0231 to +0.0106 |
+
+The paired interval spans zero, so the holdout leaves the benefit of pooling uncertain.
 
 **Run assumption from #20.** Restrict the run donor to tracking-settled balanced zone and an observed NGS box of at most five. The four bands have 13, 31, 49 and 18 donor endpoints respectively. Run × Prevent is entirely donor-based and the output marks it `assumption_only`. This keeps a solver integration able to identify the assumption. Detector-positive runs contribute no outcomes to the estimates. [Run evidence and assumption in #20](https://github.com/commanderjcc/test-football-model/issues/20)
 
-The one-step sensitivity check lets the offense maximize and the defense minimize the chance of an offensive TD or normal gain of at least 15 yards. Across 25, 50 and 100 prior pseudo-plays, the offense response to Prevent stays short pass at 1–25 yards to goal and deep pass elsewhere. Compared with the balanced-zone prior, the one-step choice favors pooled Prevent in the first three bands and the prior at 76–99 yards to goal. Removing the light-box restriction from the Prevent run donor changes the estimated run risk in the 26–50 band from 12.9% to 4.8%, while leaving the choices unchanged under this utility. This is a descriptive two-defense comparison with a single endpoint utility. Full policy sensitivity across the game tree remains open.
+Full game-tree policy sensitivity is deferred until the reduced-model transition kernel exists. Issue #36 stays open for that analysis. [Issue #36](https://github.com/commanderjcc/test-football-model/issues/36)
 
 ## Reproduce
 
@@ -75,4 +89,4 @@ uv run python scripts/mdp_optimized/report_prevent_detection.py \
   --output /tmp/prevent-local/results.json
 ```
 
-The offense sidecar records the checkout SHA. BDB files and per-play exports stay local. [NFL/Kaggle competition rules](https://www.kaggle.com/competitions/nfl-big-data-bowl-2025/rules) · [nflverse data](https://nflverse.nflverse.com/#data) · [FTN license](https://creativecommons.org/licenses/by-sa/4.0/)
+The report command writes `film-review.csv` beside the results JSON. The offense sidecar records the checkout SHA. Raw BDB files and the full offense label export stay local. [NFL/Kaggle competition rules](https://www.kaggle.com/competitions/nfl-big-data-bowl-2025/rules) · [nflverse data](https://nflverse.nflverse.com/#data) · [FTN license](https://creativecommons.org/licenses/by-sa/4.0/)

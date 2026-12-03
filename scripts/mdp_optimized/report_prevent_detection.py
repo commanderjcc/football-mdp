@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-from collections.abc import Mapping
 from dataclasses import asdict
 from pathlib import Path
 
@@ -13,7 +12,7 @@ import pandas as pd
 from report_defensive_actions import REPLICATES, SEED, read_evidence
 from report_tracking_rushers import WEEKS, read_tracking
 
-from football_transition.core.plays import gain_bin
+from football_transition.core.plays import action_support
 from football_transition.mdp_optimized.defensive_actions.bdb_ngs_chart_rules import BDB_KEY, PLAY_KEY
 from football_transition.mdp_optimized.defensive_actions.bdb_tracking_rushers import (
     rush_counts,
@@ -22,6 +21,7 @@ from football_transition.mdp_optimized.defensive_actions.bdb_tracking_rushers im
 from football_transition.mdp_optimized.defensive_actions.prevent_pooling import PRIOR_STRENGTH, pool_prevent
 from football_transition.mdp_optimized.defensive_actions.situational_prevent import (
     detect_prevent,
+    screen_prevent,
     snap_alignment,
 )
 from football_transition.mdp_optimized.field_position.chronological_endpoints import (
@@ -39,8 +39,9 @@ SEASONS = range(2021, 2026)
 SITUATION = ["qtr", "half_seconds_remaining", "score_differential", "yardline_100"]
 PART = ["defenders_in_box", "defense_personnel", "number_of_pass_rushers"]
 ACTIONS = ("run", "screen", "short_pass", "deep_pass")
-STRENGTHS = (25.0, PRIOR_STRENGTH, 100.0)
-EXPLOSIVE_BIN = gain_bin(15)
+STRENGTHS = (1.0, 5.0, 10.0, 25.0, PRIOR_STRENGTH, 100.0)
+PASS_TARGETS = action_support("dropback")
+PASS_SUPPORT_WEIGHT = 0.01
 
 
 def read_alignment(root: Path, defense: pd.DataFrame) -> pd.DataFrame:
@@ -101,9 +102,8 @@ def bootstrap_detection(frame: pd.DataFrame, truth: pd.Series, prediction: pd.Se
 
 
 def detector_scores(frame: pd.DataFrame) -> dict:
-    old = frame.bdb_initial_rushers.le(3) & frame.ngs_box.le(4) & frame.ngs_db.ge(6)
-    paired = frame[["bdb_initial_rushers", "ngs_box", "ngs_db"]].notna().all(axis=1)
-    predictions = {"old": old.where(paired), "portable": frame.portable, "tracking": frame.tracking}
+    paired = frame.old.notna()
+    predictions = {name: frame[name] for name in ("old", "portable", "tracking")}
     # Compare on the exact old complete-case cohort, as well as all reference plays.
     return {
         "pff_all": {name: bootstrap_detection(frame, frame.bdb_prevent, p) for name, p in predictions.items()},
@@ -127,6 +127,29 @@ def detector_scores(frame: pd.DataFrame) -> dict:
     }
 
 
+def film_review(holdout: pd.DataFrame) -> pd.DataFrame:
+    old, tracking = holdout.old.fillna(False), holdout.tracking.fillna(False)
+    disagreements = holdout.loc[old.ne(tracking)].sort_values(["half_seconds_remaining", *KEY])
+    # Include every flagged run and sample both directions of disagreement.
+    runs = disagreements.loc[disagreements.stratum.eq("run")]
+    non_runs = disagreements.loc[disagreements.stratum.ne("run")]
+    half_end = non_runs.qtr.isin([2, 4]) & non_runs.half_seconds_remaining.le(30)
+    non_runs = pd.concat([non_runs.loc[half_end], non_runs.loc[~half_end]])
+    old_only = non_runs.loc[non_runs.old.fillna(False)].head(2)
+    tracking_only = non_runs.loc[non_runs.tracking.fillna(False)]
+    charted_negative = tracking_only.loc[tracking_only.bdb_prevent.eq(False)].head(3)
+    remaining = max(0, 12 - len(runs) - len(old_only) - len(charted_negative))
+    other = tracking_only.drop(index=charted_negative.index).head(remaining)
+    short_list = pd.concat([runs, charted_negative, other, old_only])
+    return short_list.assign(
+        quarter=short_list.qtr.astype("Int64"),
+        score=short_list.posteam_score.astype("Int64").astype("string") + "-"
+        + short_list.defteam_score.astype("Int64").astype("string"),
+    ).rename(columns={"bdb_prevent": "pff_prevent"})[
+        [*KEY, "quarter", "clock", "score", "stratum", "old", "tracking", "pff_prevent"]
+    ]
+
+
 def support(rows: pd.DataFrame) -> dict:
     return {
         "charted_plays": int(rows.bdb_prevent.sum()),
@@ -138,25 +161,71 @@ def support(rows: pd.DataFrame) -> dict:
     }
 
 
-def explosive_risk(probabilities: Mapping[str, float]) -> float:
-    return sum(
-        p for target, p in probabilities.items()
-        if target.startswith("offense_td|")
-        or (target.startswith("normal|") and target.split("|")[1] >= EXPLOSIVE_BIN)
-    )
-
-
-def one_step_response(values: dict[str, float], prior_values: dict[str, float]) -> dict:
-    # Screen a two-defense decision with a one-step loss, without a rollout.
-    result: dict = {"explosive_or_td": values, "best_offense": None, "best_defense": None}
-    if len(values) == len(ACTIONS):
-        best = max(values, key=values.__getitem__)
-        prevent, zone = values[best], max(prior_values.values())
-        result.update(best_offense=best, prevent_worst_case=prevent, prior_worst_case=zone)
-        result["best_defense"] = (
-            "tie" if np.isclose(prevent, zone) else "prevent" if prevent < zone else "balanced_zone_prior"
+def matchup_counts(rows: pd.DataFrame) -> dict:
+    counts = {}
+    for (field, action), cell in rows.groupby(["field", "offense"], observed=True):
+        donor = cell.defensive_action.eq("balanced_zone")
+        if action == "run":
+            donor &= cell.ngs_box.le(5)
+        counts[field, action] = (
+            cell.loc[cell.bdb_prevent, "target"].value_counts().to_dict(),
+            cell.loc[donor, "target"].value_counts().to_dict(),
         )
-    return result
+    return counts
+
+
+def charted_pass_endpoints(rows: pd.DataFrame) -> pd.DataFrame:
+    return rows.loc[rows.bdb_prevent & rows.offense.isin(ACTIONS[1:]) & rows.target.notna()]
+
+
+def supported_pass_probability(probability: float) -> float:
+    return (1 - PASS_SUPPORT_WEIGHT) * probability + PASS_SUPPORT_WEIGHT / len(PASS_TARGETS)
+
+
+def pass_losses(rows: pd.DataFrame, counts: dict, strength: float) -> pd.DataFrame:
+    losses = []
+    for row in rows.itertuples(index=False):
+        charted, donor = counts.get((row.field, row.offense), ({}, {}))
+        fit = pool_prevent(charted, donor, strength=strength)
+        if fit is None:
+            continue
+        pooled_p = supported_pass_probability(fit.probabilities.get(row.target, 0))
+        donor_p = supported_pass_probability(donor.get(row.target, 0) / fit.prior_plays)
+        losses.append((row.game_id, -np.log(pooled_p), -np.log(donor_p)))
+    return pd.DataFrame(losses, columns=["game_id", "pooled", "donor_only"])
+
+
+def select_strength(development: pd.DataFrame) -> dict:
+    folds = [
+        (rows, matchup_counts(development.loc[development.game_id.ne(game)]))
+        for game, rows in charted_pass_endpoints(development).groupby("game_id")
+    ]
+    scores = {}
+    for strength in STRENGTHS:
+        losses = [pass_losses(rows, counts, strength).pooled.to_numpy() for rows, counts in folds]
+        n = sum(len(fold) for fold in losses)
+        scores[strength] = float(np.concatenate(losses).mean()) if n else None
+    best = min((s for s in STRENGTHS if scores[s] is not None),
+               key=lambda s: (scores[s], -s), default=PRIOR_STRENGTH)
+    return {"strength": best, "log_loss": scores, "scored_plays": n, "games": len(folds)}
+
+
+def bootstrap_pass_losses(losses: pd.DataFrame) -> dict:
+    losses = losses.assign(difference=losses.pooled - losses.donor_only, n=1)
+    by_game = losses.groupby("game_id").sum()
+    result = {"scored_plays": len(losses), "games": len(by_game)}
+    metrics = ["pooled", "donor_only", "difference"]
+    if by_game.empty:
+        return {**result, **dict.fromkeys(metrics)}
+    counts = by_game[[*metrics, "n"]].to_numpy()
+    samples = np.random.default_rng(SEED).integers(len(counts), size=(REPLICATES, len(counts)))
+    totals = counts[samples].sum(axis=1)
+    point = losses[metrics].mean()
+    cis = np.quantile(totals[:, :-1] / totals[:, -1:], [0.025, 0.975], axis=0)
+    return {
+        **result,
+        **{metric: {"point": float(point[metric]), "ci95": cis[:, i].tolist()} for i, metric in enumerate(metrics)},
+    }
 
 
 def matchup_report(frame: pd.DataFrame, raw_path: Path, offense_path: Path) -> dict:
@@ -174,50 +243,34 @@ def matchup_report(frame: pd.DataFrame, raw_path: Path, offense_path: Path) -> d
     )
     development = frame.loc[frame.week.le(6)]
     holdout = frame.loc[frame.week.ge(7)]
-    pools, sensitivity = {}, {}
-    for field, field_rows in development.groupby("field", observed=True):
+    selection = select_strength(development)
+    strength = selection["strength"]
+    counts = matchup_counts(development)
+    test_passes = charted_pass_endpoints(holdout)
+    pools = {}
+    for field in development.field.dropna().sort_values().unique():
         pools[field] = {}
-        risks = {strength: {} for strength in STRENGTHS}
-        prior_risks = {}
-        all_box_run_risk = None
         for action in ACTIONS:
-            cell = field_rows.loc[field_rows.offense.eq(action)]
-            charted = cell.loc[cell.bdb_prevent, "target"].value_counts().to_dict()
-            donor = cell.defensive_action.eq("balanced_zone")
-            if action == "run":
-                all_box = cell.loc[donor, "target"].value_counts(normalize=True)
-                if not all_box.empty:
-                    all_box_run_risk = explosive_risk(all_box.to_dict())
-                donor &= cell.ngs_box.le(5)
-            balanced = cell.loc[donor, "target"].value_counts().to_dict()
-            fit = pool_prevent(charted, balanced)
+            charted, donor = counts.get((field, action), ({}, {}))
+            fit = pool_prevent(charted, donor, strength=strength)
             pools[field][action] = (
                 {"charted_plays": sum(charted.values()), "prior_plays": 0, "probabilities": None}
                 if fit is None else {**asdict(fit), "assumption_only": fit.assumption_only}
-            )
-            if fit is None:
-                continue
-            prior_risks[action] = explosive_risk({
-                target: count / fit.prior_plays for target, count in balanced.items()
-            })
-            for strength in STRENGTHS:
-                estimate = pool_prevent(charted, balanced, strength=strength)
-                assert estimate is not None  # Same donor as the default fit.
-                risks[strength][action] = explosive_risk(estimate.probabilities)
-        sensitivity[field] = {
-            str(strength): one_step_response(values, prior_risks)
-            for strength, values in risks.items()
-        }
-        if all_box_run_risk is not None and "run" in prior_risks:
-            sensitivity[field]["all_box_run_prior"] = one_step_response(
-                {**risks[PRIOR_STRENGTH], "run": all_box_run_risk}, prior_risks,
             )
     return {
         "support": {
             split: {action: support(rows.loc[rows.offense.eq(action)]) for action in (*ACTIONS, "unknown")}
             for split, rows in [("development", development), ("holdout", holdout)]
         },
-        "pools": pools, "one_step_sensitivity": sensitivity,
+        "pools": pools,
+        "pass_endpoints": {
+            "uniform_support_weight": PASS_SUPPORT_WEIGHT,
+            "development_selection": selection,
+            "holdout": {
+                "eligible_plays": len(test_passes),
+                **bootstrap_pass_losses(pass_losses(test_passes, counts, strength)),
+            },
+        },
     }
 
 
@@ -244,8 +297,8 @@ def main() -> None:
     for year in SEASONS:
         frame = read_season(archived[year], participation[year], ftn.get(year))
         frame = frame.merge(alignment, on=PLAY_KEY, how="left", validate="one_to_one")
-        frame["portable"] = detect_prevent(frame)
-        frame["tracking"] = detect_prevent(frame, use_tracking=True)
+        frame["portable"] = screen_prevent(frame)
+        frame["tracking"] = screen_prevent(frame, use_tracking=True)
         seasons[str(year)] = {
             "plays": len(frame), "games": int(frame.game_id.nunique()),
             "run_plays": int(frame.is_run.sum()),
@@ -262,12 +315,15 @@ def main() -> None:
         }
         if year == 2022:
             # Keep the original clean BDB evaluation cohort even where a season filter differs.
-            context = pd.read_parquet(archived[2022], columns=[*KEY, *SITUATION])
+            context = pd.read_parquet(
+                archived[2022], columns=[*KEY, *SITUATION, "time", "posteam_score", "defteam_score"],
+            ).rename(columns={"time": "clock"})
             bdb = bdb.merge(context, on=KEY, validate="one_to_one").merge(
                 alignment, on=PLAY_KEY, how="left", validate="one_to_one",
             )
-            bdb["portable"] = detect_prevent(bdb)
-            bdb["tracking"] = detect_prevent(bdb, use_tracking=True)
+            bdb["old"] = detect_prevent(bdb)
+            bdb["portable"] = screen_prevent(bdb)
+            bdb["tracking"] = screen_prevent(bdb, use_tracking=True)
     holdout = bdb.loc[bdb.week.ge(7)]
     sidecar = args.offense_labels.with_suffix(".json")
     export = json.loads(sidecar.read_text())
@@ -276,6 +332,7 @@ def main() -> None:
              args.offense_labels, args.bdb_root / "players.csv",
              *(args.bdb_root / f"tracking_week_{w}.parquet" for w in WEEKS)]
     write_json(args.output, {
+        "default_labeler": "old",
         "inputs_sha256": {p.name: digest(p) for p in paths},
         "offense_export": export,
         "bootstrap": {"replicates": REPLICATES, "seed": SEED, "unit": "game"},
@@ -287,6 +344,7 @@ def main() -> None:
         "seasons": seasons,
         "matchups": matchup_report(bdb, archived[2022], args.offense_labels),
     })
+    film_review(holdout).to_csv(args.output.with_name("film-review.csv"), index=False)
 
 
 if __name__ == "__main__":
