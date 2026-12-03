@@ -12,6 +12,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold
 
 from football_transition.core.presnap import defense_count, offense_counts
+from football_transition.mdp_optimized.defensive_actions.situational_prevent import screen_prevent
 from football_transition.mdp_optimized.offensive_actions import bdb_route_rules
 
 PLAY_KEY = ["game_id", "play_id"]
@@ -50,15 +51,17 @@ FTN_NUMERIC = [
 FTN_CATEGORICAL = ["ftn_qb_location"]
 OUTCOME_NUMERIC = ["sack", "qb_scramble", "pass_attempt", "air_yards"]
 OUTCOME_CATEGORICAL = ["pass_length", "run_location", "run_gap", "target_route"]
+COVERAGE_BLIND_TIER = "design_ftn_no_ngs_coverage"
 TIERS: dict[str, tuple[list[str], list[str]]] = {
     "design": (STATE + NGS_NUMERIC, NGS_CATEGORICAL),
     "design_ftn": (STATE + NGS_NUMERIC + FTN_NUMERIC, NGS_CATEGORICAL + FTN_CATEGORICAL),
+    COVERAGE_BLIND_TIER: (STATE + NGS_NUMERIC + FTN_NUMERIC, ["offense_formation", *FTN_CATEGORICAL]),
     "outcome_ftn": (
         STATE + NGS_NUMERIC + FTN_NUMERIC + OUTCOME_NUMERIC,
         NGS_CATEGORICAL + FTN_CATEGORICAL + OUTCOME_CATEGORICAL,
     ),
 }
-APPLIED_TIERS = ("design", "design_ftn")
+APPLIED_TIERS = ("design", "design_ftn", COVERAGE_BLIND_TIER)
 ITERATION_GRID = (50, 100, 200, 400)
 SETTINGS = {
     "learning_rate": 0.05, "max_leaf_nodes": 15, "min_samples_leaf": 40, "l2_regularization": 1.0,
@@ -120,8 +123,10 @@ def every_season_fields(
         charted = ftn[FTN_FIELDS].rename(
             columns={"nflverse_game_id": "game_id", "nflverse_play_id": "play_id", **ftn_columns},
         )
-        plays = plays.merge(charted, on=PLAY_KEY, how="left", validate="one_to_one")
+        plays = plays.merge(charted.assign(ftn_charted=True), on=PLAY_KEY, how="left", validate="one_to_one")
+        plays["ftn_charted"] = plays.ftn_charted.eq(True)
     else:
+        plays["ftn_charted"] = False
         for name in ftn_columns.values():
             plays[name] = np.nan
     for name in FTN_NUMERIC:
@@ -166,6 +171,32 @@ def probabilities(model: HistGradientBoostingClassifier, features: pd.DataFrame,
     """Return probabilities in action order, summing legacy run columns into `run`."""
     order = _action_indices(model.classes_, classes)
     return _project_probabilities(model.predict_proba(features), order, len(classes))
+
+
+def apply_situational_prevent(fields: pd.DataFrame, probs: np.ndarray) -> np.ndarray:
+    """Give the portable Prevent label precedence and preserve unresolved rows as unknown."""
+    prevent = screen_prevent(fields.assign(n_pass_rushers=fields.ftn_rushers))
+    known_prevent = prevent.fillna(False).to_numpy(dtype=bool)
+    known_other = (~prevent).fillna(False).to_numpy(dtype=bool)
+    adjusted = np.full_like(probs, np.nan, dtype=float)
+    adjusted[known_prevent] = [1.0, 0.0, 0.0, 0.0]
+    other = probs[known_other, 1:]
+    adjusted[known_other, 0] = 0
+    adjusted[known_other, 1:] = other / other.sum(axis=1, keepdims=True)
+    return adjusted
+
+
+def grouped_probabilities(
+    rows: pd.DataFrame, tier: str, iterations: int, classes: tuple[str, ...], *, folds: int = 5,
+) -> np.ndarray:
+    """Predict development games from fits that exclude each scored game."""
+    probs = np.empty((len(rows), len(classes)))
+    for train, test in GroupKFold(n_splits=folds).split(rows, groups=rows.game_id):
+        training, validation = rows.iloc[train], rows.iloc[test]
+        categories = vocabulary(training, tier)
+        model = fit_imputer(encode(training, tier, categories), training.training_action, iterations)
+        probs[test] = probabilities(model, encode(validation, tier, categories), classes)
+    return probs
 
 
 def log_losses(probs: np.ndarray, truth: np.ndarray) -> np.ndarray:

@@ -1,5 +1,7 @@
 # Protocol: probabilistic play-call labels for seasons without BDB charting (issue #22, option 2)
 
+The [matchup and provider audit](matchup-provider-audit.md) describes the current joint scoring, defense tier by season, and exported Prevent probabilities.
+
 > **2026-12-02** · This change collapsed the five offensive actions to `run`, `screen`, `short_pass`, and `long_pass` (deep pass). Legacy five-class models yield `p_run` by summing `p_interior_run` and `p_outside_run`. Current BDB exports use `run` for fitting and retain nullable `run_direction` and `run_design` as research attributes. The recorded design and results below use the original five classes. [PR #53](https://github.com/commanderjcc/test-football-model/pull/53)
 
 Written before any model was fit or any holdout play was scored.
