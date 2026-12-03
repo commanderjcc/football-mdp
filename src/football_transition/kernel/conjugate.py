@@ -1,0 +1,149 @@
+"""Conjugate Bayesian components of the scrimmage kernel.
+
+These laws depend on the realized mechanism and gain far more than on the
+calls, so each uses a closed-form posterior with partial pooling: the cell
+prior is centered on the pooled estimate with a fixed pseudo-count.
+
+* Out of bounds | play, offense call, gain bin: Beta-Binomial.
+* log live seconds | mechanism, offense call, gain group: Normal-Inverse-Gamma.
+  2022+ only (2021 has no live-time labels).
+* Turnover net gain | interception or lost fumble, offense call: Dirichlet over
+  5-yard bins. A defensive touchdown is censored (net gain <= y - 100); its mass
+  is spread over the censored bins in proportion to the pooled law (one EM step).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+from football_transition.core.dataset import OFFENSE_WEIGHTS
+
+from .data import N_BINS, N_TURNOVER_BINS, TURNOVER_EDGES, TURNOVER_ZONES, gain_bin, turnover_zone
+
+MECH_GROUPS = ("play", "incomplete", "sack", "turnover")
+N_TIME_GROUPS = N_BINS + 3  # play bins, then incomplete, sack, turnover
+OOB_PSEUDO = 20.0
+TIME_KAPPA = 20.0
+TIME_NU = 20.0
+TURNOVER_ALPHA = 30.0
+
+
+def offense_weights(df: pd.DataFrame) -> np.ndarray:
+    return df[list(OFFENSE_WEIGHTS)].to_numpy(float)
+
+
+def time_group(df: pd.DataFrame) -> np.ndarray:
+    mech = df["mechanism"].astype(str).to_numpy()
+    group = gain_bin(df["gain_i"].to_numpy())
+    group = np.where(mech == "incomplete", N_BINS, group)
+    group = np.where(mech == "sack", N_BINS + 1, group)
+    return np.where(np.isin(mech, ["interception", "fumble_lost"]), N_BINS + 2, group)
+
+
+def turnover_bin(gain: np.ndarray) -> np.ndarray:
+    return np.clip(np.searchsorted(TURNOVER_EDGES, gain, side="right") - 1, 0, N_TURNOVER_BINS - 1)
+
+
+@dataclass(frozen=True)
+class ConjugatePosterior:
+    oob_a: np.ndarray  # (4, 17) Beta posterior
+    oob_b: np.ndarray
+    time_mu: np.ndarray  # (4, G) NIG posterior on log seconds
+    time_kappa: np.ndarray
+    time_alpha: np.ndarray
+    time_beta: np.ndarray
+    turnover_alpha: np.ndarray  # (2, zones, 4, T) Dirichlet posterior, [interception, fumble_lost]
+
+    def save(self, path) -> None:
+        np.savez_compressed(path, **self.__dict__)
+
+    @classmethod
+    def load(cls, path) -> ConjugatePosterior:
+        with np.load(path) as f:
+            return cls(**{k: f[k] for k in f.files})
+
+    def draw(self, rng: np.random.Generator) -> dict[str, np.ndarray]:
+        """One joint posterior draw of every conjugate parameter."""
+        sigma2 = 1.0 / rng.gamma(self.time_alpha, 1.0 / self.time_beta)
+        return {
+            "oob": rng.beta(self.oob_a, self.oob_b),
+            "time_mu": rng.normal(self.time_mu, np.sqrt(sigma2 / self.time_kappa)),
+            "time_sigma": np.sqrt(sigma2),
+            "turnover": np.apply_along_axis(rng.dirichlet, -1, self.turnover_alpha),
+        }
+
+    def mean(self) -> dict[str, np.ndarray]:
+        return {
+            "oob": self.oob_a / (self.oob_a + self.oob_b),
+            "time_mu": self.time_mu,
+            "time_sigma": np.sqrt(self.time_beta / (self.time_alpha - 1)),
+            "turnover": self.turnover_alpha / self.turnover_alpha.sum(-1, keepdims=True),
+        }
+
+
+def fit(df: pd.DataFrame) -> ConjugatePosterior:
+    w = offense_weights(df)
+    mech = df["mechanism"].astype(str).to_numpy()
+    event = df["event"].astype(str).to_numpy()
+    gain = df["gain_i"].to_numpy()
+    y = df["y"].to_numpy()
+
+    # Out of bounds on non-scoring ball-carrier plays.
+    play = (mech == "play") & ~np.isin(event, ["offense_td", "safety"])
+    oob = df["out_of_bounds"].fillna(0).to_numpy(float)
+    gb = gain_bin(gain)
+    n = np.stack([np.bincount(gb[play], w[play, o], N_BINS) for o in range(4)])
+    k = np.stack([np.bincount(gb[play], (w[:, o] * oob)[play], N_BINS) for o in range(4)])
+    pooled = (k.sum(0) + 1) / (n.sum(0) + 2)
+    oob_a = OOB_PSEUDO * pooled + k
+    oob_b = OOB_PSEUDO * (1 - pooled) + (n - k)
+
+    # Live seconds on log scale, 2022+ labelled snaps.
+    ok = (df["live_label_status"].astype(str).to_numpy() == "ok") & np.isfinite(df["live_seconds"].to_numpy(float))
+    t = np.log(df["live_seconds"].to_numpy(float)[ok])
+    g = time_group(df)[ok]
+    wt = w[ok]
+    G = N_TIME_GROUPS
+    pooled_n = np.bincount(g, minlength=G).astype(float)
+    pooled_mu = np.bincount(g, t, G) / np.maximum(pooled_n, 1)
+    pooled_var = np.bincount(g, (t - pooled_mu[g]) ** 2, G) / np.maximum(pooled_n - 1, 1)
+    pooled_var = np.where(pooled_n > 1, pooled_var, np.nanmedian(pooled_var[pooled_n > 1]))
+    mu = np.zeros((4, G))
+    kappa = np.zeros((4, G))
+    alpha = np.zeros((4, G))
+    beta = np.zeros((4, G))
+    for o in range(4):
+        nw = np.bincount(g, wt[:, o], G)
+        mean = np.bincount(g, wt[:, o] * t, G) / np.maximum(nw, 1e-12)
+        ss = np.bincount(g, wt[:, o] * (t - mean[g]) ** 2, G)
+        a0 = TIME_NU / 2
+        b0 = a0 * pooled_var
+        kappa[o] = TIME_KAPPA + nw
+        mu[o] = (TIME_KAPPA * pooled_mu + nw * mean) / kappa[o]
+        alpha[o] = a0 + nw / 2
+        beta[o] = b0 + ss / 2 + TIME_KAPPA * nw * (mean - pooled_mu) ** 2 / (2 * kappa[o])
+
+    # Turnover net gain by field zone, defensive TDs censored below y - 100.
+    zone = turnover_zone(y)
+    n_zones = len(TURNOVER_ZONES) + 1
+    turnover_alpha = np.zeros((2, n_zones, 4, N_TURNOVER_BINS))
+    for m, name in enumerate(("interception", "fumble_lost")):
+        for z in range(n_zones):
+            sel = (mech == name) & (zone == z)
+            observed = sel & (event != "defense_td")
+            tb = turnover_bin(gain[observed])
+            pooled_counts = np.bincount(tb, minlength=N_TURNOVER_BINS) + 0.5
+            pooled_law = pooled_counts / pooled_counts.sum()
+            cens = sel & (event == "defense_td")
+            # Bins whose lower edge is at or below y - 100 can reach the offense's own goal line.
+            reach = TURNOVER_EDGES[:-1][None, :] <= (y[cens] - 100)[:, None]
+            reach[:, 0] = True
+            share = np.where(reach, pooled_law, 0.0)
+            share /= share.sum(1, keepdims=True)
+            for o in range(4):
+                counts = np.bincount(tb, w[observed, o], N_TURNOVER_BINS) + w[cens, o] @ share
+                turnover_alpha[m, z, o] = TURNOVER_ALPHA * pooled_law + counts
+    return ConjugatePosterior(oob_a, oob_b, mu, kappa, alpha, beta, turnover_alpha)
