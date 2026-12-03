@@ -1,7 +1,4 @@
-"""Semi-supervised EM for the designed depth of a non-screen dropback.
-
-The weights are experimental pending film validation under #55.
-"""
+"""Semi-supervised EM for the designed depth of a non-screen dropback."""
 
 from dataclasses import dataclass
 
@@ -108,15 +105,21 @@ def fit_latent_pass_depth(
 def weighted_pass_rows(dropbacks: pd.DataFrame, *, probability: str = "p_deep") -> pd.DataFrame:
     """Expand eligible dropbacks into short/deep kernel rows that conserve play mass.
 
-    The weights are experimental pending film validation under #55.
+    Timed nonthrows use the timing label. Other rows use the selected probability.
     Keep joining/context columns supplied by the caller. Route known screens,
     RPOs and any other rows without a posterior before calling this function.
     """
     if {"offense_action", "weight"} & set(dropbacks.columns):
         raise ValueError("Dropbacks already have an action or weight column")
-    p = dropbacks[probability].to_numpy(dtype=float, na_value=np.nan)
+    p = dropbacks[probability].to_numpy(dtype=float, na_value=np.nan, copy=True)
     if not (np.isfinite(p) & (p >= 0) & (p <= 1)).all():
         raise ValueError("Each dropback requires a finite probability in [0, 1]")
+    if "nonthrow_seconds" in dropbacks:
+        timed = dropbacks.nonthrow_seconds.notna().to_numpy()
+        labels = dropbacks.loc[timed, "nonthrow_label"]
+        if not labels.isin(["short_pass", "deep_pass"]).all():
+            raise ValueError("Each timed nonthrow requires a short_pass or deep_pass label")
+        p[timed] = labels.eq("deep_pass").to_numpy(dtype=float)
     return pd.concat([
         dropbacks.assign(offense_action="short_pass", weight=1 - p),
         dropbacks.assign(offense_action="deep_pass", weight=p),
