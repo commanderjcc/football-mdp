@@ -27,7 +27,7 @@ The mapper uses PFF's explicit Prevent, then aggressive, then PFF's Man or Zone 
 
 An earlier version split aggressive into pressure (extra rushers) and run-focused (heavy box), ranked in that order. A heavy-box play then still needed complete rush flags to rule out pressure, so it labeled only 22 held-out runs. Merging the two lets a heavy box settle a run without rush flags. Balanced runs still need both parts known negative, so only 10 runs are balanced.
 
-The [tracking rusher count](../tracking-rushers/results.md) settles the extra-rusher part on runs and labels 1,896 of 1,945 held-out runs. The tables here stay chart-only.
+The [tracking rusher count](../tracking-rushers/results.md) settles the extra-rusher part on runs and labels 1,896 of 1,945 held-out runs. The tables here stay chart-only. *Superseded 2026-12-03 (PR #69, #38): run labels now use the personnel-adjusted box rule only and ignore the rusher count.*
 
 PFF charted 43 Prevent plays across both splits, including five sacks and one scramble. The absence of a charted Prevent on runs leaves that matchup without observed support.
 
