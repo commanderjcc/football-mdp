@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable
 
 from football_transition.core.rules import GameState
@@ -26,7 +27,7 @@ def resolve_snap(
     """
     if state.phase != "scrimmage":
         raise ValueError("The penalty model only resolves scrimmage calls")
-    if offensive_call not in {"run", "screen", "short_pass", "deep_pass"}:
+    if offensive_call not in {"run", "screen", "short_pass", "long_pass"}:
         raise ValueError(f"Unknown scrimmage call: {offensive_call}")
     if isinstance(foul, PresnapFoul):
         return enforce_foul(state, foul)
@@ -38,10 +39,14 @@ def resolve_snap(
     clean = play_state_after
     scored = clean.scores != state.scores
     changed = clean.offense != state.offense
-    # A score stands against a defensive foul (try/kickoff enforcement is out of
-    # scope). An end-of-play foul needs a retained endpoint. A defensive foul on a
-    # turnover, such as DPI on an interception, is weighed like any other.
-    if (scored and foul.side == "defense") or (changed and foul.basis == "end_of_play"):
+    # An offense score stands against a defensive foul, and any score stands
+    # against an offensive dead-ball foul (try/kickoff enforcement is out of
+    # scope). A defensive foul on a turnover, such as DPI on an interception or
+    # roughing on a 4th-down incompletion, is weighed like any other.
+    offense_scored = clean.scores[state.offense] > state.offense_score
+    if (offense_scored and foul.side == "defense") or (
+        foul.side == "offense" and foul.basis == "end_of_play" and (scored or changed)
+    ):
         return clean
 
     enforced = enforce_foul(
@@ -50,13 +55,19 @@ def resolve_snap(
     if accept is not None:
         return enforced if accept(enforced, clean) else clean
 
-    def value(endpoint: GameState, new_series: bool) -> tuple[int, bool, bool, float]:
+    def value(endpoint: GameState, new_series: bool) -> tuple[int, bool, bool, float, float]:
         retains_ball = endpoint.offense == state.offense
         scores = endpoint.scores
         gain = state.yardline_100 - (
             endpoint.yardline_100 if retains_ball else 100 - endpoint.yardline_100
         )
-        return scores[state.offense] - scores[state.defense], retains_ball, retains_ball and new_series, gain
+        # Within a series, compare yards needed per down left before 4th, so
+        # 3rd & 20 beats 4th & 10 but 2nd & 8 beats 1st & 20.
+        need = 0.0
+        if retains_ball and not new_series:
+            need = math.inf if endpoint.down == 4 else endpoint.yards_to_go / (4 - endpoint.down)
+        return (scores[state.offense] - scores[state.defense], retains_ball,
+                retains_ball and new_series, -need, gain)
 
     enforced_gain = state.yardline_100 - enforced.yardline_100
     new_series = foul.auto_first or (

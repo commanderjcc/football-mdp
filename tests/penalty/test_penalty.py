@@ -69,20 +69,20 @@ def test_presnap_whistle_uses_no_live_clock_and_awards_earned_first():
 def test_defensive_foul_keeps_scoring_endpoint():
     state = GameState("BUF", "KC", 35)
     clean = apply_outcome(state, "dropback", TransitionOutcome("offense_td", 35), elapsed_seconds=3)
-    assert resolve_snap(state, "deep_pass", clean, 3, LIVE_FOULS["defense_holding_5"]) == clean
+    assert resolve_snap(state, "long_pass", clean, 3, LIVE_FOULS["defense_holding_5"]) == clean
 
 
 def test_offense_accepts_defensive_foul_on_interception():
     state = GameState("BUF", "KC", 35)
     clean = apply_outcome(state, "dropback", TransitionOutcome("interception", 10), elapsed_seconds=3)
-    result = resolve_snap(state, "deep_pass", clean, 3, LIVE_FOULS["defense_holding_5"])
+    result = resolve_snap(state, "long_pass", clean, 3, LIVE_FOULS["defense_holding_5"])
     assert (result.offense, result.yardline_100, result.down, result.yards_to_go) == ("BUF", 30, 1, 10)
 
 
 def test_defense_declines_offensive_holding_on_interception():
     state = GameState("BUF", "KC", 35)
     clean = apply_outcome(state, "dropback", TransitionOutcome("interception", 10), elapsed_seconds=3)
-    assert resolve_snap(state, "deep_pass", clean, 3, LIVE_FOULS["offense_holding_10"]) == clean
+    assert resolve_snap(state, "long_pass", clean, 3, LIVE_FOULS["offense_holding_10"]) == clean
 
 
 def test_hazard_probabilities_and_caller_rng(tmp_path):
@@ -91,7 +91,7 @@ def test_hazard_probabilities_and_caller_rng(tmp_path):
     model = PenaltyModel.load(path)
     state = GameState("BUF", "KC", 30, down=3, yards_to_go=7)
     assert model.presnap_proba(state) == PenaltyModel.load().predict_proba(state)
-    for call in (None, "run", "screen", "short_pass", "deep_pass"):
+    for call in (None, "run", "screen", "short_pass", "long_pass"):
         law = model.predict_proba(state, call)
         assert sum(law.values()) == pytest.approx(1)
         assert all(0 < p < 1 for p in law.values())
@@ -100,4 +100,41 @@ def test_hazard_probabilities_and_caller_rng(tmp_path):
             model.sample(state, call, rng=b) for _ in range(75)
         ]
     assert model.live_proba(state, "screen") == model.live_proba(state, "short_pass", defensive_call="prevent")
-    assert model.live_proba(state, "deep_pass") == PenaltyModel.load().live_proba(state, "deep_pass")
+    assert model.live_proba(state, "long_pass") == PenaltyModel.load().live_proba(state, "long_pass")
+
+
+def test_defense_declines_holding_that_would_replay_third_down():
+    state = GameState("BUF", "KC", 50, down=3, yards_to_go=10)
+    clean = apply_outcome(state, "dropback", TransitionOutcome("incomplete", 0), elapsed_seconds=5)
+    assert resolve_snap(state, "short_pass", clean, 5, LIVE_FOULS["offense_holding_10"]) == clean
+    first = GameState("BUF", "KC", 50)
+    run = apply_outcome(first, "run", TransitionOutcome("normal", 2), elapsed_seconds=5)
+    held = resolve_snap(first, "run", run, 5, LIVE_FOULS["offense_holding_10"])
+    assert (held.yardline_100, held.down, held.yards_to_go) == (60, 1, 20)
+
+
+def test_roughing_on_fourth_down_incompletion_keeps_ball_from_previous_spot():
+    state = GameState("BUF", "KC", 40, down=4, yards_to_go=6)
+    clean = apply_outcome(state, "dropback", TransitionOutcome("incomplete", 0), elapsed_seconds=5)
+    result = resolve_snap(state, "short_pass", clean, 5, LIVE_FOULS["defense_personal_15"])
+    assert (result.offense, result.yardline_100, result.down, result.yards_to_go) == ("BUF", 25, 1, 10)
+
+
+def test_roughing_on_sack_is_enforced_from_previous_spot():
+    state = GameState("BUF", "KC", 40, down=2)
+    clean = apply_outcome(state, "dropback", TransitionOutcome("sack", -8), elapsed_seconds=5)
+    result = resolve_snap(state, "long_pass", clean, 5, LIVE_FOULS["defense_personal_15"])
+    assert (result.yardline_100, result.down) == (25, 1)
+
+
+def test_offensive_dead_ball_foul_keeps_touchdown():
+    state = GameState("BUF", "KC", 20)
+    clean = apply_outcome(state, "run", TransitionOutcome("offense_td", 20), elapsed_seconds=4)
+    assert resolve_snap(state, "run", clean, 4, LIVE_FOULS["offense_personal_15_dead_ball"]) == clean
+
+
+def test_offense_accepts_defensive_foul_on_pick_six():
+    state = GameState("BUF", "KC", 40)
+    clean = apply_outcome(state, "dropback", TransitionOutcome("defense_td", -60), elapsed_seconds=8)
+    result = resolve_snap(state, "short_pass", clean, 8, LIVE_FOULS["defense_holding_5"])
+    assert (result.offense, result.yardline_100, result.down, result.scores) == ("BUF", 35, 1, state.scores)

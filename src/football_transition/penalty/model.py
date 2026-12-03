@@ -15,7 +15,7 @@ from football_transition.core.rules import GameState
 from .rules import LIVE_FOULS, PRESNAP_FOULS, LiveFoul, PresnapFoul
 
 Stage = Literal["presnap", "live"]
-CALLS = ("run", "short_pass", "deep_pass", "unknown")
+CALLS = ("run", "short_pass", "long_pass", "unknown")
 LABELS = {"presnap": ("none", *PRESNAP_FOULS), "live": ("none", *LIVE_FOULS)}
 LEVELS = {"presnap": (4, 4, 4, 2), "live": (4, 4, 4, 2, len(CALLS))}
 

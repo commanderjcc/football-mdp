@@ -29,5 +29,5 @@ def test_scrimmage_labels_preserve_declines_and_separate_nullified_snaps():
         "offense_presnap_5", "offense_holding_10", "defense_live_5_no_first",
         "offense_personal_15_dead_ball", "none",
     ]
-    assert frame.call.tolist() == ["unknown", "deep_pass", "run", "run", "unknown"]
+    assert frame.call.tolist() == ["unknown", "long_pass", "run", "run", "unknown"]
     assert frame.declined_only.sum() == 1

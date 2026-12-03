@@ -17,7 +17,8 @@ conditional distribution over `LiveFoul` and `None`. DPI outcomes include
 their individual spot-yard probabilities. Both foul types are frozen
 dataclasses. `predict_proba` and `sample` use the pre-snap law when the call
 is omitted and the live law when a call is supplied. Sampling requires the
-caller's NumPy generator.
+caller's NumPy generator. Calls use the MDP vocabulary: `run`, `screen`,
+`short_pass` and `long_pass`.
 
 ```python
 from football_transition.penalty import PenaltyModel, resolve_snap
@@ -40,11 +41,16 @@ def step(state, call, defense_call, home_offense, sample_clean_play, rng, accept
 For eligible live outcomes, the default accepts an enforcement if it is
 strictly better for the non-offending team by score differential, possession,
 new first down and net yards, in that order. The optional value hook receives
-`(enforced_state, clean_state)` and returns whether to accept. A score stands
-against a defensive foul, since enforcement on the try or kickoff is out of
-scope. A defensive foul on a turnover, such as DPI on an interception, is
-weighed like any other, so the offense normally accepts it and keeps the ball.
-Post-play enforcement onto a possession change is treated as declined.
+`(enforced_state, clean_state)` and returns whether to accept. Within a series
+the default compares yards needed per down left before 4th down, so the
+defense declines holding on an incomplete 3rd & 10 (4th & 10 beats 3rd & 20)
+but accepts it after a 2-yard 1st-down run (1st & 20 beats 2nd & 8 for the
+defense). An offense score stands against a defensive foul, and any score or
+change of possession stands against an offensive dead-ball foul, since
+enforcement on the try or kickoff is out of scope. A defensive foul on a
+turnover, such as DPI on an interception or roughing on a 4th-down
+incompletion, is weighed like any other, so the offense normally accepts it
+and keeps the ball.
 The caller can use `enforce_foul` directly for known single-foul administration.
 
 ## Foul catalogue and labels
@@ -60,7 +66,7 @@ The caller can use `enforce_foul` directly for known single-foul administration.
 | `intentional_grounding` | Intentional grounding | Approximate spot of pass | 10 | Loss of down |
 | `defense_pass_interference` | Defensive pass interference | Foul spot | Sampled | Automatic first |
 | `defense_holding_5` | Defensive holding, illegal contact and defensive illegal use of hands | Previous spot | 5 | Automatic first |
-| `defense_personal_15` | Roughing the passer, unnecessary roughness, face mask and other personal or unsportsmanlike fouls | End of play | 15 | Automatic first |
+| `defense_personal_15` | Roughing the passer, unnecessary roughness, face mask and other personal or unsportsmanlike fouls | End of a play the offense keeps past the line; otherwise previous spot | 15 | Automatic first |
 | `defense_live_5_no_first` | Defensive offside and substitution on a snapped play | Previous spot | 5 | Replay or first by yards |
 | `offense_personal_15`, `offense_personal_15_dead_ball` | Offensive personal and unsportsmanlike fouls, including taunting and dangerous blocks | Previous spot or end of play if PBP indicates the play stands | 15 | Replay or keep the play's down result |
 | `offense_live_other`, `defense_live_other` | Remaining parsed types, e.g. offensive illegal use of hands and illegal forward pass | Previous spot | 5 | Replay or first by yards |

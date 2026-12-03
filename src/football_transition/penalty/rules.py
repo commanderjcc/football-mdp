@@ -78,10 +78,16 @@ def enforce_foul(
     to gain (NFL Rule 14), so 2nd & 7 after offensive holding is 2nd & 17.
     """
     spot = state.yardline_100
+    retained = play_state_after is not None and play_state_after.offense == state.offense
     play_stands = foul.basis == "end_of_play"
+    if play_stands and foul.side == "defense":
+        # A defensive personal foul is added to a gain the offense keeps. After a
+        # loss, an incompletion or a change of possession it is enforced from the
+        # previous spot (roughing the passer on a sack or 4th-down incompletion).
+        play_stands = retained and play_state_after.yardline_100 < state.yardline_100
+    elif play_stands and not retained:
+        raise ValueError("End-of-play enforcement requires a retained-possession endpoint")
     if play_stands:
-        if play_state_after is None or play_state_after.offense != state.offense:
-            raise ValueError("End-of-play enforcement requires a retained-possession endpoint")
         spot = play_state_after.yardline_100
 
     if foul.family == "defense_pass_interference":

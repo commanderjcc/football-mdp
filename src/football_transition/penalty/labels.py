@@ -119,7 +119,7 @@ def label_opportunities(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
             match = DEPTH.search(prefix)
             depth = match[1].lower() if match else None
         if dropback:
-            call = f"{depth}_pass" if depth is not None else "unknown"
+            call = {"short": "short_pass", "deep": "long_pass"}.get(depth, "unknown")
         elif row.play_type == "run" or RUN.search(prefix):
             call = "run"
         else:
