@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from football_transition.mdp_optimized.playcall_imputation import matchups
 from football_transition.mdp_optimized.playcall_imputation import nflverse_ftn_boosted_trees as imputer
 
 
@@ -64,6 +65,41 @@ def test_design_tiers_exclude_outcome_fields() -> None:
         numeric, categorical = imputer.TIERS[tier]
         assert not outcome & set(numeric + categorical)
     assert not set(imputer.FTN_NUMERIC) & set(imputer.TIERS["design"][0])
+    assert not {"man_zone", "coverage_type"} & set(imputer.TIERS[imputer.COVERAGE_BLIND_TIER][1])
+
+
+def test_situational_prevent_overrides_charting_and_preserves_unknowns() -> None:
+    fields = imputer.every_season_fields(*synthetic_season())
+    fields["coverage_type"] = "PREVENT"
+    fields.loc[1:, "half_seconds_remaining"] = 45
+    fields.loc[1:, "qtr"] = 2
+    fields.loc[1, "defense_personnel"] = "3 DL, 2 LB, 6 DB"
+    fields.loc[1, "defenders_in_box"] = 4
+    fields.loc[1, "number_of_pass_rushers"] = 4
+    fields.loc[2, "defense_personnel"] = None
+    probs = np.tile([0.2, 0.4, 0.3, 0.1], (3, 1))
+    actual = imputer.apply_situational_prevent(fields, probs)
+    np.testing.assert_allclose(actual[0], [0, 0.5, 0.375, 0.125])
+    np.testing.assert_allclose(actual[1], [1, 0, 0, 0])
+    assert np.isnan(actual[2]).all()
+
+
+def test_joint_assessment_preserves_empty_cells_and_compares_paired_games() -> None:
+    offense = np.tile([0.5, 0.5, 0, 0], (4, 1))
+    defense = np.tile([0, 0.5, 0, 0.5], (4, 1))
+    truth = np.array([1, 1, 7, 7])
+    product = matchups.product(offense, defense)
+    corrected = matchups.reweight(product, matchups.matchup_weights(product, truth))
+    np.testing.assert_allclose(corrected.sum(axis=1), 1)
+    assert not corrected[:, 0].any()
+    result = matchups.assess(
+        pd.Series(["G1", "G1", "G2", "G2"]), truth,
+        {"product": product, "reweighted": corrected}, replicates=50, seed=22,
+    )
+    assert result["games"] == 2
+    assert result["observed_cells"]["run/aggressive"] == {"count": 2, "ci95": [0, 4]}
+    assert result["observed_cells"]["run/prevent"] == {"count": 0, "ci95": [0, 0]}
+    assert result["models"]["reweighted"]["improvement_ci95"][0] > 0
 
 
 def test_unseen_categories_become_missing() -> None:
