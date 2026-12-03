@@ -84,7 +84,9 @@ def enforce_foul(
         # A defensive personal foul is added to a gain the offense keeps. After a
         # loss, an incompletion or a change of possession it is enforced from the
         # previous spot (roughing the passer on a sack or 4th-down incompletion).
-        play_stands = retained and play_state_after.yardline_100 < state.yardline_100
+        # A safety's free-kick setup is not a dead-ball spot either.
+        play_stands = (retained and play_state_after.phase == "scrimmage"
+                       and play_state_after.yardline_100 < state.yardline_100)
     elif play_stands and not retained:
         raise ValueError("End-of-play enforcement requires a retained-possession endpoint")
     if play_stands:

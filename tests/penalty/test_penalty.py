@@ -138,3 +138,10 @@ def test_offense_accepts_defensive_foul_on_pick_six():
     clean = apply_outcome(state, "dropback", TransitionOutcome("defense_td", -60), elapsed_seconds=8)
     result = resolve_snap(state, "short_pass", clean, 8, LIVE_FOULS["defense_holding_5"])
     assert (result.offense, result.yardline_100, result.down, result.scores) == ("BUF", 35, 1, state.scores)
+
+
+def test_defensive_personal_foul_on_safety_uses_previous_spot():
+    state = GameState("BUF", "KC", 95)
+    clean = apply_outcome(state, "dropback", TransitionOutcome("safety", -5), elapsed_seconds=4)
+    result = resolve_snap(state, "short_pass", clean, 4, LIVE_FOULS["defense_personal_15"])
+    assert (result.offense, result.yardline_100, result.down, result.scores) == ("BUF", 80, 1, state.scores)

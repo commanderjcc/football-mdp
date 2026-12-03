@@ -50,7 +50,10 @@ change of possession stands against an offensive dead-ball foul, since
 enforcement on the try or kickoff is out of scope. A defensive foul on a
 turnover, such as DPI on an interception or roughing on a 4th-down
 incompletion, is weighed like any other, so the offense normally accepts it
-and keeps the ball.
+and keeps the ball. Because the clean endpoint is a `GameState`, a short
+4th-down gain that fails to convert looks like a change of possession, so a
+defensive personal foul on it is enforced from the previous spot rather than
+the dead-ball spot (a few yards short, and rare).
 The caller can use `enforce_foul` directly for known single-foul administration.
 
 ## Foul catalogue and labels
