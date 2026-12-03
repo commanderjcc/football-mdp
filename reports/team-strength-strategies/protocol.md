@@ -95,3 +95,31 @@ while improving event NLL. The factorized, tilt-based model replaced it.
 - Intervals are not adjusted for the five comparisons. Action splits, event
   NLL and yards results are descriptive and do not change the
   recommendation.
+
+## Addendum: game-dominance rating (added after 2024 was scored)
+
+`dominance_rating` (module `game_dominance`) was added on 2026-12-02, after
+the results above were published. The 2024 holdout had already been scored,
+so its result is descriptive only. It is excluded from the decision rule
+(`PREREGISTERED` in the script), and the five pre-registered comparisons
+and the recommendation are unchanged.
+
+- **Per-game input.** Game dominance from [Arctic/dominance](https://forgejo.tail15dad5.ts.net/Arctic/dominance)
+  at revision `0c6e4cb95d807e58ffbada9215786adae4efc69f`: 0.5
+  plus the area of the lead the eventual winner never gave back, from an
+  in-game home win-probability network, reported from the home side. Tied
+  timestamps are spread independently within each game, including its final
+  timestamp group.
+- **Network.** Retrained with dominance's own trainer on 2016–2020 only, so
+  no result from the 2021 season onward reaches it. The 2020 postseason
+  ended on February 7, 2021, the latest training game date. Forecasts must
+  be strictly later than that date.
+- **Rating.** Before each calendar date, a weighted ridge fits
+  `logit(dominance) ~ home_advantage + strength_home − strength_away` on
+  games from strictly earlier dates, with the shared 180-day half-life, an
+  unpenalized home term, and a penalty worth 4 current-weight games per team.
+  These settings were chosen before any run and were not tuned.
+- **Features.** The posteam's rating and its opponent's rating
+  (`dominance_for`, `dominance_against`), scored by the same kernel.
+- dominance's PyMC weekly strengths are not used. They are a full-season
+  smoother, so a week's strength already reflects later games.
