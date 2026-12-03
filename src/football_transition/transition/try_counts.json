@@ -1,0 +1,20 @@
+{
+  "source": "nflverse play_by_play",
+  "seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "counts": {
+    "extra_point": {
+      "made": 6118,
+      "attempts": 6438
+    },
+    "two_point": {
+      "made": 334,
+      "attempts": 698
+    }
+  }
+}
