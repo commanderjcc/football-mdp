@@ -1,5 +1,7 @@
 # Offensive action labeling protocol
 
+> **2026-12-02** · This change collapsed the five-action vocabulary to four. The MDP actions are `run`, `screen`, `short_pass`, and `long_pass` (deep pass). BDB run direction and design remain available as research attributes. The recorded results below use the original vocabulary. [PR #53](https://github.com/commanderjcc/test-football-model/pull/53)
+
 Use the 2025 Big Data Bowl (BDB) release, which covers the first nine weeks of the 2022 regular season. Split by whole games in chronological order. Weeks 1–6 are development for source semantics and rule definition. Weeks 7–9 are a retrospective holdout. The earlier project audit had already seen aggregate BDB availability. No 2025 season records or transition model fitting enter this study.
 
 ## Cohort and input boundaries

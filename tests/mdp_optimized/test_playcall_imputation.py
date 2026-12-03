@@ -87,6 +87,20 @@ def test_probabilities_follow_the_fixed_order_and_zero_absent_actions() -> None:
     assert imputer.log_losses(probs, np.array([0, 2]))[1] == pytest.approx(-np.log(imputer.EPSILON))
 
 
+def test_legacy_run_probabilities_are_summed_in_the_four_action_order() -> None:
+    class LegacyModel:
+        classes_ = np.array(["screen", "interior_run", "long_pass", "outside_run", "short_pass"])
+
+        def predict_proba(self, features):
+            return np.tile([0.1, 0.2, 0.15, 0.3, 0.25], (len(features), 1))
+
+    assert imputer.OFFENSIVE_ACTIONS == ("run", "screen", "short_pass", "long_pass")
+    features = pd.DataFrame({"x": [0, 1]})
+    probs = imputer.probabilities(LegacyModel(), features, imputer.OFFENSIVE_ACTIONS)
+    np.testing.assert_allclose(probs, [[0.5, 0.1, 0.25, 0.15]] * 2)
+    np.testing.assert_allclose(probs.sum(axis=1), 1)
+
+
 def test_top_label_calibration() -> None:
     probs = np.array([[0.75, 0.25]] * 4)
     ece, table = imputer.top_label_calibration(probs, np.array([0, 0, 0, 1]))
