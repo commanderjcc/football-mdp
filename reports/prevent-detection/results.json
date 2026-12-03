@@ -1,0 +1,1015 @@
+{
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 42,
+    "unit": "game"
+  },
+  "default_labeler": "old",
+  "holdout": {
+    "games": 42,
+    "ngs_throws": {
+      "old": {
+        "assessed": 2555,
+        "fn": 2,
+        "fp": 18,
+        "games": 42,
+        "plays": 2558,
+        "positive_games": 8,
+        "precision": {
+          "ci95": [
+            0.13636363636363635,
+            0.5666891891891891
+          ],
+          "defined_draws": 2000,
+          "point": 0.35714285714285715
+        },
+        "recall": {
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "defined_draws": 2000,
+          "point": 0.8333333333333334
+        },
+        "tp": 10
+      },
+      "portable": {
+        "assessed": 2558,
+        "fn": 3,
+        "fp": 48,
+        "games": 42,
+        "plays": 2558,
+        "positive_games": 8,
+        "precision": {
+          "ci95": [
+            0.037037037037037035,
+            0.2917025862068964
+          ],
+          "defined_draws": 2000,
+          "point": 0.15789473684210525
+        },
+        "recall": {
+          "ci95": [
+            0.3333333333333333,
+            1.0
+          ],
+          "defined_draws": 2000,
+          "point": 0.75
+        },
+        "tp": 9
+      },
+      "tracking": {
+        "assessed": 2558,
+        "fn": 2,
+        "fp": 37,
+        "games": 42,
+        "plays": 2558,
+        "positive_games": 8,
+        "precision": {
+          "ci95": [
+            0.0681439393939394,
+            0.37505896226415064
+          ],
+          "defined_draws": 2000,
+          "point": 0.2127659574468085
+        },
+        "recall": {
+          "ci95": [
+            0.5,
+            1.0
+          ],
+          "defined_draws": 2000,
+          "point": 0.8333333333333334
+        },
+        "tp": 10
+      }
+    },
+    "pff_all": {
+      "old": {
+        "assessed": 2885,
+        "fn": 5,
+        "fp": 15,
+        "games": 42,
+        "plays": 4810,
+        "positive_games": 12,
+        "precision": {
+          "ci95": [
+            0.23529411764705882,
+            0.6296783625730992
+          ],
+          "defined_draws": 2000,
+          "point": 0.4642857142857143
+        },
+        "recall": {
+          "ci95": [
+            0.42857142857142855,
+            0.9285714285714286
+          ],
+          "defined_draws": 2000,
+          "point": 0.7222222222222222
+        },
+        "tp": 13
+      },
+      "portable": {
+        "assessed": 4809,
+        "fn": 8,
+        "fp": 53,
+        "games": 42,
+        "plays": 4810,
+        "positive_games": 12,
+        "precision": {
+          "ci95": [
+            0.04613636363636364,
+            0.2923275862068965
+          ],
+          "defined_draws": 2000,
+          "point": 0.15873015873015872
+        },
+        "recall": {
+          "ci95": [
+            0.25,
+            0.8
+          ],
+          "defined_draws": 2000,
+          "point": 0.5555555555555556
+        },
+        "tp": 10
+      },
+      "tracking": {
+        "assessed": 4810,
+        "fn": 4,
+        "fp": 41,
+        "games": 42,
+        "plays": 4810,
+        "positive_games": 12,
+        "precision": {
+          "ci95": [
+            0.1224365355898457,
+            0.39396745230078545
+          ],
+          "defined_draws": 2000,
+          "point": 0.2545454545454545
+        },
+        "recall": {
+          "ci95": [
+            0.5211956521739131,
+            1.0
+          ],
+          "defined_draws": 2000,
+          "point": 0.7777777777777778
+        },
+        "tp": 14
+      }
+    },
+    "pff_old_complete": {
+      "old": {
+        "assessed": 2885,
+        "fn": 4,
+        "fp": 15,
+        "games": 42,
+        "plays": 2885,
+        "positive_games": 12,
+        "precision": {
+          "ci95": [
+            0.23529411764705882,
+            0.6296783625730992
+          ],
+          "defined_draws": 2000,
+          "point": 0.4642857142857143
+        },
+        "recall": {
+          "ci95": [
+            0.44427083333333334,
+            0.956567028985507
+          ],
+          "defined_draws": 2000,
+          "point": 0.7647058823529411
+        },
+        "tp": 13
+      },
+      "portable": {
+        "assessed": 2885,
+        "fn": 7,
+        "fp": 53,
+        "games": 42,
+        "plays": 2885,
+        "positive_games": 12,
+        "precision": {
+          "ci95": [
+            0.04613636363636364,
+            0.2923275862068965
+          ],
+          "defined_draws": 2000,
+          "point": 0.15873015873015872
+        },
+        "recall": {
+          "ci95": [
+            0.2631578947368421,
+            0.8181818181818182
+          ],
+          "defined_draws": 2000,
+          "point": 0.5882352941176471
+        },
+        "tp": 10
+      },
+      "tracking": {
+        "assessed": 2885,
+        "fn": 3,
+        "fp": 38,
+        "games": 42,
+        "plays": 2885,
+        "positive_games": 12,
+        "precision": {
+          "ci95": [
+            0.13333333333333333,
+            0.4138141295206054
+          ],
+          "defined_draws": 2000,
+          "point": 0.2692307692307692
+        },
+        "recall": {
+          "ci95": [
+            0.6153846153846154,
+            1.0
+          ],
+          "defined_draws": 2000,
+          "point": 0.8235294117647058
+        },
+        "tp": 14
+      }
+    },
+    "pff_runs": {
+      "old": {
+        "assessed": 24,
+        "fn": 0,
+        "fp": 0,
+        "games": 42,
+        "plays": 1941,
+        "positive_games": 0,
+        "precision": {
+          "ci95": null,
+          "defined_draws": 0,
+          "point": null
+        },
+        "recall": {
+          "ci95": null,
+          "defined_draws": 0,
+          "point": null
+        },
+        "tp": 0
+      },
+      "portable": {
+        "assessed": 1940,
+        "fn": 0,
+        "fp": 1,
+        "games": 42,
+        "plays": 1941,
+        "positive_games": 0,
+        "precision": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1277,
+          "point": 0.0
+        },
+        "recall": {
+          "ci95": null,
+          "defined_draws": 0,
+          "point": null
+        },
+        "tp": 0
+      },
+      "tracking": {
+        "assessed": 1941,
+        "fn": 0,
+        "fp": 4,
+        "games": 42,
+        "plays": 1941,
+        "positive_games": 0,
+        "precision": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1974,
+          "point": 0.0
+        },
+        "recall": {
+          "ci95": null,
+          "defined_draws": 0,
+          "point": null
+        },
+        "tp": 0
+      }
+    },
+    "plays": 4823,
+    "tracking_plays": 4823,
+    "weeks": [
+      7,
+      8,
+      9
+    ]
+  },
+  "inputs_sha256": {
+    "ftn_charting_2022.parquet": "2846ef9bcc5f7298a5c783fb9a5edc85b3820c0b4943bf60a1217398e412985b",
+    "ftn_charting_2023.parquet": "162f0f48a8fca23f86a334c78e27f8daa7443e6b383beada0416b65c593b2c0e",
+    "ftn_charting_2024.parquet": "9396c95effac1a81cc30efcf9c4c87ab89855548ae605404318ae949d4356119",
+    "ftn_charting_2025.parquet": "2ee4b11962f4c91d426e0edeca5bbded078616ce0efab0710aa2b40b4cfad898",
+    "offense.parquet": "2060d9b342650abf6191e27b7cfbb698cc3d370af3944d150c7c92aaad58aec4",
+    "pbp_participation_2021.parquet": "bc16b14c7043e780f995f914331e2f7ebd6661d024e61a2c892d560af04d9af1",
+    "pbp_participation_2022.parquet": "5f8d349316bf68de487ee0eb926706e65f5a8e37078c1faa37cb07cda2bf9e5e",
+    "pbp_participation_2023.parquet": "b157736972248e6f71e0c5ad6c1010b71375a500a63944dc4956c65de263e5a6",
+    "pbp_participation_2024.parquet": "5e8cf1f6a11bb2be573c3db1533c28a5658907302d1ad45ca769a4ca35890d7c",
+    "pbp_participation_2025.parquet": "3b26b9487267f011fdbafbce133800ce964c963fdb8b27725abf65663cc46e0f",
+    "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+    "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+    "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+    "play_by_play_2025.parquet": "4137176d4fd558c95a9d857509452ac22c1b3d043a963471aff5fb66c666c7ce",
+    "player_play.csv": "4dfeba939d0b56e9fca6044c1df709879a22ed239389e155afba571915bd5852",
+    "players.csv": "dc2b5f923e84a16d789d999e88aea670b5495436ab88c24aef7b97b07d723626",
+    "plays.csv": "a103cbc3a1ddf7678cb6d77ea5f9919c4292b5d55c7876f7cad6cce3d62dca04",
+    "tracking_week_1.parquet": "4d52adbb1606ffe2b2b808568071aea00f01b168af900d2c32332950f6f66743",
+    "tracking_week_2.parquet": "19411e574108e6e19a5e51f8d1f308af46be1e39e0c13cc7bb35d33daf0217f3",
+    "tracking_week_3.parquet": "98b554b2a67f2dc9f245d1159fd6c0a6b9936cf09587034ed6f82db6f0510153",
+    "tracking_week_4.parquet": "d162269c8026d02dd9bc3f2802b00031898d50a549dba19f22d957d22ca30141",
+    "tracking_week_5.parquet": "082e0e5e994e6bc1b3197f7fd5d14a7a8103eed2e3ab60cf45c3ee26680e968e",
+    "tracking_week_6.parquet": "5e025f27edf76c145141ca826ecc6852e8feef18a9eaad2eb0e75ee6398c10bb",
+    "tracking_week_7.parquet": "aa6cd545ce24e1de4325729a18c1a1a6aa5039f6e4d3b1e1708e2055e8d892de",
+    "tracking_week_8.parquet": "25a6718ea4ffb21536cb6f5b2fd5f35fde661126aea03d5c1928fa371dc318d9",
+    "tracking_week_9.parquet": "b8c4675c2e58aa20c50f231dfcd75bf1a82a94512511c90ccbce1ebad04f0e08"
+  },
+  "matchups": {
+    "pass_endpoints": {
+      "development_selection": {
+        "games": 17,
+        "log_loss": {
+          "1.0": 3.02029448215084,
+          "5.0": 2.640772712900293,
+          "10.0": 2.5597503433207165,
+          "25.0": 2.506138555251417,
+          "50.0": 2.488891617540296,
+          "100.0": 2.480947122343487
+        },
+        "scored_plays": 19,
+        "strength": 100.0
+      },
+      "holdout": {
+        "difference": {
+          "ci95": [
+            -0.023073140523812416,
+            0.01059605804344872
+          ],
+          "point": -0.005236970402279047
+        },
+        "donor_only": {
+          "ci95": [
+            1.4873882724006504,
+            2.659423889542503
+          ],
+          "point": 2.01884785999607
+        },
+        "eligible_plays": 17,
+        "games": 12,
+        "pooled": {
+          "ci95": [
+            1.4645703942188641,
+            2.664930249454298
+          ],
+          "point": 2.0136108895937905
+        },
+        "scored_plays": 17
+      },
+      "uniform_support_weight": 0.01
+    },
+    "pools": {
+      "1\u201325": {
+        "deep_pass": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 119,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "fumble_lost|b01": 0.008403361344537815,
+            "fumble_lost|b10": 0.008403361344537815,
+            "incomplete|b04": 0.42857142857142855,
+            "interception|b00": 0.008403361344537815,
+            "interception|b12": 0.008403361344537815,
+            "normal|b07": 0.05042016806722689,
+            "normal|b08": 0.025210084033613446,
+            "normal|b09": 0.08403361344537816,
+            "normal|b10": 0.09243697478991596,
+            "normal|b11": 0.14285714285714288,
+            "normal|b12": 0.025210084033613446,
+            "offense_td|b11": 0.025210084033613446,
+            "offense_td|b12": 0.008403361344537815,
+            "offense_td|b13": 0.03361344537815126,
+            "sack|b01": 0.03361344537815126,
+            "sack|b02": 0.01680672268907563
+          }
+        },
+        "run": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 13,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "normal|b02": 0.07692307692307693,
+            "normal|b04": 0.07692307692307693,
+            "normal|b06": 0.07692307692307693,
+            "normal|b07": 0.23076923076923075,
+            "normal|b08": 0.07692307692307693,
+            "normal|b09": 0.07692307692307693,
+            "normal|b10": 0.3076923076923077,
+            "normal|b11": 0.07692307692307693
+          }
+        },
+        "screen": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 21,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "incomplete|b04": 0.09523809523809523,
+            "normal|b02": 0.09523809523809523,
+            "normal|b03": 0.047619047619047616,
+            "normal|b04": 0.14285714285714288,
+            "normal|b09": 0.14285714285714288,
+            "normal|b10": 0.33333333333333337,
+            "normal|b11": 0.047619047619047616,
+            "offense_td|b12": 0.047619047619047616,
+            "offense_td|b13": 0.047619047619047616
+          }
+        },
+        "short_pass": {
+          "assumption_only": false,
+          "charted_plays": 2,
+          "prior_plays": 184,
+          "prior_weight": 0.9803921568627451,
+          "probabilities": {
+            "fumble_lost|b01": 0.005328218243819267,
+            "fumble_lost|b10": 0.010656436487638534,
+            "incomplete|b04": 0.3188405797101449,
+            "interception|b07": 0.005328218243819267,
+            "interception|b11": 0.005328218243819267,
+            "normal|b02": 0.005328218243819267,
+            "normal|b03": 0.005328218243819267,
+            "normal|b04": 0.015984654731457798,
+            "normal|b05": 0.015984654731457798,
+            "normal|b06": 0.05328218243819267,
+            "normal|b07": 0.026641091219096334,
+            "normal|b08": 0.026641091219096334,
+            "normal|b09": 0.11722080136402388,
+            "normal|b10": 0.1483375959079284,
+            "normal|b11": 0.11722080136402388,
+            "normal|b12": 0.010656436487638534,
+            "normal|b13": 0.010656436487638534,
+            "offense_td|b09": 0.005328218243819267,
+            "offense_td|b10": 0.005328218243819267,
+            "offense_td|b11": 0.021312872975277068,
+            "offense_td|b12": 0.042625745950554135,
+            "offense_td|b13": 0.010656436487638534,
+            "sack|b00": 0.005328218243819267,
+            "sack|b01": 0.005328218243819267,
+            "sack|b02": 0.005328218243819267
+          }
+        }
+      },
+      "26\u201350": {
+        "deep_pass": {
+          "assumption_only": false,
+          "charted_plays": 3,
+          "prior_plays": 321,
+          "prior_weight": 0.970873786407767,
+          "probabilities": {
+            "defense_td|b00": 0.0030245289296192118,
+            "fumble_lost|b09": 0.0030245289296192118,
+            "incomplete|b04": 0.36118924477512626,
+            "interception|b00": 0.0030245289296192118,
+            "interception|b02": 0.0030245289296192118,
+            "interception|b05": 0.0030245289296192118,
+            "interception|b12": 0.0030245289296192118,
+            "interception|b13": 0.0060490578592384235,
+            "interception|b15": 0.0060490578592384235,
+            "normal|b05": 0.009073586788857635,
+            "normal|b06": 0.012098115718476847,
+            "normal|b07": 0.024196231436953694,
+            "normal|b08": 0.030245289296192118,
+            "normal|b09": 0.06653963645162266,
+            "normal|b10": 0.10585851253667242,
+            "normal|b11": 0.10649366361189244,
+            "normal|b12": 0.09073586788857635,
+            "normal|b13": 0.06653963645162266,
+            "normal|b14": 0.015122644648096059,
+            "normal|b15": 0.0060490578592384235,
+            "offense_td|b14": 0.0060490578592384235,
+            "offense_td|b15": 0.012098115718476847,
+            "sack|b01": 0.04234340501466896,
+            "sack|b02": 0.012098115718476847,
+            "sack|b04": 0.0030245289296192118
+          }
+        },
+        "run": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 31,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "normal|b02": 0.03225806451612903,
+            "normal|b03": 0.06451612903225806,
+            "normal|b04": 0.03225806451612903,
+            "normal|b05": 0.06451612903225806,
+            "normal|b06": 0.03225806451612903,
+            "normal|b07": 0.0967741935483871,
+            "normal|b08": 0.0967741935483871,
+            "normal|b09": 0.12903225806451613,
+            "normal|b10": 0.1935483870967742,
+            "normal|b11": 0.12903225806451613,
+            "normal|b12": 0.12903225806451613
+          }
+        },
+        "screen": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 83,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "incomplete|b04": 0.10843373493975904,
+            "normal|b01": 0.012048192771084338,
+            "normal|b02": 0.08433734939759036,
+            "normal|b03": 0.03614457831325301,
+            "normal|b04": 0.03614457831325301,
+            "normal|b05": 0.024096385542168676,
+            "normal|b06": 0.024096385542168676,
+            "normal|b07": 0.04819277108433735,
+            "normal|b08": 0.04819277108433735,
+            "normal|b09": 0.1686746987951807,
+            "normal|b10": 0.14457831325301204,
+            "normal|b11": 0.14457831325301204,
+            "normal|b12": 0.04819277108433735,
+            "normal|b13": 0.060240963855421686,
+            "normal|b14": 0.012048192771084338
+          }
+        },
+        "short_pass": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 372,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "fumble_lost|b00": 0.005376344086021505,
+            "fumble_lost|b10": 0.0026881720430107525,
+            "fumble_lost|b11": 0.0026881720430107525,
+            "incomplete|b04": 0.23118279569892472,
+            "interception|b00": 0.0026881720430107525,
+            "interception|b02": 0.0026881720430107525,
+            "interception|b07": 0.0026881720430107525,
+            "interception|b08": 0.0026881720430107525,
+            "interception|b09": 0.0026881720430107525,
+            "interception|b11": 0.005376344086021505,
+            "normal|b02": 0.008064516129032258,
+            "normal|b03": 0.0026881720430107525,
+            "normal|b04": 0.016129032258064516,
+            "normal|b05": 0.02956989247311828,
+            "normal|b06": 0.026881720430107524,
+            "normal|b07": 0.02956989247311828,
+            "normal|b08": 0.05645161290322581,
+            "normal|b09": 0.1424731182795699,
+            "normal|b10": 0.15591397849462366,
+            "normal|b11": 0.12634408602150538,
+            "normal|b12": 0.05645161290322581,
+            "normal|b13": 0.03763440860215054,
+            "normal|b14": 0.0026881720430107525,
+            "normal|b15": 0.0026881720430107525,
+            "offense_td|b13": 0.0026881720430107525,
+            "sack|b00": 0.0026881720430107525,
+            "sack|b01": 0.03225806451612903,
+            "sack|b02": 0.005376344086021505,
+            "sack|b04": 0.0026881720430107525
+          }
+        }
+      },
+      "51\u201375": {
+        "deep_pass": {
+          "assumption_only": false,
+          "charted_plays": 9,
+          "prior_plays": 581,
+          "prior_weight": 0.9174311926605505,
+          "probabilities": {
+            "defense_td|b00": 0.0031581108181086073,
+            "fumble_lost|b00": 0.0015790554090543037,
+            "fumble_lost|b02": 0.0015790554090543037,
+            "fumble_lost|b13": 0.0015790554090543037,
+            "incomplete|b04": 0.32852247785374783,
+            "interception|b00": 0.0015790554090543037,
+            "interception|b02": 0.0015790554090543037,
+            "interception|b05": 0.0015790554090543037,
+            "interception|b09": 0.0015790554090543037,
+            "interception|b10": 0.0031581108181086073,
+            "interception|b11": 0.0015790554090543037,
+            "interception|b12": 0.0031581108181086073,
+            "interception|b13": 0.0015790554090543037,
+            "interception|b14": 0.006316221636217215,
+            "interception|b15": 0.0015790554090543037,
+            "normal|b01": 0.0015790554090543037,
+            "normal|b04": 0.006316221636217215,
+            "normal|b05": 0.007895277045271518,
+            "normal|b06": 0.011053387863380127,
+            "normal|b07": 0.01263244327243443,
+            "normal|b08": 0.018948664908651644,
+            "normal|b09": 0.07579465963460658,
+            "normal|b10": 0.10263860158852975,
+            "normal|b11": 0.12128724596946107,
+            "normal|b12": 0.07105749340744366,
+            "normal|b13": 0.08023180533404917,
+            "normal|b14": 0.03000205277203177,
+            "normal|b15": 0.022106775726760255,
+            "normal|b16": 0.0031581108181086073,
+            "offense_td|b15": 0.004737166227162911,
+            "offense_td|b16": 0.004737166227162911,
+            "sack|b00": 0.010753367335659809,
+            "sack|b01": 0.03759730928958297,
+            "sack|b02": 0.014211498681488733,
+            "sack|b04": 0.0031581108181086073
+          }
+        },
+        "run": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 49,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "normal|b01": 0.020408163265306124,
+            "normal|b04": 0.10204081632653061,
+            "normal|b05": 0.0816326530612245,
+            "normal|b06": 0.04081632653061225,
+            "normal|b07": 0.12244897959183673,
+            "normal|b08": 0.12244897959183673,
+            "normal|b09": 0.20408163265306123,
+            "normal|b10": 0.1836734693877551,
+            "normal|b11": 0.0816326530612245,
+            "normal|b12": 0.04081632653061225
+          }
+        },
+        "screen": {
+          "assumption_only": false,
+          "charted_plays": 1,
+          "prior_plays": 140,
+          "prior_weight": 0.9900990099009901,
+          "probabilities": {
+            "fumble_lost|b04": 0.007072135785007073,
+            "fumble_lost|b08": 0.007072135785007073,
+            "incomplete|b04": 0.13012729844413012,
+            "normal|b02": 0.021216407355021217,
+            "normal|b03": 0.021216407355021217,
+            "normal|b04": 0.04950495049504951,
+            "normal|b05": 0.03536067892503536,
+            "normal|b06": 0.05657708628005658,
+            "normal|b07": 0.08486562942008487,
+            "normal|b08": 0.04950495049504951,
+            "normal|b09": 0.1485148514851485,
+            "normal|b10": 0.15558698727015557,
+            "normal|b11": 0.1485148514851485,
+            "normal|b12": 0.03536067892503536,
+            "normal|b13": 0.042432814710042434,
+            "normal|b14": 0.007072135785007073
+          }
+        },
+        "short_pass": {
+          "assumption_only": false,
+          "charted_plays": 2,
+          "prior_plays": 637,
+          "prior_weight": 0.9803921568627451,
+          "probabilities": {
+            "defense_td|b00": 0.0015390771693292702,
+            "fumble_lost|b09": 0.0015390771693292702,
+            "fumble_lost|b12": 0.0015390771693292702,
+            "incomplete|b04": 0.2062363406901222,
+            "interception|b00": 0.0030781543386585405,
+            "interception|b04": 0.0015390771693292702,
+            "interception|b05": 0.0015390771693292702,
+            "interception|b09": 0.0015390771693292702,
+            "interception|b10": 0.0015390771693292702,
+            "interception|b11": 0.0015390771693292702,
+            "interception|b12": 0.0030781543386585405,
+            "normal|b02": 0.007695385846646351,
+            "normal|b03": 0.00461723150798781,
+            "normal|b04": 0.0030781543386585405,
+            "normal|b05": 0.015390771693292702,
+            "normal|b06": 0.020008003201280513,
+            "normal|b07": 0.035398774894573215,
+            "normal|b08": 0.047711392249207375,
+            "normal|b09": 0.14159509957829286,
+            "normal|b10": 0.18987595038015206,
+            "normal|b11": 0.14313417674762213,
+            "normal|b12": 0.040016006402561026,
+            "normal|b13": 0.060593468156493364,
+            "normal|b14": 0.013851694523963431,
+            "normal|b15": 0.0015390771693292702,
+            "sack|b00": 0.006156308677317081,
+            "sack|b01": 0.027703389047926862,
+            "sack|b02": 0.010773540185304893,
+            "sack|b03": 0.0015390771693292702,
+            "sack|b04": 0.00461723150798781
+          }
+        }
+      },
+      "76\u201399": {
+        "deep_pass": {
+          "assumption_only": false,
+          "charted_plays": 2,
+          "prior_plays": 223,
+          "prior_weight": 0.9803921568627451,
+          "probabilities": {
+            "defense_td|b02": 0.00980392156862745,
+            "fumble_lost|b00": 0.0043963773850347315,
+            "fumble_lost|b13": 0.008792754770069463,
+            "fumble_lost|b15": 0.0043963773850347315,
+            "incomplete|b04": 0.3077464169524312,
+            "interception|b11": 0.0043963773850347315,
+            "interception|b13": 0.008792754770069463,
+            "interception|b15": 0.0043963773850347315,
+            "normal|b02": 0.0043963773850347315,
+            "normal|b05": 0.008792754770069463,
+            "normal|b06": 0.013189132155104194,
+            "normal|b07": 0.021981886925173656,
+            "normal|b08": 0.013189132155104194,
+            "normal|b09": 0.08792754770069462,
+            "normal|b10": 0.10551305724083355,
+            "normal|b11": 0.13189132155104194,
+            "normal|b12": 0.0835311703156599,
+            "normal|b13": 0.08893871449925261,
+            "normal|b14": 0.03517101908027785,
+            "normal|b15": 0.0043963773850347315,
+            "sack|b01": 0.03517101908027785,
+            "sack|b02": 0.008792754770069463,
+            "safety|b02": 0.0043963773850347315
+          }
+        },
+        "run": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 18,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "normal|b03": 0.05555555555555555,
+            "normal|b04": 0.05555555555555555,
+            "normal|b05": 0.1111111111111111,
+            "normal|b06": 0.16666666666666669,
+            "normal|b08": 0.05555555555555555,
+            "normal|b09": 0.2222222222222222,
+            "normal|b10": 0.1111111111111111,
+            "normal|b11": 0.16666666666666669,
+            "normal|b12": 0.05555555555555555
+          }
+        },
+        "screen": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 58,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "incomplete|b04": 0.13793103448275862,
+            "normal|b02": 0.06896551724137931,
+            "normal|b03": 0.034482758620689655,
+            "normal|b04": 0.017241379310344827,
+            "normal|b05": 0.05172413793103448,
+            "normal|b06": 0.05172413793103448,
+            "normal|b07": 0.034482758620689655,
+            "normal|b08": 0.034482758620689655,
+            "normal|b09": 0.1724137931034483,
+            "normal|b10": 0.15517241379310345,
+            "normal|b11": 0.13793103448275862,
+            "normal|b12": 0.034482758620689655,
+            "normal|b13": 0.05172413793103448,
+            "normal|b15": 0.017241379310344827
+          }
+        },
+        "short_pass": {
+          "assumption_only": true,
+          "charted_plays": 0,
+          "prior_plays": 280,
+          "prior_weight": 1.0,
+          "probabilities": {
+            "defense_td|b00": 0.010714285714285714,
+            "incomplete|b04": 0.20714285714285716,
+            "interception|b10": 0.0035714285714285713,
+            "interception|b11": 0.007142857142857143,
+            "interception|b13": 0.007142857142857143,
+            "interception|b14": 0.0035714285714285713,
+            "normal|b02": 0.007142857142857143,
+            "normal|b03": 0.0035714285714285713,
+            "normal|b05": 0.014285714285714285,
+            "normal|b06": 0.039285714285714285,
+            "normal|b07": 0.04642857142857143,
+            "normal|b08": 0.05,
+            "normal|b09": 0.125,
+            "normal|b10": 0.16785714285714284,
+            "normal|b11": 0.15,
+            "normal|b12": 0.05357142857142857,
+            "normal|b13": 0.05,
+            "normal|b14": 0.0035714285714285713,
+            "normal|b16": 0.0035714285714285713,
+            "sack|b01": 0.02857142857142857,
+            "sack|b02": 0.007142857142857143,
+            "sack|b03": 0.0035714285714285713,
+            "sack|b04": 0.0035714285714285713,
+            "safety|b02": 0.0035714285714285713
+          }
+        }
+      }
+    },
+    "support": {
+      "development": {
+        "deep_pass": {
+          "charted_endpoints": 14,
+          "charted_games": 13,
+          "charted_plays": 18,
+          "detected_endpoints": 59,
+          "detected_games": 39,
+          "detected_plays": 62
+        },
+        "run": {
+          "charted_endpoints": 0,
+          "charted_games": 0,
+          "charted_plays": 0,
+          "detected_endpoints": 4,
+          "detected_games": 3,
+          "detected_plays": 4
+        },
+        "screen": {
+          "charted_endpoints": 1,
+          "charted_games": 1,
+          "charted_plays": 1,
+          "detected_endpoints": 3,
+          "detected_games": 3,
+          "detected_plays": 3
+        },
+        "short_pass": {
+          "charted_endpoints": 4,
+          "charted_games": 6,
+          "charted_plays": 6,
+          "detected_endpoints": 39,
+          "detected_games": 27,
+          "detected_plays": 41
+        },
+        "unknown": {
+          "charted_endpoints": 0,
+          "charted_games": 0,
+          "charted_plays": 0,
+          "detected_endpoints": 0,
+          "detected_games": 0,
+          "detected_plays": 0
+        }
+      },
+      "holdout": {
+        "deep_pass": {
+          "charted_endpoints": 10,
+          "charted_games": 7,
+          "charted_plays": 11,
+          "detected_endpoints": 39,
+          "detected_games": 22,
+          "detected_plays": 40
+        },
+        "run": {
+          "charted_endpoints": 0,
+          "charted_games": 0,
+          "charted_plays": 0,
+          "detected_endpoints": 4,
+          "detected_games": 4,
+          "detected_plays": 4
+        },
+        "screen": {
+          "charted_endpoints": 2,
+          "charted_games": 2,
+          "charted_plays": 2,
+          "detected_endpoints": 3,
+          "detected_games": 3,
+          "detected_plays": 3
+        },
+        "short_pass": {
+          "charted_endpoints": 5,
+          "charted_games": 4,
+          "charted_plays": 5,
+          "detected_endpoints": 8,
+          "detected_games": 7,
+          "detected_plays": 8
+        },
+        "unknown": {
+          "charted_endpoints": 0,
+          "charted_games": 0,
+          "charted_plays": 0,
+          "detected_endpoints": 2,
+          "detected_games": 2,
+          "detected_plays": 2
+        }
+      }
+    }
+  },
+  "offense_export": {
+    "actions": {
+      "long_pass": 3501,
+      "run": 6066,
+      "screen": 862,
+      "short_pass": 4990,
+      "unknown": 104
+    },
+    "games": 136,
+    "player_crosswalk_sha256": "d21d58a500efeb485842352e567ef9c9bd46476c0d4184642de668aa2062f05f",
+    "plays": 15523,
+    "side": "offense"
+  },
+  "seasons": {
+    "2021": {
+      "box_known": 33860,
+      "ftn_rushers_recorded": 0,
+      "games": 285,
+      "plays": 34968,
+      "portable": {
+        "assessed": 34868,
+        "detected": 572,
+        "detected_runs": 12
+      },
+      "run_plays": 13463,
+      "tracking": {
+        "assessed": 34868,
+        "detected": 572,
+        "detected_runs": 12
+      },
+      "tracking_plays": 0
+    },
+    "2022": {
+      "box_known": 34689,
+      "ftn_rushers_recorded": 34712,
+      "games": 284,
+      "plays": 34712,
+      "portable": {
+        "assessed": 34690,
+        "detected": 455,
+        "detected_runs": 10
+      },
+      "run_plays": 13753,
+      "tracking": {
+        "assessed": 34701,
+        "detected": 393,
+        "detected_runs": 15
+      },
+      "tracking_plays": 15524
+    },
+    "2023": {
+      "box_known": 34874,
+      "ftn_rushers_recorded": 34124,
+      "games": 285,
+      "plays": 34874,
+      "portable": {
+        "assessed": 34855,
+        "detected": 428,
+        "detected_runs": 8
+      },
+      "run_plays": 13452,
+      "tracking": {
+        "assessed": 34855,
+        "detected": 428,
+        "detected_runs": 8
+      },
+      "tracking_plays": 0
+    },
+    "2024": {
+      "box_known": 34254,
+      "ftn_rushers_recorded": 34254,
+      "games": 285,
+      "plays": 34254,
+      "portable": {
+        "assessed": 34213,
+        "detected": 453,
+        "detected_runs": 10
+      },
+      "run_plays": 13531,
+      "tracking": {
+        "assessed": 34213,
+        "detected": 453,
+        "detected_runs": 10
+      },
+      "tracking_plays": 0
+    },
+    "2025": {
+      "box_known": 33888,
+      "ftn_rushers_recorded": 33888,
+      "games": 285,
+      "plays": 33888,
+      "portable": {
+        "assessed": 33842,
+        "detected": 397,
+        "detected_runs": 15
+      },
+      "run_plays": 13427,
+      "tracking": {
+        "assessed": 33842,
+        "detected": 397,
+        "detected_runs": 15
+      },
+      "tracking_plays": 0
+    }
+  }
+}

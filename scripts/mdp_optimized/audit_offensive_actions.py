@@ -38,14 +38,18 @@ PBP = [
 ]
 
 
-def checked_inputs(root: Path, pbp: Path) -> dict[str, Path]:
+def checked_inputs(root: Path, pbp: Path, *, player_crosswalk: Path | None = None) -> dict[str, Path]:
     manifest = json.loads((PROTOCOL / "inputs.json").read_text())
     paths = {name: root / name for name in manifest}
     paths["play_by_play_2022.parquet"] = pbp
     for name, path in paths.items():
+        if name == "nflverse_players.parquet" and player_crosswalk is not None:
+            continue
         with path.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != manifest[name]["sha256"]:
                 raise ValueError(f"Input differs from the archived snapshot: {path}")
+    if player_crosswalk is not None:
+        paths["nflverse_players.parquet"] = player_crosswalk
     return paths
 
 

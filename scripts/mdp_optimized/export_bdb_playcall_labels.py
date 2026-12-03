@@ -13,6 +13,7 @@ Offense also keeps nullable BDB run direction and design for research.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
@@ -46,7 +47,7 @@ def export_defense(checkout: Path, bdb_root: Path, nflverse_root: Path) -> pd.Da
     )
 
 
-def export_offense(checkout: Path, bdb_root: Path) -> pd.DataFrame:
+def export_offense(checkout: Path, bdb_root: Path, *, player_crosswalk: Path | None = None) -> pd.DataFrame:
     """Compose the per-play offensive action from the BDB labelers.
 
     Throws, sacks and screens use the tracked labeler. RPOs take their post-snap
@@ -54,7 +55,8 @@ def export_offense(checkout: Path, bdb_root: Path) -> pd.DataFrame:
     """
     alternatives = run_path(str(checkout / "scripts/mdp_optimized/audit_offensive_action_alternatives.py"))
     base = alternatives["base"]
-    paths = base["checked_inputs"](bdb_root, bdb_root / "play_by_play_2022.parquet")
+    kwargs = {"player_crosswalk": player_crosswalk} if player_crosswalk is not None else {}
+    paths = base["checked_inputs"](bdb_root, bdb_root / "play_by_play_2022.parquet", **kwargs)
     plays = alternatives["prepare"](paths)
     post_snap = run_path(str(checkout / "src/football_transition/mdp_optimized/offensive_actions/post_snap_rpo.py"))
     tracked = run_path(
@@ -100,14 +102,17 @@ def main() -> None:
     parser.add_argument("--checkout", type=Path, required=True, help="Worktree containing the labelers")
     parser.add_argument("--bdb-root", type=Path, required=True, help="BDB CSVs, tracking and pinned PR #16 inputs")
     parser.add_argument("--nflverse-root", type=Path, help="Directory with 2022 PBP and participation (defense)")
+    parser.add_argument("--player-crosswalk", type=Path, help="Explicit alternate nflverse player Parquet (offense)")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.side == "defense":
+        if args.player_crosswalk is not None:
+            parser.error("--player-crosswalk requires offense")
         if args.nflverse_root is None:
             parser.error("defense needs --nflverse-root")
         frame = export_defense(args.checkout, args.bdb_root, args.nflverse_root)
     else:
-        frame = export_offense(args.checkout, args.bdb_root)
+        frame = export_offense(args.checkout, args.bdb_root, player_crosswalk=args.player_crosswalk)
     if frame.duplicated(["game_id", "play_id"]).any():
         raise ValueError("Duplicate play keys in the exported labels")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -118,6 +123,9 @@ def main() -> None:
         "games": int(frame.game_id.nunique()),
         "actions": {str(k): int(v) for k, v in frame[column].fillna("unknown").value_counts().items()},
     }
+    if args.player_crosswalk is not None:
+        with args.player_crosswalk.open("rb") as stream:
+            sidecar["player_crosswalk_sha256"] = hashlib.file_digest(stream, "sha256").hexdigest()
     args.output.with_suffix(".json").write_text(json.dumps(sidecar, indent=2, sort_keys=True) + "\n")
 
 
