@@ -65,13 +65,8 @@ def hybrid_depth(plays: pd.DataFrame, probability: pd.Series, threshold: int, sc
     return probability.where(~anchor_throws(plays, scenario), realized_depth(plays, threshold))
 
 
-def landmark_depths(tracking: pd.DataFrame, plays: pd.DataFrame, runners: pd.DataFrame) -> pd.DataFrame:
-    """Long table of exact, fully observed pre-endpoint route-runner landmarks.
-
-    Tracking contains SNAP and AFTER_SNAP rows. The expected endpoint is
-    required because absence of an event is insufficient evidence of survival.
-    Endpoint frames, availability flags and times are never returned as features.
-    """
+def tracking_endpoints(tracking: pd.DataFrame, plays: pd.DataFrame) -> pd.DataFrame:
+    """Return snap and earliest compatible post-snap endpoint for observed dropbacks."""
     group_events = {"throw": RELEASE, **NO_THROW_EVENTS}
     outcome_events = frozenset().union(*group_events.values())
     terminal_events = outcome_events | {"fumble", "fumble_offense_recovered", "fumble_defense_recovered"}
@@ -102,10 +97,23 @@ def landmark_depths(tracking: pd.DataFrame, plays: pd.DataFrame, runners: pd.Dat
         for outcome, markers in group_events.items()
     ]).drop_duplicates()
     expected = expected.merge(incompatible.assign(ambiguous=True), on=KEYS, how="left", validate="1:1")
-    expected = expected.loc[~expected.ambiguous.eq(True), KEYS]
+    expected = expected.loc[~expected.ambiguous.eq(True), KEYS + ["expected"]]
     end = events.groupby(KEYS).frameId.min().rename("end").reset_index()
-    times = times.merge(expected, on=KEYS, validate="1:1").merge(end, on=KEYS, validate="1:1")
-    times = times.merge(pd.DataFrame({"offset": LANDMARKS}), how="cross")
+    return times.merge(expected, on=KEYS, validate="1:1").merge(end, on=KEYS, validate="1:1")
+
+
+def landmark_depths(
+    tracking: pd.DataFrame, plays: pd.DataFrame, runners: pd.DataFrame,
+    *, offsets: tuple[int, ...] = LANDMARKS, endpoints: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Long table of exact, fully observed pre-endpoint route-runner landmarks.
+
+    Tracking contains SNAP and AFTER_SNAP rows. The expected endpoint is
+    required because absence of an event is insufficient evidence of survival.
+    Endpoint frames, availability flags and times are never returned as features.
+    """
+    times = tracking_endpoints(tracking, plays) if endpoints is None else endpoints
+    times = times.merge(pd.DataFrame({"offset": offsets}), how="cross")
     times["frameId"] = times.snap + times.offset
     times = times.loc[times.frameId.lt(times.end), KEYS + ["offset", "frameId", "line", "sign"]]
 
