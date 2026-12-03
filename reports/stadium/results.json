@@ -1,0 +1,487 @@
+{
+  "fit_games": 854,
+  "fit_plays": 104821,
+  "fit_seasons": [
+    2021,
+    2022,
+    2023
+  ],
+  "holdout": {
+    "baseline_nll": 2.513672206381353,
+    "game_bootstrap_ci95": [
+      0.0010480140975152443,
+      0.0027850356459935563
+    ],
+    "games": 285,
+    "plays": 34358,
+    "stadium_minus_baseline_nll": 0.001881912205215984,
+    "stadium_nll": 2.5155541185865693
+  },
+  "holdout_season": 2024,
+  "holdout_subsets": {
+    "action": {
+      "dropback": {
+        "baseline_nll": 2.533970262150646,
+        "fit_games": 854,
+        "fit_plays": 63845,
+        "game_bootstrap_ci95": [
+          0.0007568221595256669,
+          0.003191679563190101
+        ],
+        "games": 285,
+        "plays": 20716,
+        "stadium_minus_baseline_nll": 0.0019634669470401456,
+        "stadium_nll": 2.5359337290976858
+      },
+      "run": {
+        "baseline_nll": 2.482848681728321,
+        "fit_games": 854,
+        "fit_plays": 40976,
+        "game_bootstrap_ci95": [
+          0.0005092867233047882,
+          0.002979760115494693
+        ],
+        "games": 285,
+        "plays": 13642,
+        "stadium_minus_baseline_nll": 0.0017580676053311182,
+        "stadium_nll": 2.4846067493336523
+      }
+    },
+    "offense_side": {
+      "away": {
+        "baseline_nll": 2.5138327695142095,
+        "fit_games": 837,
+        "fit_plays": 50986,
+        "game_bootstrap_ci95": [
+          0.0009531079398409055,
+          0.0032020276389144375
+        ],
+        "games": 278,
+        "plays": 16626,
+        "stadium_minus_baseline_nll": 0.0020729333839850862,
+        "stadium_nll": 2.5159057028981944
+      },
+      "home": {
+        "baseline_nll": 2.5140493840446334,
+        "fit_games": 837,
+        "fit_plays": 51773,
+        "game_bootstrap_ci95": [
+          7.338187542936394e-05,
+          0.002346922951313523
+        ],
+        "games": 278,
+        "plays": 16882,
+        "stadium_minus_baseline_nll": 0.0011993721716855633,
+        "stadium_nll": 2.5152487562163186
+      },
+      "neutral": {
+        "baseline_nll": 2.5030403993715233,
+        "fit_games": 17,
+        "fit_plays": 2062,
+        "game_bootstrap_ci95": [
+          -0.0003902506963615306,
+          0.024444787441057818
+        ],
+        "games": 7,
+        "plays": 850,
+        "stadium_minus_baseline_nll": 0.011701586002681239,
+        "stadium_nll": 2.5147419853742043
+      }
+    },
+    "roof_status": {
+      "dome": {
+        "baseline_nll": 2.5139883614786043,
+        "fit_games": 158,
+        "fit_plays": 19523,
+        "game_bootstrap_ci95": [
+          -0.0004140424279109703,
+          0.004608603401899855
+        ],
+        "games": 53,
+        "plays": 6411,
+        "stadium_minus_baseline_nll": 0.0019884494194842644,
+        "stadium_nll": 2.5159768108980884
+      },
+      "outdoors": {
+        "baseline_nll": 2.5109659420768446,
+        "fit_games": 567,
+        "fit_plays": 69301,
+        "game_bootstrap_ci95": [
+          0.0008357804321060083,
+          0.0023651589821566403
+        ],
+        "games": 187,
+        "plays": 22466,
+        "stadium_minus_baseline_nll": 0.0015871430836969964,
+        "stadium_nll": 2.5125530851605413
+      },
+      "retractable_closed": {
+        "baseline_nll": 2.524395078765338,
+        "fit_games": 97,
+        "fit_plays": 11985,
+        "game_bootstrap_ci95": [
+          -0.00026241504489514034,
+          0.00647355741076418
+        ],
+        "games": 45,
+        "plays": 5481,
+        "stadium_minus_baseline_nll": 0.002965523408166471,
+        "stadium_nll": 2.5273606021735042
+      },
+      "retractable_open": {
+        "baseline_nll": null,
+        "fit_games": 32,
+        "fit_plays": 4012,
+        "game_bootstrap_ci95": null,
+        "games": 0,
+        "plays": 0,
+        "stadium_minus_baseline_nll": null,
+        "stadium_nll": null
+      }
+    },
+    "surface_type": {
+      "grass": {
+        "baseline_nll": 2.512569401325874,
+        "fit_games": 438,
+        "fit_plays": 53608,
+        "game_bootstrap_ci95": [
+          0.0008197050618658451,
+          0.0027504308763170527
+        ],
+        "games": 151,
+        "plays": 18158,
+        "stadium_minus_baseline_nll": 0.0017437194989742169,
+        "stadium_nll": 2.514313120824848
+      },
+      "turf": {
+        "baseline_nll": 2.5148745981235683,
+        "fit_games": 375,
+        "fit_plays": 46172,
+        "game_bootstrap_ci95": [
+          0.0005235130697792105,
+          0.0034520452673936796
+        ],
+        "games": 132,
+        "plays": 15943,
+        "stadium_minus_baseline_nll": 0.001977742256058408,
+        "stadium_nll": 2.516852340379627
+      },
+      "unknown": {
+        "baseline_nll": 2.5169990649465532,
+        "fit_games": 41,
+        "fit_plays": 5041,
+        "game_bootstrap_ci95": [
+          0.00014372050526388624,
+          0.011215037762976486
+        ],
+        "games": 2,
+        "plays": 257,
+        "stadium_minus_baseline_nll": 0.005700918661858928,
+        "stadium_nll": 2.5226999836084127
+      }
+    }
+  },
+  "schedule_sha256": "d52d70465f4868b01f4a48d68a42c2b664f82a8c73664be2c4552ce3ae9dd195",
+  "season_audit": {
+    "2021": {
+      "cohort_subsets": {
+        "sacks": {
+          "physical": 1305,
+          "scored": 1304
+        },
+        "scrambles": {
+          "physical": 899,
+          "scored": 899
+        },
+        "turnovers": {
+          "physical": 686,
+          "scored": 672
+        }
+      },
+      "pbp_sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "physical_plays": 35074,
+      "scored_plays": 35060,
+      "source": {
+        "fields_on_matched_games": {
+          "away_team": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "home_team": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "location": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "roof": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "season": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "stadium": {
+            "different_when_both_present": 72,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "stadium_id": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "surface": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          }
+        },
+        "matched_games": 285,
+        "pbp_only_games": 0,
+        "schedule_only_games": 0
+      },
+      "unscored_plays": 14
+    },
+    "2022": {
+      "cohort_subsets": {
+        "sacks": {
+          "physical": 1344,
+          "scored": 1341
+        },
+        "scrambles": {
+          "physical": 908,
+          "scored": 908
+        },
+        "turnovers": {
+          "physical": 680,
+          "scored": 663
+        }
+      },
+      "pbp_sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "physical_plays": 34823,
+      "scored_plays": 34806,
+      "source": {
+        "fields_on_matched_games": {
+          "away_team": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "home_team": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "location": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "roof": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "season": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "stadium": {
+            "different_when_both_present": 56,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "stadium_id": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "surface": {
+            "different_when_both_present": 0,
+            "missing_both": 6,
+            "missing_pbp": 6,
+            "missing_schedule": 6
+          }
+        },
+        "matched_games": 284,
+        "pbp_only_games": 0,
+        "schedule_only_games": 0
+      },
+      "unscored_plays": 17
+    },
+    "2023": {
+      "cohort_subsets": {
+        "sacks": {
+          "physical": 1450,
+          "scored": 1450
+        },
+        "scrambles": {
+          "physical": 1041,
+          "scored": 1040
+        },
+        "turnovers": {
+          "physical": 698,
+          "scored": 684
+        }
+      },
+      "pbp_sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "physical_plays": 34969,
+      "scored_plays": 34955,
+      "source": {
+        "fields_on_matched_games": {
+          "away_team": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "home_team": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "location": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "roof": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "season": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "stadium": {
+            "different_when_both_present": 57,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "stadium_id": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "surface": {
+            "different_when_both_present": 0,
+            "missing_both": 35,
+            "missing_pbp": 35,
+            "missing_schedule": 35
+          }
+        },
+        "matched_games": 285,
+        "pbp_only_games": 0,
+        "schedule_only_games": 0
+      },
+      "unscored_plays": 14
+    },
+    "2024": {
+      "cohort_subsets": {
+        "sacks": {
+          "physical": 1382,
+          "scored": 1381
+        },
+        "scrambles": {
+          "physical": 1079,
+          "scored": 1079
+        },
+        "turnovers": {
+          "physical": 631,
+          "scored": 622
+        }
+      },
+      "pbp_sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "physical_plays": 34367,
+      "scored_plays": 34358,
+      "source": {
+        "fields_on_matched_games": {
+          "away_team": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "home_team": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "location": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "roof": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "season": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "stadium": {
+            "different_when_both_present": 56,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "stadium_id": {
+            "different_when_both_present": 0,
+            "missing_both": 0,
+            "missing_pbp": 0,
+            "missing_schedule": 0
+          },
+          "surface": {
+            "different_when_both_present": 0,
+            "missing_both": 2,
+            "missing_pbp": 2,
+            "missing_schedule": 2
+          }
+        },
+        "matched_games": 285,
+        "pbp_only_games": 0,
+        "schedule_only_games": 0
+      },
+      "unscored_plays": 9
+    }
+  }
+}
