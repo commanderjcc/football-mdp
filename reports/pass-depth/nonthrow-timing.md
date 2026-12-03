@@ -65,7 +65,7 @@ shared NGS event marks, so this measures timing agreement.
 | 2022 | sack | 1343 | 42 | 528 | 0 | 623 | 192 |
 | 2022 | scramble | 908 | 29 | 378 | 0 | 477 | 53 |
 | 2023 | sack | 1450 | 22 | 0 | 47 | 1195 | 208 |
-| 2023 | scramble | 1041 | 25 | 0 | 81 | 912 | 48 |
+| 2023 | scramble | 1041 | 25 | 0 | 81 | 911 | 49 |
 | 2024 | sack | 1382 | 3 | 0 | 24 | 1150 | 208 |
 | 2024 | scramble | 1079 | 10 | 0 | 11 | 1008 | 60 |
 | 2025 | sack | 1344 | 0 | 0 | 28 | 1100 | 216 |
@@ -73,7 +73,7 @@ shared NGS event marks, so this measures timing agreement.
 
 Counts cover clean PBP sacks and scrambles, including 131 known screens
 or RPOs with diagnostic labels outside the binary kernel. Prior fallback
-totals for 2021–2025 were 2,204, 245, 256, 268, and 293. 2021 has no usable
+totals for 2021–2025 were 2,204, 245, 257, 268, and 293. 2021 has no usable
 dead-ball timestamps.
 
 ### Action-conditional rates and timing sensitivity

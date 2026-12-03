@@ -80,8 +80,10 @@ Treat weighted rates as conditional on the label model. To propagate sampling
 and fitted-label uncertainty, resample whole games and refit the label and
 transition models together, carrying the original chronological order into
 the tendency features. For label-imputation uncertainty, draw one action
-per candidate from its fitted Bernoulli posterior in each replicate and
-retain that action throughout the kernel fit. Report a separate sensitivity
+per soft-weighted candidate from its fitted Bernoulli posterior in each
+replicate and retain that action throughout the kernel fit. Keep anchored
+throws and timing-labeled sacks and scrambles at their fixed labels;
+draw only for rows whose kernel weight is fractional. Report a separate sensitivity
 range across alternative depth cuts, read assumptions, and nonthrow
 allocations. Conditional bootstrap intervals quantify uncertainty under
 the chosen allocation. The timing labels operationalize the owner's

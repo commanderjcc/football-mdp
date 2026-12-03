@@ -20,8 +20,12 @@ def _scramble_yards(rows: pd.DataFrame) -> pd.Series:
 
 
 def usable_live_seconds(rows: pd.DataFrame) -> pd.Series:
-    """Use #32 live times where the dead ball did not follow a loose-ball play."""
-    return _positive(rows.live_seconds).mask(rows.fumble.eq(1).fillna(False))
+    """Use #32 live times where the dead ball did not follow a fumble or lateral.
+
+    After either, the ball stays live past the QB event, so the dead-ball time overstates it.
+    """
+    loose = rows.fumble.eq(1).fillna(False) | rows.lateral_rush.eq(1).fillna(False)
+    return _positive(rows.live_seconds).mask(loose)
 
 
 @dataclass(frozen=True)

@@ -29,7 +29,7 @@ def load_live_times(root: Path, years: range) -> pd.DataFrame:
             raw["end_clock_time"] = None
         # Compute #32 labels before narrowing to the dropback cohort.
         live = live_time_labels(raw)[JOIN + ["live_seconds"]]
-        nonthrows = raw.loc[raw[["sack", "qb_scramble"]].eq(1).any(axis=1), JOIN + ["rushing_yards", "fumble"]]
+        nonthrows = raw.loc[raw[["sack", "qb_scramble"]].eq(1).any(axis=1), JOIN + ["rushing_yards", "fumble", "lateral_rush"]]
         seasons.append(nonthrows.merge(live, on=JOIN, validate="1:1"))
     return pd.concat(seasons, ignore_index=True)
 
