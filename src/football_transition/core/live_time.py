@@ -15,7 +15,7 @@ Outputs per play-by-play row (chronologically ordered):
   from NFL Rule 4 as a function of the outcome, in ``rules.ClockRestart`` terms.
   ``ready`` stops the clock at the dead ball until the ready-for-play signal.
 - ``timeout_before``: a charged team timeout between the previous snap's dead
-  ball and this snap, including through intervening no-play records.
+  ball and this snap, carrying across pre-snap fouls and counting nullified snaps.
 """
 from __future__ import annotations
 
@@ -26,6 +26,8 @@ from .chronology import order_plays
 
 SNAP_PLAY_TYPES = frozenset({'pass', 'run', 'punt', 'kickoff', 'field_goal', 'extra_point',
                              'qb_kneel', 'qb_spike'})
+PRE_SNAP_FOULS = r'False Start|(?:Defensive )?Delay of Game|Encroachment|Neutral Zone Infraction|Disconcerting Signals'
+POSSIBLE_PRE_SNAP_FOULS = r'Defensive Offside|(?:Defensive|Offensive) Too Many Men on Field|Illegal Substitution'
 MAX_LIVE_SECONDS = 30.0
 
 LABEL_DEFINITION = {
@@ -41,7 +43,7 @@ LABEL_DEFINITION = {
     'clock_running_at_dead': "True only for clock_restart == 'running', missing if restart is unknown.",
     'timeout_before': 'A charged team timeout assigned to the next snap in the same quarter: a "Timeout #n" '
                       'row or a timeout charged after a snap or no-play penalty (unsuccessful challenge). '
-                      'Intervening no-play records do not consume the timeout.',
+                      'Pre-snap fouls do not consume the timeout. Nullified live snaps do.',
     'sources': ['https://nflreadr.nflverse.com/articles/dictionary_pbp.html',
                 'https://operations.nfl.com/the-rules/nfl-rulebook/ (Rule 4, Sections 3-4)'],
 }
@@ -94,9 +96,21 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     play_type = p.play_type
     desc = _text(p, 'desc')
     snap = play_type.isin(SNAP_PLAY_TYPES)
+    penalty = _flag(p, 'penalty') | desc.str.contains(r'PENALTY|offsetting', case=False, regex=True)
+    penalty_type = _text(p, 'penalty_type').str.strip()
+    # nflverse uses no_play for both dead-ball fouls and nullified snaps. For
+    # fouls that can go either way, the dead-ball description opens with the foul
+    # after any clock, formation, and eligibility notes.
+    penalty_opening = r'^\s*(?:\([^)]*\)\s*)*(?:[^.]* reported in as eligible\.\s*)?PENALTY on [^,]+,\s*'
+    pre_snap = (
+        penalty_type.str.fullmatch(PRE_SNAP_FOULS, case=False)
+        | desc.str.contains(rf'\bPENALTY on [^,]+,\s*(?:{PRE_SNAP_FOULS})\b', case=False)
+        | desc.str.match(rf'{penalty_opening}(?:{POSSIBLE_PRE_SNAP_FOULS})\b', case=False)
+    )
+    nullified_snap = play_type.isin(['no_play']) & (penalty | penalty_type.ne('')) & ~pre_snap
     standalone_timeout, charged_after = timeout_records(p)
-    timeout_recipient = snap & ~standalone_timeout
-    # Timeouts after snap k or during intervening no-play records belong to snap k+1
+    timeout_recipient = (snap | nullified_snap) & ~standalone_timeout
+    # Timeouts after snap k or before snap k+1 belong to snap k+1
     # (a timeout before a period ends does not carry over to the next period's first snap).
     ordinal = timeout_recipient.astype(int).groupby(p.game_id, sort=False).cumsum()
     target = (ordinal + 1).where(standalone_timeout | charged_after)
@@ -113,7 +127,6 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     seconds = (end - start).dt.total_seconds()
     remaining = pd.to_numeric(p.quarter_seconds_remaining, errors='coerce')
     tries = play_type.eq('extra_point') | _flag(p, 'two_point_attempt')
-    penalty = _flag(p, 'penalty') | desc.str.contains(r'PENALTY|offsetting', case=False, regex=True)
     review = _flag(p, 'replay_or_challenge') | desc.str.contains(
         r'challenged|replay official|review', case=False, regex=True)
     conditions = {

@@ -24,7 +24,7 @@ def frame(rows):
                   'quarter_seconds_remaining': row.get('clock', 600), 'play_type': row.get('play_type', 'run'),
                   'desc': row.get('desc', ''), 'time_of_day': stamp(row.get('start', 10 * i)),
                   'end_clock_time': stamp(row.get('end', 10 * i + 5)), 'field_goal_result': row.get('fg'),
-                  'timeout_team': row.get('timeout_team')}
+                  'timeout_team': row.get('timeout_team'), 'penalty_type': row.get('penalty_type')}
         for flag in FLAGS:
             record[flag] = row.get(flag, 0)
         records.append(record)
@@ -220,11 +220,11 @@ def test_timeout_before_try_and_kickoff():
     assert out.timeout_before.tolist() == [False, False, True, False, True]
 
 
-def test_timeout_before_carries_through_no_play_penalties_to_the_next_snap():
+def test_timeout_before_carries_through_pre_snap_fouls_to_the_punt():
     out = label([
         {'clock': 300},
         {'play_type': 'no_play', 'desc': 'Timeout #1 by KC at 04:52.', 'timeout': 1, 'timeout_team': 'KC'},
-        {'play_type': 'no_play', 'desc': 'PENALTY on KC, False Start', 'penalty': 1},
+        {'play_type': 'no_play', 'penalty_type': 'False Start', 'penalty': 1},
         {'play_type': 'no_play', 'desc': 'PENALTY on BUF, Encroachment', 'penalty': 1},
         {'play_type': 'punt', 'clock': 280},
         {'clock': 270},
@@ -232,6 +232,21 @@ def test_timeout_before_carries_through_no_play_penalties_to_the_next_snap():
     assert out.timeout_before.tolist() == [False, False, False, False, True, False]
     assert out.timeout_before_team.iloc[4] == 'KC'
     assert out.timeout_before_team[~out.timeout_before].isna().all()
+
+
+def test_timeout_before_is_consumed_by_a_pass_nullified_by_interference():
+    out = label([
+        {'qtr': 4, 'play_type': 'no_play', 'desc': 'Timeout #3 by CIN at 00:48.', 'timeout': 1,
+         'timeout_team': 'CIN'},
+        {'qtr': 4, 'play_type': 'no_play', 'penalty_type': 'Defensive Pass Interference', 'penalty': 1,
+         'desc': '(:48) (Shotgun) Pass incomplete deep left. PENALTY on CIN, Defensive Pass Interference, No Play.',
+         'end': None},
+        {'qtr': 4, 'play_type': 'pass'},
+    ])
+    assert out.timeout_before.tolist() == [False, True, False]
+    assert out.timeout_before_team.iloc[1] == 'CIN'
+    assert out.timeout_before_team[~out.timeout_before].isna().all()
+    assert pd.isna(out.live_seconds.iloc[1])
 
 
 def test_missing_nullable_penalty_flag_still_allows_description_fallback():

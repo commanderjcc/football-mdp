@@ -1,7 +1,8 @@
 # Live-play timing labels
 
-Run `20261203T044612-b522cd6d6b` (`experiments/`, Git-ignored), from commit `0fe6a96`, dataset
-`376fe819436b…`. Reproduce with `uv run python reports/live-play-timing/validate.py`. Code:
+Run `20261203T045440-773f089fa1` (`experiments/`, Git-ignored), with a source snapshot of the
+working tree based on `18090d7`, dataset `376fe819436b…`. Reproduce with
+`uv run python reports/live-play-timing/validate.py`. Code:
 `football_transition.core.live_time`. All tables are in the appendix. BDB-derived cells with
 fewer than 10 plays are suppressed.
 
@@ -87,8 +88,9 @@ In 2024 there are 2,756 `ready` plays with status `ok`. The rules apply in this 
 The dead-ball clock is the snap clock minus the timestamp duration. The snap clock has
 whole-second resolution, so a play ending within about 1 s of a boundary can fall on either side.
 
-`timeout_before` assigns a charged team timeout to the next snap in the same quarter, including
-when a no-play penalty intervenes. It comes from two kinds of record.
+`timeout_before` assigns a charged team timeout to the next snap in the same quarter. A pre-snap
+foul such as a false start leaves the timeout pending. A snap nullified by a live-ball foul such
+as pass interference consumes it, even on a `no_play` row. The flag comes from two kinds of record.
 
 - Standalone `Timeout #n by X at m:ss` rows (`play_type` `no_play`, or a timeout flag with no play type).
 - A timeout charged after a snap or a no-play penalty for an unsuccessful challenge (`timeout_after_play`).
@@ -808,7 +810,7 @@ Penalty plays often stop the clock for enforcement and the next record may be th
 
 | index | count |
 |---|---|
-| timeout_before_snaps | 8484 |
-| timeout_before_no_play | 0 |
+| timeout_before_snaps | 8513 |
+| timeout_before_nullified_snaps | 297 |
 | charged_timeout_records | 8770 |
 | charged_on_play_rows | 316 |

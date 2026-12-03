@@ -454,10 +454,8 @@ def edge_cases(p: pd.DataFrame, stops: pd.DataFrame) -> None:
     table('kickoff_vs_gc', 'Kickoffs: timestamp minus game clock (clock starts on the touch)',
           grouped(kick, 'touchback', 'err'))
     tb = p[p.season.ge(2022) & p.timeout_before]
-    seen = pd.DataFrame({'timeout_before_snaps': [int(tb.play_type.isin(['pass', 'run', 'punt', 'field_goal',
-                                                                          'qb_kneel', 'qb_spike', 'kickoff',
-                                                                          'extra_point']).sum())],
-                         'timeout_before_no_play': [int(tb.play_type.eq('no_play').sum())],
+    seen = pd.DataFrame({'timeout_before_snaps': [len(tb)],
+                         'timeout_before_nullified_snaps': [int(tb.play_type.eq('no_play').sum())],
                          'charged_timeout_records': [int((p.season.ge(2022) & p.timeout.eq(1)).sum())],
                          'charged_on_play_rows': [int((p.season.ge(2022) & p.timeout_after_play).sum())]})
     table('timeout_before', '`timeout_before` coverage (2022-2025)', seen.T.rename(columns={0: 'count'}))
