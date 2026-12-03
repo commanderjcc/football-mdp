@@ -37,7 +37,7 @@ from football_transition.tracking import digest, write_json
 KEY = ["game_id", "play_id"]
 SEASONS = range(2021, 2026)
 SITUATION = ["qtr", "half_seconds_remaining", "score_differential", "yardline_100"]
-PART = ["defenders_in_box", "defense_personnel", "number_of_pass_rushers"]
+PART = ["defenders_in_box", "defense_personnel", "number_of_pass_rushers", "defense_coverage_type"]
 ACTIONS = ("run", "screen", "short_pass", "deep_pass")
 STRENGTHS = (1.0, 5.0, 10.0, 25.0, PRIOR_STRENGTH, 100.0)
 PASS_TARGETS = action_support("dropback")
