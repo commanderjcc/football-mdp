@@ -2,27 +2,25 @@
 
 ## Findings
 
-The model assigns short/deep probabilities to 98,103 candidate dropbacks.
-The data still leave called depth on sacks and scrambles unverified. The
-15-yard fit keeps the deep sack rate above the short sack rate in every
-season under the tested odds shifts. The scramble ordering reverses when
-the deep odds for nonthrows are halved in 2021 and 2023. The 15-yard fit
-assigns 51.4% of candidate mass to deep calls at baseline, moving from
-44.5% to 57.8% under the pooled prior shifts. At 20 yards both
-nonthrow outcomes are ordered the same way across the tested shifts,
-though the rates still move materially.
+The default assigns 29.0% deep mass across 98,103 candidate dropbacks at the
+15-yard cut. First-read and designed-target anchors are 27.0% deep, unanchored
+throws receive 30.3% deep mass, and sacks and scrambles each receive 27.5%.
+The earlier unconstrained fit assigned 51.4% deep mass overall. Adding read
+evidence to the revised fit gives 31.8% overall and 98.0% on throwaways,
+illustrating how strongly read can drive assignments where no labels are
+available.
 
-On 9,880 held-out 2024 first-read throws, the 15-yard model scores 0.535
-log loss, an improvement of 0.056 nats over the training prevalence
-(95% whole-game bootstrap interval 0.044 to 0.069). Its mean probability
-is 22.4% against 27.8% observed deep, and reliability varies across bins.
-On the 2022 holdout, the gains from revealing tracking trajectory are
-small and the intervals reach zero at both cuts. These scores evaluate
-a charted throw proxy. The timing and outcome likelihoods that drive
-nonthrow weights rely on pooled assumptions across pre-snap contexts
-and seasons. The current checks support keeping the weights
-experimental until independent film labels establish their accuracy
-on nonthrows.
+At 15 yards, pooled prior shifts move total deep mass from 21.5% to 38.0%.
+Halving nonthrow odds puts both the deep sack rate and the deep scramble rate
+below their short counterparts in every season. Doubling those odds reverses
+both comparisons in every season. The same reversals hold at 20 yards.
+
+On 9,880 held-out 2024 first-read throws, the 15-yard fit scores 0.524 log loss,
+an improvement of 0.068 nats over the training prevalence (95% whole-game
+bootstrap interval 0.058 to 0.078). Its mean probability is 21.8% against 27.8%
+observed deep. Revealing tracking on the 2022 first-read holdout improves log
+loss by 0.007 nats at 15 yards and 0.004 at 20 yards. These checks score the
+throw proxy. The weights remain experimental pending film validation under #55.
 
 ## Method
 
@@ -39,21 +37,19 @@ The logistic call prior uses down, distance, field position, shotgun, offensive
 formation and parsed personnel. The only team-history term is the offense's
 realized deep-throw fraction at the current cut through the previous date,
 shrunk toward 15% with 30 pseudo-attempts. Same-day plays are excluded.
-Numeric features are standardized on the training fold, with missing values
+Numeric features are standardized on the training anchors, with missing values
 set to the training mean on the standardized scale. Formation uses one-hot
 coding. The prior uses an L2 penalty of 1 on coefficients other than the
-intercept.
+intercept and stays fixed during EM.
 
-The E step estimates each play's call from that prior and categorical
-likelihoods for outcome, read on charted throws, event time given outcome,
-and tracked depth given outcome, event-time bin and landmark. An anchor
-contributes its observed proxy label. Other observations contribute their
-posterior responsibilities in the M step. Evidence tables have one
-pseudo-observation in each cell. Read evidence distinguishes first, designed,
-later, checkdown, scramble drill, throwaway and unresolved. Missing evidence
-omits the corresponding likelihood term. These modeling choices assume the
-observed evidence within each modeled context transports to unobserved rows.
-The playbook, primary-route availability and actual offensive intent stay latent.
+On training throws, the E step estimates call probabilities from the prior,
+throw timing and tracked depth. The M step updates the evidence tables with
+posterior responsibilities, keeping anchors at their observed proxy label.
+Evidence tables have one pseudo-observation in each cell. The default uses
+read information to select proxy anchors. The read-included sensitivity refits
+the throw likelihoods with first, designed, later, checkdown, scramble drill,
+throwaway and unresolved categories as additional evidence. Both fits omit
+missing evidence and retain the same prior and anchor labels.
 
 BDB tracking measures the second-deepest offensive WR/TE/RB/FB from the
 snap ball position at 1.5 or 2.5 seconds, using the latest complete landmark
@@ -62,8 +58,8 @@ players tracked at the snap, and it can include blockers. It is available
 even when route charting is absent. Roster position alone defines the tracked skill group.
 The timing and trajectory signals are distinct. Elapsed time uses BDB
 event markers for release, sack or scramble start where compatible, and
-participation time-to-throw as a fallback on throws. The sack/scramble
-timing feature is absent outside BDB. Timing bins start at 1.5, 2.5, 3.5
+participation time-to-throw as a fallback on throws. Sack/scramble timing is available only in BDB and is used to choose the
+trajectory context. Timing bins start at 1.5, 2.5, 3.5
 and 5.0 seconds, and trajectory bins start at 2, 5, 8 and 12 yards. A
 landmark is unavailable if the required endpoint is missing or ambiguous,
 or if a play stopped before the landmark. BDB is limited to 2022 weeks 1–9.
@@ -77,12 +73,39 @@ and log-loss intervals use 2,000 whole-game bootstrap samples with the fit
 held fixed.
 
 The full-cohort fits supply the export and the sensitivity audit. The pooled
-prior sensitivity multiplies deep-call prior odds on all rows, holding
-evidence likelihoods and anchors fixed. The seasonal stress test changes
-the starting allocation on sacks and scrambles alone, reproducing the
-prior study's test. The table uses all candidate rows as denominators and
-reports the mass assigned to each call. These are retrospective,
-model-conditional rates.
+prior sensitivity multiplies deep-call prior odds by 0.5 or 2 on all
+unanchored rows, holding evidence likelihoods fixed. The nonthrow stress test
+multiplies posterior odds by the same factors on sacks and scrambles alone.
+The deep-mass table averages posterior weights within each displayed group.
+Checkdowns and throwaways are subsets of unanchored throws. Each short or deep
+event rate divides the event's assigned mass by the total candidate mass
+assigned to that call in the corresponding cohort.
+
+## Identification
+
+The only depth labels come from eligible first-read or designed-target
+throws (FTN `1` or `DES`). Air yards are a proxy for the primary concept on
+those plays. The prior is trained on those throws alone. That selection may
+bias it if a quarterback's chance of throwing to the primary target differs
+by called depth, even after accounting for the pre-snap features. The labels
+also depend on the provisional interpretation of the FTN codes.
+
+The data have no depth labels for later reads, checkdowns, scramble drills,
+throwaways, sacks or scrambles. EM can assign those plays to a call category
+and then learn evidence that reinforces the same assignment. We leave read
+out of the default likelihood and set the outcome and nonthrow timing
+likelihood ratios to one. These terms add zero to the log odds for either call
+because the data offer no labeled basis for learning call-specific sack or
+scramble rates or timing distributions. Nonthrows also stay out of the
+evidence fit.
+
+A sack or scramble without a receiver trajectory receives its pre-snap
+probability. With tracking, it also uses the trajectory relationship estimated
+on throws at the same landmark and elapsed-time bin. This assumes that the
+relationship carries over to sacks and scrambles. The tracking window covers
+2022 weeks 1–9, and the tracking ablation scores first-read throws only. Film
+labels under #55 are needed to establish how well these weights recover called
+depth on nonthrows and other unanchored plays.
 
 ## Reproduction and film review
 
@@ -118,10 +141,10 @@ read mapping remain open under #55.
 
 ## Coverage
 
-| Season | Clean | Known screen | Known RPO | Candidate | Unknown screen/RPO | Anchors | Read | Timing |
+| Season | Clean | Known screen | Known RPO | Candidate | Unknown screen/RPO | Anchors | Charted read | Throw timing |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2021 | 21505 | 0 | 0 | 21505 | 21505 | 0 | 0 | 19301 |
-| 2022 | 20959 | 1496 | 1053 | 18410 | 0 | 9168 | 16230 | 17105 |
+| 2022 | 20959 | 1496 | 1053 | 18410 | 0 | 9168 | 16230 | 16230 |
 | 2023 | 21422 | 1891 | 562 | 18969 | 0 | 9552 | 16525 | 16444 |
 | 2024 | 20723 | 1596 | 369 | 18758 | 0 | 10121 | 16310 | 16260 |
 | 2025 | 20461 | 0 | 0 | 20461 | 20461 | 0 | 0 | 17972 |
@@ -138,67 +161,111 @@ read mapping remain open under #55.
 
 | Cut | Holdout | Anchors | Games | Mean p | Deep proxy | Log loss [95% CI] | Gain over training prevalence [95% CI] | Gain over masking trajectory [95% CI] | EM iterations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 15 | 2022 weeks 7–9 | 1263 | 42 | 24.2% | 26.8% | 0.545 [0.496, 0.592] | 0.037 [-0.000, 0.074] | 0.006 [-0.000, 0.013] | 313 |
+| 15 | 2022 weeks 7–9 | 1263 | 42 | 20.8% | 26.8% | 0.508 [0.460, 0.554] | 0.074 [0.046, 0.102] | 0.007 [0.000, 0.014] | 105 |
 
 | Probability bin | N | Mean p | Observed deep [95% CI] |
 | --- | --- | --- | --- |
-| 0.0–0.1 | 676 | 4.4% | 12.1% [9.8%, 14.6%] |
-| 0.1–0.2 | 61 | 14.0% | 14.8% [4.7%, 25.3%] |
-| 0.2–0.3 | 56 | 25.5% | 30.4% [17.5%, 43.4%] |
-| 0.3–0.4 | 145 | 34.9% | 47.6% [39.1%, 55.5%] |
-| 0.4–0.5 | 89 | 44.9% | 53.9% [42.3%, 65.6%] |
-| 0.5–0.6 | 83 | 54.5% | 38.6% [28.0%, 51.2%] |
-| 0.6–0.7 | 59 | 65.9% | 40.7% [29.3%, 53.5%] |
-| 0.7–0.8 | 38 | 74.0% | 47.4% [29.0%, 66.7%] |
-| 0.8–0.9 | 20 | 83.5% | 85.0% [66.7%, 100.0%] |
-| 0.9–1.0 | 36 | 92.5% | 63.9% [47.9%, 80.0%] |
+| 0.0–0.1 | 701 | 6.0% | 12.3% [9.9%, 14.7%] |
+| 0.1–0.2 | 64 | 13.8% | 15.6% [8.3%, 23.3%] |
+| 0.2–0.3 | 88 | 24.6% | 33.0% [22.5%, 43.5%] |
+| 0.3–0.4 | 176 | 36.1% | 46.0% [38.3%, 54.0%] |
+| 0.4–0.5 | 115 | 43.9% | 51.3% [42.5%, 61.0%] |
+| 0.5–0.6 | 52 | 54.5% | 51.9% [39.6%, 64.8%] |
+| 0.6–0.7 | 30 | 65.1% | 60.0% [44.8%, 75.0%] |
+| 0.7–0.8 | 26 | 74.6% | 76.9% [57.1%, 93.8%] |
+| 0.8–0.9 | 11 | 82.0% | 81.8% [50.0%, 100.0%] |
 
 | Cut | Holdout | Anchors | Games | Mean p | Deep proxy | Log loss [95% CI] | Gain over training prevalence [95% CI] | Gain over masking trajectory [95% CI] | EM iterations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 15 | 2024 season | 9880 | 284 | 22.4% | 27.8% | 0.535 [0.520, 0.552] | 0.056 [0.044, 0.069] | 0.000 [0.000, 0.000] | 417 |
+| 15 | 2024 season | 9880 | 284 | 21.8% | 27.8% | 0.524 [0.510, 0.538] | 0.068 [0.058, 0.078] | 0.000 [0.000, 0.000] | 63 |
 
 | Probability bin | N | Mean p | Observed deep [95% CI] |
 | --- | --- | --- | --- |
-| 0.0–0.1 | 5509 | 6.4% | 14.2% [13.2%, 15.2%] |
-| 0.1–0.2 | 911 | 12.7% | 17.5% [14.8%, 20.0%] |
-| 0.2–0.3 | 60 | 25.6% | 28.3% [16.9%, 40.8%] |
-| 0.3–0.4 | 999 | 36.5% | 51.0% [47.4%, 54.4%] |
-| 0.4–0.5 | 960 | 44.4% | 48.8% [45.7%, 51.8%] |
-| 0.5–0.6 | 814 | 55.9% | 49.5% [46.0%, 52.9%] |
-| 0.6–0.7 | 208 | 63.1% | 54.8% [47.6%, 62.1%] |
-| 0.7–0.8 | 99 | 77.4% | 75.8% [66.7%, 84.4%] |
-| 0.8–0.9 | 255 | 86.4% | 69.4% [63.6%, 75.6%] |
-| 0.9–1.0 | 65 | 92.2% | 70.8% [59.1%, 81.5%] |
+| 0.0–0.1 | 3951 | 7.0% | 14.1% [13.0%, 15.3%] |
+| 0.1–0.2 | 2373 | 12.3% | 15.8% [14.3%, 17.3%] |
+| 0.2–0.3 | 305 | 25.1% | 24.6% [19.8%, 29.7%] |
+| 0.3–0.4 | 1249 | 35.7% | 50.6% [47.3%, 53.5%] |
+| 0.4–0.5 | 840 | 43.9% | 50.6% [47.1%, 54.1%] |
+| 0.5–0.6 | 756 | 55.3% | 54.5% [50.8%, 58.2%] |
+| 0.6–0.7 | 226 | 63.5% | 64.6% [57.7%, 71.3%] |
+| 0.7–0.8 | 171 | 74.2% | 70.2% [63.0%, 77.3%] |
+| 0.8–0.9 | 9 | 82.9% | 66.7% [33.3%, 100.0%] |
 
 ### Full-cohort fits and prior-odds sensitivity
 
-EM iterations: 412. Converged: True.
+Default EM converged after 72 iterations.
 
-| Prior odds | Deep mass | Short sack | Deep sack | Short scramble | Deep scramble |
+Read included EM converged after 50 iterations.
+
+| Fit or sensitivity | Deep mass | Short sack | Deep sack | Short scramble | Deep scramble |
 | --- | --- | --- | --- | --- | --- |
-| 0.5 | 44.5% | 4.0% | 10.5% | 4.6% | 5.6% |
-| 1.0 | 51.4% | 2.8% | 10.7% | 3.7% | 6.4% |
-| 2.0 | 57.8% | 1.9% | 10.6% | 2.7% | 6.8% |
+| Default | 29.0% | 7.0% | 6.5% | 5.2% | 4.8% |
+| Read included | 31.8% | 7.3% | 6.0% | 5.4% | 4.4% |
+| Prior odds ×0.5 | 21.5% | 7.4% | 5.2% | 5.4% | 3.8% |
+| Prior odds ×2 | 38.0% | 6.4% | 7.7% | 4.7% | 5.6% |
 
 ### Nonthrow-only allocation stress by season
 
 | Cut | Season | Nonthrow odds | Short sack | Deep sack | Short scramble | Deep scramble |
 | --- | --- | --- | --- | --- | --- | --- |
-| 15 | 2021 | 0.5 | 4.0% | 8.1% | 4.4% | 4.0% |
-| 15 | 2021 | 1.0 | 2.5% | 9.3% | 3.1% | 5.1% |
-| 15 | 2021 | 2.0 | 1.4% | 10.1% | 2.0% | 6.1% |
-| 15 | 2022 | 0.5 | 4.2% | 9.7% | 4.7% | 4.9% |
-| 15 | 2022 | 1.0 | 3.0% | 10.7% | 3.6% | 5.8% |
-| 15 | 2022 | 2.0 | 2.0% | 11.4% | 2.7% | 6.5% |
-| 15 | 2023 | 0.5 | 4.9% | 10.2% | 5.6% | 5.2% |
-| 15 | 2023 | 1.0 | 3.1% | 11.7% | 4.0% | 6.7% |
-| 15 | 2023 | 2.0 | 1.8% | 12.6% | 2.5% | 7.9% |
-| 15 | 2024 | 0.5 | 4.8% | 10.0% | 5.7% | 5.7% |
-| 15 | 2024 | 1.0 | 3.0% | 11.5% | 4.0% | 7.3% |
-| 15 | 2024 | 2.0 | 1.7% | 12.4% | 2.6% | 8.5% |
-| 15 | 2025 | 0.5 | 4.0% | 9.4% | 5.1% | 5.6% |
-| 15 | 2025 | 1.0 | 2.5% | 10.8% | 3.6% | 7.2% |
-| 15 | 2025 | 2.0 | 1.4% | 11.6% | 2.2% | 8.4% |
+| 15 | 2021 | 0.5 | 7.0% | 3.4% | 4.8% | 2.4% |
+| 15 | 2021 | 1.0 | 6.2% | 5.7% | 4.3% | 3.9% |
+| 15 | 2021 | 2.0 | 5.1% | 8.5% | 3.5% | 5.8% |
+| 15 | 2022 | 0.5 | 8.3% | 4.0% | 5.7% | 2.5% |
+| 15 | 2022 | 1.0 | 7.4% | 6.4% | 5.1% | 4.1% |
+| 15 | 2022 | 2.0 | 6.1% | 9.2% | 4.2% | 6.1% |
+| 15 | 2023 | 0.5 | 8.8% | 4.4% | 6.3% | 3.0% |
+| 15 | 2023 | 1.0 | 7.7% | 7.1% | 5.5% | 4.9% |
+| 15 | 2023 | 2.0 | 6.3% | 10.2% | 4.5% | 7.1% |
+| 15 | 2024 | 0.5 | 8.7% | 4.1% | 6.7% | 3.3% |
+| 15 | 2024 | 1.0 | 7.6% | 6.7% | 5.9% | 5.3% |
+| 15 | 2024 | 2.0 | 6.2% | 9.7% | 4.7% | 7.7% |
+| 15 | 2025 | 0.5 | 7.3% | 4.3% | 5.9% | 3.6% |
+| 15 | 2025 | 1.0 | 6.4% | 6.9% | 5.2% | 5.7% |
+| 15 | 2025 | 2.0 | 5.2% | 10.0% | 4.2% | 8.2% |
+
+### Deep mass by season and outcome
+
+Deep mass is mean posterior probability within each group. A dash means no plays.
+
+| Season | Fit or sensitivity | All | Anchored throws | Unanchored throws | Checkdowns | Throwaways | Sacks | Scrambles |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | Default | 29.0% | 27.0% | 30.3% | 35.7% | 35.3% | 27.5% | 27.5% |
+| All | Read included | 31.8% | 27.0% | 35.1% | 27.8% | 98.0% | 27.7% | 27.6% |
+| All | Prior odds ×0.5 | 21.5% | 27.0% | 19.8% | 23.6% | 23.7% | 16.2% | 16.2% |
+| All | Prior odds ×2 | 38.0% | 27.0% | 42.6% | 49.2% | 48.3% | 42.6% | 42.5% |
+| All | Nonthrow odds ×0.5 | 27.7% | 27.0% | 30.3% | 35.7% | 35.3% | 16.2% | 16.2% |
+| All | Nonthrow odds ×2 | 30.8% | 27.0% | 30.3% | 35.7% | 35.3% | 42.6% | 42.5% |
+| 2021 | Default | 27.6% | — | 27.8% | — | — | 25.8% | 25.8% |
+| 2021 | Read included | 28.7% | — | 29.0% | — | — | 25.8% | 25.8% |
+| 2021 | Prior odds ×0.5 | 17.6% | — | 17.9% | — | — | 15.0% | 15.0% |
+| 2021 | Prior odds ×2 | 39.8% | — | 39.7% | — | — | 40.6% | 40.4% |
+| 2021 | Nonthrow odds ×0.5 | 26.5% | — | 27.8% | — | — | 15.0% | 15.0% |
+| 2021 | Nonthrow odds ×2 | 29.1% | — | 27.8% | — | — | 40.6% | 40.4% |
+| 2022 | Default | 30.1% | 26.2% | 36.3% | 36.8% | 34.0% | 27.1% | 26.0% |
+| 2022 | Read included | 34.0% | 26.2% | 46.0% | 29.0% | 98.5% | 27.9% | 27.0% |
+| 2022 | Prior odds ×0.5 | 24.2% | 26.2% | 24.2% | 24.4% | 22.8% | 16.2% | 15.4% |
+| 2022 | Prior odds ×2 | 37.0% | 26.2% | 49.8% | 50.5% | 46.4% | 41.7% | 40.4% |
+| 2022 | Nonthrow odds ×0.5 | 28.9% | 26.2% | 36.3% | 36.8% | 34.0% | 16.2% | 15.4% |
+| 2022 | Nonthrow odds ×2 | 31.9% | 26.2% | 36.3% | 36.8% | 34.0% | 41.7% | 40.4% |
+| 2023 | Default | 30.0% | 27.4% | 34.4% | 33.7% | 35.7% | 28.1% | 27.5% |
+| 2023 | Read included | 34.3% | 27.4% | 46.1% | 26.1% | 97.6% | 28.1% | 27.5% |
+| 2023 | Prior odds ×0.5 | 24.3% | 27.4% | 22.8% | 22.2% | 24.0% | 16.6% | 16.2% |
+| 2023 | Prior odds ×2 | 36.8% | 27.4% | 47.6% | 46.8% | 48.8% | 43.4% | 42.7% |
+| 2023 | Nonthrow odds ×0.5 | 28.6% | 27.4% | 34.4% | 33.7% | 35.7% | 16.6% | 16.2% |
+| 2023 | Nonthrow odds ×2 | 32.0% | 27.4% | 34.4% | 33.7% | 35.7% | 43.4% | 42.7% |
+| 2024 | Default | 30.6% | 27.3% | 37.0% | 36.7% | 36.3% | 27.8% | 28.6% |
+| 2024 | Read included | 35.0% | 27.3% | 50.4% | 28.5% | 97.9% | 27.8% | 28.6% |
+| 2024 | Prior odds ×0.5 | 25.0% | 27.3% | 24.6% | 24.3% | 24.3% | 16.4% | 16.9% |
+| 2024 | Prior odds ×2 | 37.1% | 27.3% | 50.6% | 50.5% | 49.6% | 43.1% | 43.9% |
+| 2024 | Nonthrow odds ×0.5 | 29.1% | 27.3% | 37.0% | 36.7% | 36.3% | 16.4% | 16.9% |
+| 2024 | Nonthrow odds ×2 | 32.6% | 27.3% | 37.0% | 36.7% | 36.3% | 43.1% | 43.9% |
+| 2025 | Default | 27.1% | — | 26.9% | — | — | 28.5% | 28.9% |
+| 2025 | Read included | 28.0% | — | 27.9% | — | — | 28.5% | 28.9% |
+| 2025 | Prior odds ×0.5 | 17.4% | — | 17.4% | — | — | 16.8% | 17.2% |
+| 2025 | Prior odds ×2 | 38.8% | — | 38.1% | — | — | 43.9% | 44.2% |
+| 2025 | Nonthrow odds ×0.5 | 25.7% | — | 26.9% | — | — | 16.8% | 17.2% |
+| 2025 | Nonthrow odds ×2 | 28.9% | — | 26.9% | — | — | 43.9% | 44.2% |
 
 ## 20-yard cut
 
@@ -206,64 +273,105 @@ EM iterations: 412. Converged: True.
 
 | Cut | Holdout | Anchors | Games | Mean p | Deep proxy | Log loss [95% CI] | Gain over training prevalence [95% CI] | Gain over masking trajectory [95% CI] | EM iterations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20 | 2022 weeks 7–9 | 1263 | 42 | 14.7% | 15.4% | 0.432 [0.382, 0.481] | -0.003 [-0.039, 0.032] | -0.001 [-0.004, 0.002] | 367 |
+| 20 | 2022 weeks 7–9 | 1263 | 42 | 11.7% | 15.4% | 0.386 [0.343, 0.430] | 0.043 [0.020, 0.067] | 0.004 [0.001, 0.007] | 76 |
 
 | Probability bin | N | Mean p | Observed deep [95% CI] |
 | --- | --- | --- | --- |
-| 0.0–0.1 | 732 | 2.0% | 6.7% [4.9%, 8.5%] |
-| 0.1–0.2 | 181 | 16.3% | 22.7% [16.8%, 28.1%] |
-| 0.2–0.3 | 133 | 24.2% | 30.1% [23.1%, 37.7%] |
-| 0.3–0.4 | 66 | 34.8% | 19.7% [9.5%, 33.3%] |
-| 0.4–0.5 | 77 | 44.0% | 23.4% [14.7%, 32.9%] |
-| 0.5–0.6 | 16 | 54.9% | 43.8% [17.6%, 71.4%] |
-| 0.6–0.7 | 19 | 63.3% | 52.6% [31.2%, 75.0%] |
-| 0.7–0.8 | 18 | 77.5% | 50.0% [25.0%, 76.9%] |
-| 0.8–0.9 | 18 | 83.3% | 38.9% [18.2%, 62.5%] |
-| 0.9–1.0 | 3 | 95.5% | 0.0% [0.0%, 0.0%] |
+| 0.0–0.1 | 750 | 3.4% | 6.5% [4.8%, 8.3%] |
+| 0.1–0.2 | 209 | 15.8% | 20.1% [15.3%, 25.1%] |
+| 0.2–0.3 | 218 | 24.1% | 31.2% [25.5%, 37.1%] |
+| 0.3–0.4 | 35 | 34.2% | 17.1% [3.6%, 31.0%] |
+| 0.4–0.5 | 34 | 45.3% | 58.8% [40.0%, 79.3%] |
+| 0.5–0.6 | 13 | 54.5% | 46.2% [16.7%, 75.0%] |
+| 0.6–0.7 | 3 | 67.0% | 66.7% [0.0%, 100.0%] |
+| 0.7–0.8 | 1 | 70.2% | 100.0% [100.0%, 100.0%] |
 
 | Cut | Holdout | Anchors | Games | Mean p | Deep proxy | Log loss [95% CI] | Gain over training prevalence [95% CI] | Gain over masking trajectory [95% CI] | EM iterations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 20 | 2024 season | 9880 | 284 | 12.4% | 15.8% | 0.417 [0.399, 0.436] | 0.019 [0.009, 0.029] | 0.000 [0.000, 0.000] | 500 |
+| 20 | 2024 season | 9880 | 284 | 12.2% | 15.8% | 0.398 [0.382, 0.415] | 0.038 [0.031, 0.046] | 0.000 [0.000, 0.000] | 53 |
 
 | Probability bin | N | Mean p | Observed deep [95% CI] |
 | --- | --- | --- | --- |
-| 0.0–0.1 | 6437 | 3.0% | 7.9% [7.2%, 8.6%] |
-| 0.1–0.2 | 897 | 17.7% | 29.4% [26.5%, 32.3%] |
-| 0.2–0.3 | 1462 | 24.7% | 28.0% [25.6%, 30.5%] |
-| 0.3–0.4 | 636 | 32.8% | 26.7% [23.3%, 30.2%] |
-| 0.4–0.5 | 37 | 43.4% | 43.2% [27.3%, 60.7%] |
-| 0.5–0.6 | 73 | 57.6% | 54.8% [42.5%, 67.2%] |
-| 0.6–0.7 | 109 | 64.3% | 45.0% [36.1%, 54.6%] |
-| 0.7–0.8 | 208 | 73.9% | 44.7% [37.9%, 51.3%] |
-| 0.8–0.9 | 9 | 83.1% | 66.7% [33.3%, 100.0%] |
-| 0.9–1.0 | 12 | 95.9% | 66.7% [40.0%, 91.7%] |
+| 0.0–0.1 | 6382 | 4.7% | 7.9% [7.2%, 8.7%] |
+| 0.1–0.2 | 904 | 16.8% | 24.8% [22.0%, 27.7%] |
+| 0.2–0.3 | 1708 | 24.3% | 28.7% [26.5%, 30.9%] |
+| 0.3–0.4 | 609 | 33.8% | 34.8% [31.0%, 38.7%] |
+| 0.4–0.5 | 207 | 44.9% | 48.3% [41.1%, 55.2%] |
+| 0.5–0.6 | 62 | 52.6% | 43.5% [30.4%, 57.1%] |
+| 0.6–0.7 | 8 | 64.3% | 37.5% [0.0%, 75.0%] |
 
 ### Full-cohort fits and prior-odds sensitivity
 
-EM iterations: 578. Converged: True.
+Default EM converged after 61 iterations.
 
-| Prior odds | Deep mass | Short sack | Deep sack | Short scramble | Deep scramble |
+Read included EM converged after 45 iterations.
+
+| Fit or sensitivity | Deep mass | Short sack | Deep sack | Short scramble | Deep scramble |
 | --- | --- | --- | --- | --- | --- |
-| 0.5 | 35.1% | 4.3% | 11.7% | 4.2% | 6.6% |
-| 1.0 | 42.0% | 3.1% | 12.1% | 3.4% | 7.4% |
-| 2.0 | 48.8% | 2.1% | 11.9% | 2.5% | 7.8% |
+| Default | 17.1% | 7.0% | 6.5% | 5.1% | 4.7% |
+| Read included | 19.5% | 7.2% | 5.7% | 5.3% | 4.2% |
+| Prior odds ×0.5 | 11.8% | 7.1% | 5.1% | 5.2% | 3.7% |
+| Prior odds ×2 | 24.5% | 6.6% | 7.7% | 4.9% | 5.6% |
 
 ### Nonthrow-only allocation stress by season
 
 | Cut | Season | Nonthrow odds | Short sack | Deep sack | Short scramble | Deep scramble |
 | --- | --- | --- | --- | --- | --- | --- |
-| 20 | 2021 | 0.5 | 4.2% | 8.7% | 3.9% | 4.5% |
-| 20 | 2021 | 1.0 | 2.7% | 10.4% | 2.8% | 6.0% |
-| 20 | 2021 | 2.0 | 1.6% | 11.6% | 1.8% | 7.1% |
-| 20 | 2022 | 0.5 | 4.7% | 10.3% | 4.2% | 5.6% |
-| 20 | 2022 | 1.0 | 3.3% | 12.0% | 3.3% | 6.7% |
-| 20 | 2022 | 2.0 | 2.2% | 13.1% | 2.5% | 7.6% |
-| 20 | 2023 | 0.5 | 5.2% | 11.1% | 5.0% | 5.9% |
-| 20 | 2023 | 1.0 | 3.4% | 13.2% | 3.6% | 7.7% |
-| 20 | 2023 | 2.0 | 2.0% | 14.6% | 2.3% | 9.2% |
-| 20 | 2024 | 0.5 | 5.0% | 10.9% | 5.1% | 6.6% |
-| 20 | 2024 | 1.0 | 3.3% | 13.1% | 3.7% | 8.5% |
-| 20 | 2024 | 2.0 | 2.0% | 14.5% | 2.4% | 10.1% |
-| 20 | 2025 | 0.5 | 4.3% | 10.2% | 4.7% | 6.4% |
-| 20 | 2025 | 1.0 | 2.8% | 12.2% | 3.4% | 8.3% |
-| 20 | 2025 | 2.0 | 1.7% | 13.5% | 2.1% | 9.8% |
+| 20 | 2021 | 0.5 | 6.6% | 3.2% | 4.6% | 2.2% |
+| 20 | 2021 | 1.0 | 6.2% | 5.7% | 4.2% | 3.9% |
+| 20 | 2021 | 2.0 | 5.4% | 9.0% | 3.7% | 6.3% |
+| 20 | 2022 | 0.5 | 7.8% | 3.7% | 5.3% | 2.3% |
+| 20 | 2022 | 1.0 | 7.2% | 6.3% | 4.9% | 4.0% |
+| 20 | 2022 | 2.0 | 6.4% | 9.9% | 4.4% | 6.4% |
+| 20 | 2023 | 0.5 | 8.2% | 4.0% | 5.9% | 2.8% |
+| 20 | 2023 | 1.0 | 7.7% | 7.0% | 5.5% | 4.8% |
+| 20 | 2023 | 2.0 | 6.7% | 10.9% | 4.8% | 7.6% |
+| 20 | 2024 | 0.5 | 8.1% | 3.9% | 6.2% | 3.1% |
+| 20 | 2024 | 1.0 | 7.5% | 6.7% | 5.8% | 5.3% |
+| 20 | 2024 | 2.0 | 6.6% | 10.5% | 5.1% | 8.3% |
+| 20 | 2025 | 0.5 | 7.0% | 4.0% | 5.7% | 3.3% |
+| 20 | 2025 | 1.0 | 6.5% | 6.9% | 5.3% | 5.7% |
+| 20 | 2025 | 2.0 | 5.7% | 10.9% | 4.6% | 8.8% |
+
+### Deep mass by season and outcome
+
+Deep mass is mean posterior probability within each group. A dash means no plays.
+
+| Season | Fit or sensitivity | All | Anchored throws | Unanchored throws | Checkdowns | Throwaways | Sacks | Scrambles |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | Default | 17.1% | 15.6% | 18.0% | 20.8% | 21.7% | 16.1% | 16.0% |
+| All | Read included | 19.5% | 15.6% | 22.2% | 6.9% | 91.2% | 16.2% | 16.1% |
+| All | Prior odds ×0.5 | 11.8% | 15.6% | 10.5% | 12.3% | 12.9% | 8.8% | 8.8% |
+| All | Prior odds ×2 | 24.5% | 15.6% | 28.4% | 32.6% | 33.6% | 27.4% | 27.2% |
+| All | Nonthrow odds ×0.5 | 16.2% | 15.6% | 18.0% | 20.8% | 21.7% | 8.8% | 8.8% |
+| All | Nonthrow odds ×2 | 18.4% | 15.6% | 18.0% | 20.8% | 21.7% | 27.4% | 27.2% |
+| 2021 | Default | 16.8% | — | 16.9% | — | — | 15.6% | 15.7% |
+| 2021 | Read included | 17.5% | — | 17.7% | — | — | 15.6% | 15.7% |
+| 2021 | Prior odds ×0.5 | 9.7% | — | 9.9% | — | — | 8.6% | 8.6% |
+| 2021 | Prior odds ×2 | 26.9% | — | 26.9% | — | — | 26.7% | 26.9% |
+| 2021 | Nonthrow odds ×0.5 | 16.1% | — | 16.9% | — | — | 8.6% | 8.6% |
+| 2021 | Nonthrow odds ×2 | 17.9% | — | 16.9% | — | — | 26.7% | 26.9% |
+| 2022 | Default | 17.9% | 15.5% | 21.8% | 21.7% | 21.1% | 15.9% | 15.1% |
+| 2022 | Read included | 20.7% | 15.5% | 28.9% | 7.3% | 93.0% | 16.5% | 15.9% |
+| 2022 | Prior odds ×0.5 | 13.7% | 15.5% | 12.9% | 12.8% | 12.6% | 8.8% | 8.3% |
+| 2022 | Prior odds ×2 | 23.8% | 15.5% | 33.8% | 33.8% | 32.6% | 26.9% | 25.8% |
+| 2022 | Nonthrow odds ×0.5 | 17.1% | 15.5% | 21.8% | 21.7% | 21.1% | 8.8% | 8.3% |
+| 2022 | Nonthrow odds ×2 | 19.2% | 15.5% | 21.8% | 21.7% | 21.1% | 26.9% | 25.8% |
+| 2023 | Default | 17.7% | 15.9% | 20.6% | 19.7% | 21.9% | 16.3% | 15.9% |
+| 2023 | Read included | 21.6% | 15.9% | 31.2% | 6.4% | 90.1% | 16.3% | 15.9% |
+| 2023 | Prior odds ×0.5 | 13.6% | 15.9% | 12.1% | 11.5% | 13.0% | 9.0% | 8.7% |
+| 2023 | Prior odds ×2 | 23.4% | 15.9% | 32.1% | 30.9% | 34.0% | 27.8% | 27.3% |
+| 2023 | Nonthrow odds ×0.5 | 16.7% | 15.9% | 20.6% | 19.7% | 21.9% | 9.0% | 8.7% |
+| 2023 | Nonthrow odds ×2 | 19.1% | 15.9% | 20.6% | 19.7% | 21.9% | 27.8% | 27.3% |
+| 2024 | Default | 17.7% | 15.5% | 22.0% | 21.3% | 22.0% | 16.1% | 16.5% |
+| 2024 | Read included | 22.0% | 15.5% | 35.0% | 7.1% | 90.7% | 16.1% | 16.5% |
+| 2024 | Prior odds ×0.5 | 13.8% | 15.5% | 13.0% | 12.5% | 13.0% | 8.8% | 9.1% |
+| 2024 | Prior odds ×2 | 23.2% | 15.5% | 34.2% | 33.3% | 34.2% | 27.5% | 28.1% |
+| 2024 | Nonthrow odds ×0.5 | 16.8% | 15.5% | 22.0% | 21.3% | 22.0% | 8.8% | 9.1% |
+| 2024 | Nonthrow odds ×2 | 19.2% | 15.5% | 22.0% | 21.3% | 22.0% | 27.5% | 28.1% |
+| 2025 | Default | 15.5% | — | 15.4% | — | — | 16.3% | 16.4% |
+| 2025 | Read included | 16.4% | — | 16.4% | — | — | 16.3% | 16.4% |
+| 2025 | Prior odds ×0.5 | 8.9% | — | 8.9% | — | — | 9.0% | 9.0% |
+| 2025 | Prior odds ×2 | 24.9% | — | 24.5% | — | — | 27.9% | 27.9% |
+| 2025 | Nonthrow odds ×0.5 | 14.6% | — | 15.4% | — | — | 9.0% | 9.0% |
+| 2025 | Nonthrow odds ×2 | 16.9% | — | 15.4% | — | — | 27.9% | 27.9% |

@@ -48,7 +48,6 @@ PBP = [
 CHART = ["read_thrown", "is_screen_pass", "is_rpo", "is_throw_away"]
 READS = ["first", "designed", "later", "checkdown", "drill", "throwaway", "unresolved"]
 READ_CODES = {"1": "first", "DES": "designed", "2": "later", "CHK": "checkdown", "SD": "drill"}
-OUTCOMES = ["throw", "sack", "scramble", "other"]
 TIME_EDGES = [1.5, 2.5, 3.5, 5.0]
 DEPTH_EDGES = [2.0, 5.0, 8.0, 12.0]
 OFFSETS = (15, 25)
@@ -154,14 +153,20 @@ def design_matrix(features: pd.DataFrame, train: np.ndarray) -> np.ndarray:
     return np.column_stack((np.ones(len(features)), transformer.transform(features)))
 
 
-def encode_evidence(rows: pd.DataFrame) -> tuple[Evidence, ...]:
-    outcome = pd.Categorical(rows.outcome, categories=OUTCOMES).codes
+def read_sensitivity_evidence(rows: pd.DataFrame) -> Evidence:
     raw_read = rows.read_thrown.astype("string").str.strip().map(READ_CODES).fillna("unresolved")
     read = raw_read.mask(rows.is_throw_away.eq(True), "throwaway").where(
         rows.outcome.eq("throw") & rows.ftn_matched.eq(True),
     )
+    return Evidence(
+        "read", pd.Categorical(read, categories=READS).codes, np.zeros(len(rows), dtype=int), (1, len(READS)),
+    )
+
+
+def encode_evidence(rows: pd.DataFrame) -> tuple[Evidence, ...]:
+    throws = rows.outcome.eq("throw")
     seconds = rows.tracked_seconds.where(
-        rows.tracked_seconds.gt(0), rows.time_to_throw.where(rows.outcome.eq("throw")),
+        rows.tracked_seconds.gt(0), rows.time_to_throw.where(throws),
     )
     elapsed = np.where(seconds.gt(0) & np.isfinite(seconds), np.searchsorted(TIME_EDGES, seconds), -1)
     depth = np.where(
@@ -169,13 +174,14 @@ def encode_evidence(rows: pd.DataFrame) -> tuple[Evidence, ...]:
         np.searchsorted(DEPTH_EDGES, rows.second_deepest), -1,
     )
     n_time = len(TIME_EDGES) + 1
-    # Separate depth tables by outcome, elapsed bin and landmark.
-    trajectory_context = (outcome * n_time + np.maximum(0, elapsed)) * 2 + rows.offset.eq(25).to_numpy(int)
+    # Nonthrows never enter the evidence fit. At prediction, transfer the
+    # throw trajectory likelihood at the same elapsed bin and landmark.
+    trajectory_context = np.maximum(0, elapsed) * 2 + rows.offset.eq(25).to_numpy(int)
+    # Outcome and nonthrow timing have likelihood ratio one. Nonthrow time
+    # only determines the context for observed trajectory.
     return (
-        Evidence("outcome", outcome, np.zeros(len(rows), dtype=int), (1, len(OUTCOMES))),
-        Evidence("read", pd.Categorical(read, categories=READS).codes, np.zeros(len(rows), dtype=int), (1, len(READS))),
-        Evidence("timing", elapsed, outcome, (len(OUTCOMES), n_time)),
-        Evidence("trajectory", depth, trajectory_context, (len(OUTCOMES) * n_time * 2, len(DEPTH_EDGES) + 1)),
+        Evidence("timing", np.where(throws, elapsed, -1), np.zeros(len(rows), dtype=int), (1, n_time)),
+        Evidence("trajectory", depth, trajectory_context, (n_time * 2, len(DEPTH_EDGES) + 1)),
     )
 
 
@@ -184,7 +190,7 @@ def subset(evidence: tuple[Evidence, ...], select: np.ndarray) -> tuple[Evidence
 
 
 def fit_and_predict(features, evidence, anchors, train, *, hide=False):
-    x = design_matrix(features, train)
+    x = design_matrix(features, train & np.isfinite(anchors))
     fit = fit_latent_pass_depth(x[train], subset(evidence, train), anchors[train])
     observed = np.full(len(features), np.nan) if hide else anchors
     return fit, fit.predict(x, evidence, observed), x
@@ -234,15 +240,43 @@ def weighted_rates(outcome, deep):
     return (weights.T @ event) / weights.sum(axis=0)[:, None]
 
 
-def outcome_audit(rows, p, threshold):
+def stress_nonthrows(rows, p, multiplier):
+    stress = rows.outcome.isin(["sack", "scramble"])
+    return np.where(stress, multiplier * p / (1 + (multiplier - 1) * p), p)
+
+
+def deep_mass_audit(rows, anchors, read, scenarios):
+    print("### Deep mass by season and outcome\n")
+    print("Deep mass is mean posterior probability within each group. A dash means no plays.\n")
+    throw = rows.outcome.eq("throw")
+    known = np.isfinite(anchors)
+    groups = {
+        "All": np.ones(len(rows), dtype=bool),
+        "Anchored throws": throw & known,
+        "Unanchored throws": throw & ~known,
+        "Checkdowns": read.code == READS.index("checkdown"),
+        "Throwaways": read.code == READS.index("throwaway"),
+        "Sacks": rows.outcome.eq("sack"),
+        "Scrambles": rows.outcome.eq("scramble"),
+    }
+    comparisons = []
+    seasons = {"All": groups["All"], **{year: rows.season.eq(year) for year in YEARS}}
+    for season, season_mask in seasons.items():
+        for label, p in scenarios.items():
+            means = []
+            for group in groups.values():
+                selected = p[season_mask & group]
+                means.append(pct(selected.mean()) if len(selected) else "—")
+            comparisons.append([season, label, *means])
+    table(["Season", "Fit or sensitivity", *groups], comparisons)
+
+
+def outcome_audit(rows, scenarios, threshold):
     comparisons = []
     for season, group in rows.groupby("season"):
-        reference = p[group.index]
         outcome = group.outcome.to_numpy()
-        stress = np.isin(outcome, ["sack", "scramble"])
-        for multiplier in (0.5, 1.0, 2.0):
-            adjusted = np.where(stress, multiplier * reference / (1 + (multiplier - 1) * reference), reference)
-            rates = weighted_rates(outcome, adjusted)
+        for multiplier, p in scenarios.items():
+            rates = weighted_rates(outcome, p[group.index])
             comparisons.append([
                 threshold, season, multiplier, *(pct(x) for x in rates.T.ravel()),
             ])
@@ -293,6 +327,9 @@ def main() -> None:
                                        default="short_deep_candidate")
     rows = all_rows.loc[all_rows.eligibility.eq("short_deep_candidate")].reset_index(drop=True)
     evidence = encode_evidence(rows)
+    timing, trajectory = evidence
+    read = read_sensitivity_evidence(rows)
+    throws = rows.outcome.eq("throw").to_numpy()
     export = all_rows[JOIN + ["season", "season_type", "week", "outcome", "eligibility"]].copy()
     export["screen_rpo_charted"] = (
         (all_rows.is_screen_pass.notna() & all_rows.is_rpo.notna()) | rpo | all_rows.is_screen_pass.eq(True)
@@ -301,12 +338,12 @@ def main() -> None:
     print("## Coverage\n")
     is_anchor = anchor_throws(rows, "code_1")
     counts = rows[["season", "outcome"]].assign(
-        read=evidence[1].code >= 0, timing=evidence[2].code >= 0,
-        tracked_timing=rows.tracked_seconds.gt(0), early=(evidence[3].code >= 0) & rows.offset.eq(15),
-        late=(evidence[3].code >= 0) & rows.offset.eq(25), anchor=is_anchor,
+        read=read.code >= 0, timing=timing.code >= 0,
+        tracked_timing=rows.tracked_seconds.gt(0), early=(trajectory.code >= 0) & rows.offset.eq(15),
+        late=(trajectory.code >= 0) & rows.offset.eq(25), anchor=is_anchor,
     )
     table(["Season", "Clean", "Known screen", "Known RPO", "Candidate", "Unknown screen/RPO",
-           "Anchors", "Read", "Timing"], [
+           "Anchors", "Charted read", "Throw timing"], [
         [year, len(group), group.eligibility.eq("known_screen").sum(), group.eligibility.eq("known_rpo").sum(),
          counts.season.eq(year).sum(), (~group.screen_rpo_charted).sum(), counts.loc[counts.season.eq(year), "anchor"].sum(),
          counts.loc[counts.season.eq(year), "read"].sum(), counts.loc[counts.season.eq(year), "timing"].sum()]
@@ -317,15 +354,18 @@ def main() -> None:
         [outcome, len(group), *group[["tracked_timing", "early", "late"]].sum()]
         for outcome, group in bdb.groupby("outcome")
     ])
-    for e in evidence:
+    for e in (timing, trajectory):
         export = export.merge(rows[JOIN].assign(**{f"used_{e.name}": (e.code >= 0) & ~is_anchor}), on=JOIN,
                               how="left", validate="1:1")
         export[f"used_{e.name}"] = export[f"used_{e.name}"].eq(True)
-    export["used_prior"] = export.eligibility.eq("short_deep_candidate") & export.used_outcome
+    export["used_outcome"] = False
+    export["used_read"] = False
+    export = export.merge(rows[JOIN].assign(used_prior=~is_anchor), on=JOIN, how="left", validate="1:1")
+    export["used_prior"] = export["used_prior"].eq(True)
     export = export.merge(rows[JOIN + ["offset"]].rename(columns={"offset": "trajectory_frame_offset"}), on=JOIN,
                           how="left", validate="1:1")
     timing_source = np.select(
-        [rows.tracked_seconds.gt(0) & (evidence[2].code >= 0), evidence[2].code >= 0],
+        [rows.tracked_seconds.gt(0) & np.isfinite(rows.tracked_seconds), timing.code >= 0],
         ["bdb_event", "participation_throw"], default="missing",
     )
     export = export.merge(rows[JOIN].assign(timing_source=timing_source), on=JOIN, how="left", validate="1:1")
@@ -339,28 +379,40 @@ def main() -> None:
         in_2022 = rows.season.eq(2022)
         calibration(
             rows, evidence, anchors, features,
-            (rows.season.lt(2022) | (in_2022 & rows.week.le(6))).to_numpy(),
+            throws & (rows.season.lt(2022) | (in_2022 & rows.week.le(6))).to_numpy(),
             (in_2022 & rows.week.between(7, 9)).to_numpy(), "2022 weeks 7–9", threshold,
         )
         calibration(
-            rows, evidence, anchors, features, rows.season.lt(2024).to_numpy(),
+            rows, evidence, anchors, features, throws & rows.season.lt(2024).to_numpy(),
             rows.season.eq(2024).to_numpy(), "2024 season", threshold,
         )
-        full = np.ones(len(rows), dtype=bool)
-        fit, p, x = fit_and_predict(features, evidence, anchors, full)
+        fit, p, x = fit_and_predict(features, evidence, anchors, throws)
+        read_fit, read_p, _ = fit_and_predict(features, (*evidence, read), anchors, throws)
         print("### Full-cohort fits and prior-odds sensitivity\n")
         fits = []
-        for multiplier in (0.5, 1.0, 2.0):
-            # Perturb the prior for every play, preserving the fit and known
-            # anchors. This is distinct from the nonthrow-only stress test.
-            adjusted = fit.predict(x, evidence, anchors, odds_multiplier=multiplier)
-            fits.append([multiplier, pct(adjusted.mean()), *(pct(x) for x in weighted_rates(
+        prior_shifts = {
+            multiplier: fit.predict(x, evidence, anchors, odds_multiplier=multiplier)
+            for multiplier in (0.5, 2.0)
+        }
+        for label, adjusted in [
+            ("Default", p), ("Read included", read_p),
+            *((f"Prior odds ×{multiplier:g}", shifted) for multiplier, shifted in prior_shifts.items()),
+        ]:
+            fits.append([label, pct(adjusted.mean()), *(pct(x) for x in weighted_rates(
                 rows.outcome.to_numpy(), adjusted,
             ).T.ravel())])
-        print(f"EM iterations: {fit.iterations}. Converged: {fit.converged}.\n")
-        table(["Prior odds", "Deep mass", "Short sack", "Deep sack", "Short scramble", "Deep scramble"], fits)
+        for label, model in [("Default", fit), ("Read included", read_fit)]:
+            status = "converged" if model.converged else "reached the iteration limit"
+            print(f"{label} EM {status} after {model.iterations} iterations.\n")
+        table(["Fit or sensitivity", "Deep mass", "Short sack", "Deep sack", "Short scramble", "Deep scramble"], fits)
+        stress = {multiplier: stress_nonthrows(rows, p, multiplier) for multiplier in (0.5, 1.0, 2.0)}
         print("### Nonthrow-only allocation stress by season\n")
-        outcome_audit(rows, p, threshold)
+        outcome_audit(rows, stress, threshold)
+        deep_mass_audit(rows, anchors, read, {
+            "Default": p, "Read included": read_p,
+            **{f"Prior odds ×{key:g}": value for key, value in prior_shifts.items()},
+            **{f"Nonthrow odds ×{key:g}": stress[key] for key in (0.5, 2.0)},
+        })
         column = "p_deep" if threshold == 15 else "p_deep_20"
         export = export.merge(rows[JOIN].assign(**{column: p}), on=JOIN, how="left", validate="1:1")
         if threshold == 15:

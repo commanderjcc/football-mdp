@@ -10,11 +10,11 @@ from football_transition.mdp_optimized.offensive_actions.latent_pass_depth impor
 
 
 def test_em_recovers_evidence_direction_with_hidden_anchors():
-    anchors = np.array([0.0] * 12 + [1.0] * 12 + [np.nan] * 3)
+    anchors = np.array([0.0] * 12 + [1.0] * 12 + [np.nan] * 13)
     design = np.ones((len(anchors), 1))
     channel = Evidence(
         "example",
-        np.array([0] * 12 + [1] * 12 + [0, 1, -1]),
+        np.array([0] * 12 + [1] * 12 + [1] * 10 + [0, 1, -1]),
         np.zeros(len(anchors), dtype=int),
         (1, 2),
     )
@@ -23,6 +23,8 @@ def test_em_recovers_evidence_direction_with_hidden_anchors():
     hidden = np.full(len(anchors), np.nan)
     p = fit.predict(design, (channel,), hidden)
     assert 0 < p[-3] < p[-1] < p[-2] < 1
+    # Even with asymmetric unlabelled evidence, the no-evidence prediction
+    # stays at the prevalence of the training anchors.
     assert p[-1] == pytest.approx(0.5)
     np.testing.assert_array_equal(fit.predict(design, (channel,), anchors)[:24], anchors[:24])
     stressed = fit.predict(design, (channel,), anchors, odds_multiplier=2)

@@ -1,4 +1,7 @@
-"""Semi-supervised EM for the designed depth of a non-screen dropback."""
+"""Semi-supervised EM for the designed depth of a non-screen dropback.
+
+The weights are experimental pending film validation under #55.
+"""
 
 from dataclasses import dataclass
 
@@ -79,7 +82,7 @@ def fit_latent_pass_depth(
     design: np.ndarray, evidence: tuple[Evidence, ...], anchors: np.ndarray,
     *, max_iterations: int = 1000,
 ) -> LatentPassDepth:
-    """Fit the logit prior and smoothed evidence tables with observed proxy anchors."""
+    """Fit the logit prior on proxy anchors and hold it fixed during evidence EM."""
     known = np.isfinite(anchors)
     if set(anchors[known]) != {0, 1}:
         raise ValueError("Training requires both short and deep proxy anchors")
@@ -87,7 +90,6 @@ def fit_latent_pass_depth(
     deep = np.where(known, anchors, expit(design @ beta))
     previous = -np.inf
     for iteration in range(1, max_iterations + 1):
-        beta = _fit_prior(design, deep, beta)
         likelihoods = _fit_evidence(evidence, deep)
         joint = _log_joint(design, evidence, beta, likelihoods, 0)
         score = (
@@ -106,6 +108,7 @@ def fit_latent_pass_depth(
 def weighted_pass_rows(dropbacks: pd.DataFrame, *, probability: str = "p_deep") -> pd.DataFrame:
     """Expand eligible dropbacks into short/deep kernel rows that conserve play mass.
 
+    The weights are experimental pending film validation under #55.
     Keep joining/context columns supplied by the caller. Route known screens,
     RPOs and any other rows without a posterior before calling this function.
     """
