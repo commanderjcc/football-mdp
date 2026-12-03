@@ -81,6 +81,26 @@ def test_missing_timing_requires_prior():
         label_nonthrows(rows, ScrambleRunDuration(1.0, .1))
 
 
+def test_known_calls_take_precedence_over_nonthrow_pass_depth():
+    rows = pd.DataFrame({
+        "outcome": ["sack", "scramble", "sack"],
+        "offensive_action": ["screen", "screen", "run"],
+        "tracked_seconds": [3.5, np.nan, 1.5],
+        "time_to_throw": np.nan,
+        "live_seconds": np.nan,
+        "rushing_yards": np.nan,
+        "fumble": 0,
+        "lateral_rush": 0,
+        "p_deep": np.nan,
+    })
+
+    labels = label_nonthrows(rows, ScrambleRunDuration(1.0, .1))
+
+    assert labels.nonthrow_label.tolist() == ["screen", "screen", "run"]
+    assert labels.timing_source.tolist() == ["bdb_event", "missing", "bdb_event"]
+    assert labels.nonthrow_seconds.dropna().tolist() == [3.5, 1.5]
+
+
 def test_lateral_after_scramble_drops_live_time():
     rows = pd.DataFrame({
         "outcome": ["scramble", "scramble"],

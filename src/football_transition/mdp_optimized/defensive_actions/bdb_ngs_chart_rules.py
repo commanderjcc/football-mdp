@@ -105,6 +105,9 @@ def assign_actions(evidence: pd.DataFrame, extra_rushers: pd.Series) -> pd.DataF
     # Aggressive merges extra rushers and a heavy box. Kleene OR: one known positive part
     # suffices, while a negative needs both parts known negative.
     evidence["aggressive"] = extra_rushers.astype("boolean") | evidence.heavy_box
+    if "stratum" in evidence:
+        runs = evidence.stratum.eq("run").fillna(False)
+        evidence.loc[runs, "aggressive"] = evidence.loc[runs, "heavy_box"]
     prevent = evidence.bdb_prevent
     aggressive = evidence.aggressive
     family = evidence.bdb_family

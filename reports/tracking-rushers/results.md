@@ -1,5 +1,7 @@
 # Rusher counts from tracking
 
+> **2026-12-03** · Superseded on runs (PR #69, #38): the transition labels no longer use the tracking rusher count on designed runs. Run aggression comes from the personnel-adjusted box rule only. The figure of 1,896 of 1,945 held-out runs below describes the earlier labeler.
+
 A tracking rusher count calibrated on development dropbacks matched BDB's five-or-more initial-rusher decision on 87.4% of 2,871 held-out dropbacks. The always-fewer-than-five baseline scored 73.8%. The gain clears the [protocol's](protocol.md) decision rule, so the count now fills the extra-rusher part of the aggressive action wherever BDB flags cannot decide. That labels 1,896 of 1,945 held-out runs, up from 758 with chart evidence alone. This rests on an untested assumption: a rule calibrated on dropbacks counts rushers on runs the same way.
 
 ## Rule

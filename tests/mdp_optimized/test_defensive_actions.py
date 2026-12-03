@@ -31,7 +31,7 @@ def test_exclusive_actions_require_evidence_for_skipping_earlier_rules():
         number_of_pass_rushers=4,
         n_pass_rushers=4,
         n_blitzers=0,
-        stratum="run",
+        stratum="throw",
     )
     evidence = defensive_evidence(plays)
 
@@ -50,7 +50,7 @@ def test_exclusive_actions_require_evidence_for_skipping_earlier_rules():
     assert evidence.aggressive.tolist()[10:] == [pd.NA, True]
     assert evidence.loc[5, "bdb_family"] == "zone"
     assert evidence.loc[5, "ngs_family"] == "man"
-    assert evidence.ftn_blitz.isna().all()
+    assert evidence.ftn_blitz.eq(False).all()
 
 
 def test_initial_rush_flags_only_count_the_defense_and_preserve_no_flags():

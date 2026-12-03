@@ -88,8 +88,9 @@ def audit_live_time(rows: pd.DataFrame, run_duration: ScrambleRunDuration) -> No
 def audit_coverage(rows: pd.DataFrame, labels: pd.DataFrame) -> None:
     print("### Timing-source coverage\n")
     nonthrows = rows.loc[labels.index, ["season", "outcome", "eligibility"]].join(labels)
-    sources = ["bdb_event", "participation", "live_time", "prior"]
-    table(["Season", "Outcome", "Total", "Outside binary kernel", "BDB", "Participation", "Live time", "Prior"], [
+    sources = ["bdb_event", "participation", "live_time", "prior", "missing"]
+    table(["Season", "Outcome", "Total", "Outside binary kernel", "BDB", "Participation", "Live time", "Prior",
+           "Missing"], [
         [season, outcome, len(group), group.eligibility.ne("short_deep_candidate").sum(),
          *group.timing_source.value_counts().reindex(sources, fill_value=0)]
         for (season, outcome), group in nonthrows.groupby(["season", "outcome"])
