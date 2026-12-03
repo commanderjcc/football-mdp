@@ -15,6 +15,9 @@ depend on the explainable or predictive model families, which stay unmerged on P
 | `evaluation` | `explainable/evaluation.py` split and paired bootstrap | stadium, weather, kicking |
 | `field_goal` | `explainable/field_goal.MonotoneFieldGoal` | kicking |
 
+[Staged scrimmage penalties](../src/football_transition/penalty/README.md) use
+`rules` for game-state updates and `evaluation` for the paired game bootstrap.
+
 Experiment tracking (`digest`, `write_json`, `Run`) is `football_transition.tracking`, already on `main`.
 
 ## Clock contract

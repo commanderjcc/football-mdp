@@ -1,0 +1,91 @@
+from dataclasses import replace
+from importlib.resources import files
+
+import numpy as np
+import pytest
+
+from football_transition.core.rules import GameState, TransitionOutcome, apply_outcome
+from football_transition.penalty import PenaltyModel, enforce_foul, resolve_snap
+from football_transition.penalty.rules import LIVE_FOULS, PRESNAP_FOULS
+
+
+def test_half_distance_both_ends():
+    offense = GameState("BUF", "KC", 97)
+    defense = GameState("BUF", "KC", 3, yards_to_go=3)
+    assert enforce_foul(offense, PRESNAP_FOULS["offense_presnap_5"]).yardline_100 == 98.5
+    assert enforce_foul(defense, PRESNAP_FOULS["defense_presnap_5"]).yardline_100 == 1.5
+
+
+@pytest.mark.parametrize(("yardline", "yards", "spot"), [(30, 24, 6), (8, 13, 1), (1.5, 8, 0.75)])
+def test_dpi_spot_and_first_down(yardline, yards, spot):
+    state = GameState("BUF", "KC", yardline, down=3, yards_to_go=5)
+    foul = replace(LIVE_FOULS["defense_pass_interference"], yards=yards)
+    result = enforce_foul(state, foul, play_elapsed_seconds=4)
+    assert (result.yardline_100, result.down, result.yards_to_go) == (spot, 1, spot)
+    assert result.seconds_remaining == 896
+
+
+def test_holding_discards_play_and_replays_with_moving_line_to_gain():
+    state = GameState("BUF", "KC", 50, down=2, yards_to_go=7)
+    clean = apply_outcome(state, "run", TransitionOutcome("normal", 20), elapsed_seconds=6)
+    result = resolve_snap(state, "run", clean, 6, LIVE_FOULS["offense_holding_10"])
+    assert (result.yardline_100, result.down, result.yards_to_go) == (60, 2, 7)
+    assert result.seconds_remaining == 894
+
+
+def test_loss_of_down_on_fourth():
+    state = GameState("BUF", "KC", 40, down=4, yards_to_go=4, offense_score=7, defense_score=3)
+    result = enforce_foul(state, LIVE_FOULS["intentional_grounding"], play_elapsed_seconds=3)
+    assert (result.offense, result.defense, result.yardline_100, result.down) == ("KC", "BUF", 50, 1)
+    assert result.scores == state.scores
+    assert result.seconds_remaining == 897
+
+
+def test_end_of_play_foul_adds_to_gain():
+    state = GameState("BUF", "KC", 60, down=2)
+    clean = apply_outcome(state, "run", TransitionOutcome("normal", 12), elapsed_seconds=5)
+    foul = LIVE_FOULS["defense_personal_15"]
+    result = resolve_snap(state, "run", clean, 5, foul)
+    assert (result.yardline_100, result.down, result.yards_to_go) == (33, 1, 10)
+    assert result.seconds_remaining == clean.seconds_remaining
+    assert resolve_snap(state, "run", clean, 5, foul, accept=lambda enforced, clean: False) == clean
+
+
+def test_decline_when_gain_beats_penalty_and_both_award_first():
+    state = GameState("BUF", "KC", 45, down=3)
+    foul = LIVE_FOULS["defense_holding_5"]
+    clean = apply_outcome(state, "dropback", TransitionOutcome("normal", 18), elapsed_seconds=4)
+    assert resolve_snap(state, "short_pass", clean, 4, foul) == clean
+
+
+def test_presnap_whistle_uses_no_live_clock_and_awards_earned_first():
+    state = GameState("BUF", "KC", 48, down=3, yards_to_go=4)
+    foul = PRESNAP_FOULS["defense_presnap_5"]
+    result = resolve_snap(state, "run", None, 0, foul)
+    assert (result.yardline_100, result.down, result.yards_to_go) == (43, 1, 10)
+    assert result.seconds_remaining == state.seconds_remaining
+
+
+@pytest.mark.parametrize(("event", "gain"), [("offense_td", 35), ("interception", 10)])
+def test_defensive_fouls_keep_scoring_or_turnover_endpoints(event, gain):
+    state = GameState("BUF", "KC", 35)
+    clean = apply_outcome(state, "dropback", TransitionOutcome(event, gain), elapsed_seconds=3)
+    assert resolve_snap(state, "deep_pass", clean, 3, LIVE_FOULS["defense_holding_5"]) == clean
+
+
+def test_hazard_probabilities_and_caller_rng(tmp_path):
+    path = tmp_path / "penalty_model.json"
+    path.write_bytes(files("football_transition.penalty").joinpath("penalty_model.json").read_bytes())
+    model = PenaltyModel.load(path)
+    state = GameState("BUF", "KC", 30, down=3, yards_to_go=7)
+    assert model.presnap_proba(state) == PenaltyModel.load().predict_proba(state)
+    for call in (None, "run", "screen", "short_pass", "deep_pass"):
+        law = model.predict_proba(state, call)
+        assert sum(law.values()) == pytest.approx(1)
+        assert all(0 < p < 1 for p in law.values())
+        a, b = np.random.default_rng(42), np.random.default_rng(42)
+        assert [model.sample(state, call, rng=a) for _ in range(75)] == [
+            model.sample(state, call, rng=b) for _ in range(75)
+        ]
+    assert model.live_proba(state, "screen") == model.live_proba(state, "short_pass", defensive_call="prevent")
+    assert model.live_proba(state, "deep_pass") == PenaltyModel.load().live_proba(state, "deep_pass")
