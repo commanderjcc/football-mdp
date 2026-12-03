@@ -15,7 +15,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from football_transition.core.dataset import DEFENSE, DEFENSE_WEIGHTS, FIELD_BANDS, OFFENSE, OFFENSE_WEIGHTS
+from football_transition.core.dataset import DEFENSE_WEIGHTS, FIELD_BANDS, OFFENSE_WEIGHTS
 
 MECHANISMS = ("play", "incomplete", "sack", "interception", "fumble_lost")
 N_BANDS = len(FIELD_BANDS) - 1

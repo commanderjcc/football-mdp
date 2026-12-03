@@ -24,7 +24,15 @@ from football_transition.core.rules import GameState, TransitionOutcome
 
 from .conjugate import ConjugatePosterior
 from .data import (
-    BIN_OF_GAIN, BIN_SHAPE, GAIN_GRID, GAIN_MAX, MECHANISMS, N_BINS, SACK_BINS, TURNOVER_EDGES, band_of,
+    BIN_OF_GAIN,
+    BIN_SHAPE,
+    GAIN_GRID,
+    GAIN_MAX,
+    MECHANISMS,
+    N_BINS,
+    SACK_BINS,
+    TURNOVER_EDGES,
+    band_of,
     turnover_zone,
 )
 
@@ -99,7 +107,7 @@ class ScrimmageKernel:
     def sample(self, state: GameState, offense_call: str, defense_call: str,
                rng: np.random.Generator) -> tuple[TransitionOutcome, float]:
         o, d = OFFENSE.index(offense_call), DEFENSE.index(defense_call)
-        y = int(round(state.yardline_100))
+        y = round(state.yardline_100)
         f = int(band_of(y))
         p = self.params
         mech = MECHANISMS[rng.choice(len(MECHANISMS), p=self._mech[o, d, f])]

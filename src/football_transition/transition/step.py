@@ -88,7 +88,10 @@ class StepResult:
 
 
 def _apply(state: GameState, action: str, outcome: TransitionOutcome, seconds: float, **info: Any) -> StepResult:
-    next_state = apply_outcome(state, RULES_ACTION.get(action, action), outcome, elapsed_seconds=seconds)
+    rules = RULES_ACTION.get(action, action)
+    if rules == "run" and outcome.event in {"incomplete", "sack"}:
+        rules = "dropback"  # a run call can still end in a throw or sack (RPO)
+    next_state = apply_outcome(state, rules, outcome, elapsed_seconds=seconds)
     return StepResult(next_state, seconds, {"event": outcome.event, "foul": None, **info})
 
 

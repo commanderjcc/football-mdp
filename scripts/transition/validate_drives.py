@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 
 from football_transition.core.rules import GameState
+from football_transition.kernel.sampler import ScrimmageKernel
 from football_transition.transition import (
     DRIVE_RESULTS,
     EmpiricalScrimmageKernel,
@@ -29,6 +30,7 @@ from football_transition.transition import (
     simulate_drive,
 )
 from football_transition.transition.drive import BETWEEN_PLAY_RUNOFF
+from football_transition.transition.empirical_policy import EmpiricalPolicy
 
 NFLVERSE_RESULT = {"Touchdown": "touchdown", "Field goal": "field_goal", "Punt": "punt",
                    "Turnover": "turnover", "Opp touchdown": "turnover", "Turnover on downs": "downs"}
@@ -57,38 +59,65 @@ def main() -> None:
     parser.add_argument("--season", type=int, default=2024)
     parser.add_argument("--reps", type=int, default=3)
     parser.add_argument("--seed", type=int, default=2024)
+    parser.add_argument("--kernel", choices=("empirical", "bayes"), default="bayes")
+    parser.add_argument("--kernel-dir", type=Path, default=Path("data/kernel"))
+    parser.add_argument("--policy", choices=("baseline", "empirical"), default="empirical")
+    parser.add_argument("--draws", type=int, default=0,
+                        help="Fix this many posterior draws (one per replicate set) to propagate parameter uncertainty")
     parser.add_argument("--output", type=Path, default=Path("reports/transition/drive_validation.json"))
     args = parser.parse_args()
 
     drives = empirical_drives(args.raw_root, args.season)
-    kernel = EmpiricalScrimmageKernel.load(args.dataset, seasons=tuple(range(2021, args.season)))
+    train = tuple(range(2021, args.season))
+    if args.kernel == "bayes":
+        kernel = ScrimmageKernel.load(args.kernel_dir)
+        kernel_name = f"Bayesian ScrimmageKernel ({args.kernel_dir})"
+    else:
+        kernel = EmpiricalScrimmageKernel.load(args.dataset, seasons=train)
+        kernel_name = f"EmpiricalScrimmageKernel seasons 2021-{args.season - 1}"
+    policy = (EmpiricalPolicy.from_files(args.dataset, args.raw_root, train) if args.policy == "empirical"
+              else baseline_policy)
     models = Models.load()
     rng = np.random.default_rng(args.seed)
     simulated, details, plays = Counter(), Counter(), []
-    for row in drives.itertuples():
-        for _ in range(args.reps):
-            drive = simulate_drive(start_state(row), baseline_policy, rng, kernel=kernel, models=models)
-            simulated[drive.result] += 1
-            details[drive.detail] += 1
-            plays.append(drive.plays)
+    per_draw = []
+    kernels = [kernel] if args.draws == 0 else [
+        kernel.draw(int(i), rng) for i in rng.choice(kernel.n_draws, args.draws, replace=False)]
+    for k in kernels:
+        draw_counts = Counter()
+        for row in drives.itertuples():
+            for _ in range(args.reps):
+                drive = simulate_drive(start_state(row), policy, rng, kernel=k, models=models)
+                simulated[drive.result] += 1
+                draw_counts[drive.result] += 1
+                details[drive.detail] += 1
+                plays.append(drive.plays)
+        total = sum(draw_counts.values())
+        per_draw.append({r: draw_counts[r] / total for r in DRIVE_RESULTS})
 
     n_emp, n_sim = len(drives), sum(simulated.values())
     observed = drives.result.value_counts()
     rows = []
     for result in DRIVE_RESULTS:
         emp, sim = observed.get(result, 0) / n_emp, simulated[result] / n_sim
-        rows.append({"result": result, "empirical": emp, "simulated": sim, "difference": sim - emp,
-                     "empirical_se": float(np.sqrt(emp * (1 - emp) / n_emp))})
+        row = {"result": result, "empirical": emp, "simulated": sim, "difference": sim - emp,
+               "empirical_se": float(np.sqrt(emp * (1 - emp) / n_emp))}
+        if len(per_draw) > 1:
+            between = np.array([d[result] for d in per_draw])
+            row["posterior_sd_between_draws"] = float(between.std(ddof=1))
+            row["simulation_sd_within_draw"] = float(np.sqrt(sim * (1 - sim) / (n_sim / len(per_draw))))
+            row["posterior_90"] = [float(v) for v in np.percentile(between, [5, 95])]
+        rows.append(row)
     table = pd.DataFrame(rows).set_index("result")
     print(f"{n_emp} empirical {args.season} drives; {n_sim} simulated "
-          f"(stub kernel 2021–{args.season - 1}, baseline policy, {BETWEEN_PLAY_RUNOFF:.0f}s placeholder runoff)")
+          f"({kernel_name}, {args.policy} policy, {BETWEEN_PLAY_RUNOFF:.0f}s placeholder runoff)")
     print(table.to_string(float_format=lambda v: f"{v:+.3f}" if v < 0 else f"{v:.3f}"))
     print(f"mean plays/drive: empirical {drives.drive_play_count.mean():.2f}, simulated {np.mean(plays):.2f}")
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     report = {
         "season": args.season, "cohort": "KICKOFF-start drives, Q1/Q3, first-down snap",
-        "kernel": f"EmpiricalScrimmageKernel seasons 2021-{args.season - 1}", "policy": "baseline_policy",
+        "kernel": kernel_name, "policy": args.policy, "posterior_draws": args.draws, "per_draw": per_draw,
         "between_play_runoff_placeholder": BETWEEN_PLAY_RUNOFF, "reps": args.reps, "seed": args.seed,
         "empirical_drives": n_emp, "simulated_drives": n_sim,
         "rates": rows, "simulated_detail": dict(details),

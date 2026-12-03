@@ -87,13 +87,22 @@ def tail_logprobs(pmf: jnp.ndarray) -> tuple[jnp.ndarray, jnp.ndarray]:
     return jnp.log(up + EPS), jnp.log(lo + EPS)
 
 
-def model(c: dict[str, jnp.ndarray]) -> None:
+SACK_KW = {"defense": False, "interaction": False, "offense_band": False}
+VARIANTS = {
+    "full": {},
+    "offense_only": {"defense": False, "interaction": False},
+    "field_only": {"offense": False, "defense": False, "interaction": False, "offense_band": False},
+}
+
+
+def model(c: dict[str, jnp.ndarray], variant: str = "full") -> None:
+    kw = VARIANTS[variant]
     # Mechanism
-    mech = with_reference(anova_logits("mech", len(MECHANISMS) - 1), 0)
+    mech = with_reference(anova_logits("mech", len(MECHANISMS) - 1, **kw), 0)
     numpyro.factor("mech_ll", jnp.sum(c["mechanism"] * jax.nn.log_softmax(mech, -1)))
 
     # Ball-carrier gain with goal-line censoring
-    play = jax.nn.log_softmax(with_reference(anova_logits("gain", N_BINS - 1), PLAY_REF_BIN), -1)
+    play = jax.nn.log_softmax(with_reference(anova_logits("gain", N_BINS - 1, **kw), PLAY_REF_BIN), -1)
     log_td, log_safety = tail_logprobs(integer_pmf(play, N_BINS))
     numpyro.factor("gain_ll", jnp.sum(c["play_bins"] * play)
                    + jnp.sum(c["play_td"][:, :, 1:] * log_td)
@@ -101,7 +110,7 @@ def model(c: dict[str, jnp.ndarray]) -> None:
 
     # Sack depth by offense call and field band
     sack = jax.nn.log_softmax(with_reference(
-        anova_logits("sack", SACK_BINS - 1, defense=False, interaction=False, offense_band=False),
+        anova_logits("sack", SACK_BINS - 1, **(SACK_KW | {k: False for k in kw})),
         SACK_REF_BIN), -1)
     _, log_sack_safety = tail_logprobs(integer_pmf(sack, SACK_BINS))
     numpyro.factor("sack_ll", jnp.sum(c["sack_bins"] * sack) + jnp.sum(c["sack_safety"][:, :, 1:] * log_sack_safety))
@@ -121,6 +130,10 @@ def cell_probabilities(samples: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
 def _rebuild(d: dict[str, jnp.ndarray], name: str, k: int, *, offense: bool = True, defense: bool = True,
              interaction: bool = True, offense_band: bool = True) -> jnp.ndarray:
     eta = jnp.broadcast_to(d[f"{name}_base"], (4, 4, N_BANDS, k))
+    offense = offense and f"{name}_z_off" in d
+    defense = defense and f"{name}_z_def" in d
+    interaction = interaction and f"{name}_z_off_def" in d
+    offense_band = offense_band and f"{name}_z_off_band" in d
     if offense:
         eta = eta + (d[f"{name}_z_off"] * d[f"{name}_sd_off"])[:, None, None, :]
     if defense:
@@ -131,9 +144,6 @@ def _rebuild(d: dict[str, jnp.ndarray], name: str, k: int, *, offense: bool = Tr
         eta = eta + (d[f"{name}_z_off_band"] * d[f"{name}_sd_off_band"])[:, None, :, :]
     walk = jnp.cumsum(d[f"{name}_z_band_step"] * d[f"{name}_sd_band_step"], axis=0)
     return eta + (walk - walk.mean(axis=0))[None, None, :, :]
-
-
-SACK_KW = dict(defense=False, interaction=False, offense_band=False)
 
 
 def _all_probs(d: dict[str, jnp.ndarray]) -> dict[str, jnp.ndarray]:

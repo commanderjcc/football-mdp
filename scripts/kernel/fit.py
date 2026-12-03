@@ -13,14 +13,14 @@ from pathlib import Path
 
 os.environ.setdefault("XLA_FLAGS", "--xla_force_host_platform_device_count=4")
 
-import jax  # noqa: E402
-import numpy as np  # noqa: E402
-import numpyro  # noqa: E402
-from numpyro.diagnostics import summary  # noqa: E402
-from numpyro.infer import MCMC, NUTS  # noqa: E402
+import jax
+import numpy as np
+import numpyro
+from numpyro.diagnostics import summary
+from numpyro.infer import MCMC, NUTS
 
-from football_transition.kernel import data  # noqa: E402
-from football_transition.kernel.model import as_jax, model  # noqa: E402
+from football_transition.kernel import data
+from football_transition.kernel.model import as_jax, model
 
 
 def main() -> None:
