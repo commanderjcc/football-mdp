@@ -10,7 +10,6 @@ import pandas as pd
 
 from football_transition.mdp_optimized.offensive_actions import bdb_route_formation_classifier as classifier
 from football_transition.mdp_optimized.offensive_actions import bdb_route_typical_depth as typical
-from football_transition.mdp_optimized.offensive_actions import bdb_run_concept as run_concept
 from football_transition.mdp_optimized.offensive_actions import bdb_tracking_receiver_depth as tracked
 from football_transition.mdp_optimized.offensive_actions import bdb_tracking_skill_player_depth as skill
 from football_transition.mdp_optimized.offensive_actions import post_snap_rpo
@@ -115,28 +114,28 @@ def run_comparison(runs: pd.DataFrame) -> dict:
     runs = runs.copy()
     runs["gap_rule"] = np.select(
         [runs.run_location.eq("middle") | runs.run_gap.eq("guard"), runs.run_gap.isin(["tackle", "end"])],
-        ["interior_run", "outside_run"], default=None,
+        ["interior", "outside"], default=None,
     )
-    runs["run_concept"] = runs.run_concept.fillna("unknown")
-    concept_known = runs.loc[runs.run_concept.ne("unknown")]
+    concept_known = runs.loc[runs.run_design.notna()]
     out = {
-        "runs": len(runs), "concept_labels": count_values(runs.run_concept.replace("unknown", None)),
-        "location_labels": count_values(runs.concept),
+        "runs": len(runs), "concept_labels": count_values(runs.run_design),
+        "location_labels": count_values(runs.run_direction),
         "location_by_pff_concept": {
-            str(name): count_values(group.concept) for name, group in runs.groupby(runs.pff_runConceptPrimary.fillna("missing"))
+            str(name): count_values(group.run_direction)
+            for name, group in runs.groupby(runs.pff_runConceptPrimary.fillna("missing"))
         },
     }
-    for other, column in [("bdb_location", "concept"), ("nflverse_gap", "gap_rule")]:
+    for other, column in [("bdb_location", "run_direction"), ("nflverse_gap", "gap_rule")]:
         both = concept_known.loc[concept_known[column].notna()].assign(
-            agree=lambda rows, column=column: rows.run_concept.eq(rows[column]).astype(int), one=1,
+            agree=lambda rows, column=column: rows.run_design.eq(rows[column]).astype(int), one=1,
         )
         out[f"concept_vs_{other}"] = {
             "plays": len(both), "agree": int(both.agree.sum()),
             "agree_95ci": game_intervals(both, {"agree": ("agree", "one")})["agree"],
         }
-    location_gap = runs.loc[runs.concept.notna() & runs.gap_rule.notna()]
+    location_gap = runs.loc[runs.run_direction.notna() & runs.gap_rule.notna()]
     out["location_vs_nflverse_gap"] = {
-        "plays": len(location_gap), "agree": int(location_gap.concept.eq(location_gap.gap_rule).sum()),
+        "plays": len(location_gap), "agree": int(location_gap.run_direction.eq(location_gap.gap_rule).sum()),
     }
     return out
 
@@ -177,7 +176,7 @@ def scramble_summary(development: pd.DataFrame, holdout: pd.DataFrame) -> dict:
 
 def load_extra(paths: dict[str, Path], plays: pd.DataFrame) -> pd.DataFrame:
     extra = pd.read_csv(
-        paths["plays.csv"], usecols=KEYS + ["pff_runConceptPrimary", "offenseFormation", "receiverAlignment"],
+        paths["plays.csv"], usecols=KEYS + ["offenseFormation", "receiverAlignment"],
     )
     player_play = pd.read_csv(paths["player_play.csv"], usecols=KEYS + ["wasTargettedReceiver", "routeRan"])
     targets = player_play.loc[player_play.wasTargettedReceiver.eq(1)]
@@ -235,9 +234,6 @@ def audit(plays: pd.DataFrame) -> dict:
     for name in ("typical_mean", "typical_max"):
         plays[name] = depth_label(plays[f"{name}_score"], fits[name]["threshold_yards"])
     plays["classifier"] = depth_label(plays.p_long.where(~no_routes), fits["classifier"]["threshold_p_long"])
-
-    # (c) Designed run concept.
-    plays["run_concept"] = plays.pff_runConceptPrimary.map(run_concept.label_run_concept)
 
     # (d) RPOs by post-snap result, and (e) scrambles by skill-player depth.
     post = [

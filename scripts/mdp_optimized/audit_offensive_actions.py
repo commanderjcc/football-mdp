@@ -10,6 +10,7 @@ import pandas as pd
 
 from football_transition.mdp_optimized.offensive_actions import bdb_tracking_receiver_depth as tracked
 from football_transition.mdp_optimized.offensive_actions.bdb_route_rules import label_offensive_action
+from football_transition.mdp_optimized.offensive_actions.bdb_run_concept import label_run_concept
 
 KEYS = ["gameId", "playId"]
 PROTOCOL = Path(__file__).resolve().parents[2] / "reports" / "offensive-actions"
@@ -25,7 +26,7 @@ PBP_EXCLUSIONS = [
 ]
 PLAY_CHART = KEYS + [
     "possessionTeam", "playNullifiedByPenalty", "qbKneel", "qbSpike", "rushLocationType", "isDropback",
-    "pff_runPassOption", "passResult",
+    "pff_runPassOption", "passResult", "pff_runConceptPrimary",
 ]
 THRESHOLD_GRID = np.round(np.arange(0, 30.05, 0.1), 1)
 PLAYER_CHART = KEYS + ["nflId", "teamAbbr", "penaltyNames", "wasRunningRoute", "routeRan"]
@@ -132,6 +133,8 @@ def apply_labels(plays: pd.DataFrame) -> pd.DataFrame:
     plays["baseline"] = [label.baseline for label in labels]
     plays["concept"] = [label.concept for label in labels]
     plays["evidence"] = [label.evidence for label in labels]
+    plays["run_direction"] = [label.run_direction for label in labels]
+    plays["run_design"] = plays.pff_runConceptPrimary.map(label_run_concept)
     return plays
 
 
@@ -195,18 +198,18 @@ def run_comparison(plays: pd.DataFrame) -> dict:
     plays = plays.loc[plays.family.eq("run") & ~plays.conditional].copy()
     plays["gap_baseline"] = np.select(
         [plays.run_location.eq("middle") | plays.run_gap.eq("guard"), plays.run_gap.isin(["tackle", "end"])],
-        ["interior_run", "outside_run"], default="unknown",
+        ["interior", "outside"], default="unknown",
     )
-    matched = plays.loc[plays.gap_baseline.ne("unknown") & plays.concept.notna()].assign(
-        correct=lambda rows: rows.gap_baseline.eq(rows.concept), one=1,
+    matched = plays.loc[plays.gap_baseline.ne("unknown") & plays.run_direction.notna()].assign(
+        correct=lambda rows: rows.gap_baseline.eq(rows.run_direction), one=1,
     )
     return {
         "matched_plays": len(matched), "games": int(matched.gameId.nunique()),
-        "bdb_location": count_values(plays.concept), "pbp_gap_rule": count_values(plays.gap_baseline),
+        "bdb_location": count_values(plays.run_direction), "pbp_gap_rule": count_values(plays.gap_baseline),
         "agreement": int(matched.correct.sum()),
         "agreement_95ci": game_intervals(matched, {"agreement": ("correct", "one")})["agreement"],
         "pairs": {
-            name: count_values(rows.gap_baseline) for name, rows in matched.groupby("concept")
+            name: count_values(rows.gap_baseline) for name, rows in matched.groupby("run_direction")
         },
     }
 
@@ -551,7 +554,7 @@ def main() -> None:
     if args.labels is not None:
         fields = KEYS + [
             "game_id", "week", "family", "outcome", "baseline", "concept", "evidence", "reference", "source",
-            "runners", "mean_depth", "tracked", "tracked_evidence",
+            "runners", "mean_depth", "tracked", "tracked_evidence", "run_direction", "run_design",
         ]
         plays[fields].to_parquet(args.labels, index=False)
     args.output.write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")

@@ -69,5 +69,7 @@ def test_dropback_label_order(kwargs, action, evidence):
 
 
 def test_runs_keep_charted_location():
-    assert tracked.label_offensive_action("run", run_location="OUTSIDE_LEFT").action == "outside_run"
-    assert tracked.label_offensive_action("run", run_location=None).evidence == "missing_run_location"
+    charted = tracked.label_offensive_action("run", run_location="OUTSIDE_LEFT")
+    assert (charted.action, charted.run_direction) == ("run", "outside")
+    missing = tracked.label_offensive_action("run")
+    assert (missing.action, missing.run_direction, missing.evidence) == ("run", None, "missing_run_location")

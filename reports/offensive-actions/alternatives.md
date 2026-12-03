@@ -1,5 +1,7 @@
 # Issue #19 labeling alternatives
 
+> **2026-12-02** · This change collapsed the five-action vocabulary to four. The MDP actions are `run`, `screen`, `short_pass`, and `long_pass` (deep pass). BDB run direction and design remain available as research attributes. The recorded results below use the original vocabulary. [PR #53](https://github.com/commanderjcc/test-football-model/pull/53)
+
 None of the no-tracking pass-depth methods beats tracked receiver depth on held-out throws. The route-and-formation classifier comes closest (balanced accuracy 0.614 vs 0.641), and its mean P(long) matches the deep share, so it is the fallback for sacks without tracking. Typical route depth separates deep throws poorly. The designed run concept agrees with the nflverse gap rule much more often than BDB run location does. RPOs labeled by what happened, and scrambles labeled by skill-player depth, are now covered with an RPO flag kept.
 
 Rules, fits and decision rules were written before viewing these holdout results. [Protocol](protocol.md#issue-19-alternatives-added-after-the-tracked-depth-holdout) Machine-readable output: [metrics](alternatives-metrics.json). Weeks 1–6 fit everything, and weeks 7–9 score it once.

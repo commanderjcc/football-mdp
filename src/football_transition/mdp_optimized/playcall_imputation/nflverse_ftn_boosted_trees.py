@@ -12,10 +12,12 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.model_selection import GroupKFold
 
 from football_transition.core.presnap import defense_count, offense_counts
+from football_transition.mdp_optimized.offensive_actions import bdb_route_rules
 
 PLAY_KEY = ["game_id", "play_id"]
 DEFENSIVE_ACTIONS = ("prevent", "aggressive", "balanced_man", "balanced_zone")
-OFFENSIVE_ACTIONS = ("interior_run", "outside_run", "screen", "short_pass", "long_pass")
+OFFENSIVE_ACTIONS = bdb_route_rules.OFFENSIVE_ACTIONS
+LEGACY_RUN_ACTIONS = {"interior_run": "run", "outside_run": "run"}
 EXCLUDED_FLAGS = [
     "penalty", "play_deleted", "aborted_play", "qb_kneel", "qb_spike", "two_point_attempt",
     "extra_point_attempt", "kickoff_attempt", "punt_attempt", "field_goal_attempt",
@@ -148,13 +150,22 @@ def _model(iterations: int) -> HistGradientBoostingClassifier:
     return HistGradientBoostingClassifier(max_iter=iterations, categorical_features="from_dtype", **SETTINGS)
 
 
-def probabilities(model: HistGradientBoostingClassifier, features: pd.DataFrame, classes: tuple[str, ...]) -> np.ndarray:
-    """Probabilities in the fixed action order; an action absent from training gets zero."""
-    raw = model.predict_proba(features)
-    out = np.zeros((len(features), len(classes)))
-    for column, label in enumerate(model.classes_):
-        out[:, classes.index(label)] = raw[:, column]
+def _action_indices(labels: np.ndarray, classes: tuple[str, ...]) -> list[int]:
+    aliases = LEGACY_RUN_ACTIONS if "run" in classes else {}
+    return [classes.index(aliases.get(label, label)) for label in labels]
+
+
+def _project_probabilities(raw: np.ndarray, order: list[int], n_classes: int) -> np.ndarray:
+    out = np.zeros((len(raw), n_classes))
+    for column, action in enumerate(order):
+        out[:, action] += raw[:, column]
     return out
+
+
+def probabilities(model: HistGradientBoostingClassifier, features: pd.DataFrame, classes: tuple[str, ...]) -> np.ndarray:
+    """Return probabilities in action order, summing legacy run columns into `run`."""
+    order = _action_indices(model.classes_, classes)
+    return _project_probabilities(model.predict_proba(features), order, len(classes))
 
 
 def log_losses(probs: np.ndarray, truth: np.ndarray) -> np.ndarray:
@@ -166,15 +177,14 @@ def choose_iterations(
     features: pd.DataFrame, labels: pd.Series, games: pd.Series, classes: tuple[str, ...], *, folds: int = 5,
 ) -> tuple[int, dict[int, float]]:
     """Game-grouped cross-validated log loss for each grid size, from one staged fit per fold."""
-    truth = labels.map({label: i for i, label in enumerate(classes)}).to_numpy()
+    truth = np.asarray(_action_indices(labels.to_numpy(), classes))
     losses = {size: 0.0 for size in ITERATION_GRID}
     for train, test in GroupKFold(n_splits=folds).split(features, truth, games):
         model = _model(max(ITERATION_GRID)).fit(features.iloc[train], labels.iloc[train])
-        order = [classes.index(label) for label in model.classes_]
+        order = _action_indices(model.classes_, classes)
         for stage, raw in enumerate(model.staged_predict_proba(features.iloc[test]), start=1):
             if stage in losses:
-                probs = np.zeros((len(test), len(classes)))
-                probs[:, order] = raw
+                probs = _project_probabilities(raw, order, len(classes))
                 losses[stage] += float(log_losses(probs, truth[test]).sum())
     mean = {size: loss / len(features) for size, loss in losses.items()}
     return min(mean, key=lambda size: (mean[size], size)), mean
