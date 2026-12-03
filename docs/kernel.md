@@ -110,7 +110,7 @@ counts. NUTS runs on a few small tensors instead of 104k × 16 rows.
   no FTN charting and no live-time labels, so its screen, pass-depth and sack/scramble call labels
   are imputed differently. Dropping it improved the 2024 log score by 0.0099 nats/snap
   (game-clustered 95% CI 0.0089–0.0108), twice the whole defense-call effect.
-* NUTS (NumPyro), 4 chains, 500 warm-up and 500 draws each, target acceptance 0.9.
+* NUTS (NumPyro), 4 chains, 1,000 warm-up and 1,000 draws each, target acceptance 0.9.
 * Model comparison and simulation-based recovery use MAP fits of the same
   model (L-BFGS on the NumPyro potential), because they need many refits.
 
@@ -118,11 +118,178 @@ Reproduce:
 
 ```sh
 uv sync --locked --group bayes
-uv run --group bayes python scripts/kernel/fit.py            # NUTS -> data/kernel/posterior_train.npz
-uv run --group bayes python scripts/kernel/build.py          # cell laws + conjugate posteriors
-uv run --group bayes python scripts/kernel/evaluate.py       # reports/kernel/evaluation.json, figures
-uv run --group bayes python scripts/kernel/identifiability.py
-uv run --group bayes python scripts/transition/validate_drives.py --draws 20
+bash scripts/kernel/pipeline.sh   # fit, build, evaluate (2024 and 2025), identifiability, drives; ~1 h
 ```
 
-<!-- RESULTS -->
+## Results
+
+All numbers are from `reports/kernel/` and `reports/transition/` for the final
+fit (train 2022–23, 69,545 snaps).
+
+### Convergence
+
+No divergences in 4 × 1,000 draws (`nuts_diagnostics.json`). Mechanism and sack
+probabilities have R̂ ≤ 1.004 and ESS ≥ 1,082. Yardage probabilities have
+R̂ ≤ 1.009 in every band except the two nearest the goal line (R̂ up to 1.07).
+That band is where the likelihood only sees the *sum* of the long-gain bins,
+because each of them means a touchdown. The sum itself has R̂ 1.014–1.018. The
+poorly mixing directions are exactly the non-identified ones in the Fisher
+analysis below, and no quantity the rules engine or a game tree uses depends on
+how that sum is split (`cell_diagnostics.json`).
+
+### Held-out prediction
+
+Mean log score per snap of the scored target (mechanism plus yardage bin, or
+the touchdown/safety tail). Intervals are game-clustered bootstrap 95% CIs
+(285 games per season). The target probabilities sum to one at every yardline
+(`tests/kernel`), so these are proper scores.
+
+| | 2024 validation | 2025 test |
+|---|---|---|
+| Field position only | −2.613 | −2.605 |
+| + offense call | −2.321 (+0.293 [0.286, 0.299]) | −2.346 (+0.259 [0.253, 0.265]) |
+| + defense call (full model) | −2.317 (+0.0043 [0.0035, 0.0051]) | −2.341 (+0.0051 [0.0042, 0.0059]) |
+| Full model, NUTS posterior predictive | −2.317 (vs MAP: +0.0000 [−0.0006, +0.0006]) | −2.341 |
+
+* The defense call adds a small but clearly nonzero amount on both held-out
+  seasons. The identifiability analysis explains why it is small.
+* The offense-call gain is inflated by construction: short/deep labels use the
+  realized first-read air yards, and sack/scramble labels use the time to the QB
+  event (`docs/pass-depth.md`). Read it as "the call labels are informative",
+  not as pre-snap predictive power.
+* Event rates on 2025: incomplete 0.187 predicted vs 0.179 observed, sack 0.037
+  vs 0.037, interception 0.012 vs 0.011, offense TD 0.042 vs 0.040, gain ≥ 10 or
+  TD 0.223 vs 0.218 (`figures/calibration.png` shows deciles on 2024). The
+  league threw fewer incompletions in 2024–25 than in 2022–23. Sack
+  probabilities are under-dispersed at the extremes (top decile 0.15 predicted vs
+  0.25 observed), consistent with labels partly built from sack timing (#67) and
+  with the attenuation described next.
+
+### Identifiability
+
+**1. Soft labels mix the cells.** With fractional weights, the saturated
+estimate of cell *c* has expectation θ̂_c = Σ_c′ M[c, c′] θ_c′, where
+M[c, c′] = Σ_i w_ic w_ic′ / Σ_i w_ic. This holds when the weights are calibrated
+probabilities and the outcome is independent of the evidence behind the weights,
+given the true call. The derivation is exact only for the saturated per-cell
+estimator; the ANOVA model pools further. The diagonal of M is the share of a
+cell's evidence that truly belongs to that cell. If M is invertible, the bias
+could in principle be undone with M⁻¹. Any M ≠ I biases the naive fit.
+
+| Defense label source | Snaps | cond(M), supported cells | Diagonal for man coverage |
+|---|---|---|---|
+| Charted (BDB 2022 chart and tracking) | 14,796 | 1.6 | 1.00 (run), 0.87–0.98 (passes) |
+| Imputed (three-class model) | 156,524 | 9.4 | 0.20 (screen) to 0.48 (short) |
+
+Imputed balanced-man cells take most of their evidence from zone and aggressive
+snaps (`figures/mixing_matrix.png`). The independence assumption is reasonable
+for the **defense** labels: the imputer uses pre-snap personnel and situation,
+and the charts use coverage, not the play's result. It is **not** reasonable for
+the offense pass-depth labels (see above). So this analysis is only applied to
+defense contrasts.
+
+**2. Simulation-based recovery confirms the attenuation.** Each training snap's
+calls were drawn from its weights and its outcome from the fitted model. The
+model was then refit (MAP) with the true one-hot calls and with the soft
+weights, across five replicates. Slopes of recovered vs true defense contrasts
+at midfield (`figures/recovery.png`):
+
+| Quantity | True calls | Soft labels | Predicted from M |
+|---|---|---|---|
+| P(incomplete) | 1.01 | 0.53 | 0.56 |
+| P(sack) | 0.93 | 0.75 | 0.80 |
+| P(interception) | 0.99 | 0.74 | 0.74 |
+| P(gain ≥ 10 \| play) | 1.01 | 0.76 | 0.81 |
+
+The model recovers defense effects when the calls are known. With the labels we
+actually have, it shrinks them by roughly 20–50%, about what M predicts. **The
+fitted defense effects are therefore conservative (biased toward zero).** The
+simulation shares the independence assumption above, so it cannot detect bias
+from labels built using outcomes.
+
+**3. Structural identifiability of the parameterization.** Only the 4 × 4 × 7
+cell logits enter the likelihood. The ANOVA blocks span 40 dimensions per
+category (functions of (o, d) plus functions of (o, f)), so 800 of the 1,200
+effect parameters of the mechanism and yardage laws are identifiable. The rest
+are gauge freedoms that only the hierarchical prior pins down. The Fisher
+information at the MAP has numerical rank **779**. The 21 missing directions are
+all long-gain yardage logits in the two bands nearest the goal line (1–5 and
+6–10 yards to go): those gains are always censored into "touchdown", so only
+their sum is identified (`figures/fisher_spectrum.png`). The identified
+eigenvalues span 7.2 decades, a sloppy spectrum. This rank argument concerns the
+parameterization and the censoring, not the soft labels. Rank would be full
+even with uninformative uniform weights, which is why analyses 1–2 exist.
+
+**4. Practical identifiability (posterior contraction).** At midfield, posterior
+standard deviations of cell probabilities are 1–11% of their prior standard
+deviations (`figures/contraction.png`). Prevent cells and screen cells are the
+least contracted, the cells with the least weighted support, so their estimates
+lean most on pooling.
+
+### Uncertainty quantification
+
+* **Cell-level credible intervals** (`figures/cell_intervals.png`,
+  `evaluation.json["midfield_cells"]`): 90% intervals for every offense × defense
+  pair at the offense's own 20–49.
+* **A strategy-relevant payoff matrix:** P(convert 3rd & 5 from the own 35),
+  median and 90% CrI (`figures/payoff_third_and_5.png`).
+
+  | | Prevent | Aggressive | Man | Zone |
+  |---|---|---|---|---|
+  | run | 0.44 [0.39, 0.51] | 0.36 [0.35, 0.36] | 0.38 [0.37, 0.39] | 0.40 [0.39, 0.41] |
+  | screen | 0.50 [0.44, 0.56] | 0.46 [0.44, 0.48] | 0.47 [0.43, 0.50] | 0.48 [0.46, 0.50] |
+  | short | 0.51 [0.47, 0.56] | 0.55 [0.54, 0.56] | 0.52 [0.51, 0.54] | 0.57 [0.56, 0.58] |
+  | deep | 0.40 [0.36, 0.44] | 0.39 [0.37, 0.40] | 0.40 [0.39, 0.42] | 0.44 [0.43, 0.45] |
+
+  Because of the attenuation above, the true spread across defense columns is
+  likely wider than shown.
+* **Propagation to drives.** `ScrimmageKernel.draw(i)` fixes one joint
+  posterior draw (NUTS cells plus conjugate draws). The validation runs 20
+  draws, each simulating all 2024 drive starts twice.
+
+### Whole-transition validation: 2024 drives
+
+The full transition function (kernel, penalty model, punts, kickoffs, field
+goals, tries and the rules engine) is driven by a behaviour-cloned policy: calls
+by down and distance, and 4th-down choices by distance and field position, from
+2021–23. It is seeded from the first snap of each of 1,519 real 2024 drives that
+followed a kickoff in Q1 or Q3, two simulations per drive start for each of 20
+posterior draws (60,760 drives).
+
+| Drive result | Real 2024 | Simulated | Posterior 90% |
+|---|---|---|---|
+| Touchdown | 0.252 | 0.251 | [0.237, 0.262] |
+| Field goal | 0.157 | 0.153 | [0.147, 0.161] |
+| Punt | 0.399 | 0.400 | [0.387, 0.411] |
+| Turnover | 0.114 | 0.111 | [0.103, 0.121] |
+| Turnover on downs | 0.047 | 0.054 | [0.048, 0.060] |
+| Other (missed FG, safety, end of half) | 0.030 | 0.031 | [0.026, 0.035] |
+
+* Every rate except turnover on downs is within its interval; that one is just
+  above it. The behaviour-cloned 4th-down choices are coarse.
+* The between-draw spread (e.g. 0.009 for TD) matches the Monte Carlo spread
+  within a draw (0.008). So with 3,038 drives per draw, parameter uncertainty is
+  not distinguishable from simulation noise at the drive level: posterior
+  uncertainty in the kernel moves drive outcomes by well under a percentage point.
+* Simulated drives average 7.14 snaps vs 6.43 in nflverse's `drive_play_count`.
+  That count leaves out accepted-penalty "no play" snaps (0.81 per 2024 drive);
+  counting them, real drives average about 7.15.
+
+## Limitations and open items
+
+* **Between-play clock** is a 30 s placeholder (`transition/drive.py`). The
+  separate runoff model (huddle, hurry-up, timeouts) belongs to the controller
+  and is not built.
+* **Overtime** is not supported by the rules engine.
+* **Rules-engine gaps** found while composing the special-teams models: a safety
+  by the kicking team on a punt or kickoff, a live foul on the last play of a
+  period, block returns on field goals, defensive two-point returns, and
+  penalties on kicks, tries, kneels and spikes. Each is flagged in
+  `StepResult.info` rather than hidden.
+* **Labels:** offense depth and sack/scramble labels use outcomes, and defense
+  labels are mostly imputed. The defense effects are attenuated, and the
+  offense effects are partly circular.
+* **The kernel ignores down, distance, clock and score by design.** The drive
+  validation shows that, combined with a situational policy, this reproduces
+  real drive outcomes.
+

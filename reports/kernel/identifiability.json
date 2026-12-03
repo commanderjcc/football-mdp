@@ -1,0 +1,179 @@
+{
+ "mixing": {
+  "Charted defense (BDB 2022)": {
+   "snaps": 14796,
+   "diagonal": {
+    "run/aggressive": 1.0,
+    "run/balanced_man": 1.0,
+    "run/balanced_zone": 1.0,
+    "screen/aggressive": 1.0,
+    "screen/balanced_man": 1.0,
+    "screen/balanced_zone": 1.0,
+    "short/aggressive": 0.901,
+    "short/balanced_man": 0.907,
+    "short/balanced_zone": 0.868,
+    "deep/aggressive": 0.835,
+    "deep/balanced_man": 0.839,
+    "deep/balanced_zone": 0.781
+   },
+   "condition_number": 1.5592720915680438,
+   "smallest_singular_value": 0.6454540094992749
+  },
+  "Imputed defense (all seasons)": {
+   "snaps": 156524,
+   "diagonal": {
+    "run/aggressive": 0.992,
+    "run/balanced_man": 0.391,
+    "run/balanced_zone": 0.822,
+    "screen/aggressive": 0.576,
+    "screen/balanced_man": 0.204,
+    "screen/balanced_zone": 0.548,
+    "short/aggressive": 0.755,
+    "short/balanced_man": 0.477,
+    "short/balanced_zone": 0.685,
+    "deep/aggressive": 0.639,
+    "deep/balanced_man": 0.339,
+    "deep/balanced_zone": 0.569
+   },
+   "condition_number": 9.384753547578702,
+   "smallest_singular_value": 0.11651917431188397
+  }
+ },
+ "recovery": {
+  "P(incomplete)": {
+   "one_hot_slope": 1.005620315395446,
+   "one_hot_rmse": 0.005656095010081248,
+   "soft_slope": 0.5305021052994116,
+   "soft_rmse": 0.009153932081024123,
+   "mixing_prediction_slope": 0.5584106817187625
+  },
+  "P(sack)": {
+   "one_hot_slope": 0.9275367431948083,
+   "one_hot_rmse": 0.002332542003222924,
+   "soft_slope": 0.7480873632479813,
+   "soft_rmse": 0.0034974138906189913,
+   "mixing_prediction_slope": 0.8008629523070695
+  },
+  "P(interception)": {
+   "one_hot_slope": 0.988594681282557,
+   "one_hot_rmse": 0.0016522777486579438,
+   "soft_slope": 0.7351064491542328,
+   "soft_rmse": 0.0015171949305253503,
+   "mixing_prediction_slope": 0.7391165818338903
+  },
+  "P(gain >= 10 | play)": {
+   "one_hot_slope": 1.0077576256679228,
+   "one_hot_rmse": 0.007869773926674218,
+   "soft_slope": 0.761668850925775,
+   "soft_rmse": 0.01208867526905538,
+   "mixing_prediction_slope": 0.8130317973207227
+  },
+  "P(gain <= 0 | play)": {
+   "one_hot_slope": 1.1965217900836989,
+   "one_hot_rmse": 0.007114694900319581,
+   "soft_slope": 1.0673638423721739,
+   "soft_rmse": 0.004905633195462201,
+   "mixing_prediction_slope": 0.9014688403754114
+  }
+ },
+ "fisher": {
+  "parameters": 1200,
+  "numerical_rank": 779,
+  "expected_rank": 800,
+  "largest": 22449.501923358832,
+  "smallest_identified": 0.0013128458716527471,
+  "sloppiness_decades": 7.232992967126934
+ },
+ "contraction": {
+  "P(incomplete)": {
+   "run/prevent": 0.9867,
+   "run/aggressive": 0.9954,
+   "run/balanced_man": 0.9951,
+   "run/balanced_zone": 0.9971,
+   "screen/prevent": 0.8749,
+   "screen/aggressive": 0.9628,
+   "screen/balanced_man": 0.9362,
+   "screen/balanced_zone": 0.9677,
+   "short/prevent": 0.9211,
+   "short/aggressive": 0.9812,
+   "short/balanced_man": 0.971,
+   "short/balanced_zone": 0.9844,
+   "deep/prevent": 0.9139,
+   "deep/aggressive": 0.9773,
+   "deep/balanced_man": 0.9657,
+   "deep/balanced_zone": 0.9802
+  },
+  "P(sack)": {
+   "run/prevent": 0.9981,
+   "run/aggressive": 0.9986,
+   "run/balanced_man": 0.9986,
+   "run/balanced_zone": 0.9991,
+   "screen/prevent": 0.9972,
+   "screen/aggressive": 0.9973,
+   "screen/balanced_man": 0.9973,
+   "screen/balanced_zone": 0.9981,
+   "short/prevent": 0.9922,
+   "short/aggressive": 0.9962,
+   "short/balanced_man": 0.9953,
+   "short/balanced_zone": 0.9972,
+   "deep/prevent": 0.9318,
+   "deep/aggressive": 0.9799,
+   "deep/balanced_man": 0.9696,
+   "deep/balanced_zone": 0.9841
+  },
+  "P(interception)": {
+   "run/prevent": 0.9988,
+   "run/aggressive": 0.9994,
+   "run/balanced_man": 0.9994,
+   "run/balanced_zone": 0.9995,
+   "screen/prevent": 0.9891,
+   "screen/aggressive": 0.9946,
+   "screen/balanced_man": 0.9932,
+   "screen/balanced_zone": 0.9953,
+   "short/prevent": 0.9829,
+   "short/aggressive": 0.9953,
+   "short/balanced_man": 0.9928,
+   "short/balanced_zone": 0.9958,
+   "deep/prevent": 0.9696,
+   "deep/aggressive": 0.9934,
+   "deep/balanced_man": 0.9899,
+   "deep/balanced_zone": 0.9935
+  },
+  "P(gain >= 10 | play)": {
+   "run/prevent": 0.9382,
+   "run/aggressive": 0.9886,
+   "run/balanced_man": 0.9841,
+   "run/balanced_zone": 0.99,
+   "screen/prevent": 0.9036,
+   "screen/aggressive": 0.9616,
+   "screen/balanced_man": 0.9508,
+   "screen/balanced_zone": 0.9683,
+   "short/prevent": 0.9111,
+   "short/aggressive": 0.978,
+   "short/balanced_man": 0.9686,
+   "short/balanced_zone": 0.9811,
+   "deep/prevent": 0.9089,
+   "deep/aggressive": 0.9714,
+   "deep/balanced_man": 0.9589,
+   "deep/balanced_zone": 0.9738
+  },
+  "P(gain <= 0 | play)": {
+   "run/prevent": 0.9379,
+   "run/aggressive": 0.9863,
+   "run/balanced_man": 0.9829,
+   "run/balanced_zone": 0.9885,
+   "screen/prevent": 0.9203,
+   "screen/aggressive": 0.965,
+   "screen/balanced_man": 0.9581,
+   "screen/balanced_zone": 0.9697,
+   "short/prevent": 0.9879,
+   "short/aggressive": 0.9939,
+   "short/balanced_man": 0.9939,
+   "short/balanced_zone": 0.995,
+   "deep/prevent": 0.991,
+   "deep/aggressive": 0.9939,
+   "deep/balanced_man": 0.994,
+   "deep/balanced_zone": 0.9945
+  }
+ }
+}
