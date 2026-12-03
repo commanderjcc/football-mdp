@@ -22,6 +22,16 @@ play's posterior evidence.
 
 ## Sacks and scrambles
 
+An FTN `is_screen_pass=True` on a sack or scramble identifies a screen call
+and takes precedence over the depth rule unless the play is a known RPO.
+In the clean 2021–2025 cohort, FTN flagged six sacks and two scrambles
+across its three charted seasons. No clean sack or scramble description
+explicitly mentioned a screen. A BDB SCREEN route alone can be a checkdown.
+With no independent film labels to distinguish a designed screen from
+other receiver movement, unflagged aborted screens can still be assigned
+to short or deep pass. This can understate screen failure rates and affect
+the screen action's clock distribution.
+
 On December 3, 2026, the owner chose a timing rule for #55. A sack or
 scramble starting before **2.5 seconds** after the snap is short. At or
 after 2.5 seconds it is deep. Early events proxy for a quick win by the
@@ -44,17 +54,27 @@ Apply the first available source in this order.
    deep. The kernel keeps the full soft weights.
 
 The export records `nonthrow_seconds`, `nonthrow_label`, and
-`timing_source` for clean sacks and scrambles, including those outside
-the binary kernel. See the [threshold, calibration, and sensitivity report](../reports/pass-depth/nonthrow-timing.md).
+`timing_source` for clean sacks and scrambles, including known screens and
+RPOs. Those calls keep any available timing for analysis and have no
+short/deep posterior. See the [threshold, calibration, and sensitivity report](../reports/pass-depth/nonthrow-timing.md).
 
 ## Kernel interface
 
 Join the experimental posterior export to clean transition rows by
-`game_id, play_id`. Keep the established run and screen handling. Known RPOs
-have conditional intent, so the binary pass-depth model leaves those rows
-unassigned. A candidate can still contain an uncharted screen or RPO,
-especially in 2021 and 2025. Use `eligibility` and `screen_rpo_charted` to
-track that limitation.
+`game_id, play_id`. Use the export's `offensive_action` at full weight for
+known screens and RPOs. Both the posterior and BDB exports group known
+RPOs with runs regardless of the QB's post-snap read. FTN or BDB charting
+supplies the RPO flag. The original play outcome stays on the row, including
+throws, sacks and scrambles. This groups a conditional concept into the
+four-action model. Uncharted RPOs and screens can still enter the binary
+depth candidates, especially in 2021 and 2025. Use `eligibility` and
+`screen_rpo_charted` to track that limitation.
+
+In the BDB weeks 7–9 holdout, this moves 219 of 597 flagged RPOs into
+`run`. Holding the updated defense labels fixed, mean yards gained in the
+run cell changed from 4.22 to 4.48 against aggressive, 5.23 to 5.27 against
+balanced man, and 4.77 to 4.84 against balanced zone. These are descriptive
+changes in which plays enter each cell.
 
 `football_transition.mdp_optimized.offensive_actions.latent_pass_depth.weighted_pass_rows`
 takes eligible rows with a finite `p_deep`. Each input row contributes one
@@ -90,3 +110,18 @@ the chosen allocation. The timing labels operationalize the owner's
 rule, and intended depth on unanchored throws remains experimental.
 
 See the [latent pass-depth audit](../reports/pass-depth/latent-results.md).
+
+## Defense on designed runs
+
+For a designed run, the aggressive label uses the existing heavy-box rule.
+The box is heavy when the defense has more players in the box than the
+offense has linemen plus tight ends. A known non-heavy box allows a balanced
+label when the coverage family is known. Missing box or personnel leaves the
+aggressive-versus-balanced decision unresolved.
+
+The tracking rusher count measures proximity to linemen or the line of
+scrimmage and cannot distinguish a gap fit from a called extra rush.
+NGS pass-rusher values are populated on many runs in later seasons, but
+there is no independent run-rush charting to validate their interpretation
+or the tracking proxy. The rusher count still supplies evidence on dropbacks.
+Regenerate the BDB label exports before fitting an imputer with these rules.

@@ -87,3 +87,15 @@ def test_bdb_flags_decide_and_tracking_only_fills_unknowns():
     assert settled.chart_defensive_action.fillna("unknown").tolist() == [
         "balanced_zone", "unknown", "unknown", "unknown",
     ]
+
+    runs = evidence.assign(
+        stratum="run",
+        bdb_extra_rushers=pd.array([True, pd.NA, pd.NA, True], dtype="boolean"),
+        heavy_box=pd.array([False, True, False, pd.NA], dtype="boolean"),
+        bdb_family=pd.array(["zone", "zone", "man", "zone"], dtype="string"),
+    )
+    settled_runs = settle_with_tracking(runs, counts)
+    assert settled_runs.defensive_action.fillna("unknown").tolist() == [
+        "balanced_zone", "aggressive", "balanced_man", "unknown",
+    ]
+    assert settled_runs[["tracking_extra_rushers", "extra_rushers"]].isna().all().all()

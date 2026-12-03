@@ -52,7 +52,7 @@ def fit_scramble_run_duration(rows: pd.DataFrame) -> ScrambleRunDuration:
 def label_nonthrows(
     rows: pd.DataFrame, run_duration: ScrambleRunDuration, *, threshold: float = NONTHROW_THRESHOLD_SECONDS,
 ) -> pd.DataFrame:
-    """Label nonthrows by tracking, participation, calibrated live time, then p_deep.
+    """Keep known run and screen calls, then use timing and the prior for pass depth.
 
     Return only nonthrows, indexed like the input. The prior label is the more
     likely call for display. Weighted kernel rows still use both prior masses.
@@ -71,13 +71,16 @@ def label_nonthrows(
         ["bdb_event", "participation", "live_time"],
         default="prior",
     )
+    call = nonthrows.get("offensive_action", pd.Series(pd.NA, index=nonthrows.index, dtype="string"))
+    fixed = call.isin(["run", "screen"])
     prior = nonthrows.p_deep.astype(float)
-    missing_prior = seconds.isna() & ~(np.isfinite(prior) & prior.between(0, 1))
+    missing_prior = ~fixed & seconds.isna() & ~(np.isfinite(prior) & prior.between(0, 1))
     if missing_prior.any():
         raise ValueError("Each nonthrow without timing requires a finite p_deep prior in [0, 1]")
     deep = seconds.ge(threshold).where(seconds.notna(), prior.ge(0.5))
+    label = pd.Series(np.where(deep, "deep_pass", "short_pass"), index=nonthrows.index)
     return pd.DataFrame({
         "nonthrow_seconds": seconds,
-        "nonthrow_label": np.where(deep, "deep_pass", "short_pass"),
-        "timing_source": source,
+        "nonthrow_label": label.mask(fixed, call),
+        "timing_source": np.where(fixed & seconds.isna(), "missing", source),
     }, index=nonthrows.index)
