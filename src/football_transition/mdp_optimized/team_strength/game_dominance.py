@@ -1,4 +1,7 @@
-"""Pregame team strength from game dominance (ported from the Arctic/dominance project).
+"""Pregame team strength from game dominance.
+
+Ported from https://forgejo.tail15dad5.ts.net/Arctic/dominance at revision
+0c6e4cb95d807e58ffbada9215786adae4efc69f.
 
 Game dominance measures how securely a game's winner controlled it. A mirror-
 symmetric network gives the home win probability before every regulation
@@ -17,9 +20,9 @@ strength_away`` is refit by weighted ridge on games from strictly earlier
 dates, with the shared 180-day half-life.
 
 ``nfl_winprob.json`` holds weights trained with dominance's own trainer on
-2016-2020 only, so no result from 2021 on reaches the network. dominance's
-published checkpoint is trained through 2025 and would leak later results into
-earlier ratings. A game's own dominance never enters its own pregame rating.
+the 2016-2020 seasons, including the February 7, 2021 Super Bowl.
+dominance's published checkpoint is trained through the 2025 season.
+A game's own dominance never enters its own pregame rating.
 """
 
 from __future__ import annotations
@@ -51,8 +54,18 @@ RAW_COLUMNS = (
 
 
 @cache
+def _checkpoint() -> dict:
+    return json.loads(WEIGHTS_PATH.read_text())
+
+
+def latest_training_game_date() -> str:
+    """ISO calendar date of the last game used to train the win-probability network."""
+    return _checkpoint()["latest_training_game_date"]
+
+
+@cache
 def _network() -> dict[str, np.ndarray]:
-    state = json.loads(WEIGHTS_PATH.read_text())["state_dict"]
+    state = _checkpoint()["state_dict"]
     return {name: np.asarray(value, dtype=np.float32) for name, value in state.items()}
 
 
@@ -72,16 +85,16 @@ def home_win_probability(states: pd.DataFrame) -> np.ndarray:
 
 
 def _spread_tied_timestamps(minutes: np.ndarray, games: np.ndarray) -> np.ndarray:
-    """dominance's ``schema.spread_tied_timestamps``, kept verbatim for identical output."""
+    """Spread tied times toward the next timestamp, using zero at each game's end."""
     minutes = minutes.astype(float).copy()
     start = 0
-    previous = games[0] if len(games) else None
-    for i in range(len(minutes)):
-        if minutes[i] != minutes[start] or games[i] != previous:
-            end_time = 0 if games[i] != previous else minutes[i]
-            minutes[start:i] = np.linspace(minutes[start], end_time, i + 1 - start)[:-1]
+    for i in range(1, len(minutes) + 1):
+        game_ended = i == len(minutes) or games[i] != games[start]
+        if game_ended or minutes[i] != minutes[start]:
+            if i - start > 1:
+                end_time = 0 if game_ended else minutes[i]
+                minutes[start:i] = np.linspace(minutes[start], end_time, i + 1 - start)[:-1]
             start = i
-        previous = games[i]
     return minutes
 
 
@@ -148,18 +161,13 @@ def dominance(minutes_remaining: np.ndarray, home_win_prob: np.ndarray, regulati
 
 
 def game_dominance(raw: pd.DataFrame) -> pd.DataFrame:
-    """One row per game in nflverse play-by-play with its home-perspective dominance.
-
-    Pass one season at a time to reproduce dominance's per-season files exactly:
-    like the original, the last tied-timestamp group of the final game is left
-    unspread.
-    """
+    """One row per game in nflverse play-by-play with its home-perspective dominance."""
     games = regulation_results(raw)
     states = win_probability_states(raw)
-    states["home_win_prob"] = home_win_probability(states)
     result = games.set_index("game_id").regulation_home_win
+    # Keep the inference batch size independent of how many other games were loaded.
     values = {
-        game_id: dominance(game.minutesRemaining.to_numpy(), game.home_win_prob.to_numpy(), result[game_id])
+        game_id: dominance(game.minutesRemaining.to_numpy(), home_win_probability(game), result[game_id])
         for game_id, game in states.groupby("game_id", sort=False)
     }
     games["dominance"] = games.game_id.map(values)  # NaN for a game without usable states.

@@ -5,8 +5,10 @@ import pytest
 from football_transition.mdp_optimized.team_strength.game_dominance import (
     WINPROB_FEATURES,
     dominance,
+    game_dominance,
     home_win_probability,
     pregame_team_dominance,
+    win_probability_states,
 )
 
 
@@ -31,6 +33,31 @@ def test_win_probability_is_mirror_symmetric():
     home, away = home_win_probability(pd.DataFrame([state, mirror]))
     assert home > 0.5
     assert home + away == pytest.approx(1.0, abs=2e-5)
+
+
+def test_appending_future_play_by_play_preserves_dominance_and_forecasts():
+    play = {
+        "home_team": "A", "away_team": "B", "location": "Neutral",
+        "home_score": 24, "away_score": 10, "qtr": 4, "play_type": "run",
+        "posteam": "A", "posteam_score": 17, "defteam_score": 10,
+        "game_seconds_remaining": 120, "half_seconds_remaining": 120,
+        "yardline_100": 40, "down": 1, "ydstogo": 10,
+        "posteam_timeouts_remaining": 2, "defteam_timeouts_remaining": 2,
+    }
+    raw = pd.DataFrame([
+        play | {"game_id": "g1", "game_date": "2024-12-19", "play_id": 1},
+        play | {"game_id": "g1", "game_date": "2024-12-19", "play_id": 2, "posteam_score": 24},
+        play | {"game_id": "g3", "game_date": "2024-12-22", "play_id": 1},
+    ])
+    assert win_probability_states(raw.iloc[:2]).minutesRemaining.tolist() == [2.0, 1.0]
+    earlier = game_dominance(raw.iloc[:2])
+    extended = game_dominance(raw)
+    pd.testing.assert_frame_equal(earlier, extended.iloc[:1], check_exact=True)
+
+    forecast_game = earlier.assign(game_id="g2", game_date="2024-12-21", dominance=np.nan)
+    before = pregame_team_dominance(pd.concat([earlier, forecast_game], ignore_index=True))
+    after = pregame_team_dominance(pd.concat([extended, forecast_game], ignore_index=True))
+    pd.testing.assert_frame_equal(before, after.loc[after.game_id.ne("g3")], check_exact=True)
 
 
 def test_pregame_ratings_use_only_earlier_dates():

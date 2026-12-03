@@ -128,23 +128,23 @@ descriptive and do not change the recommendation.
 ## Addendum: game-dominance rating (descriptive)
 
 Added after this holdout had been scored. See the [protocol addendum](protocol.md#addendum-game-dominance-rating-added-after-2024-was-scored).
-It cannot change the recommendation. Rerunning the script with it reproduces
-every number above exactly, on the same 34,358 plays.
+The rerun scored the same 34,358 plays and reproduced the displayed
+preregistered results and recommendation.
 
 | Group | Joint NLL (nats) | Δ joint vs league, mnats | Δ joint vs yards_ridge, mnats | Δ event vs yards_ridge, mnats | RMSE (yards) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| pooled | 2.5065 | -0.57 [-1.16, +0.02] | +0.91 [+0.30, +1.54] | +0.47 [+0.09, +0.88] | 8.5433 |
+| pooled | 2.5066 | -0.53 [-1.12, +0.06] | +0.95 [+0.34, +1.57] | +0.51 [+0.12, +0.91] | 8.5433 |
 | run | 2.4668 | -0.16 [-0.81, +0.51] | +0.99 [+0.01, +1.97] | +0.48 [-0.00, +0.96] | 6.3352 |
-| dropback | 2.5327 | -0.83 [-1.69, +0.02] | +0.86 [+0.08, +1.70] | +0.47 [-0.09, +1.09] | 9.7274 |
+| dropback | 2.5327 | -0.77 [-1.64, +0.09] | +0.92 [+0.14, +1.76] | +0.53 [-0.04, +1.15] | 9.7274 |
 
 The rating is the weakest strategy on joint NLL. It would not clear league
-under the protocol's rule, and it is worse than PR #11 by 0.91 mnats
-[0.30, 1.54]. It does reduce yards error against league: −0.121 yd²
-[−0.193, −0.053]. The fitted signs are as expected. Offenses gain more yards
+under the protocol's rule, and it is worse than PR #11 by 0.95 mnats
+[0.34, 1.57]. It reduces yards error against league by 0.121 yd²
+[0.053, 0.193]. The fitted signs are as expected. Offenses gain more yards
 when their own rating is higher and fewer when the opponent's rating is
-higher. At the game level the rating works. Before each 2024 game it picks
-the regulation winner 66.9% of the time, against 54.3% for always picking
-the home team. Its forecast correlates 0.38 with the game's logit dominance.
+higher. In the 269 games with a regulation winner, the pregame rating picks
+the winner 66.9% of the time, against 54.3% for always picking the home team.
+Its forecast correlates 0.38 with the game's logit dominance.
 One game-level number per team carries less per-play information
 than play-level ridges or market lines. It needs no betting data, so it is
 still available as a candidate feature where lines are missing.
@@ -172,8 +172,14 @@ still available as a candidate feature where lines are missing.
 ## Reproduction
 
 ```sh
-uv run --locked python scripts/mdp_optimized/report_team_strength_strategies.py --raw-dir data/raw
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python \
+  scripts/mdp_optimized/report_team_strength_strategies.py --raw-dir data/raw
 ```
+
+The rerun used Linux x86_64, Python 3.12.16, uv 0.13.9, NumPy 2.5.5,
+pandas 3.1.2, PyArrow 26.0.1, SciPy 1.18.1, and scikit-learn 1.9.1.
+NumPy and SciPy used the Haswell OpenBLAS kernels with one thread each.
+The game bootstrap used 2,000 replicates with seed 20241201.
 
 [Benchmark JSON](benchmark.json) records the SHA-256 and source URL of each
 nflverse play-by-play file, cohort counts, the gain-tilt and yards coefficients, and every

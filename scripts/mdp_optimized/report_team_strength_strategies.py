@@ -51,6 +51,7 @@ PREREGISTERED = ("league", "yards_ridge", "epa_ridge", "success_ridge", "market_
 # Added after the 2024 holdout had been scored (see protocol.md, addendum), so it
 # is reported but never enters the recommendation.
 STRATEGIES = (*PREREGISTERED, "dominance_rating")
+DOMINANCE_COLUMNS = ["dominance_for", "dominance_against"]
 REFERENCE = "yards_ridge"
 
 
@@ -60,7 +61,7 @@ def strategy_columns(strategy: str, action: str) -> list[str]:
     if strategy == "market_implied":
         return ["implied_for", "implied_against"]
     if strategy == "dominance_rating":
-        return ["dominance_for", "dominance_against"]
+        return DOMINANCE_COLUMNS
     if strategy == "rare_event_rates":
         return [f"{event}_{side}" for event in rare_event_rates.ACTION_EVENTS[action]
                 for side in ("offense", "defense")]
@@ -162,7 +163,8 @@ def fit_tilt(base: np.ndarray, observed: np.ndarray, features: np.ndarray) -> np
     return result.x
 
 
-def score_action(train: pd.DataFrame, test: pd.DataFrame, action: str) -> tuple[pd.DataFrame, dict]:
+def score_action(train: pd.DataFrame, test: pd.DataFrame, action: str,
+                 strategies: tuple[str, ...] = STRATEGIES) -> tuple[pd.DataFrame, dict]:
     """Per-play joint/event NLL and squared yards error for every strategy."""
     support = pd.Index([label for label in action_support(action) if not label.startswith("penalty|")])
     events = list(dict.fromkeys(support.str.split("|").str[0]))
@@ -180,7 +182,7 @@ def score_action(train: pd.DataFrame, test: pd.DataFrame, action: str) -> tuple[
     losses = {"yards_ridge_native_se": (
         test.league_yards + test.yards_offense - test.yards_defense - test.yards_gained).pow(2).to_numpy()}
     fits = {}
-    for strategy in STRATEGIES:
+    for strategy in strategies:
         columns = strategy_columns(strategy, action)
         center, scale = train[columns].mean(), train[columns].std()
         x_train, x_test = standardized(train, columns, center, scale), standardized(test, columns, center, scale)
@@ -213,7 +215,7 @@ def score_action(train: pd.DataFrame, test: pd.DataFrame, action: str) -> tuple[
     return test.assign(**losses), fits
 
 
-def summarize(rows: pd.DataFrame, games: pd.Index, draws: np.ndarray) -> dict:
+def summarize(rows: pd.DataFrame, games: pd.Index, draws: np.ndarray, strategies: tuple[str, ...] = STRATEGIES) -> dict:
     counts = rows.game_id.value_counts().reindex(games, fill_value=0).to_numpy()
     sizes = counts[draws].sum(axis=1)
 
@@ -224,15 +226,15 @@ def summarize(rows: pd.DataFrame, games: pd.Index, draws: np.ndarray) -> dict:
         return {"difference": float(delta.mean()), "ci95": ci, "upper_below_zero": ci[1] < 0}
 
     summary = {"plays": len(rows), "games": int(rows.game_id.nunique()), "models": {}, "comparisons": {}}
-    for strategy in STRATEGIES:
+    for strategy in strategies:
         summary["models"][strategy] = {
             "joint_nll": float(rows[f"{strategy}_joint"].mean()),
             "event_nll": float(rows[f"{strategy}_event"].mean()),
             "rmse_yards": float(np.sqrt(rows[f"{strategy}_se"].mean())),
         }
     summary["models"]["yards_ridge_native"] = {"rmse_yards": float(np.sqrt(rows.yards_ridge_native_se.mean()))}
-    pairs = [(s, "league") for s in STRATEGIES if s != "league"]
-    pairs += [(s, REFERENCE) for s in STRATEGIES if s not in ("league", REFERENCE)]
+    pairs = [(s, "league") for s in strategies if s != "league"]
+    pairs += [(s, REFERENCE) for s in strategies if s not in ("league", REFERENCE)]
     for strategy, control in pairs:
         summary["comparisons"][f"{strategy}_minus_{control}"] = {
             metric: interval(f"{strategy}_{suffix}", f"{control}_{suffix}")
@@ -263,10 +265,14 @@ def run(raw_dir: Path, train_seasons=TRAIN_SEASONS, holdout_season=HOLDOUT_SEASO
     loaded = {season: load_season(raw_dir, season) for season in seasons}
     history = pd.concat([loaded[season][0] for season in seasons], ignore_index=True)
     scored_seasons = history.season.isin((*train_seasons, holdout_season))
-    features = pregame_features(history, history.loc[scored_seasons])
+    checkpoint_date = game_dominance.latest_training_game_date()
+    forecast_plays = history.loc[scored_seasons]
+    if pd.to_datetime(forecast_plays.game_date).dt.normalize().le(pd.Timestamp(checkpoint_date)).any():
+        raise ValueError(f"Forecast dates must be strictly after the win-probability training cutoff {checkpoint_date}")
+    features = pregame_features(history, forecast_plays)
     dominance = game_dominance.pregame_team_dominance(
         pd.concat([loaded[season][2] for season in seasons], ignore_index=True))
-    features = features.merge(dominance[["game_id", "team", "dominance_for", "dominance_against"]]
+    features = features.merge(dominance[["game_id", "team", *DOMINANCE_COLUMNS]]
                               .rename(columns={"team": "posteam"}), on=["game_id", "posteam"], how="left")
     usable = (features.target.notna() & features.kernel_action.eq(features.action)
               & features.yards_gained.notna() & features.implied_for.notna()
@@ -277,16 +283,22 @@ def run(raw_dir: Path, train_seasons=TRAIN_SEASONS, holdout_season=HOLDOUT_SEASO
     features = features.loc[usable]
     train = features.loc[features.season.isin(train_seasons)]
     test = features.loc[features.season.eq(holdout_season)]
+    strategies = STRATEGIES
+    unavailable = {}
+    dominance_scales = train.groupby("action")[DOMINANCE_COLUMNS].std().reindex(ACTIONS)
+    if not dominance_scales.gt(0).to_numpy().all():
+        strategies = PREREGISTERED
+        unavailable["dominance_rating"] = "Pregame dominance features lack variation in at least one training action"
     scored, fits = [], {}
     for action in ACTIONS:
         losses, fits[action] = score_action(train.loc[train.action.eq(action)], test.loc[test.action.eq(action)],
-                                            action)
+                                            action, strategies)
         scored.append(losses)
     scored = pd.concat(scored, ignore_index=True)
     games = pd.Index(sorted(scored.game_id.unique()))
     draws = np.random.default_rng(BOOTSTRAP_SEED).integers(len(games), size=(REPLICATES, len(games)))
     groups = {"pooled": scored.index == scored.index, **{a: scored.action.eq(a).to_numpy() for a in ACTIONS}}
-    effects = {name: summarize(scored.loc[mask], games, draws) for name, mask in groups.items()}
+    effects = {name: summarize(scored.loc[mask], games, draws, strategies) for name, mask in groups.items()}
     return {
         "source": "nflverse / nflfastR public NFL play-by-play",
         "terms": "https://nflverse.nflverse.com/#data",
@@ -299,6 +311,7 @@ def run(raw_dir: Path, train_seasons=TRAIN_SEASONS, holdout_season=HOLDOUT_SEASO
             "half_life_days": HALF_LIFE_DAYS, "ridge_prior_plays": PRIOR_PLAYS,
             "rate_prior_plays": rare_event_rates.PRIOR_PLAYS,
             "dominance_prior_games": game_dominance.PRIOR_GAMES,
+            "dominance_checkpoint_latest_training_game_date": checkpoint_date,
             "explosive_yards": dict(rare_event_rates.EXPLOSIVE_YARDS),
             "field_band_edges": BAND_EDGES, "l2_c": L2_C, "table_mix": TABLE_MIX,
             "table_pseudocount": TABLE_PSEUDOCOUNT, "gain_prior_plays": GAIN_PRIOR_PLAYS,
@@ -306,6 +319,7 @@ def run(raw_dir: Path, train_seasons=TRAIN_SEASONS, holdout_season=HOLDOUT_SEASO
             "game_bootstrap": {"replicates": REPLICATES, "seed": BOOTSTRAP_SEED},
         },
         "cohort": cohort,
+        "unavailable_strategies": unavailable,
         "holdout_cold_start_plays": {r: int(test[f"{r}_cold_start"].sum()) for r in RIDGES},
         "holdout_events": test.event.value_counts().to_dict(),
         "fits": fits,
@@ -316,7 +330,8 @@ def run(raw_dir: Path, train_seasons=TRAIN_SEASONS, holdout_season=HOLDOUT_SEASO
 
 def tables(benchmark: dict) -> str:
     """Markdown tables for results.md, generated from the benchmark JSON."""
-    lines = []
+    lines = [line for name, reason in benchmark.get("unavailable_strategies", {}).items()
+             for line in (f"`{name}` unavailable. {reason}.", "")]
     for group, effect in benchmark["effects"].items():
         lines += [f"### {group} ({effect['plays']:,} plays, {effect['games']} games)", "",
                   "| Strategy | Joint NLL (nats) | Event NLL (nats) | RMSE (yards) |", "| --- | ---: | ---: | ---: |"]

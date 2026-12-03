@@ -104,14 +104,16 @@ so its result is descriptive only. It is excluded from the decision rule
 (`PREREGISTERED` in the script), and the five pre-registered comparisons
 and the recommendation are unchanged.
 
-- **Per-game input.** Game dominance from the Arctic/dominance project: 0.5
+- **Per-game input.** Game dominance from [Arctic/dominance](https://forgejo.tail15dad5.ts.net/Arctic/dominance)
+  at revision `0c6e4cb95d807e58ffbada9215786adae4efc69f`: 0.5
   plus the area of the lead the eventual winner never gave back, from an
-  in-game home win-probability network, reported from the home side. The
-  port reproduces dominance's per-game values for 2023–2025 within 1.3e-6
-  using dominance's published network.
+  in-game home win-probability network, reported from the home side. Tied
+  timestamps are spread independently within each game, including its final
+  timestamp group.
 - **Network.** Retrained with dominance's own trainer on 2016–2020 only, so
-  no result from the 2021 burn-in onward reaches it. dominance's published
-  network is trained through 2025 and is not used.
+  no result from the 2021 season onward reaches it. The 2020 postseason
+  ended on February 7, 2021, the latest training game date. Forecasts must
+  be strictly later than that date.
 - **Rating.** Before each calendar date, a weighted ridge fits
   `logit(dominance) ~ home_advantage + strength_home − strength_away` on
   games from strictly earlier dates, with the shared 180-day half-life, an
