@@ -221,7 +221,7 @@ parameterization and the censoring, not the soft labels. Rank would be full
 even with uninformative uniform weights, which is why analyses 1–2 exist.
 
 **4. Practical identifiability (posterior contraction).** At midfield, posterior
-standard deviations of cell probabilities are 1–11% of their prior standard
+standard deviations of cell probabilities are 0.05–13% of their prior standard
 deviations (`figures/contraction.png`). Prevent cells and screen cells are the
 least contracted, the cells with the least weighted support, so their estimates
 lean most on pooling.
