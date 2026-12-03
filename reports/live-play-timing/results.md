@@ -1,6 +1,6 @@
 # Live-play timing labels
 
-Run `20261202T215554-45774f8857` (`experiments/`, Git-ignored), from commit `0643942`, dataset
+Run `20261203T044612-b522cd6d6b` (`experiments/`, Git-ignored), from commit `0fe6a96`, dataset
 `376fe819436b…`. Reproduce with `uv run python reports/live-play-timing/validate.py`. Code:
 `football_transition.core.live_time`. All tables are in the appendix. BDB-derived cells with
 fewer than 10 plays are suppressed.
@@ -62,8 +62,10 @@ The status is the first matching reason:
 9. `implausible_duration`: over 30 s
 10. `ok`
 
-`clock_restart` gives the dead-ball state in `rules.ClockRestart` terms. `clock_running_at_dead` is
-`clock_restart in {running, ready}`. Precedence:
+`clock_restart` gives the dead-ball state in `rules.ClockRestart` terms. `clock_running_at_dead`
+is true for `running`, false for `ready` and `snap`, and missing when the restart state is unknown.
+The clock stops at the dead ball on `ready` plays and restarts on the ready-for-play signal.
+In 2024 there are 2,756 `ready` plays with status `ok`. The rules apply in this order.
 
 | Order | Condition | `clock_restart` |
 |---|---|---|
@@ -85,11 +87,11 @@ The status is the first matching reason:
 The dead-ball clock is the snap clock minus the timestamp duration. The snap clock has
 whole-second resolution, so a play ending within about 1 s of a boundary can fall on either side.
 
-`timeout_before` is true when a charged team timeout was recorded after the previous play record
-(a snap or a no-play penalty) and before this one, in the same quarter. It comes from two kinds of
-record:
-- standalone `Timeout #n by X at m:ss` rows (`play_type` `no_play`, or a timeout flag with no play type);
-- a timeout charged on the previous play record itself, i.e. an unsuccessful challenge (`timeout_after_play`).
+`timeout_before` assigns a charged team timeout to the next snap in the same quarter, including
+when a no-play penalty intervenes. It comes from two kinds of record.
+
+- Standalone `Timeout #n by X at m:ss` rows (`play_type` `no_play`, or a timeout flag with no play type).
+- A timeout charged after a snap or a no-play penalty for an unsuccessful challenge (`timeout_after_play`).
 
 `timeout_before_team` lists the teams that called them. nflverse has no two-minute-warning rows.
 
@@ -139,16 +141,16 @@ The two independent checks are the game clock and the timeouts.
   40 s) is huddle timeouts, not immediate ones. Because a constant timestamp bias would look like
   reaction time, this check tests shape, not offset.
 
-**Clock-running flag.** The check is a proxy, runoff before the next snap, and on that proxy the flag
-agrees on about 99.5% of plays pooled. Some cells are lower, at 96–98%.
+**Between-snap runoff.** Among 113,459 plays with a usable live-time label and an immediate
+next scrimmage snap in the same quarter, more than 3 s elapsed between plays for 99.8% of
+`running` plays and 99.7% of `ready` plays. For `snap` plays the share was 1.0%. This check
+measures elapsed game-clock time before the next snap. Both `running` and `ready` can produce
+runoff in that interval.
 
-- With no timeout between, `running` and `ready` plays are followed by a median of 29–35 s of runoff
-  before the next snap, and 99.3–100% have more than 3 s. Fumbles out of bounds: 95–100%,
-  n = 25–39 per quarter.
-- Scrimmage `snap` plays are followed by a median of 0.2–0.6 s, and 0–4% exceed 3 s. Kickoffs and
-  tries are negative by design, because the clock starts on the touch or is not running.
-- The out-of-bounds switch is visible exactly at 2:00 in Q2 and 5:00 in Q4.
-- Overtime between 2:00 and 5:00 stops, like Q4, though there are only 13 plays.
+- By quarter, in-bounds plays with a running clock have a median of 34–35 s of runoff. Runner
+  out-of-bounds plays that restart on ready have a median of 29–31 s.
+- The runner out-of-bounds data show the switch at 2:00 in Q2 and 5:00 in Q4. The overtime
+  2:00–5:00 bin has 12 plays and a median of 0.31 s of runoff.
 - In BDB, the pbp out-of-bounds flag disagrees with the last tracking event on 1.3% of plays
   (185 of 13.9k). Those plays would flip between `running` and `ready`/`snap`.
 
@@ -193,7 +195,8 @@ agrees on about 99.5% of plays pooled. Some cells are lower, at 96–98%.
 - BDB covers only 2022 weeks 1–9, and 2022 has the worst missingness. Tracking findings are
   extrapolated to 2023–2025 through the game-clock and timeout checks only.
 - No independent source shows that the NGS end mark is when the clock legally stops.
-- `clock_restart` is checked only by the runoff proxy. Overtime and the window edges have few plays.
+- Runoff combines time from a clock that kept running and time after a ready-for-play restart.
+  Observing the clock at the dead ball would require separate evidence. Overtime and the window edges have few plays.
 - The game clock's own resolution (1 s) limits the independent check. Agreement better than about
   ±0.5 s per play can only be shown through tracking, which shares the NGS source.
 - Some sources were copied from sibling worktrees with unknown download times: BDB 2025 and nflverse
@@ -484,51 +487,43 @@ Missingness is clustered by venue (stat crew), not by week or whole games.
 | 2024 | 0.09 | 0.91 |
 | 2025 | 0.10 | 0.90 |
 
-#### Clock-running flag vs observed runoff to the next snap (2022-2025)
+#### Between-snap runoff by clock restart state (2022-2025)
 
-excess = next-snap game-clock difference minus timestamp live time. A stopped clock ("snap") should give excess ~0; a running or ready-restarted clock gives the between-play runoff. Next record must be a scrimmage snap (no timeout row between), same quarter, clock > 0.
+excess = next-snap game-clock difference minus usable timestamp live time (status `ok`). It should be near zero for `snap` and measures between-play runoff for both `running` and `ready`. The next record must be a scrimmage snap in the same quarter with clock > 0.
 
 | level_0 | level_1 | n | restart | median_excess | share_excess_gt_3s |
 |---|---|---|---|---|---|
-| change_of_possession | 1 | 1580 | snap | 0.57 | 3.3% |
-| change_of_possession | 2 | 2045 | snap | 0.43 | 2.4% |
-| change_of_possession | 3 | 1571 | snap | 0.49 | 2.0% |
-| change_of_possession | 4 | 2151 | snap | 0.44 | 2.6% |
-| change_of_possession | 5 | 36 | snap | 0.53 | 0.0% |
-| fumble_out_of_bounds_restart_on_ready | 1 | 28 | ready | 30.07 | 100.0% |
-| fumble_out_of_bounds_restart_on_ready | 2 | 39 | ready | 30.22 | 94.9% |
-| fumble_out_of_bounds_restart_on_ready | 3 | 28 | ready | 28.87 | 96.4% |
-| fumble_out_of_bounds_restart_on_ready | 4 | 25 | ready | 24.96 | 96.0% |
-| in_bounds | 1 | 18385 | running | 34.26 | 100.0% |
-| in_bounds | 2 | 18223 | running | 33.96 | 99.6% |
-| in_bounds | 3 | 18147 | running | 34.54 | 100.0% |
-| in_bounds | 4 | 18858 | running | 34.26 | 99.4% |
-| in_bounds | 5 | 455 | running | 35.05 | 99.3% |
-| incomplete_pass | 1 | 4342 | snap | 0.23 | 0.7% |
-| incomplete_pass | 2 | 5979 | snap | 0.16 | 0.3% |
-| incomplete_pass | 3 | 4365 | snap | 0.21 | 0.5% |
-| incomplete_pass | 4 | 5677 | snap | 0.16 | 0.4% |
-| incomplete_pass | 5 | 96 | snap | 0.22 | 0.0% |
-| kickoff | 1 | 2583 | snap | -3.97 | 0.0% |
-| kickoff | 2 | 2445 | snap | -4.00 | 0.0% |
-| kickoff | 3 | 2625 | snap | -3.98 | 0.0% |
-| kickoff | 4 | 2204 | snap | -4.00 | 0.0% |
-| kickoff | 5 | 67 | snap | -4.07 | 0.0% |
-| out_of_bounds_in_window | 2 | 1124 | snap | 0.19 | 1.5% |
-| out_of_bounds_in_window | 4 | 1103 | snap | 0.31 | 2.6% |
-| out_of_bounds_in_window | 5 | 17 | snap | 0.28 | 5.9% |
-| out_of_bounds_restart_on_ready | 1 | 2852 | ready | 30.33 | 99.9% |
-| out_of_bounds_restart_on_ready | 2 | 2447 | ready | 30.56 | 99.4% |
-| out_of_bounds_restart_on_ready | 3 | 2722 | ready | 30.82 | 99.8% |
-| out_of_bounds_restart_on_ready | 4 | 1895 | ready | 30.43 | 99.5% |
-| out_of_bounds_restart_on_ready | 5 | 67 | ready | 28.74 | 100.0% |
+| change_of_possession | 1 | 1539 | snap | 0.56 | 3.0% |
+| change_of_possession | 2 | 1984 | snap | 0.43 | 2.2% |
+| change_of_possession | 3 | 1525 | snap | 0.49 | 2.1% |
+| change_of_possession | 4 | 2074 | snap | 0.45 | 2.5% |
+| change_of_possession | 5 | 34 | snap | 0.50 | 0.0% |
+| fumble_out_of_bounds_restart_on_ready | 1 | 23 | ready | 30.84 | 100.0% |
+| fumble_out_of_bounds_restart_on_ready | 2 | 34 | ready | 31.14 | 94.1% |
+| fumble_out_of_bounds_restart_on_ready | 3 | 24 | ready | 30.81 | 100.0% |
+| fumble_out_of_bounds_restart_on_ready | 4 | 22 | ready | 28.39 | 100.0% |
+| in_bounds | 1 | 18265 | running | 34.26 | 100.0% |
+| in_bounds | 2 | 18087 | running | 33.97 | 99.6% |
+| in_bounds | 3 | 18008 | running | 34.55 | 100.0% |
+| in_bounds | 4 | 18709 | running | 34.30 | 99.4% |
+| in_bounds | 5 | 448 | running | 35.04 | 99.3% |
+| incomplete_pass | 1 | 4282 | snap | 0.23 | 0.7% |
+| incomplete_pass | 2 | 5873 | snap | 0.16 | 0.3% |
+| incomplete_pass | 3 | 4306 | snap | 0.22 | 0.5% |
+| incomplete_pass | 4 | 5586 | snap | 0.17 | 0.4% |
+| incomplete_pass | 5 | 94 | snap | 0.22 | 0.0% |
+| out_of_bounds_in_window | 2 | 1090 | snap | 0.19 | 0.7% |
+| out_of_bounds_in_window | 4 | 1066 | snap | 0.31 | 2.0% |
+| out_of_bounds_in_window | 5 | 16 | snap | 0.37 | 6.2% |
+| out_of_bounds_restart_on_ready | 1 | 2823 | ready | 30.37 | 99.9% |
+| out_of_bounds_restart_on_ready | 2 | 2428 | ready | 30.59 | 99.4% |
+| out_of_bounds_restart_on_ready | 3 | 2695 | ready | 30.85 | 99.9% |
+| out_of_bounds_restart_on_ready | 4 | 1875 | ready | 30.49 | 99.6% |
+| out_of_bounds_restart_on_ready | 5 | 66 | ready | 29.07 | 100.0% |
 | score | 1 | 2 | snap | -0.07 | 0.0% |
-| score | 2 | 18 | snap | -0.01 | 0.0% |
-| score | 3 | 74 | snap | 0.22 | 4.1% |
-| score | 4 | 199 | snap | 0.37 | 1.5% |
-| try | 1 | 2 | snap | -3.49 | 0.0% |
-| try | 2 | 2 | snap | -3.81 | 0.0% |
-| try | 3 | 1 | snap | -3.46 | 0.0% |
+| score | 2 | 16 | snap | 0.06 | 0.0% |
+| score | 3 | 73 | snap | 0.22 | 4.1% |
+| score | 4 | 195 | snap | 0.37 | 1.5% |
 | two_minute_warning | 2 | 85 | snap | 0.43 | 0.0% |
 | two_minute_warning | 4 | 112 | snap | 0.44 | 0.0% |
 
@@ -538,25 +533,25 @@ Checks the 2:00 (Q2) / 5:00 (Q4) window edges and the overtime assumption (Q5 tr
 
 | level_0 | level_1 | n | median_excess | share_excess_gt_3s |
 |---|---|---|---|---|
-| 1 | (-1, 120] | 251 | 30.46 | 99.6% |
-| 1 | (120, 300] | 553 | 30.54 | 100.0% |
-| 1 | (300, 420] | 379 | 31.00 | 100.0% |
-| 1 | (420, 900] | 1669 | 30.16 | 99.8% |
-| 2 | (-1, 120] | 1124 | 0.19 | 1.5% |
-| 2 | (120, 300] | 515 | 29.79 | 98.4% |
-| 2 | (300, 420] | 389 | 30.63 | 99.7% |
-| 2 | (420, 900] | 1543 | 30.76 | 99.7% |
-| 3 | (-1, 120] | 280 | 30.21 | 100.0% |
-| 3 | (120, 300] | 553 | 31.10 | 100.0% |
-| 3 | (300, 420] | 384 | 31.05 | 99.7% |
-| 3 | (420, 900] | 1505 | 30.78 | 99.7% |
-| 4 | (-1, 120] | 490 | 0.19 | 1.6% |
-| 4 | (120, 300] | 613 | 0.42 | 3.4% |
-| 4 | (300, 420] | 347 | 30.23 | 100.0% |
-| 4 | (420, 900] | 1548 | 30.48 | 99.4% |
+| 1 | (-1, 120] | 246 | 30.56 | 99.6% |
+| 1 | (120, 300] | 547 | 30.63 | 100.0% |
+| 1 | (300, 420] | 375 | 31.02 | 100.0% |
+| 1 | (420, 900] | 1655 | 30.16 | 99.9% |
+| 2 | (-1, 120] | 1090 | 0.19 | 0.7% |
+| 2 | (120, 300] | 513 | 29.83 | 98.4% |
+| 2 | (300, 420] | 386 | 30.64 | 99.7% |
+| 2 | (420, 900] | 1529 | 30.79 | 99.7% |
+| 3 | (-1, 120] | 275 | 30.26 | 100.0% |
+| 3 | (120, 300] | 550 | 31.11 | 100.0% |
+| 3 | (300, 420] | 376 | 31.14 | 99.7% |
+| 3 | (420, 900] | 1494 | 30.81 | 99.8% |
+| 4 | (-1, 120] | 466 | 0.19 | 0.2% |
+| 4 | (120, 300] | 600 | 0.42 | 3.3% |
+| 4 | (300, 420] | 343 | 30.26 | 100.0% |
+| 4 | (420, 900] | 1532 | 30.58 | 99.5% |
 | 5 | (-1, 120] | 4 | 0.60 | 0.0% |
-| 5 | (120, 300] | 13 | 0.16 | 7.7% |
-| 5 | (300, 420] | 24 | 25.05 | 100.0% |
+| 5 | (120, 300] | 12 | 0.31 | 8.3% |
+| 5 | (300, 420] | 23 | 25.33 | 100.0% |
 | 5 | (420, 900] | 43 | 30.11 | 100.0% |
 
 #### BDB 2025 (2022 weeks 1-9) coverage
@@ -813,7 +808,7 @@ Penalty plays often stop the clock for enforcement and the next record may be th
 
 | index | count |
 |---|---|
-| timeout_before_snaps | 7992 |
-| timeout_before_no_play | 528 |
+| timeout_before_snaps | 8484 |
+| timeout_before_no_play | 0 |
 | charged_timeout_records | 8770 |
 | charged_on_play_rows | 316 |
