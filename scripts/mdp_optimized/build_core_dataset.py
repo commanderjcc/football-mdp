@@ -18,7 +18,6 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from audit_latent_pass_depth import (
     bdb_evidence,
-    design_matrix,
     encode_evidence,
     fit_and_predict,
     load_dropbacks,
@@ -26,10 +25,10 @@ from audit_latent_pass_depth import (
 )
 from export_bdb_playcall_labels import export_offense
 from report_defensive_actions import SOURCES, read_evidence
+from report_playcall_imputation import NEW_PROVIDER_SEASONS
 from report_prevent_detection import read_alignment
 from report_team_strength_strategies import pregame_features
 from report_tracking_rushers import calibrate, holdout_check, read_tracking
-from scipy.special import expit
 
 from football_transition.core.dataset import (
     DEFENSE,
@@ -109,7 +108,7 @@ def pass_depth(args: argparse.Namespace, timing: pd.DataFrame) -> pd.DataFrame:
     release, trajectory = encode_evidence(candidates)
     evidence = (release, replace(trajectory, code=np.where(throws, trajectory.code, -1)))
     train = throws & candidates.season.le(2023).to_numpy()
-    model, posterior, _ = fit_and_predict(features, evidence, anchors, train)
+    _, posterior, _ = fit_and_predict(features, evidence, anchors, train)
     rows["latent_deep"] = np.nan
     rows.loc[eligible, "latent_deep"] = posterior
     rows["depth_source"] = pd.Series(
@@ -117,21 +116,20 @@ def pass_depth(args: argparse.Namespace, timing: pd.DataFrame) -> pd.DataFrame:
                   ["primary_air_yards", "latent_throw_evidence"], default="presnap_prior"),
         index=rows.index[eligible],
     )
-    # Use the same training candidate history and transform for nonthrows outside the binary study.
-    # Candidate rows preserve their own prior features; excluded rows borrow the earlier-day tendency.
+    # Excluded known RPO and screen rows keep their fixed call and have no depth prior.
     prior_input = rows.assign(outcome=rows.outcome.where(eligible, "other"))
     all_features = prior_features(prior_input, 15)
     all_features.loc[eligible, "earlier_deep"] = features.earlier_deep.to_numpy()
-    fit_anchor = pd.Series(False, index=rows.index)
-    fit_anchor.loc[eligible] = anchor & train
-    fallback_design = design_matrix(all_features, fit_anchor.to_numpy())
-    prior = pd.Series(expit(fallback_design @ model.coefficients), index=rows.index)
-    rows["p_deep"] = rows.latent_deep.combine_first(prior)
+    rows["p_deep"] = rows.latent_deep
+    # label_nonthrows keeps these known calls fixed (RPO as run, charted screen as screen).
+    rows["offensive_action"] = pd.Series(np.select([rpo, screen], ["run", "screen"], default=""), index=rows.index)
+    rows["offensive_action"] = rows.offensive_action.replace("", pd.NA)
     duration = fit_scramble_run_duration(rows.loc[eligible & rows.season.le(2023)])
     nonthrows = label_nonthrows(rows, duration)
     rows.loc[nonthrows.index, "latent_deep"] = rows.p_deep.loc[nonthrows.index]
-    rows.loc[nonthrows.index, "depth_source"] = "presnap_prior"
-    timed = nonthrows.loc[nonthrows.nonthrow_seconds.notna()]
+    open_nonthrows = nonthrows.index[eligible.loc[nonthrows.index]]
+    rows.loc[open_nonthrows, "depth_source"] = "presnap_prior"
+    timed = nonthrows.loc[nonthrows.nonthrow_seconds.notna() & eligible.loc[nonthrows.index]]
     rows.loc[timed.index, "latent_deep"] = timed.nonthrow_label.eq("deep_pass").astype(float)
     rows.loc[timed.index, "depth_source"] = "nonthrow_" + timed.timing_source
     rows["label_ctx_pass_depth_eligible"] = eligible
@@ -147,6 +145,19 @@ def pass_depth(args: argparse.Namespace, timing: pd.DataFrame) -> pd.DataFrame:
     return rows[KEY + ["latent_deep", "depth_source", *[c for c in rows if c.startswith("label_ctx_")]]]
 
 
+def tier_masks(fields: pd.DataFrame, label: str) -> dict[str, pd.Series]:
+    """Select the imputer tier per snap as the playcall imputation report applies them.
+
+    Only FTN-charted snaps use an FTN tier. Defense drops NGS coverage for the post-provider-change
+    seasons and wherever the participation coverage is missing. Offense keeps the report's two tiers.
+    """
+    charted = fields.ftn_charted.fillna(False).astype(bool)
+    if label != "defensive_action":
+        return {"design": ~charted, "design_ftn": charted}
+    blind = charted & (fields.season.isin(NEW_PROVIDER_SEASONS) | fields.coverage_type.isna())
+    return {"design": ~charted, "design_ftn": charted & ~blind, imputer.COVERAGE_BLIND_TIER: blind}
+
+
 def impute_calls(fields: pd.DataFrame, chart: pd.DataFrame, label: str, classes: tuple[str, ...]) -> np.ndarray:
     """Use the two report design tiers, trained on charted BDB development weeks."""
     training = attach(fields.drop(columns=[label], errors="ignore"), chart[KEY + [label]])
@@ -154,9 +165,7 @@ def impute_calls(fields: pd.DataFrame, chart: pd.DataFrame, label: str, classes:
     if set(training[label]) != set(classes):
         raise ValueError(f"Missing BDB development classes for {label}")
     predictions = np.zeros((len(fields), len(classes)))
-    # FTN tier is selected by actual per-snap matching, including partially covered seasons.
-    has_ftn = fields[imputer.FTN_NUMERIC + imputer.FTN_CATEGORICAL].notna().any(axis=1)
-    for tier, use in (("design", ~has_ftn), ("design_ftn", has_ftn)):
+    for tier, use in tier_masks(fields, label).items():
         if not use.any():
             continue
         categories = imputer.vocabulary(training, tier)
@@ -170,18 +179,23 @@ def offense_weights(rows: pd.DataFrame, chart: pd.DataFrame) -> pd.DataFrame:
     classes = ("screen", "short_pass", "long_pass")
     # BDB labels only train the imputer for missing screens and dropback RPO depth.
     predictions = impute_calls(rows, chart, "offensive_action", classes)
-    run = rows.action.eq("run").to_numpy()
-    screen = rows.ftn_screen.to_numpy(dtype=float)
-    screen = np.where(np.isfinite(screen), screen, predictions[:, 0])
-    nonthrow = rows.is_sack | rows.is_scramble
-    # A sack/scramble uses only the configured nonthrow depth rule/prior.
-    screen = np.where(run | nonthrow, 0, screen)
+    designed = rows.action.eq("run").to_numpy()
+    # Known dropback RPOs are grouped with runs, as in the BDB offense labels.
+    rpo = rows.get("label_ctx_known_dropback_rpo", pd.Series(False, index=rows.index)).fillna(False).to_numpy(bool)
+    run = designed | rpo
+    ftn_screen = rows.ftn_screen.to_numpy(dtype=float)
+    screen = np.where(np.isfinite(ftn_screen), ftn_screen, predictions[:, 0])
+    nonthrow = (rows.is_sack | rows.is_scramble).to_numpy(bool)
+    nonthrow_call = rows.get("label_ctx_nonthrow_label", pd.Series(pd.NA, index=rows.index))
+    charted_screen = nonthrow & ((ftn_screen == 1) | nonthrow_call.eq("screen").fillna(False).to_numpy(bool))
+    # Other sacks/scrambles use only the configured nonthrow depth rule/prior. Screen-flagged ones stay screens.
+    screen = np.where(run, 0, np.where(charted_screen, 1, np.where(nonthrow, 0, screen)))
     imputed_deep = predictions[:, 2] / predictions[:, 1:].sum(axis=1)
     deep = rows.latent_deep.fillna(pd.Series(imputed_deep, index=rows.index)).to_numpy()
     weights = np.column_stack((run, screen, (1 - run - screen) * (1 - deep), (1 - run - screen) * deep))
     source = rows.depth_source.fillna("imputed_depth").astype(str)
     source = source.mask(~run & ~nonthrow & rows.ftn_screen.isna(), "imputed_screen+" + source)
-    source = source.mask(screen == 1, "ftn_screen").mask(run, "designed_run")
+    source = source.mask(screen == 1, "ftn_screen").mask(designed, "designed_run").mask(rpo & ~designed, "known_rpo")
     return pd.DataFrame(weights, columns=OFFENSE_WEIGHTS).assign(offense_label_source=source)
 
 

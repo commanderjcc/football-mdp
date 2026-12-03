@@ -40,6 +40,39 @@ def test_offense_weights_cover_run_screen_nonthrow_and_imputed_depth(build, monk
     ]
 
 
+def test_known_dropback_rpo_is_a_run_and_screen_flagged_sack_stays_a_screen(build, monkeypatch):
+    monkeypatch.setattr(build, "impute_calls", lambda *_: np.tile([0.2, 0.6, 0.2], (3, 1)))
+    rows = pd.DataFrame({
+        "action": ["pass", "pass", "pass"],
+        "ftn_screen": [np.nan, 1.0, 1.0],
+        "is_sack": [False, True, False],
+        "is_scramble": [False, False, False],
+        "latent_deep": [np.nan, 1.0, np.nan],
+        "depth_source": [None, "nonthrow_live_time", None],
+        "label_ctx_known_dropback_rpo": [True, False, True],
+    })
+    weights = build.offense_weights(rows, pd.DataFrame())
+    # The RPO has run mass even with a screen flag. The screen-flagged sack ignores its deep timing.
+    assert weights.loc[0, OFFENSE_WEIGHTS].tolist() == [1, 0, 0, 0]
+    assert weights.loc[1, OFFENSE_WEIGHTS].tolist() == [0, 1, 0, 0]
+    assert weights.loc[2, OFFENSE_WEIGHTS].tolist() == [1, 0, 0, 0]
+
+
+def test_defense_tiers_are_coverage_blind_for_2023_and_2024(build):
+    fields = pd.DataFrame({
+        "season": [2021, 2022, 2023, 2024, 2024, 2025, 2022],
+        "ftn_charted": [False, True, True, True, False, False, True],
+        "coverage_type": ["cover_3", "cover_3", "cover_3", "cover_3", "cover_3", None, None],
+    })
+    blind = build.imputer.COVERAGE_BLIND_TIER
+    tiers = build.tier_masks(fields, "defensive_action")
+    assert tiers[blind].tolist() == [False, False, True, True, False, False, True]
+    assert tiers["design_ftn"].tolist() == [False, True, False, False, False, False, False]
+    assert tiers["design"].tolist() == [True, False, False, False, True, True, False]
+    # Offense never drops NGS coverage.
+    assert set(build.tier_masks(fields, "offensive_action")) == {"design", "design_ftn"}
+
+
 def test_defense_weights_give_all_mass_to_prevent_and_keep_chart_labels(build, monkeypatch):
     monkeypatch.setattr(build, "impute_calls", lambda *_: np.tile([0.5, 0.25, 0.25], (3, 1)))
     monkeypatch.setattr(build, "detect_prevent", lambda rows: pd.Series([True, False, False]))

@@ -40,8 +40,21 @@ Previous studies used different controls and scores. [#21](https://github.com/co
   scramble rates by call, and anything needing `live_seconds`, on **2022–2025 only**.
 - 2021 and 2025 have no FTN charting (FTN covers 2022–2024). Their screens are imputed
   (`imputed_screen+...` sources), so screen-vs-pass rates there are model-based.
-  Defense labels are imputed outside 2022, where the BDB chart and tracking exist.
-  Prevent mass is under 1% of snaps in every season, so pool it in kernel fits.
+  Defense labels are imputed outside 2022, where the BDB chart and tracking exist. FTN-charted
+  2023–2024 snaps use the coverage-blind imputer tier because NGS coverage changed provider.
+  Other snaps use the NGS-only tier, and 2022 charted snaps use the FTN tier. The tracking
+  extra-rusher decision is blank on runs, so run snaps no longer inherit blitz labels.
+  Prevent mass is 0.5–0.9% of snaps in every season (184 to 315 weighted snaps), so pool it
+  in kernel fits. It uses the 120 s situational window.
+- Known dropback RPOs (1,984 snaps, 1,053 in 2022) have all offense mass on `run`. They are
+  source `known_rpo` unless a designed run. Sacks and scrambles flagged as screens keep
+  `screen` mass. Charted RPO and screen nonthrows have no depth prior or timing label.
+- Source composition (see the summary for per-season counts): the offense `ftn_screen` source
+  covers 1,496 / 1,891 / 1,596 snaps in 2022 / 2023 / 2024, `known_rpo` covers 1,053 / 562 / 369,
+  and no `imputed_depth` rows remain, since RPOs no longer need depth imputation.
+- Next-state agreement: on 101,855 adjacent complete snaps (no intervening play in the raw
+  feed, same next possession), down, distance, yard line and score agree with the following
+  snap on 99.5% of rows. Quarter differs by one on 1.6%, at clock-roll boundaries.
 - Snap-level ASOS weather columns are 100% null for 2025 because the local cache ends in 2024.
   Sack-rate columns are null on runs by construction (about 39% of rows).
 - Surface type is null for 12.3% of 2023 rows in the local schedule snapshot.
