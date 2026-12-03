@@ -28,6 +28,7 @@ from .data import (
     BIN_SHAPE,
     GAIN_GRID,
     GAIN_MAX,
+    GAIN_MIN,
     MECHANISMS,
     N_BINS,
     SACK_BINS,
@@ -63,7 +64,8 @@ class KernelParameters:
     oob: np.ndarray  # (4, 17)
     time_mu: np.ndarray  # (4, G)
     time_sigma: np.ndarray  # (4, G)
-    turnover: np.ndarray  # (2, zones, 4, T)
+    turnover: np.ndarray  # (2, zones, 4, T) non-TD net gain
+    turnover_td: np.ndarray  # (2, zones, 4)
 
 
 class ScrimmageKernel:
@@ -76,6 +78,7 @@ class ScrimmageKernel:
             params = KernelParameters(
                 mech=cell_draws["mech"].mean(0), gain=cell_draws["gain"].mean(0), sack=cell_draws["sack"].mean(0),
                 oob=mean["oob"], time_mu=mean["time_mu"], time_sigma=mean["time_sigma"], turnover=mean["turnover"],
+                turnover_td=mean["turnover_td"],
             )
         self.params = params
         self._mech = _normalize(params.mech)
@@ -100,45 +103,49 @@ class ScrimmageKernel:
         params = KernelParameters(
             mech=self.cell_draws["mech"][index], gain=self.cell_draws["gain"][index],
             sack=self.cell_draws["sack"][index], oob=c["oob"], time_mu=c["time_mu"],
-            time_sigma=c["time_sigma"], turnover=c["turnover"],
+            time_sigma=c["time_sigma"], turnover=c["turnover"], turnover_td=c["turnover_td"],
         )
         return ScrimmageKernel(self.cell_draws, self.conjugate, params)
 
     def sample(self, state: GameState, offense_call: str, defense_call: str,
                rng: np.random.Generator) -> tuple[TransitionOutcome, float]:
         o, d = OFFENSE.index(offense_call), DEFENSE.index(defense_call)
-        y = round(state.yardline_100)
+        yf = float(state.yardline_100)  # may be fractional after half-the-distance enforcement
+        y = min(max(round(yf), 1), 99)  # integer yardline for the band and zone lookups
         f = int(band_of(y))
         p = self.params
         mech = MECHANISMS[rng.choice(len(MECHANISMS), p=self._mech[o, d, f])]
-        oob = False
         if mech == "play":
             g = int(rng.choice(GAIN_GRID, p=self._play_pmf[o, d, f]))
-            if g >= y:
-                outcome = TransitionOutcome("offense_td", float(y))
-            elif g <= y - 100:
-                outcome = TransitionOutcome("safety", float(y - 100))
+            if g >= yf:
+                outcome = TransitionOutcome("offense_td", yf)
+            elif g <= yf - 100:
+                outcome = TransitionOutcome("safety", yf - 100)
             else:
-                oob = bool(rng.random() < p.oob[o, BIN_OF_GAIN[g - GAIN_GRID[0]]])
+                oob = bool(rng.random() < p.oob[o, BIN_OF_GAIN[g - GAIN_MIN]])
                 outcome = TransitionOutcome("normal", float(g), out_of_bounds=oob)
-            group = BIN_OF_GAIN[min(max(g, int(GAIN_GRID[0])), min(y, GAIN_MAX)) - GAIN_GRID[0]]
+            # Live-time groups use the recorded gain, which is y on a TD and y - 100 on a safety.
+            group = BIN_OF_GAIN[min(max(g, y - 100), y, GAIN_MAX) - GAIN_MIN]
         elif mech == "incomplete":
             outcome, group = TransitionOutcome("incomplete", 0.0), N_BINS
         elif mech == "sack":
             g = int(rng.choice(GAIN_GRID, p=self._sack_pmf[o, d, f]))
-            outcome = (TransitionOutcome("safety", float(y - 100)) if g <= y - 100
+            outcome = (TransitionOutcome("safety", yf - 100) if g <= yf - 100
                        else TransitionOutcome("sack", float(g)))
             group = N_BINS + 1
         else:
-            m = 0 if mech == "interception" else 1
-            b = rng.choice(len(TURNOVER_EDGES) - 1, p=self._turnover[m, int(turnover_zone(y)), o])
-            g = int(rng.integers(TURNOVER_EDGES[b], TURNOVER_EDGES[b + 1]))
-            end = y - g  # where the ball is dead, in the old offense's yardline_100
-            if end >= 100:
-                outcome = TransitionOutcome("defense_td", float(y - 100), possession_changed=True)
+            m, z = (0 if mech == "interception" else 1), int(turnover_zone(y))
+            if rng.random() < p.turnover_td[m, z, o]:
+                outcome = TransitionOutcome("defense_td", yf - 100, possession_changed=True)
             else:
-                if end <= 0:  # downed in the old defense's end zone: touchback at its 20
-                    g = y - 20
+                # Non-scoring return: net gain g with the dead ball short of the offense's own goal (g > yf - 100).
+                lo = np.maximum(TURNOVER_EDGES[:-1], np.floor(yf - 100) + 1)
+                legal = lo < TURNOVER_EDGES[1:]
+                law = np.where(legal, self._turnover[m, z, o], 0.0)
+                b = int(rng.choice(len(law), p=law / law.sum()))
+                g = int(rng.integers(lo[b], TURNOVER_EDGES[b + 1]))
+                if yf - g <= 0:  # downed in the old defense's end zone: touchback at its 20
+                    g = yf - 20
                 outcome = TransitionOutcome(mech, float(g), possession_changed=True)
             group = N_BINS + 2
         seconds = float(np.exp(rng.normal(p.time_mu[o, group], p.time_sigma[o, group])))

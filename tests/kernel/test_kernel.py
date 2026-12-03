@@ -29,6 +29,7 @@ def random_conjugate(rng):
         time_mu=np.full((4, g), 1.5), time_kappa=np.full((4, g), 10.0),
         time_alpha=np.full((4, g), 10.0), time_beta=np.full((4, g), 1.0),
         turnover_alpha=rng.uniform(0.5, 2, (2, zones, 4, data.N_TURNOVER_BINS)),
+        turnover_td_a=np.full((2, zones, 4), 1.0), turnover_td_b=np.full((2, zones, 4), 9.0),
     )
 
 
@@ -59,8 +60,9 @@ def test_sampler_outcomes_are_legal_for_rules():
     rng = np.random.default_rng(0)
     kernel = ScrimmageKernel(random_cells(rng), random_conjugate(rng))
     seen = Counter()
-    for y in (1, 2, 5, 30, 70, 95, 99):
+    for y in (0.5, 1, 2, 5, 30, 70, 95, 99, 99.5):
         state = GameState("A", "B", float(y), down=3, yards_to_go=float(min(7, y)), seconds_remaining=600.0)
+        assert_scoring_consistent(kernel, state, rng)
         for call in ("run", "screen", "short", "deep"):
             for defense in ("prevent", "aggressive", "balanced_man", "balanced_zone"):
                 for k in (kernel, kernel.draw(1, rng)):
@@ -77,3 +79,13 @@ def test_live_seconds_respect_the_clock():
     kernel = ScrimmageKernel(random_cells(rng), random_conjugate(rng))
     state = GameState("A", "B", 50.0, seconds_remaining=2.0)
     assert all(kernel.sample(state, "deep", "aggressive", rng)[1] <= 2.0 for _ in range(200))
+
+
+def assert_scoring_consistent(kernel, state, rng):
+    """A TD gain reaches the goal exactly and a non-scoring endpoint stays on the field."""
+    for _ in range(50):
+        outcome, _ = kernel.sample(state, "deep", "balanced_zone", rng)
+        if outcome.event == "offense_td":
+            assert outcome.gain == state.yardline_100
+        elif outcome.event in {"normal", "sack", "interception", "fumble_lost"}:
+            assert 0 < state.yardline_100 - outcome.gain < 100

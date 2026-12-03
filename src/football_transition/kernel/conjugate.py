@@ -7,9 +7,10 @@ prior is centered on the pooled estimate with a fixed pseudo-count.
 * Out of bounds | play, offense call, gain bin: Beta-Binomial.
 * log live seconds | mechanism, offense call, gain group: Normal-Inverse-Gamma.
   2022+ only (2021 has no live-time labels).
-* Turnover net gain | interception or lost fumble, offense call: Dirichlet over
-  5-yard bins. A defensive touchdown is censored (net gain <= y - 100); its mass
-  is spread over the censored bins in proportion to the pooled law (one EM step).
+* Turnovers (interception or lost fumble), by field zone and offense call:
+  P(defensive TD) is Beta-Binomial; the net gain of a non-scoring turnover
+  (return included) is Dirichlet over 5-yard bins, truncated to the legal field
+  when sampled.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ OOB_PSEUDO = 20.0
 TIME_KAPPA = 20.0
 TIME_NU = 20.0
 TURNOVER_ALPHA = 30.0
+TURNOVER_TD_PSEUDO = 20.0
 
 
 def offense_weights(df: pd.DataFrame) -> np.ndarray:
@@ -55,7 +57,9 @@ class ConjugatePosterior:
     time_kappa: np.ndarray
     time_alpha: np.ndarray
     time_beta: np.ndarray
-    turnover_alpha: np.ndarray  # (2, zones, 4, T) Dirichlet posterior, [interception, fumble_lost]
+    turnover_alpha: np.ndarray  # (2, zones, 4, T) Dirichlet posterior of non-TD net gain, [interception, fumble_lost]
+    turnover_td_a: np.ndarray  # (2, zones, 4) Beta posterior of a defensive TD
+    turnover_td_b: np.ndarray
 
     def save(self, path) -> None:
         np.savez_compressed(path, **self.__dict__)
@@ -73,14 +77,17 @@ class ConjugatePosterior:
             "time_mu": rng.normal(self.time_mu, np.sqrt(sigma2 / self.time_kappa)),
             "time_sigma": np.sqrt(sigma2),
             "turnover": np.apply_along_axis(rng.dirichlet, -1, self.turnover_alpha),
+            "turnover_td": rng.beta(self.turnover_td_a, self.turnover_td_b),
         }
 
     def mean(self) -> dict[str, np.ndarray]:
         return {
             "oob": self.oob_a / (self.oob_a + self.oob_b),
             "time_mu": self.time_mu,
-            "time_sigma": np.sqrt(self.time_beta / (self.time_alpha - 1)),
+            # Predictive spread: E[sigma^2] inflated by (kappa + 1) / kappa for uncertainty in the mean.
+            "time_sigma": np.sqrt(self.time_beta / (self.time_alpha - 1) * (1 + 1 / self.time_kappa)),
             "turnover": self.turnover_alpha / self.turnover_alpha.sum(-1, keepdims=True),
+            "turnover_td": self.turnover_td_a / (self.turnover_td_a + self.turnover_td_b),
         }
 
 
@@ -126,24 +133,23 @@ def fit(df: pd.DataFrame) -> ConjugatePosterior:
         alpha[o] = a0 + nw / 2
         beta[o] = b0 + ss / 2 + TIME_KAPPA * nw * (mean - pooled_mu) ** 2 / (2 * kappa[o])
 
-    # Turnover net gain by field zone, defensive TDs censored below y - 100.
+    # Turnovers by field zone: defensive-TD probability, and the non-TD net gain law.
     zone = turnover_zone(y)
     n_zones = len(TURNOVER_ZONES) + 1
     turnover_alpha = np.zeros((2, n_zones, 4, N_TURNOVER_BINS))
+    td_a = np.zeros((2, n_zones, 4))
+    td_b = np.zeros((2, n_zones, 4))
     for m, name in enumerate(("interception", "fumble_lost")):
         for z in range(n_zones):
             sel = (mech == name) & (zone == z)
-            observed = sel & (event != "defense_td")
-            tb = turnover_bin(gain[observed])
-            pooled_counts = np.bincount(tb, minlength=N_TURNOVER_BINS) + 0.5
-            pooled_law = pooled_counts / pooled_counts.sum()
-            cens = sel & (event == "defense_td")
-            # Bins whose lower edge is at or below y - 100 can reach the offense's own goal line.
-            reach = TURNOVER_EDGES[:-1][None, :] <= (y[cens] - 100)[:, None]
-            reach[:, 0] = True
-            share = np.where(reach, pooled_law, 0.0)
-            share /= share.sum(1, keepdims=True)
+            td = sel & (event == "defense_td")
+            ret = sel & ~td
+            tb = turnover_bin(gain[ret])
+            pooled_law = (np.bincount(tb, minlength=N_TURNOVER_BINS) + 0.5)
+            pooled_law /= pooled_law.sum()
+            pooled_td = (td.sum() + 0.5) / (sel.sum() + 1.0)
             for o in range(4):
-                counts = np.bincount(tb, w[observed, o], N_TURNOVER_BINS) + w[cens, o] @ share
-                turnover_alpha[m, z, o] = TURNOVER_ALPHA * pooled_law + counts
-    return ConjugatePosterior(oob_a, oob_b, mu, kappa, alpha, beta, turnover_alpha)
+                turnover_alpha[m, z, o] = TURNOVER_ALPHA * pooled_law + np.bincount(tb, w[ret, o], N_TURNOVER_BINS)
+                td_a[m, z, o] = TURNOVER_TD_PSEUDO * pooled_td + w[td, o].sum()
+                td_b[m, z, o] = TURNOVER_TD_PSEUDO * (1 - pooled_td) + w[ret, o].sum()
+    return ConjugatePosterior(oob_a, oob_b, mu, kappa, alpha, beta, turnover_alpha, td_a, td_b)

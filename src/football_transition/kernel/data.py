@@ -5,7 +5,7 @@ The kernel uses the weighted (fractional) likelihood of ``core.dataset.expand_we
 snap *i* contributes ``w_io * w_id`` of an observation to cell ``(o, d)``. Because
 every component below is a categorical or exponential-family likelihood, the
 weighted log-likelihood depends on the data only through weighted counts, so the
-model is fit on small tensors instead of 170k x 16 rows.
+model is fit on small tensors instead of ~10^5 snaps x 16 call pairs.
 """
 
 from __future__ import annotations
@@ -53,7 +53,10 @@ TURNOVER_ZONES = (21, 80)  # red zone (y <= 20), middle, own deep territory (y >
 def turnover_zone(yardline: np.ndarray | int) -> np.ndarray:
     return np.digitize(np.asarray(yardline), TURNOVER_ZONES)
 
-SPLITS = {"train": (2021, 2022, 2023), "validation": (2024,), "test": (2025,)}
+# 2021 is excluded from training: it has no FTN charting or live-time labels, so its screen,
+# pass-depth and sack/scramble call labels are imputed differently. Dropping it improves the
+# 2024 held-out log score by 0.0099 nats/snap (game-clustered 95% CI 0.0089-0.0108).
+SPLITS = {"train": (2022, 2023), "validation": (2024,), "test": (2025,), "excluded": (2021,)}
 
 
 def band_of(yardline: np.ndarray | int) -> np.ndarray:
@@ -74,12 +77,13 @@ def load(path: str = "data/dataset/scrimmage.parquet", seasons: tuple[int, ...] 
     event = df["event"].astype(str)
     mech = np.select(
         [
+            event.eq("offense_td").to_numpy(),  # an offense TD stands even if a fumble was recorded on the play
             event.eq("incomplete").to_numpy(),
             (df["is_interception"] & ~df["is_fumble_lost"]).to_numpy(),
             df["is_fumble_lost"].to_numpy(),
             (df["is_sack"] & ~event.isin(["defense_td", "fumble_lost"])).to_numpy(),
         ],
-        ["incomplete", "interception", "fumble_lost", "sack"],
+        ["play", "incomplete", "interception", "fumble_lost", "sack"],
         "play",
     )
     df["mechanism"] = pd.Categorical(mech, categories=MECHANISMS)

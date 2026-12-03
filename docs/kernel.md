@@ -59,7 +59,7 @@ for NUTS.
 
 ### Yards gained on a play, with the goal lines as censoring (NUTS)
 
-Gains live on an integer grid from −30 to +99 yards, grouped into 17 bins
+Gains live on an integer grid from −99 to +99 yards, grouped into 17 bins
 (≤ −11, −10…−6, −5…−2, −1, 0, 1, 2, 3, 4, 5–6, 7–9, 10–14, 15–19, 20–29, 30–39,
 40–59, 60+). The bin probabilities have the same ANOVA structure as the
 mechanism. A bin spreads its mass evenly over its yards, except the deep-loss
@@ -84,9 +84,10 @@ pooled estimate, with a fixed pseudo-count (partial pooling).
 
 | Quantity | Likelihood | Prior / pooling | Data |
 |---|---|---|---|
-| Out of bounds on a non-scoring play | Bernoulli by offense call × yardage bin | Beta, pooled rate, 20 pseudo-snaps | 2021–23 |
-| log live seconds | Normal by mechanism × yardage bin × offense call | Normal-Inverse-Gamma, pooled mean and variance, κ = ν = 20 | 2022–23 (2021 has no live-time labels) |
-| Turnover net yards (return included) | Categorical over 5-yard bins by mechanism × zone (≤20, 21–79, ≥80) × offense call | Dirichlet, pooled law, 30 pseudo-counts; defensive TDs censored | 2021–23 |
+| Out of bounds on a non-scoring play | Bernoulli by offense call × yardage bin | Beta, pooled rate, 20 pseudo-snaps | 2022–23 |
+| log live seconds | Normal by mechanism × yardage bin × offense call | Normal-Inverse-Gamma, pooled mean and variance, κ = ν = 20 | 2022–23 |
+| Defensive TD on a turnover | Bernoulli by mechanism × zone (≤20, 21–79, ≥80) × offense call | Beta, pooled zone rate, 20 pseudo-snaps | 2022–23 |
+| Net yards of a non-scoring turnover (return included) | Categorical over 5-yard bins by mechanism × zone × offense call, truncated to the legal field when sampled | Dirichlet, pooled zone law, 30 pseudo-counts | 2022–23 |
 
 The rules engine derives the clock state at the dead ball from these: running
 after an in-bounds play, stopped after an incompletion or out of bounds (except
@@ -105,7 +106,10 @@ counts. NUTS runs on a few small tensors instead of 104k × 16 rows.
 
 ## Fitting
 
-* Train 2021–2023 (104,493 snaps), validate 2024, test 2025 (held back).
+* Train 2022–2023, validate 2024, test 2025 (scored once, at the end). 2021 is excluded: it has
+  no FTN charting and no live-time labels, so its screen, pass-depth and sack/scramble call labels
+  are imputed differently. Dropping it improved the 2024 log score by 0.0099 nats/snap
+  (game-clustered 95% CI 0.0089–0.0108), twice the whole defense-call effect.
 * NUTS (NumPyro), 4 chains, 500 warm-up and 500 draws each, target acceptance 0.9.
 * Model comparison and simulation-based recovery use MAP fits of the same
   model (L-BFGS on the NumPyro potential), because they need many refits.

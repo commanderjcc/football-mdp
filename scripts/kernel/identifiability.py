@@ -168,7 +168,7 @@ def main() -> None:
         "Imputed defense (all seasons)": everything["defense_label_source"].eq("imputed_nonprevent"),
     }
     results["mixing"] = {}
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5), constrained_layout=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 6), constrained_layout=True)
     for ax, (name, sel) in zip(axes, sources.items()):
         m = mixing_matrix(everything[sel.to_numpy()])
         supported = ~np.isnan(np.diag(m))
@@ -196,7 +196,7 @@ def main() -> None:
     rng = np.random.default_rng(7)
     rec = {"one_hot": [], "soft": [], "mixing_prediction": []}
     true_s = summaries(truth)
-    m_train = mixing_matrix(train)
+    m_train = mixing_matrix(train[train["band"] == MIDFIELD])  # M for the band being summarized
     for r in range(args.replicates):
         sim = simulate(truth, train, rng)
         for label, frame in (("one_hot", one_hot(sim)), ("soft", sim)):
