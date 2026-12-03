@@ -25,7 +25,6 @@ from audit_pass_depth import (
     pct,
     table,
 )
-from scipy.special import expit
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
@@ -358,6 +357,7 @@ def main() -> None:
     rpo = all_rows.is_rpo.eq(True) | all_rows.pff_runPassOption.eq(1)
     all_rows["eligibility"] = np.select([rpo, all_rows.is_screen_pass.eq(True)], ["known_rpo", "known_screen"],
                                        default="short_deep_candidate")
+    all_rows["offensive_action"] = all_rows.eligibility.map({"known_rpo": "run", "known_screen": "screen"})
     candidate = all_rows.eligibility.eq("short_deep_candidate")
     rows = all_rows.loc[candidate].reset_index(drop=True)
     transfer_evidence = encode_evidence(rows)
@@ -365,7 +365,7 @@ def main() -> None:
     read = read_sensitivity_evidence(rows)
     throws = rows.outcome.eq("throw").to_numpy()
     evidence = (timing, replace(trajectory, code=np.where(throws, trajectory.code, -1)))
-    export = all_rows[JOIN + ["season", "season_type", "week", "outcome", "eligibility"]].copy()
+    export = all_rows[JOIN + ["season", "season_type", "week", "outcome", "eligibility", "offensive_action"]].copy()
     export["screen_rpo_charted"] = (
         (all_rows.is_screen_pass.notna() & all_rows.is_rpo.notna()) | rpo | all_rows.is_screen_pass.eq(True)
     )
@@ -457,16 +457,11 @@ def main() -> None:
         export = export.merge(rows[JOIN].assign(**{column: p}), on=JOIN, how="left", validate="1:1")
         if threshold == 15:
             write_film(rows, p, args.output, args.film_ids)
-            # Label the nonthrows in excluded screen/RPO rows for coverage too.
-            # Keep their plays out of the prior fit and its tendency history.
-            prior_input = all_rows.assign(outcome=all_rows.outcome.where(candidate, "other"))
-            design = design_matrix(prior_features(prior_input, threshold), anchor_throws(prior_input, "code_1"))
-            excluded_prior = pd.Series(expit(design[~candidate] @ fit.coefficients), index=all_rows.index[~candidate])
 
     print("## Nonthrow timing rule\n")
     audit_throw_time(rows)
     inputs = all_rows.merge(load_live_times(args.pbp_root, YEARS), on=JOIN, how="left", validate="1:1")
-    inputs["p_deep"] = export.p_deep.combine_first(excluded_prior)
+    inputs["p_deep"] = export.p_deep
     run_duration = fit_scramble_run_duration(inputs.loc[candidate])
     labels = label_nonthrows(inputs, run_duration)
     audit_live_time(inputs.loc[candidate], run_duration)
