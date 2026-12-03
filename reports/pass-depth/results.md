@@ -66,7 +66,7 @@ and the allocation of plays without an observed target.
   The throw anchors cannot validate either assumption for nonthrows.
 
 The study follows the [frozen protocol](protocol.md) in commit
-`73c53ea`. Independent review caught an implementation discrepancy in
+`6664bf2`. Independent review caught an implementation discrepancy in
 the endpoint rule. The tables below are the rerun after enforcing the
 frozen exclusion for ambiguous endpoints. This reduced 1.0 s sack
 coverage from 170 to 160 and left the throw cohorts and anchor scores

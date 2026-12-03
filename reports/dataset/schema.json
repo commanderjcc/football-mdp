@@ -1,0 +1,654 @@
+[
+  {
+    "column": "season",
+    "type": "int64"
+  },
+  {
+    "column": "game_id",
+    "type": "large_string"
+  },
+  {
+    "column": "play_id",
+    "type": "int64"
+  },
+  {
+    "column": "source_row",
+    "type": "int64"
+  },
+  {
+    "column": "source_order_sequence",
+    "type": "double"
+  },
+  {
+    "column": "possession",
+    "type": "large_string"
+  },
+  {
+    "column": "defense_team",
+    "type": "large_string"
+  },
+  {
+    "column": "action",
+    "type": "large_string"
+  },
+  {
+    "column": "yardline_100",
+    "type": "int64"
+  },
+  {
+    "column": "event",
+    "type": "large_string"
+  },
+  {
+    "column": "gain",
+    "type": "int64"
+  },
+  {
+    "column": "end_yardline_100",
+    "type": "int64"
+  },
+  {
+    "column": "gain_source",
+    "type": "large_string"
+  },
+  {
+    "column": "gain_bin",
+    "type": "large_string"
+  },
+  {
+    "column": "target",
+    "type": "large_string"
+  },
+  {
+    "column": "endpoint_status",
+    "type": "large_string"
+  },
+  {
+    "column": "is_sack",
+    "type": "bool"
+  },
+  {
+    "column": "is_scramble",
+    "type": "bool"
+  },
+  {
+    "column": "is_interception",
+    "type": "bool"
+  },
+  {
+    "column": "is_fumble_lost",
+    "type": "bool"
+  },
+  {
+    "column": "compound_turnover",
+    "type": "bool"
+  },
+  {
+    "column": "return_yards",
+    "type": "double"
+  },
+  {
+    "column": "week",
+    "type": "int64"
+  },
+  {
+    "column": "date",
+    "type": "timestamp[us]"
+  },
+  {
+    "column": "season_type",
+    "type": "large_string"
+  },
+  {
+    "column": "down",
+    "type": "int64"
+  },
+  {
+    "column": "distance",
+    "type": "double"
+  },
+  {
+    "column": "quarter",
+    "type": "int64"
+  },
+  {
+    "column": "quarter_seconds_remaining",
+    "type": "double"
+  },
+  {
+    "column": "half_seconds_remaining",
+    "type": "double"
+  },
+  {
+    "column": "game_seconds_remaining",
+    "type": "double"
+  },
+  {
+    "column": "score_differential",
+    "type": "int64"
+  },
+  {
+    "column": "posteam_score",
+    "type": "int64"
+  },
+  {
+    "column": "defteam_score",
+    "type": "int64"
+  },
+  {
+    "column": "posteam_timeouts_remaining",
+    "type": "int64"
+  },
+  {
+    "column": "defteam_timeouts_remaining",
+    "type": "int64"
+  },
+  {
+    "column": "yards_gained",
+    "type": "double"
+  },
+  {
+    "column": "complete_pass",
+    "type": "double"
+  },
+  {
+    "column": "out_of_bounds",
+    "type": "double"
+  },
+  {
+    "column": "fourth_down_failed",
+    "type": "double"
+  },
+  {
+    "column": "split",
+    "type": "large_string"
+  },
+  {
+    "column": "live_seconds",
+    "type": "double"
+  },
+  {
+    "column": "game_clock_seconds",
+    "type": "double"
+  },
+  {
+    "column": "live_label_status",
+    "type": "large_string"
+  },
+  {
+    "column": "clock_restart",
+    "type": "large_string"
+  },
+  {
+    "column": "clock_running_at_dead",
+    "type": "bool"
+  },
+  {
+    "column": "timeout_before",
+    "type": "bool"
+  },
+  {
+    "column": "outcome",
+    "type": "large_string"
+  },
+  {
+    "column": "score",
+    "type": "bool"
+  },
+  {
+    "column": "next_state_status",
+    "type": "large_string"
+  },
+  {
+    "column": "next_possession",
+    "type": "large_string"
+  },
+  {
+    "column": "next_defense_team",
+    "type": "large_string"
+  },
+  {
+    "column": "next_yardline_100",
+    "type": "double"
+  },
+  {
+    "column": "next_down",
+    "type": "int64"
+  },
+  {
+    "column": "next_distance",
+    "type": "double"
+  },
+  {
+    "column": "next_posteam_score",
+    "type": "int64"
+  },
+  {
+    "column": "next_defteam_score",
+    "type": "int64"
+  },
+  {
+    "column": "next_score_differential",
+    "type": "int64"
+  },
+  {
+    "column": "next_quarter",
+    "type": "int64"
+  },
+  {
+    "column": "next_quarter_seconds_remaining",
+    "type": "large_string"
+  },
+  {
+    "column": "next_half_seconds_remaining",
+    "type": "large_string"
+  },
+  {
+    "column": "next_game_seconds_remaining",
+    "type": "large_string"
+  },
+  {
+    "column": "next_phase",
+    "type": "large_string"
+  },
+  {
+    "column": "next_resume_phase",
+    "type": "large_string"
+  },
+  {
+    "column": "next_clock_restart",
+    "type": "large_string"
+  },
+  {
+    "column": "next_posteam_timeouts_remaining",
+    "type": "int64"
+  },
+  {
+    "column": "next_defteam_timeouts_remaining",
+    "type": "int64"
+  },
+  {
+    "column": "turnover",
+    "type": "bool"
+  },
+  {
+    "column": "possession_switched",
+    "type": "bool"
+  },
+  {
+    "column": "field_band",
+    "type": "int64"
+  },
+  {
+    "column": "label_ctx_prevent_quarter",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_prevent_half_seconds",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_prevent_score_difference",
+    "type": "double"
+  },
+  {
+    "column": "p_run",
+    "type": "double"
+  },
+  {
+    "column": "p_screen",
+    "type": "double"
+  },
+  {
+    "column": "p_short",
+    "type": "double"
+  },
+  {
+    "column": "p_deep",
+    "type": "double"
+  },
+  {
+    "column": "offense_label_source",
+    "type": "large_string"
+  },
+  {
+    "column": "p_prevent",
+    "type": "double"
+  },
+  {
+    "column": "p_aggressive",
+    "type": "double"
+  },
+  {
+    "column": "p_balanced_man",
+    "type": "double"
+  },
+  {
+    "column": "p_balanced_zone",
+    "type": "double"
+  },
+  {
+    "column": "defense_label_source",
+    "type": "large_string"
+  },
+  {
+    "column": "label_ctx_prevent_call",
+    "type": "bool"
+  },
+  {
+    "column": "label_ctx_pass_depth_eligible",
+    "type": "bool"
+  },
+  {
+    "column": "label_ctx_known_dropback_rpo",
+    "type": "bool"
+  },
+  {
+    "column": "label_ctx_prior_earlier_deep",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_screen_rpo_charted",
+    "type": "bool"
+  },
+  {
+    "column": "label_ctx_nonthrow_seconds",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_nonthrow_label",
+    "type": "large_string"
+  },
+  {
+    "column": "label_ctx_nonthrow_source",
+    "type": "large_string"
+  },
+  {
+    "column": "label_ctx_down",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ydstogo",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_yardline_100",
+    "type": "int64"
+  },
+  {
+    "column": "label_ctx_goal_to_go",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_shotgun",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_no_huddle",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_qb_dropback",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_off_rb",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_off_te",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_off_wr",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_off_ol",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_def_db",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_box",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_box_surplus",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ngs_rushers",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_play_action",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_screen",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_rpo",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_motion",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_qb_sneak",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_blitzers",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_rushers",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_box",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_ftn_backfield",
+    "type": "double"
+  },
+  {
+    "column": "label_ctx_offense_formation",
+    "type": "large_string"
+  },
+  {
+    "column": "label_ctx_man_zone",
+    "type": "large_string"
+  },
+  {
+    "column": "label_ctx_coverage_type",
+    "type": "large_string"
+  },
+  {
+    "column": "label_ctx_ftn_qb_location",
+    "type": "large_string"
+  },
+  {
+    "column": "label_ctx_on_line",
+    "type": "int64"
+  },
+  {
+    "column": "label_ctx_deep_safeties",
+    "type": "int64"
+  },
+  {
+    "column": "label_ctx_bdb_initial_rushers",
+    "type": "int64"
+  },
+  {
+    "column": "yards_offense",
+    "type": "double"
+  },
+  {
+    "column": "yards_defense",
+    "type": "double"
+  },
+  {
+    "column": "epa_offense",
+    "type": "double"
+  },
+  {
+    "column": "epa_defense",
+    "type": "double"
+  },
+  {
+    "column": "success_offense",
+    "type": "double"
+  },
+  {
+    "column": "success_defense",
+    "type": "double"
+  },
+  {
+    "column": "sack_offense",
+    "type": "double"
+  },
+  {
+    "column": "sack_defense",
+    "type": "double"
+  },
+  {
+    "column": "turnover_offense",
+    "type": "double"
+  },
+  {
+    "column": "turnover_defense",
+    "type": "double"
+  },
+  {
+    "column": "explosive_offense",
+    "type": "double"
+  },
+  {
+    "column": "explosive_defense",
+    "type": "double"
+  },
+  {
+    "column": "implied_for",
+    "type": "double"
+  },
+  {
+    "column": "implied_against",
+    "type": "double"
+  },
+  {
+    "column": "dominance_for",
+    "type": "double"
+  },
+  {
+    "column": "dominance_against",
+    "type": "double"
+  },
+  {
+    "column": "dominance_home_advantage",
+    "type": "double"
+  },
+  {
+    "column": "offense_side",
+    "type": "large_string"
+  },
+  {
+    "column": "surface_type",
+    "type": "large_string"
+  },
+  {
+    "column": "roof_status",
+    "type": "large_string"
+  },
+  {
+    "column": "weather_exposure",
+    "type": "large_string"
+  },
+  {
+    "column": "temperature_f",
+    "type": "double"
+  },
+  {
+    "column": "wind_mph",
+    "type": "double"
+  },
+  {
+    "column": "rain_reported",
+    "type": "double"
+  },
+  {
+    "column": "snow_reported",
+    "type": "double"
+  },
+  {
+    "column": "wind_from_east_mph",
+    "type": "double"
+  },
+  {
+    "column": "wind_from_north_mph",
+    "type": "double"
+  },
+  {
+    "column": "sun_east",
+    "type": "double"
+  },
+  {
+    "column": "sun_north",
+    "type": "double"
+  },
+  {
+    "column": "sun_up",
+    "type": "double"
+  },
+  {
+    "column": "wind_resolution",
+    "type": "large_string"
+  },
+  {
+    "column": "precip_resolution",
+    "type": "large_string"
+  },
+  {
+    "column": "snap_wind_mph",
+    "type": "double"
+  },
+  {
+    "column": "snap_temperature_f",
+    "type": "double"
+  },
+  {
+    "column": "precip_in_15min",
+    "type": "double"
+  },
+  {
+    "column": "rain_now",
+    "type": "double"
+  },
+  {
+    "column": "snow_now",
+    "type": "double"
+  },
+  {
+    "column": "along_wind_mph",
+    "type": "double"
+  },
+  {
+    "column": "cross_wind_mph",
+    "type": "double"
+  },
+  {
+    "column": "headwind_mph",
+    "type": "double"
+  },
+  {
+    "column": "glare",
+    "type": "double"
+  }
+]

@@ -50,8 +50,8 @@ def export_defense(checkout: Path, bdb_root: Path, nflverse_root: Path) -> pd.Da
 def export_offense(checkout: Path, bdb_root: Path, *, player_crosswalk: Path | None = None) -> pd.DataFrame:
     """Compose the per-play offensive action from the BDB labelers.
 
-    Throws, sacks and screens use the tracked labeler. RPOs take their post-snap
-    label with the RPO flag kept. Non-screen scrambles use skill-player depth. Anything else stays unknown.
+    Throws, sacks and screens use the tracked labeler. Known RPOs are grouped
+    with runs and retain their flag. Other non-screen scrambles use skill-player depth.
     """
     alternatives = run_path(str(checkout / "scripts/mdp_optimized/audit_offensive_action_alternatives.py"))
     base = alternatives["base"]
@@ -88,10 +88,13 @@ def export_offense(checkout: Path, bdb_root: Path, *, player_crosswalk: Path | N
     ).where(depth.notna())
     action = action.mask(scramble, skill)
     evidence = evidence.mask(scramble, "skill_player_depth")
+    rpo = plays.conditional.astype(bool)
+    action = action.mask(rpo, "run")
+    evidence = evidence.mask(rpo, "charted_rpo")
     return pd.DataFrame({
         "game_id": plays.game_id, "play_id": plays.playId.astype("int64"), "week": plays.week,
         "stratum": plays.outcome.astype("string"), "offensive_action": action,
-        "offensive_evidence": evidence, "rpo_flag": plays.conditional.astype(bool),
+        "offensive_evidence": evidence, "rpo_flag": rpo,
         "run_direction": direction.astype("string"), "run_design": design.astype("string"),
     })
 

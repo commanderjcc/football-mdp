@@ -75,7 +75,7 @@ def rush_counts(gaps: pd.DataFrame, los_yards: float, lineman_yards: float) -> p
 
 
 def settle_with_tracking(evidence: pd.DataFrame, counts: pd.DataFrame) -> pd.DataFrame:
-    """Fill unknown BDB extra-rusher decisions with the tracking count and reassign actions."""
+    """Fill unknown dropback extra-rusher decisions with the tracking count."""
     settled = evidence.merge(counts, on=PLAY_KEY, how="left", validate="one_to_one")
     settled["chart_defensive_action"] = settled.defensive_action
     settled["tracking_extra_rushers"] = settled.tracking_rushers.astype("Int64").ge(EXTRA_RUSHERS)
@@ -83,4 +83,7 @@ def settle_with_tracking(evidence: pd.DataFrame, counts: pd.DataFrame) -> pd.Dat
     settled["extra_rushers"] = settled.bdb_extra_rushers.astype("boolean").fillna(
         settled.tracking_extra_rushers
     )
+    if "stratum" in settled:
+        runs = settled.stratum.eq("run").fillna(False)
+        settled.loc[runs, ["tracking_extra_rushers", "extra_rushers"]] = pd.NA
     return assign_actions(settled, settled.extra_rushers)

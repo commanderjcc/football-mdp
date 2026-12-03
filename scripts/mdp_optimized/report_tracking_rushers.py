@@ -1,4 +1,4 @@
-"""Calibrate a tracking rusher count on 2022 BDB dropbacks and use it to settle runs."""
+"""Calibrate a tracking rusher count on 2022 BDB dropbacks and apply it to dropback labels."""
 
 from __future__ import annotations
 

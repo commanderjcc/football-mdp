@@ -17,11 +17,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from football_transition.mdp_optimized.playcall_imputation import matchups
 from football_transition.mdp_optimized.playcall_imputation import nflverse_ftn_boosted_trees as imputer
 from football_transition.tracking import digest, write_json
 
 SEASONS = (2021, 2022, 2023, 2024)
 FTN_SEASONS = (2022, 2023, 2024)
+NEW_PROVIDER_SEASONS = (2023, 2024)
 DEVELOPMENT, HOLDOUT = range(1, 7), range(7, 10)
 SIDES = {
     "defense": ("defensive_action", imputer.DEFENSIVE_ACTIONS),
@@ -151,6 +153,65 @@ def ngs_coverage_shares(fields: pd.DataFrame) -> dict:
     }
 
 
+def paired_predictions(
+    offense: tuple[pd.DataFrame, np.ndarray], defense: tuple[pd.DataFrame, np.ndarray],
+) -> tuple[pd.Series, np.ndarray, np.ndarray, np.ndarray]:
+    """Use clean BDB plays with a label on both sides and a matched FTN record."""
+    off_rows, off_probs = offense
+    def_rows, def_probs = defense
+    rows = off_rows.loc[off_rows.ftn_charted, [*imputer.PLAY_KEY, "offensive_action"]].assign(
+        offense_row=lambda frame: frame.index,
+    )
+    rows = rows.merge(
+        def_rows[[*imputer.PLAY_KEY, "defensive_action"]].assign(defense_row=def_rows.index),
+        on=imputer.PLAY_KEY, validate="one_to_one",
+    )
+    off = rows.offensive_action.map(imputer.OFFENSIVE_ACTIONS.index).to_numpy()
+    defense_index = rows.defensive_action.map(imputer.DEFENSIVE_ACTIONS.index).to_numpy()
+    truth = off * len(imputer.DEFENSIVE_ACTIONS) + defense_index
+    return rows.game_id, truth, off_probs[rows.offense_row], def_probs[rows.defense_row]
+
+
+def joint_results(development_pairs: dict, holdout_pairs: dict) -> dict:
+    games, truth, offense, defense = paired_predictions(holdout_pairs["offense"], holdout_pairs["defense"])
+    _, dev_truth, dev_offense, dev_defense = paired_predictions(
+        development_pairs["offense"], development_pairs["defense"],
+    )
+    weights = matchups.matchup_weights(matchups.product(dev_offense, dev_defense), dev_truth)
+    independent = matchups.product(offense, defense)
+    _, _, _, coverage_blind = paired_predictions(holdout_pairs["offense"], holdout_pairs[imputer.COVERAGE_BLIND_TIER])
+    return {
+        "development_plays": len(dev_truth), "prior_count": matchups.PRIOR_COUNT,
+        "matchup_weights": dict(zip(matchups.CELLS, weights.tolist(), strict=True)),
+        **matchups.assess(
+            games, truth, {
+                "product": independent, "reweighted": matchups.reweight(independent, weights),
+                "coverage_blind_defense_product": matchups.product(offense, coverage_blind),
+            }, replicates=REPLICATES, seed=SEED,
+        ),
+    }
+
+
+def seasonal_matchup_support(season_probs: dict) -> dict:
+    support = {}
+    for season, probs in season_probs.items():
+        if "offense" not in probs or "defense" not in probs:
+            continue
+        known = np.isfinite(probs["defense"]).all(axis=1)
+        expected = matchups.product(probs["offense"][known], probs["defense"][known]).sum(axis=0)
+        result = {
+            "unknown_defense": int((~known).sum()),
+            "expected_product_counts": dict(zip(matchups.CELLS, expected.tolist(), strict=True)),
+        }
+        if "coverage_sensitive_defense" in probs:
+            reference = matchups.product(probs["offense"][known], probs["coverage_sensitive_defense"][known])
+            result["coverage_sensitive_expected_product_counts"] = dict(
+                zip(matchups.CELLS, reference.sum(axis=0).tolist(), strict=True),
+            )
+        support[str(season)] = result
+    return support
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--labels", type=Path, required=True)
@@ -169,6 +230,8 @@ def main() -> None:
         inputs.update({path.name: digest(path) for path in paths})
     results: dict = {"inputs_sha256": inputs, "label_exports": {}, "sides": {}}
     predictions = []
+    development_pairs, holdout_pairs = {}, {}
+    season_probs: dict[int, dict[str, np.ndarray]] = {season: {} for season in SEASONS}
     for side, (column, classes) in SIDES.items():
         labels = pd.read_parquet(args.labels / f"{side}.parquet")
         results["label_exports"][side] = json.loads((args.labels / f"{side}.json").read_text())
@@ -193,6 +256,8 @@ def main() -> None:
             "tiers": {},
         }
         for tier in imputer.TIERS:
+            if tier == imputer.COVERAGE_BLIND_TIER and side != "defense":
+                continue
             categories = imputer.vocabulary(development, tier)
             train = imputer.encode(development, tier, categories)
             iterations, cv = imputer.choose_iterations(
@@ -204,31 +269,55 @@ def main() -> None:
                 probs = imputer.probabilities(model, imputer.encode(holdout, tier, categories), classes)
                 family_base = family_base_rate(development, holdout, column, classes)
                 tier_result["holdout"] = score(holdout, probs, base, family_base, column, classes)
+                if tier in ("design_ftn", imputer.COVERAGE_BLIND_TIER):
+                    key = side if tier == "design_ftn" else tier
+                    holdout_pairs[key] = holdout, probs
+                    if tier == "design_ftn":
+                        development_pairs[side] = (
+                            development, imputer.grouped_probabilities(development, tier, iterations, classes),
+                        )
             side_result["tiers"][tier] = tier_result
             if args.development_only or tier not in imputer.APPLIED_TIERS:
                 continue
             accepted = tier_result["holdout"]["accepted"]
-            applied = [s for s in SEASONS if (s in FTN_SEASONS) == (tier == "design_ftn")]
+            if tier == imputer.COVERAGE_BLIND_TIER:
+                applied = NEW_PROVIDER_SEASONS
+            elif tier == "design_ftn":
+                applied = (2022,) if side == "defense" else FTN_SEASONS
+            else:
+                applied = (2021,)
             tier_result["applied_to"] = applied if accepted else []
             bdb_plays = seasons[2022].merge(labels[imputer.PLAY_KEY], on=imputer.PLAY_KEY)
             tier_result["bdb_2022_weeks_1_9_predicted_mix"] = mix(
                 imputer.probabilities(model, imputer.encode(bdb_plays, tier, categories), classes), classes,
             )
+            if side == "defense" and tier == "design_ftn":
+                for season in NEW_PROVIDER_SEASONS:
+                    fields = seasons[season]
+                    reference = imputer.probabilities(model, imputer.encode(fields, tier, categories), classes)
+                    season_probs[season]["coverage_sensitive_defense"] = imputer.apply_situational_prevent(
+                        fields, reference,
+                    )
             if not accepted:
                 continue
             for season in applied:
                 fields = seasons[season]
                 probs = imputer.probabilities(model, imputer.encode(fields, tier, categories), classes)
-                season_mix = mix(probs, classes)
                 dropback = fields.qb_dropback.eq(1).to_numpy()
+                if side == "defense":
+                    probs = imputer.apply_situational_prevent(fields, probs)
+                season_probs[season][side] = probs
+                known = np.isfinite(probs).all(axis=1)
+                season_mix = mix(probs[known], classes)
                 shifted = {
                     label: season_mix[label]["mean_probability"] - side_result["bdb_labeled_mix"][label]
                     for label in classes
                 }
                 side_result.setdefault("seasons", {})[str(season)] = {
                     "tier": tier, "games": int(fields.game_id.nunique()), "plays": len(fields),
-                    "dropback_share": float(dropback.mean()), "mix": season_mix,
-                    "mix_dropbacks": mix(probs[dropback], classes), "mix_other": mix(probs[~dropback], classes),
+                    "dropback_share": float(dropback.mean()), "mix": season_mix, "unknown": int((~known).sum()),
+                    "mix_dropbacks": mix(probs[dropback & known], classes),
+                    "mix_other": mix(probs[~dropback & known], classes),
                     "mean_share_minus_bdb": shifted,
                     "shift_flag": any(abs(value) > SHIFT_POINTS for value in shifted.values()),
                 }
@@ -239,6 +328,9 @@ def main() -> None:
                         frame[f"p_{label}"] = probs[:, i]
                     predictions.append(frame)
         results["sides"][side] = side_result
+    if not args.development_only:
+        results["joint_holdout"] = joint_results(development_pairs, holdout_pairs)
+        results["seasonal_matchup_support"] = seasonal_matchup_support(season_probs)
     results["season_inputs"] = {
         str(season): {
             "games": int(fields.game_id.nunique()), "plays": len(fields),
