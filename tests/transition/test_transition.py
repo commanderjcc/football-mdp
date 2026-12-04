@@ -173,6 +173,15 @@ def test_penalties_occur_and_last_second_fouls_are_flagged(kernel, models):
     assert flagged > 0
 
 
+@pytest.mark.parametrize(("start", "end"), [(99.75, 99.75), (99.25, 99.5), (50.0, 51.0)])
+def test_kneel_endpoint(start, end, models):
+    result = step(scrimmage(start), "kneel", "balanced_zone", np.random.default_rng(5),
+                  kernel=None, models=models)
+    assert result.state.yardline_100 == end
+    assert start <= result.state.yardline_100 <= max(start, 99.5)
+    assert result.state.phase == "scrimmage"
+
+
 def test_kneel_spike_and_runoff(models):
     rng = np.random.default_rng(5)
     kneel = step(scrimmage(70.0), "kneel", "balanced_zone", rng, kernel=None, models=models)

@@ -277,6 +277,10 @@ posterior draws (60,760 drives).
 
 ## Limitations and open items
 
+A kneel loses up to one yard, stopping at the offense's half-yard line. If
+the ball starts inside that line, it stays at the starting spot without a gain
+or safety.
+
 * **Between-play clock** is a 30 s placeholder (`transition/drive.py`). The
   separate runoff model (huddle, hurry-up, timeouts) belongs to the controller
   and is not built.
