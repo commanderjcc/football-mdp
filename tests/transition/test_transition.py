@@ -91,8 +91,10 @@ def test_drive_punt_recovery(monkeypatch, models, punt, expected, plays, offense
         calls.append(state)
         return ("punt" if len(calls) == 1 else "kneel"), "balanced_zone"
 
+    # Kneel out the half: the offense drains and calls no timeouts.
     result = simulate_drive(scrimmage(70, down=4, yards_to_go=5, quarter=2, seconds_remaining=20),
-                            policy, np.random.default_rng(0), kernel=None, models=models)
+                            policy, np.random.default_rng(0), kernel=None, models=models,
+                            clock_policy=lambda *_: ClockDecision("drain"))
     assert (result.result, result.plays, result.state.offense, result.state.phase) == (expected, plays, offense, phase)
     if plays == 2:
         assert (calls[1].offense, calls[1].down, calls[1].yardline_100) == ("A", 1, 30)

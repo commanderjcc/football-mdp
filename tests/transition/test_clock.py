@@ -8,14 +8,16 @@ from football_transition.core.rules import GameState, TransitionOutcome, advance
 from football_transition.transition.clock import (
     CALLERS,
     LEVELS,
-    SCORES,
+    N_FEATURES,
     TEMPOS,
-    WINDOWS,
     BetweenPlayClock,
+    Choice,
     ClockDecision,
     EmpiricalClockPolicy,
-    clock_window,
+    clock_bucket,
+    clock_zone,
     km_quantiles,
+    margin_bucket,
 )
 
 RUNOFF = {"hurry": 15.0, "normal": 35.0, "drain": 39.0}
@@ -30,10 +32,9 @@ def clock() -> BetweenPlayClock:
     runoff = {f"{restart}|{tempo}|any": flat(seconds - (4.0 if restart == "ready" else 0.0))
               for restart in ("running", "ready") for tempo, seconds in RUNOFF.items()}
     delay = {"running|offense|any": flat(2.0), "running|defense|any": flat(1.0)}
-    mix = {f"{w}|{s}": np.array([0.0, 1.0, 0.0]) for w in WINDOWS for s in SCORES}
-    rates = {f"{r}|{w}|{s}|{c}": 0.0 for r in ("running", "ready", "snap") for w in WINDOWS for s in SCORES
-             for c in CALLERS}
-    return BetweenPlayClock(runoff, delay, mix, rates)
+    tempo = Choice(np.zeros((3, N_FEATURES)), np.zeros(3))
+    never = {c: Choice(np.zeros((1, N_FEATURES)), np.array([-50.0])) for c in CALLERS}
+    return BetweenPlayClock(runoff, delay, tempo, never)
 
 
 def dead_ball(quarter: int, seconds: float, restart: str = "running", **kwargs) -> GameState:
@@ -141,10 +142,15 @@ def test_game_state_rejects_impossible_timeout_counts():
         dead_ball(1, 100.0, offense_timeouts=4)
 
 
-def test_clock_windows():
-    cases = ((2, 120), (2, 160), (2, 161), (4, 120), (4, 300), (4, 301), (3, 60))
-    assert [clock_window(q, s) for q, s in cases] == [
-        "q2_final_2m", "q2_pre_warning", "other", "q4_final_2m", "q4_2m_to_5m", "other", "other"]
+def test_clock_and_margin_buckets():
+    assert clock_bucket(1, 30) == clock_bucket(3, 800) == 0
+    assert [clock_bucket(2, s) for s in (30, 31, 60, 120, 121, 180, 900)] == [1, 2, 2, 3, 4, 5, 9]
+    assert clock_bucket(4, 30) == 10 and clock_bucket(4, 900) == 18
+    assert [margin_bucket(d) for d in (-21, -17, -16, -9, -8, -1, 0, 1, 8, 9, 16, 17)] == [
+        0, 0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6]
+    cases = ((2, 60), (4, 61), (4, 120), (4, 121), (2, 160), (2, 161), (3, 30))
+    assert [clock_zone(q, s) for q, s in cases] == [
+        "final_minute", "final_2m", "final_2m", "pre_warning", "pre_warning", "early", "early"]
 
 
 def test_fit_pools_small_cells_and_shrinks_rates():
@@ -152,19 +158,19 @@ def test_fit_pools_small_cells_and_shrinks_rates():
     n = 400
     events = pd.DataFrame({
         "restart": "running", "kind": "snap", "tempo": np.repeat(["hurry", "normal", "drain"], [100, 200, 100]),
-        "runoff": rng.uniform(10, 40, n), "delay": np.nan, "caller": None, "late": rng.random(n) < 0.1,
-        "window": "other", "score": "tied", "offense_timeouts": 3, "defense_timeouts": 3})
+        "runoff": rng.uniform(10, 40, n), "delay": np.nan, "caller": None, "quarter": 1, "dead": 600.0,
+        "zone": "early", "score_diff": 0, "offense_timeouts": 3, "defense_timeouts": 3})
     events.loc[100:129, ["kind", "delay", "caller"]] = ["timeout", 1.0, "defense"]
     events.loc[130:159, ["kind", "delay", "caller"]] = ["timeout", 2.0, "offense"]
     with pytest.raises(ValueError, match="fallback"):
         BetweenPlayClock.fit(events[events.tempo != "drain"])
     model = BetweenPlayClock.fit(events)
-    assert "running|normal|any" in model.runoff and "running|normal|late" not in model.runoff
-    assert np.array_equal(model.runoff_table("running", "normal", True), model.runoff["running|normal|any"])
-    mix = model.tempo_mix["q4_final_2m|lead"]
-    assert mix[TEMPOS.index("normal")] == 0 and mix.sum() == pytest.approx(1)
-    assert model.timeout_rate["running|other|tied|defense"] == pytest.approx(30 / n)
-    assert model.timeout_rate["running|q2_final_2m|tied|defense"] == pytest.approx(30 / n)
+    assert "running|normal|early" in model.runoff and "running|normal|final_minute" not in model.runoff
+    assert np.array_equal(model.runoff_table("running", "normal", "final_minute"), model.runoff["running|normal|any"])
+    # One situation: the unpenalised intercepts reproduce the observed shares.
+    mix, calls = EmpiricalClockPolicy(model).probabilities(dead_ball(1, 600.0))
+    assert mix == pytest.approx([100 / 340, 140 / 340, 100 / 340], abs=1e-3)
+    assert calls["defense"] == pytest.approx(30 / n, abs=1e-3)
 
 
 # -------------------------------------------------------------- shipped artifact
@@ -180,25 +186,33 @@ def median(table: np.ndarray) -> float:
 
 
 def test_fitted_runoff_orders_tempos(fitted):
-    for late in (False, True):
-        hurry, normal, drain = (median(fitted.runoff_table("running", t, late)) for t in TEMPOS)
+    for zone in ("early", "final_2m"):
+        hurry, normal, drain = (median(fitted.runoff_table("running", t, zone)) for t in TEMPOS)
         assert 8 < hurry < normal < drain <= 41
-    assert median(fitted.runoff_table("ready", "normal", False)) < median(fitted.runoff_table("running", "normal",
-                                                                                                  False))
-    assert median(fitted.delay_table("running", "defense", True)) < 3
+    assert median(fitted.runoff_table("ready", "normal", "early")) < median(
+        fitted.runoff_table("running", "normal", "early"))
+    assert median(fitted.delay_table("running", "defense", "final_2m")) < 3
 
 
-def test_empirical_policy_drains_when_leading_late_and_respects_timeouts(fitted):
-    policy, rng = EmpiricalClockPolicy(fitted), np.random.default_rng(3)
-    leading = dead_ball(4, 100.0, offense_score=21, defense_score=17)
-    tempos = [policy(leading, rng).tempo for _ in range(400)]
-    assert tempos.count("drain") > 380
-    trailing = replace(leading, offense_score=10)
-    assert sum(policy(trailing, rng).tempo == "hurry" for _ in range(400)) > 240
-    broke = replace(leading, offense_timeouts=0, defense_timeouts=0)
+def test_empirical_policy_late_in_the_half(fitted):
+    policy = EmpiricalClockPolicy(fitted)
+    mix = lambda state: dict(zip(TEMPOS, policy.probabilities(state)[0]))
+    calls = lambda state: policy.probabilities(state)[1]
+    # Q4, final 2:00: a leader drains; a one-score trailer hurries.
+    leader = mix(dead_ball(4, 100.0, offense_score=21, defense_score=17))
+    assert leader["drain"] > 0.5 and leader["hurry"] < 0.05
+    assert mix(dead_ball(4, 100.0, offense_score=17, defense_score=21))["hurry"] > 0.6
+    # A defense down one score stops the clock far more often than one down three.
+    assert calls(dead_ball(4, 100.0, offense_score=21, defense_score=17))["defense"] > 2 * calls(
+        dead_ball(4, 100.0, offense_score=38, defense_score=17))["defense"]
+    # Q2: the offense saves its timeouts for the final minute.
+    assert calls(dead_ball(2, 40.0))["offense"] > 4 * calls(dead_ball(2, 100.0))["offense"]
+    # Q4 with 10:00 left, three scores down already hurries; a tied game does not.
+    assert mix(dead_ball(4, 600.0, offense_score=0, defense_score=21))["hurry"] > 3 * mix(dead_ball(4, 600.0))["hurry"]
+    # No timeouts left: none is chosen.
+    rng = np.random.default_rng(3)
+    broke = dead_ball(4, 100.0, offense_score=21, defense_score=17, offense_timeouts=0, defense_timeouts=0)
     assert all(policy(broke, rng).timeout is None for _ in range(400))
-    calls = [policy(leading, rng).timeout for _ in range(2000)]
-    assert 0.4 < calls.count("defense") / len(calls) < 0.8  # trailing defense stops the clock
 
 
 def test_km_quantiles_account_for_censoring():
