@@ -24,6 +24,10 @@ build-backend = "hatchling.build"
 packages = ["src/football_transition"]
 
 [dependency-groups]
+bayes = [
+    "matplotlib>=3.11.2",
+    "numpyro>=0.22.0",
+]
 dev = ["pytest>=9.0", "ruff>=0.14"]
 
 [tool.ruff]

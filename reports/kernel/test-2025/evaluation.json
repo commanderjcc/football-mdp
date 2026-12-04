@@ -1,0 +1,551 @@
+{
+ "holdout_seasons": [
+  2025
+ ],
+ "snaps": 33873,
+ "games": 285,
+ "mean_log_score": {
+  "MAP field_only": -2.605147025569131,
+  "MAP offense_only": -2.3462950694667413,
+  "MAP full": -2.341183611180649,
+  "NUTS full (posterior predictive)": -2.341489316622953
+ },
+ "differences": {
+  "offense call vs field only": {
+   "mean": 0.25885195610239004,
+   "lo": 0.2527643549108773,
+   "hi": 0.26539878301107045
+  },
+  "+ defense call vs offense only": {
+   "mean": 0.005111458286091494,
+   "lo": 0.00423799285150838,
+   "hi": 0.005946603745046767
+  },
+  "NUTS vs MAP (full)": {
+   "mean": -0.00030570544230364215,
+   "lo": -0.0007960004081782564,
+   "hi": 0.00019217336125269366
+  }
+ },
+ "calibration": {
+  "incomplete": {
+   "predicted": 0.186563716371831,
+   "observed": 0.1788445074247926,
+   "brier": 0.1252013814227939
+  },
+  "sack": {
+   "predicted": 0.036898532699289485,
+   "observed": 0.03722729017211348,
+   "brier": 0.02904988742535235
+  },
+  "interception": {
+   "predicted": 0.012315966472470926,
+   "observed": 0.011070764325569037,
+   "brier": 0.010881147688819131
+  },
+  "offense TD": {
+   "predicted": 0.04148181954168331,
+   "observed": 0.04014997195406371,
+   "brier": 0.030706528194686077
+  },
+  "gain >= 10 or TD": {
+   "predicted": 0.22322719968459773,
+   "observed": 0.2181383402710123,
+   "brier": 0.1627096717347237
+  }
+ },
+ "midfield_cells": {
+  "P(gain >= 10 | play)": {
+   "run/prevent": [
+    0.1326,
+    0.1606,
+    0.1996
+   ],
+   "run/aggressive": [
+    0.1258,
+    0.132,
+    0.1388
+   ],
+   "run/balanced_man": [
+    0.1215,
+    0.13,
+    0.1387
+   ],
+   "run/balanced_zone": [
+    0.1199,
+    0.1254,
+    0.1311
+   ],
+   "screen/prevent": [
+    0.2576,
+    0.3057,
+    0.3672
+   ],
+   "screen/aggressive": [
+    0.2629,
+    0.2839,
+    0.3064
+   ],
+   "screen/balanced_man": [
+    0.2374,
+    0.2656,
+    0.293
+   ],
+   "screen/balanced_zone": [
+    0.2291,
+    0.2472,
+    0.2652
+   ],
+   "short/prevent": [
+    0.4112,
+    0.4607,
+    0.5142
+   ],
+   "short/aggressive": [
+    0.4311,
+    0.4434,
+    0.4555
+   ],
+   "short/balanced_man": [
+    0.4142,
+    0.4312,
+    0.4498
+   ],
+   "short/balanced_zone": [
+    0.372,
+    0.3827,
+    0.3931
+   ],
+   "deep/prevent": [
+    0.603,
+    0.6534,
+    0.7058
+   ],
+   "deep/aggressive": [
+    0.6292,
+    0.6449,
+    0.6607
+   ],
+   "deep/balanced_man": [
+    0.59,
+    0.6138,
+    0.6364
+   ],
+   "deep/balanced_zone": [
+    0.5435,
+    0.5584,
+    0.573
+   ]
+  },
+  "P(incomplete)": {
+   "run/prevent": [
+    0.0085,
+    0.0139,
+    0.0217
+   ],
+   "run/aggressive": [
+    0.0136,
+    0.0159,
+    0.0185
+   ],
+   "run/balanced_man": [
+    0.0069,
+    0.0093,
+    0.0121
+   ],
+   "run/balanced_zone": [
+    0.0076,
+    0.0091,
+    0.0107
+   ],
+   "screen/prevent": [
+    0.1323,
+    0.1924,
+    0.2635
+   ],
+   "screen/aggressive": [
+    0.1618,
+    0.181,
+    0.2009
+   ],
+   "screen/balanced_man": [
+    0.137,
+    0.1695,
+    0.2037
+   ],
+   "screen/balanced_zone": [
+    0.1387,
+    0.1546,
+    0.172
+   ],
+   "short/prevent": [
+    0.3224,
+    0.3628,
+    0.4057
+   ],
+   "short/aggressive": [
+    0.2892,
+    0.299,
+    0.3086
+   ],
+   "short/balanced_man": [
+    0.3159,
+    0.3306,
+    0.3451
+   ],
+   "short/balanced_zone": [
+    0.2623,
+    0.2703,
+    0.2784
+   ],
+   "deep/prevent": [
+    0.2999,
+    0.3447,
+    0.393
+   ],
+   "deep/aggressive": [
+    0.2989,
+    0.3109,
+    0.3233
+   ],
+   "deep/balanced_man": [
+    0.2797,
+    0.2975,
+    0.3158
+   ],
+   "deep/balanced_zone": [
+    0.2696,
+    0.2799,
+    0.2908
+   ]
+  },
+  "P(sack)": {
+   "run/prevent": [
+    0.0008,
+    0.0015,
+    0.0026
+   ],
+   "run/aggressive": [
+    0.0014,
+    0.0021,
+    0.0029
+   ],
+   "run/balanced_man": [
+    0.0009,
+    0.0016,
+    0.0023
+   ],
+   "run/balanced_zone": [
+    0.0008,
+    0.0012,
+    0.0017
+   ],
+   "screen/prevent": [
+    0.0005,
+    0.0013,
+    0.003
+   ],
+   "screen/aggressive": [
+    0.0006,
+    0.0016,
+    0.0033
+   ],
+   "screen/balanced_man": [
+    0.0006,
+    0.0014,
+    0.0031
+   ],
+   "screen/balanced_zone": [
+    0.0005,
+    0.0011,
+    0.0024
+   ],
+   "short/prevent": [
+    0.0052,
+    0.0079,
+    0.0127
+   ],
+   "short/aggressive": [
+    0.0082,
+    0.0101,
+    0.0123
+   ],
+   "short/balanced_man": [
+    0.0072,
+    0.0093,
+    0.012
+   ],
+   "short/balanced_zone": [
+    0.0063,
+    0.0077,
+    0.0093
+   ],
+   "deep/prevent": [
+    0.1197,
+    0.1529,
+    0.1916
+   ],
+   "deep/aggressive": [
+    0.1916,
+    0.2017,
+    0.213
+   ],
+   "deep/balanced_man": [
+    0.1736,
+    0.1891,
+    0.2049
+   ],
+   "deep/balanced_zone": [
+    0.1444,
+    0.1527,
+    0.1613
+   ]
+  },
+  "P(interception)": {
+   "run/prevent": [
+    0.0003,
+    0.0006,
+    0.0013
+   ],
+   "run/aggressive": [
+    0.0003,
+    0.0006,
+    0.001
+   ],
+   "run/balanced_man": [
+    0.0003,
+    0.0005,
+    0.0009
+   ],
+   "run/balanced_zone": [
+    0.0003,
+    0.0005,
+    0.0008
+   ],
+   "screen/prevent": [
+    0.0037,
+    0.007,
+    0.0142
+   ],
+   "screen/aggressive": [
+    0.004,
+    0.0064,
+    0.0098
+   ],
+   "screen/balanced_man": [
+    0.0037,
+    0.0063,
+    0.0107
+   ],
+   "screen/balanced_zone": [
+    0.0036,
+    0.0058,
+    0.0087
+   ],
+   "short/prevent": [
+    0.0132,
+    0.0191,
+    0.0311
+   ],
+   "short/aggressive": [
+    0.0139,
+    0.0164,
+    0.019
+   ],
+   "short/balanced_man": [
+    0.0153,
+    0.0186,
+    0.0231
+   ],
+   "short/balanced_zone": [
+    0.0161,
+    0.0183,
+    0.0207
+   ],
+   "deep/prevent": [
+    0.0217,
+    0.0319,
+    0.0529
+   ],
+   "deep/aggressive": [
+    0.02,
+    0.0233,
+    0.0271
+   ],
+   "deep/balanced_man": [
+    0.0196,
+    0.0248,
+    0.0303
+   ],
+   "deep/balanced_zone": [
+    0.0237,
+    0.0269,
+    0.0305
+   ]
+  },
+  "E[yards] per snap": {
+   "run/prevent": [
+    4.9669,
+    5.5197,
+    6.2202
+   ],
+   "run/aggressive": [
+    4.7352,
+    4.8779,
+    5.0393
+   ],
+   "run/balanced_man": [
+    4.7778,
+    4.9534,
+    5.1423
+   ],
+   "run/balanced_zone": [
+    4.8428,
+    4.9506,
+    5.0679
+   ],
+   "screen/prevent": [
+    5.3813,
+    6.2345,
+    7.2367
+   ],
+   "screen/aggressive": [
+    5.6695,
+    6.088,
+    6.5571
+   ],
+   "screen/balanced_man": [
+    5.4277,
+    5.9222,
+    6.4606
+   ],
+   "screen/balanced_zone": [
+    5.4155,
+    5.7429,
+    6.0829
+   ],
+   "short/prevent": [
+    5.8525,
+    6.4255,
+    7.0253
+   ],
+   "short/aggressive": [
+    6.99,
+    7.1796,
+    7.3746
+   ],
+   "short/balanced_man": [
+    6.3728,
+    6.5979,
+    6.8435
+   ],
+   "short/balanced_zone": [
+    6.6087,
+    6.7502,
+    6.8957
+   ],
+   "deep/prevent": [
+    5.6989,
+    6.7008,
+    7.8025
+   ],
+   "deep/aggressive": [
+    6.6938,
+    7.0815,
+    7.4733
+   ],
+   "deep/balanced_man": [
+    6.5054,
+    7.0144,
+    7.562
+   ],
+   "deep/balanced_zone": [
+    7.1358,
+    7.4549,
+    7.7862
+   ]
+  }
+ },
+ "third_and_5_conversion": {
+  "run/prevent": [
+   0.389,
+   0.443,
+   0.508
+  ],
+  "run/aggressive": [
+   0.346,
+   0.355,
+   0.364
+  ],
+  "run/balanced_man": [
+   0.365,
+   0.378,
+   0.391
+  ],
+  "run/balanced_zone": [
+   0.39,
+   0.397,
+   0.406
+  ],
+  "screen/prevent": [
+   0.439,
+   0.498,
+   0.564
+  ],
+  "screen/aggressive": [
+   0.437,
+   0.458,
+   0.48
+  ],
+  "screen/balanced_man": [
+   0.434,
+   0.465,
+   0.496
+  ],
+  "screen/balanced_zone": [
+   0.462,
+   0.482,
+   0.501
+  ],
+  "short/prevent": [
+   0.474,
+   0.514,
+   0.555
+  ],
+  "short/aggressive": [
+   0.538,
+   0.548,
+   0.559
+  ],
+  "short/balanced_man": [
+   0.507,
+   0.522,
+   0.536
+  ],
+  "short/balanced_zone": [
+   0.56,
+   0.569,
+   0.578
+  ],
+  "deep/prevent": [
+   0.357,
+   0.398,
+   0.44
+  ],
+  "deep/aggressive": [
+   0.373,
+   0.385,
+   0.396
+  ],
+  "deep/balanced_man": [
+   0.385,
+   0.402,
+   0.42
+  ],
+  "deep/balanced_zone": [
+   0.428,
+   0.439,
+   0.45
+  ]
+ }
+}
