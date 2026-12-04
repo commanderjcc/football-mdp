@@ -22,7 +22,7 @@ from football_transition.core.dataset import DEFENSE, OFFENSE
 from football_transition.core.live_time import MAX_LIVE_SECONDS
 from football_transition.core.rules import GameState, TransitionOutcome
 
-from .conjugate import ConjugatePosterior
+from .conjugate import ConjugatePosterior, oob_clock_bucket
 from .data import (
     BIN_OF_GAIN,
     BIN_SHAPE,
@@ -61,7 +61,7 @@ class KernelParameters:
     mech: np.ndarray  # (4, 4, B, 5)
     gain: np.ndarray  # (4, 4, B, 17)
     sack: np.ndarray  # (4, 4, B, 5)
-    oob: np.ndarray  # (4, 17)
+    oob: np.ndarray  # (C, 4, 17)
     time_mu: np.ndarray  # (4, G)
     time_sigma: np.ndarray  # (4, G)
     turnover: np.ndarray  # (2, zones, 4, T) non-TD net gain
@@ -122,7 +122,8 @@ class ScrimmageKernel:
             elif g <= yf - 100:
                 outcome = TransitionOutcome("safety", yf - 100)
             else:
-                oob = bool(rng.random() < p.oob[o, BIN_OF_GAIN[g - GAIN_MIN]])
+                c = int(oob_clock_bucket(state.quarter, state.seconds_remaining))
+                oob = bool(rng.random() < p.oob[c, o, BIN_OF_GAIN[g - GAIN_MIN]])
                 outcome = TransitionOutcome("normal", float(g), out_of_bounds=oob)
             # Live-time groups use the recorded gain, which is y on a TD and y - 100 on a safety.
             group = BIN_OF_GAIN[min(max(g, y - 100), y, GAIN_MAX) - GAIN_MIN]

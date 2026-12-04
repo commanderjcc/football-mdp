@@ -26,14 +26,17 @@ state, offense call, defense call
 {Prevent, aggressive, balanced man, balanced zone}, and field band *f* (seven
 bands of `yardline_100`: 1–5, 6–10, 11–20, 21–50, 51–80, 81–95, 96–99).
 
-Down, distance, score and clock are deliberately **not** inputs. Their effect
-on a play runs through the call choice (third-and-long draws deep passes and
-deep coverage), which is the policy's job, and through the rules engine.
-Keeping them out keeps the kernel a property of football plays, not of
-situations, which is what a game-tree search needs: the tree chooses the calls,
-and the kernel must answer "what happens if we call X against Y here?" The
-feature-freeze studies (`docs/features.md`) found no held-out gain from team
-strength, weather or stadium beyond these inputs.
+Down, distance, score and clock are deliberately **not** inputs to the call-dependent
+laws (mechanism, yardage, sack depth). Their effect on a play runs through the call
+choice (third-and-long draws deep passes and deep coverage), which is the policy's
+job, and through the rules engine. Keeping them out keeps the call-dependent kernel a
+property of football plays, not of situations, which is what a game-tree search
+needs: the tree chooses the calls, and the kernel must answer "what happens if we
+call X against Y here?" The downstream out-of-bounds rate does condition on three
+coarse clock buckets (below) because ball carriers deliberately get out of bounds or
+stay in bounds inside NFL Rule 4's clock-stop windows. The feature-freeze studies
+(`docs/features.md`) found no held-out gain from team strength, weather or stadium
+beyond these inputs.
 
 Field position enters because the field physically truncates gains (you cannot
 gain 30 yards from the 10) and because defenses compress near the goal line.
@@ -84,7 +87,7 @@ pooled estimate, with a fixed pseudo-count (partial pooling).
 
 | Quantity | Likelihood | Prior / pooling | Data |
 |---|---|---|---|
-| Out of bounds on a non-scoring play | Bernoulli by offense call × yardage bin | Beta, pooled rate, 20 pseudo-snaps | 2022–23 |
+| Out of bounds on a non-scoring play | Bernoulli by clock bucket × offense call × yardage bin | Beta, pooled (offense call × yardage bin) rate, 20 pseudo-snaps | 2022–23 |
 | log live seconds | Normal by mechanism × yardage bin × offense call | Normal-Inverse-Gamma, pooled mean and variance, κ = ν = 20 | 2022–23 |
 | Defensive TD on a turnover | Bernoulli by mechanism × zone (≤20, 21–79, ≥80) × offense call | Beta, pooled zone rate, 20 pseudo-snaps | 2022–23 |
 | Net yards of a non-scoring turnover (return included) | Categorical over 5-yard bins by mechanism × zone × offense call, truncated to the legal field when sampled | Dirichlet, pooled zone law, 30 pseudo-counts | 2022–23 |
@@ -93,6 +96,25 @@ The rules engine derives the clock state at the dead ball from these: running
 after an in-bounds play, stopped after an incompletion or out of bounds (except
 outside the final 2:00 of the first half and the final 5:00 of the game), as in
 NFL Rule 4.
+
+The out-of-bounds clock buckets mirror those Rule 4 windows in the 2022–23 training
+data (50,575 non-scoring plays):
+
+* **`under_2m`** (`quarter` ∈ {2, 4} and `seconds_remaining < 120`, 4,436 plays,
+  OOB rate 0.219): ball carriers seek the sideline once the two-minute warning has
+  passed (Q2 `< 120` is 0.243, Q4 `< 120` is 0.177). Snaps at exactly `120.0` s
+  behave like the pre-warning regime in the training data (Q2 `== 120` is 0.150 vs
+  0.138 for Q2 `> 120`; Q4 `== 120` is 0.116 vs 0.110 for Q4 `(120, 300]`), so the
+  cut is strictly `< 120`.
+* **`q4_2_to_5m`** (`quarter == 4` and `120 <= seconds_remaining <= 300`, 3,429 plays,
+  OOB rate 0.111): although Rule 4 protects the clock stop inside Q4's final 5:00,
+  leading offenses dominate this window and stay in bounds to drain the clock,
+  pulling the OOB rate below baseline.
+* **`other`** (all remaining snaps—Q1, Q3, Q2 `>= 120`, Q4 `> 300`, OT—42,710 plays,
+  OOB rate 0.137).
+
+Each cell centers its Beta prior on the pooled `(offense call, yardage bin)` posterior
+mean with 20 pseudo-snaps, so sparse bins borrow strength across clock buckets.
 
 ### Soft labels
 
@@ -164,6 +186,25 @@ the touchdown/safety tail). Intervals are game-clustered bootstrap 95% CIs
   probabilities are under-dispersed at the extremes (top decile 0.15 predicted vs
   0.25 observed), consistent with labels partly built from sack timing (#67) and
   with the attenuation described next.
+
+#### Out-of-bounds clock conditioning
+
+Held-out Bernoulli log score per non-scoring play (`out_of_bounds`, clock-conditioned
+vs pooled across clock), with game-clustered bootstrap 95% CIs (285 games/season):
+
+| Scope | 2024 validation (n = 25,059) | 2025 test (n = 24,613) |
+|---|---|---|
+| Overall | −0.3578 vs −0.3587 (+0.00092 [+0.00028, +0.00156]) | −0.3473 vs −0.3476 (+0.00031 [−0.00024, +0.00085]) |
+| `under_2m` | −0.4504 vs −0.4562 (+0.00577 [−0.00048, +0.01180]) | −0.4333 vs −0.4297 (−0.00359 [−0.00913, +0.00195]) |
+| `q4_2_to_5m` | −0.3123 vs −0.3150 (+0.00270 [−0.00110, +0.00653]) | −0.2776 vs −0.2835 (+0.00590 [+0.00268, +0.00906]) |
+| `other` | −0.3517 vs −0.3520 (+0.00026 [+0.00002, +0.00049]) | −0.3438 vs −0.3441 (+0.00028 [+0.00005, +0.00052]) |
+
+In the `under_2m` window, the clock-conditioned model shifts the mean predicted OOB
+rate from 0.182 (pooled) to 0.212 on 2024 (observed 0.206; Brier 0.1475 vs 0.1501)
+and 0.211 on 2025 (observed 0.188; Brier 0.1413 vs 0.1398). By predicted quartile on
+2024: 0.025 vs 0.026, 0.185 vs 0.160, 0.281 vs 0.272, 0.340 vs 0.353; on 2025: 0.026 vs
+0.021, 0.193 vs 0.165, 0.279 vs 0.271, 0.337 vs 0.284. The 2025 `< 2:00` observed rate
+dropped relative to 2022–24, leaving the overall 2025 95% CI spanning zero.
 
 ### Identifiability
 
@@ -260,17 +301,16 @@ For comparison with nflverse's drive-result categories, a punt muff recovered
 by the kicking team continues the simulated possession and receives its eventual
 result label, rather than `Punt`. nflverse splits that possession into separate
 drives, so validation joins consecutive same-team segments after a muff or
-return fumble and uses the final segment's result. The table below predates this
-correction.
+return fumble and uses the final segment's result:
 
 | Drive result | Real 2024 | Simulated | Posterior 90% |
 |---|---|---|---|
-| Touchdown | 0.252 | 0.251 | [0.237, 0.262] |
-| Field goal | 0.157 | 0.153 | [0.147, 0.161] |
-| Punt | 0.399 | 0.400 | [0.387, 0.411] |
-| Turnover | 0.114 | 0.111 | [0.103, 0.121] |
-| Turnover on downs | 0.047 | 0.054 | [0.048, 0.060] |
-| Other (missed FG, safety, end of half) | 0.030 | 0.031 | [0.026, 0.035] |
+| Touchdown | 0.255 | 0.250 | [0.238, 0.267] |
+| Field goal | 0.158 | 0.155 | [0.145, 0.169] |
+| Punt | 0.395 | 0.395 | [0.372, 0.406] |
+| Turnover | 0.114 | 0.113 | [0.105, 0.122] |
+| Turnover on downs | 0.047 | 0.055 | [0.048, 0.061] |
+| Other (missed FG, safety, end of half) | 0.030 | 0.032 | [0.028, 0.036] |
 
 * Every rate except turnover on downs is within its interval; that one is just
   above it. The behaviour-cloned 4th-down choices are coarse.
@@ -278,7 +318,7 @@ correction.
   within a draw (0.008). So with 3,038 drives per draw, parameter uncertainty is
   not distinguishable from simulation noise at the drive level: posterior
   uncertainty in the kernel moves drive outcomes by well under a percentage point.
-* Simulated drives average 7.14 snaps vs 6.43 in nflverse's `drive_play_count`.
+* Simulated drives average 7.14 snaps vs 6.44 in nflverse's `drive_play_count`.
   That count leaves out accepted-penalty "no play" snaps (0.81 per 2024 drive);
   counting them, real drives average about 7.15.
 
@@ -299,7 +339,8 @@ results in a safety.
 * **Labels:** offense depth and sack/scramble labels use outcomes, and defense
   labels are mostly imputed. The defense effects are attenuated, and the
   offense effects are partly circular.
-* **The kernel ignores down, distance, clock and score by design.** The drive
-  validation shows that, combined with a situational policy, this reproduces
-  real drive outcomes.
+* **The call-dependent kernel ignores down, distance, clock and score by design.**
+  Only the downstream out-of-bounds rate conditions on the three Rule 4 clock
+  buckets. The drive validation shows that, combined with a situational policy,
+  this reproduces real drive outcomes.
 

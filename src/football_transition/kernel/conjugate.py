@@ -4,7 +4,7 @@ These laws depend on the realized mechanism and gain far more than on the
 calls, so each uses a closed-form posterior with partial pooling: the cell
 prior is centered on the pooled estimate with a fixed pseudo-count.
 
-* Out of bounds | play, offense call, gain bin: Beta-Binomial.
+* Out of bounds | play, clock bucket, offense call, gain bin: Beta-Binomial.
 * log live seconds | mechanism, offense call, gain group: Normal-Inverse-Gamma.
   2022+ only (2021 has no live-time labels).
 * Turnovers (interception or lost fumble), by field zone and offense call:
@@ -26,6 +26,8 @@ from .data import N_BINS, N_TURNOVER_BINS, TURNOVER_EDGES, TURNOVER_ZONES, gain_
 
 MECH_GROUPS = ("play", "incomplete", "sack", "turnover")
 N_TIME_GROUPS = N_BINS + 3  # play bins, then incomplete, sack, turnover
+OOB_CLOCK_BUCKETS = ("under_2m", "q4_2_to_5m", "other")
+N_OOB_CLOCK = len(OOB_CLOCK_BUCKETS)
 OOB_PSEUDO = 20.0
 TIME_KAPPA = 20.0
 TIME_NU = 20.0
@@ -35,6 +37,33 @@ TURNOVER_TD_PSEUDO = 20.0
 
 def offense_weights(df: pd.DataFrame) -> np.ndarray:
     return df[list(OFFENSE_WEIGHTS)].to_numpy(float)
+
+
+def oob_clock_bucket(quarter: np.ndarray | int, seconds_remaining: np.ndarray | float) -> np.ndarray:
+    """Clock bucket for out-of-bounds rate: 0 = Q2/Q4 <2:00, 1 = Q4 [2:00, 5:00], 2 = other."""
+    q = np.asarray(quarter)
+    s = np.asarray(seconds_remaining, dtype=float)
+    return np.where(((q == 2) | (q == 4)) & (s < 120.0), 0, np.where((q == 4) & (s <= 300.0), 1, 2))
+
+
+def _non_scoring_plays(df: pd.DataFrame) -> np.ndarray:
+    mech = df["mechanism"].astype(str).to_numpy()
+    event = df["event"].astype(str).to_numpy()
+    return (mech == "play") & ~np.isin(event, ["offense_td", "safety"])
+
+
+def fit_oob_pooled(df: pd.DataFrame) -> np.ndarray:
+    """Pooled (offense call, gain bin) Beta-Binomial OOB posterior mean without clock conditioning."""
+    w = offense_weights(df)
+    play = _non_scoring_plays(df)
+    oob = df["out_of_bounds"].fillna(0).to_numpy(float)
+    gb = gain_bin(df["gain_i"].to_numpy())
+    n = np.stack([np.bincount(gb[play], w[play, o], N_BINS) for o in range(4)])
+    k = np.stack([np.bincount(gb[play], (w[:, o] * oob)[play], N_BINS) for o in range(4)])
+    pooled = (k.sum(0) + 1) / (n.sum(0) + 2)
+    a = OOB_PSEUDO * pooled + k
+    b = OOB_PSEUDO * (1 - pooled) + (n - k)
+    return a / (a + b)
 
 
 def time_group(df: pd.DataFrame) -> np.ndarray:
@@ -51,7 +80,7 @@ def turnover_bin(gain: np.ndarray) -> np.ndarray:
 
 @dataclass(frozen=True)
 class ConjugatePosterior:
-    oob_a: np.ndarray  # (4, 17) Beta posterior
+    oob_a: np.ndarray  # (C, 4, 17) Beta posterior by clock bucket, offense call, gain bin
     oob_b: np.ndarray
     time_mu: np.ndarray  # (4, G) NIG posterior on log seconds
     time_kappa: np.ndarray
@@ -60,6 +89,14 @@ class ConjugatePosterior:
     turnover_alpha: np.ndarray  # (2, zones, 4, T) Dirichlet posterior of non-TD net gain, [interception, fumble_lost]
     turnover_td_a: np.ndarray  # (2, zones, 4) Beta posterior of a defensive TD
     turnover_td_b: np.ndarray
+
+    def __post_init__(self) -> None:
+        expected = (N_OOB_CLOCK, 4, N_BINS)
+        if self.oob_a.shape != expected or self.oob_b.shape != expected:
+            raise ValueError(
+                f"Expected oob_a and oob_b shape {expected}, got {self.oob_a.shape} and {self.oob_b.shape}; "
+                "regenerate conjugate.npz with the clock-conditioned OOB fit"
+            )
 
     def save(self, path) -> None:
         np.savez_compressed(path, **self.__dict__)
@@ -98,15 +135,20 @@ def fit(df: pd.DataFrame) -> ConjugatePosterior:
     gain = df["gain_i"].to_numpy()
     y = df["y"].to_numpy()
 
-    # Out of bounds on non-scoring ball-carrier plays.
-    play = (mech == "play") & ~np.isin(event, ["offense_td", "safety"])
+    # Out of bounds on non-scoring ball-carrier plays, conditioned on clock bucket.
+    play = _non_scoring_plays(df)
     oob = df["out_of_bounds"].fillna(0).to_numpy(float)
     gb = gain_bin(gain)
-    n = np.stack([np.bincount(gb[play], w[play, o], N_BINS) for o in range(4)])
-    k = np.stack([np.bincount(gb[play], (w[:, o] * oob)[play], N_BINS) for o in range(4)])
-    pooled = (k.sum(0) + 1) / (n.sum(0) + 2)
-    oob_a = OOB_PSEUDO * pooled + k
-    oob_b = OOB_PSEUDO * (1 - pooled) + (n - k)
+    cb = oob_clock_bucket(df["quarter"].to_numpy(), df["quarter_seconds_remaining"].to_numpy())
+    pooled_og = fit_oob_pooled(df)
+    oob_a = np.zeros((N_OOB_CLOCK, 4, N_BINS))
+    oob_b = np.zeros((N_OOB_CLOCK, 4, N_BINS))
+    for c in range(N_OOB_CLOCK):
+        sel = play & (cb == c)
+        nc = np.stack([np.bincount(gb[sel], w[sel, o], N_BINS) for o in range(4)])
+        kc = np.stack([np.bincount(gb[sel], (w[:, o] * oob)[sel], N_BINS) for o in range(4)])
+        oob_a[c] = OOB_PSEUDO * pooled_og + kc
+        oob_b[c] = OOB_PSEUDO * (1 - pooled_og) + (nc - kc)
 
     # Live seconds on log scale, 2022+ labelled snaps.
     ok = (df["live_label_status"].astype(str).to_numpy() == "ok") & np.isfinite(df["live_seconds"].to_numpy(float))

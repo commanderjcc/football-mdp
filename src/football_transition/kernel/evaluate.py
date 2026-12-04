@@ -11,6 +11,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from football_transition.core.dataset import OFFENSE_WEIGHTS
+
+from .conjugate import oob_clock_bucket
 from .data import GAIN_BINS, GAIN_GRID, GAIN_MIN, N_BINS, SACK_BINS, cell_weights, gain_bin
 from .sampler import integer_pmf
 
@@ -78,3 +81,24 @@ def clustered_difference(logp_a: np.ndarray, logp_b: np.ndarray, games: np.ndarr
         boots.append(diff[pick].sum() / size[pick].sum())
     lo, hi = np.percentile(boots, [2.5, 97.5])
     return {"mean": float(diff.sum() / size.sum()), "lo": float(lo), "hi": float(hi)}
+
+
+def oob_probabilities(oob_rates: np.ndarray, df: pd.DataFrame) -> np.ndarray:
+    """Predictive P(out_of_bounds) for non-scoring plays from a (4, 17) or (C, 4, 17) OOB table."""
+    w = df[list(OFFENSE_WEIGHTS)].to_numpy(float)
+    gb = gain_bin(df["gain_i"].to_numpy())
+    if oob_rates.ndim == 2:
+        p = oob_rates[:, gb].T
+    elif oob_rates.ndim == 3:
+        cb = oob_clock_bucket(df["quarter"].to_numpy(), df["quarter_seconds_remaining"].to_numpy())
+        p = oob_rates[cb, :, gb]
+    else:
+        raise ValueError(f"Expected 2D or 3D OOB table, got shape {oob_rates.shape}")
+    return (w * p).sum(1)
+
+
+def oob_log_score(oob_prob: np.ndarray, oob_obs: np.ndarray) -> np.ndarray:
+    """Per-play Bernoulli log score of out-of-bounds outcomes."""
+    p = np.clip(oob_prob, 1e-12, 1.0 - 1e-12)
+    obs = np.asarray(oob_obs, dtype=float)
+    return np.where(obs == 1.0, np.log(p), np.log(1.0 - p))

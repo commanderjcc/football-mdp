@@ -22,7 +22,18 @@ import matplotlib.pyplot as plt
 
 from football_transition.core.dataset import DEFENSE, OFFENSE
 from football_transition.kernel import data
-from football_transition.kernel.evaluate import clustered_difference, snap_probabilities
+from football_transition.kernel.conjugate import (
+    OOB_CLOCK_BUCKETS,
+    ConjugatePosterior,
+    fit_oob_pooled,
+    oob_clock_bucket,
+)
+from football_transition.kernel.evaluate import (
+    clustered_difference,
+    oob_log_score,
+    oob_probabilities,
+    snap_probabilities,
+)
 from football_transition.kernel.fitting import map_fit
 from football_transition.kernel.model import as_jax, cell_probabilities
 from football_transition.kernel.sampler import integer_pmf
@@ -87,6 +98,52 @@ def main() -> None:
                                                        games),
         },
     }
+
+    # Out-of-bounds ---------------------------------------------------------
+    conj_post = ConjugatePosterior.load(args.kernel / "conjugate.npz")
+    oob_old = fit_oob_pooled(train)
+    oob_new = conj_post.mean()["oob"]
+    play_mask = (hold["mechanism"].astype(str).to_numpy() == "play") & ~hold["event"].astype(str).isin(
+        ["offense_td", "safety"]
+    ).to_numpy()
+    play_df = hold[play_mask].reset_index(drop=True)
+    play_games = play_df["game_id"].to_numpy()
+    obs_oob = play_df["out_of_bounds"].fillna(0).to_numpy(float)
+    p_oob_old = oob_probabilities(oob_old, play_df)
+    p_oob_new = oob_probabilities(oob_new, play_df)
+    lp_oob_old = oob_log_score(p_oob_old, obs_oob)
+    lp_oob_new = oob_log_score(p_oob_new, obs_oob)
+    cb = oob_clock_bucket(play_df["quarter"].to_numpy(), play_df["quarter_seconds_remaining"].to_numpy())
+    oob_summary: dict = {
+        "n_plays": len(play_df),
+        "mean_log_score": {"pooled": float(lp_oob_old.mean()), "clock_conditioned": float(lp_oob_new.mean())},
+        "difference": clustered_difference(lp_oob_new, lp_oob_old, play_games),
+        "by_bucket": {},
+    }
+    for ci, cname in enumerate(OOB_CLOCK_BUCKETS):
+        m = cb == ci
+        oob_summary["by_bucket"][cname] = {
+            "n_plays": int(m.sum()),
+            "mean_log_score": {"pooled": float(lp_oob_old[m].mean()), "clock_conditioned": float(lp_oob_new[m].mean())},
+            "difference": clustered_difference(lp_oob_new[m], lp_oob_old[m], play_games[m]),
+            "predicted_pooled": float(p_oob_old[m].mean()),
+            "predicted_clock": float(p_oob_new[m].mean()),
+            "observed": float(obs_oob[m].mean()),
+            "brier_pooled": float(np.mean((p_oob_old[m] - obs_oob[m]) ** 2)),
+            "brier_clock": float(np.mean((p_oob_new[m] - obs_oob[m]) ** 2)),
+        }
+    u2 = cb == 0
+    edges = np.unique(np.quantile(p_oob_new[u2], np.linspace(0, 1, 5)))
+    qidx = np.clip(np.searchsorted(edges, p_oob_new[u2], side="right") - 1, 0, len(edges) - 2)
+    oob_summary["under_2m_calibration_quartiles"] = [
+        {
+            "n": int((qidx == b).sum()),
+            "predicted": float(p_oob_new[u2][qidx == b].mean()),
+            "observed": float(obs_oob[u2][qidx == b].mean()),
+        }
+        for b in range(len(edges) - 1)
+    ]
+    scores["out_of_bounds"] = oob_summary
 
     # Calibration -----------------------------------------------------------
     mean_cells = {k: v.mean(0) for k, v in post.items()}
