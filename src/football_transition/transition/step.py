@@ -123,8 +123,10 @@ def _scrimmage_play(state, action, defense_call, rng, kernel, models, offense_is
     if seconds >= state.seconds_remaining:
         return replace(clean, info=clean.info | {"foul_unadministered": foul.family})
     resolved = resolve_snap(state, call, clean.state, seconds, foul)
+    accepted = resolved is not clean.state
     return StepResult(resolved, seconds, clean.info | {
-        "foul": foul.family, "foul_stage": "live", "accepted": resolved is not clean.state})
+        "event": "penalty" if accepted else outcome.event, "sampled_event": outcome.event,
+        "foul": foul.family, "foul_stage": "live", "accepted": accepted})
 
 
 def step(
