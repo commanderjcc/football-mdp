@@ -29,7 +29,6 @@ from football_transition.transition import (
     baseline_policy,
     simulate_drive,
 )
-from football_transition.transition.drive import BETWEEN_PLAY_RUNOFF
 from football_transition.transition.empirical_policy import EmpiricalPolicy
 
 NFLVERSE_RESULT = {"Touchdown": "touchdown", "Field goal": "field_goal", "Punt": "punt",
@@ -66,7 +65,9 @@ def empirical_drives(raw_root: Path, season: int) -> pd.DataFrame:
 def start_state(row) -> GameState:
     return GameState(row.posteam, row.defteam, float(row.yardline_100), 1,
                      float(min(row.ydstogo, row.yardline_100)), int(row.posteam_score), int(row.defteam_score),
-                     int(row.qtr), float(row.quarter_seconds_remaining))
+                     int(row.qtr), float(row.quarter_seconds_remaining),
+                     offense_timeouts=int(row.posteam_timeouts_remaining),
+                     defense_timeouts=int(row.defteam_timeouts_remaining))
 
 
 def main() -> None:
@@ -127,7 +128,7 @@ def main() -> None:
         rows.append(row)
     table = pd.DataFrame(rows).set_index("result")
     print(f"{n_emp} empirical {args.season} drives; {n_sim} simulated "
-          f"({kernel_name}, {args.policy} policy, {BETWEEN_PLAY_RUNOFF:.0f}s placeholder runoff)")
+          f"({kernel_name}, {args.policy} policy, empirical between-play clock)")
     print(table.to_string(float_format=lambda v: f"{v:+.3f}" if v < 0 else f"{v:.3f}"))
     print(f"mean plays/drive: empirical {drives.drive_play_count.mean():.2f}, simulated {np.mean(plays):.2f}")
 
@@ -135,7 +136,7 @@ def main() -> None:
     report = {
         "season": args.season, "cohort": "KICKOFF-start drives, Q1/Q3, first-down snap",
         "kernel": kernel_name, "policy": args.policy, "posterior_draws": args.draws, "per_draw": per_draw,
-        "between_play_runoff_placeholder": BETWEEN_PLAY_RUNOFF, "reps": args.reps, "seed": args.seed,
+        "between_play_clock": "EmpiricalClockPolicy + BetweenPlayClock (2022-2023)", "reps": args.reps, "seed": args.seed,
         "empirical_drives": n_emp, "simulated_drives": n_sim,
         "rates": rows, "simulated_detail": dict(details),
         "empirical_nflverse_results": drives.fixed_drive_result.value_counts().to_dict(),

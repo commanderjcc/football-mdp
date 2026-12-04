@@ -1,0 +1,683 @@
+{
+ "train_seasons": [
+  2022,
+  2023
+ ],
+ "train_events": {
+  "snap": 55959,
+  "other": 5827,
+  "timeout": 3736,
+  "expired": 1431,
+  "warning": 845
+ },
+ "validation": {
+  "season": 2024,
+  "events": {
+   "snap": 28356,
+   "other": 4104,
+   "timeout": 1926,
+   "expired": 760,
+   "warning": 412
+  },
+  "runoff": {
+   "n": 20655,
+   "observed_mean": 32.37250864197531,
+   "observed_median": 33.95400000000001,
+   "crps": {
+    "placeholder_30s": 6.138736867586541,
+    "restart_only": 3.6749056572788192,
+    "situational": 3.3350647325930494,
+    "observed_tempo": 2.738982387185814
+   },
+   "situational_minus_placeholder": {
+    "point": -2.8036721349934917,
+    "ci95": [
+     -2.8701,
+     -2.7331
+    ],
+    "games": 285
+   },
+   "situational_minus_restart_only": {
+    "point": -0.3398409246857701,
+    "ci95": [
+     -0.3756,
+     -0.3058
+    ],
+    "games": 285
+   },
+   "coverage": {
+    "central_50": 0.500314693778746,
+    "central_90": 0.90239651416122,
+    "n": 20655
+   },
+   "by_window": {
+    "other": {
+     "n": 18732,
+     "observed_median": 34.14599999999999,
+     "placeholder_30s": 5.7408051462737575,
+     "restart_only": 3.2341263676874323,
+     "situational": 3.194958951451392,
+     "observed_tempo": 2.6966476106373136,
+     "coverage": {
+      "central_50": 0.50416399743754,
+      "central_90": 0.9064168268204142,
+      "n": 18732
+     }
+    },
+    "q2_pre_warning": {
+     "n": 15,
+     "observed_median": 28.430000000000007,
+     "placeholder_30s": 5.9662,
+     "restart_only": 5.600578295372945,
+     "situational": 9.76455968943148,
+     "observed_tempo": 6.491851366159863,
+     "coverage": {
+      "central_50": 0.0,
+      "central_90": 0.6666666666666666,
+      "n": 15
+     }
+    },
+    "q2_final_2m": {
+     "n": 545,
+     "observed_median": 18.477000000000004,
+     "placeholder_30s": 11.280651376146789,
+     "restart_only": 10.205336573836727,
+     "situational": 5.229388957066716,
+     "observed_tempo": 3.0436789866221043,
+     "coverage": {
+      "central_50": 0.48256880733944957,
+      "central_90": 0.8990825688073395,
+      "n": 545
+     }
+    },
+    "q4_2m_to_5m": {
+     "n": 852,
+     "observed_median": 33.093,
+     "placeholder_30s": 8.678083333333333,
+     "restart_only": 6.019759449704519,
+     "situational": 4.35929699060902,
+     "observed_tempo": 3.068090799390827,
+     "coverage": {
+      "central_50": 0.45539906103286387,
+      "central_90": 0.82981220657277,
+      "n": 852
+     }
+    },
+    "q4_final_2m": {
+     "n": 511,
+     "observed_median": 22.287000000000006,
+     "placeholder_30s": 11.01305870841487,
+     "restart_only": 8.901700730436746,
+     "situational": 4.554177221487756,
+     "observed_tempo": 3.30700975652133,
+     "coverage": {
+      "central_50": 0.46771037181996084,
+      "central_90": 0.8864970645792564,
+      "n": 511
+     }
+    }
+   },
+   "by_tempo_observed": {
+    "hurry": {
+     "n": 3954,
+     "observed_median": 22.273500000000013,
+     "observed_tempo_crps": 3.8209374878228215,
+     "coverage": {
+      "central_50": 0.4524532119372787,
+      "central_90": 0.8603945371775418,
+      "n": 3954
+     }
+    },
+    "normal": {
+     "n": 16253,
+     "observed_median": 34.847,
+     "observed_tempo_crps": 2.4818054460914976,
+     "coverage": {
+      "central_50": 0.5218113579031564,
+      "central_90": 0.9118316618470437,
+      "n": 16253
+     }
+    },
+    "drain": {
+     "n": 448,
+     "observed_median": 38.67099999999999,
+     "observed_tempo_crps": 2.519889431130454,
+     "coverage": {
+      "central_50": 0.5602678571428571,
+      "central_90": 0.8995535714285714,
+      "n": 448
+     }
+    }
+   }
+  },
+  "two_minute_warning": {
+   "n": 475,
+   "predicted": 0.8510884417294279,
+   "observed": 0.8315789473684211,
+   "by_quarter_and_seconds_above_2m": {
+    "Q2 (0, 10]": {
+     "n": 48,
+     "predicted": 0.9998,
+     "observed": 1.0
+    },
+    "Q2 (10, 20]": {
+     "n": 56,
+     "predicted": 0.9907,
+     "observed": 1.0
+    },
+    "Q2 (20, 30]": {
+     "n": 54,
+     "predicted": 0.9272,
+     "observed": 0.9259
+    },
+    "Q2 (30, 40]": {
+     "n": 60,
+     "predicted": 0.6894,
+     "observed": 0.8167
+    },
+    "Q4 (0, 10]": {
+     "n": 67,
+     "predicted": 1.0,
+     "observed": 0.9851
+    },
+    "Q4 (10, 20]": {
+     "n": 53,
+     "predicted": 0.9778,
+     "observed": 0.8491
+    },
+    "Q4 (20, 30]": {
+     "n": 74,
+     "predicted": 0.7932,
+     "observed": 0.6486
+    },
+    "Q4 (30, 40]": {
+     "n": 63,
+     "predicted": 0.5055,
+     "observed": 0.5238
+    }
+   }
+  },
+  "timeouts": {
+   "calls": {
+    "offense|other": {
+     "dead_balls": 24619,
+     "predicted": 350.6,
+     "observed": 354
+    },
+    "offense|q2_pre_warning": {
+     "dead_balls": 77,
+     "predicted": 1.5,
+     "observed": 3
+    },
+    "offense|q2_final_2m": {
+     "dead_balls": 2006,
+     "predicted": 384.9,
+     "observed": 395
+    },
+    "offense|q4_2m_to_5m": {
+     "dead_balls": 1631,
+     "predicted": 43.0,
+     "observed": 42
+    },
+    "offense|q4_final_2m": {
+     "dead_balls": 1091,
+     "predicted": 158.9,
+     "observed": 162
+    },
+    "defense|other": {
+     "dead_balls": 24605,
+     "predicted": 137.7,
+     "observed": 141
+    },
+    "defense|q2_pre_warning": {
+     "dead_balls": 78,
+     "predicted": 1.9,
+     "observed": 5
+    },
+    "defense|q2_final_2m": {
+     "dead_balls": 2128,
+     "predicted": 299.6,
+     "observed": 336
+    },
+    "defense|q4_2m_to_5m": {
+     "dead_balls": 1667,
+     "predicted": 261.0,
+     "observed": 253
+    },
+    "defense|q4_final_2m": {
+     "dead_balls": 1185,
+     "predicted": 219.2,
+     "observed": 229
+    }
+   },
+   "delay": {
+    "defense|early": {
+     "observed_median": 1.3185000000000002,
+     "central_50": 0.5026455026455027,
+     "central_90": 0.9365079365079365,
+     "n": 378
+    },
+    "defense|late": {
+     "observed_median": 1.258500000000005,
+     "central_50": 0.5112107623318386,
+     "central_90": 0.9439461883408071,
+     "n": 446
+    },
+    "offense|early": {
+     "observed_median": 39.8365,
+     "central_50": 0.6164383561643836,
+     "central_90": 0.9178082191780822,
+     "n": 292
+    },
+    "offense|late": {
+     "observed_median": 1.5159999999999982,
+     "central_50": 0.49304174950298213,
+     "central_90": 0.9642147117296223,
+     "n": 503
+    }
+   }
+  },
+  "tempo": {
+   "other": {
+    "n": 18747,
+    "predicted": [
+     0.1182,
+     0.8818,
+     0.0
+    ],
+    "observed": [
+     0.1576,
+     0.8424,
+     0.0
+    ]
+   },
+   "q2_pre_warning": {
+    "n": 218,
+    "predicted": [
+     0.086,
+     0.0,
+     0.914
+    ],
+    "observed": [
+     0.0413,
+     0.0,
+     0.9587
+    ]
+   },
+   "q2_final_2m": {
+    "n": 545,
+    "predicted": [
+     0.6687,
+     0.3313,
+     0.0
+    ],
+    "observed": [
+     0.7229,
+     0.2771,
+     0.0
+    ]
+   },
+   "q4_2m_to_5m": {
+    "n": 1046,
+    "predicted": [
+     0.2751,
+     0.3639,
+     0.361
+    ],
+    "observed": [
+     0.3136,
+     0.3317,
+     0.3547
+    ]
+   },
+   "q4_final_2m": {
+    "n": 511,
+    "predicted": [
+     0.5215,
+     0.165,
+     0.3134
+    ],
+    "observed": [
+     0.5245,
+     0.1605,
+     0.3151
+    ]
+   }
+  }
+ },
+ "test": {
+  "season": 2025,
+  "events": {
+   "snap": 27573,
+   "other": 3924,
+   "timeout": 1890,
+   "expired": 736,
+   "warning": 408
+  },
+  "runoff": {
+   "n": 19916,
+   "observed_mean": 33.041643803976704,
+   "observed_median": 34.48000000000002,
+   "crps": {
+    "placeholder_30s": 6.1967295641695115,
+    "restart_only": 3.537245510367777,
+    "situational": 3.2461311277449423,
+    "observed_tempo": 2.7278229668255194
+   },
+   "situational_minus_placeholder": {
+    "point": -2.95059843642457,
+    "ci95": [
+     -3.0197,
+     -2.8758
+    ],
+    "games": 285
+   },
+   "situational_minus_restart_only": {
+    "point": -0.2911143826228339,
+    "ci95": [
+     -0.3219,
+     -0.2588
+    ],
+    "games": 285
+   },
+   "coverage": {
+    "central_50": 0.49357300662783693,
+    "central_90": 0.9015364531030328,
+    "n": 19916
+   },
+   "by_window": {
+    "other": {
+     "n": 18084,
+     "observed_median": 34.658500000000004,
+     "placeholder_30s": 5.856053140898032,
+     "restart_only": 3.1503694929316715,
+     "situational": 3.094336860524021,
+     "observed_tempo": 2.681097125578109,
+     "coverage": {
+      "central_50": 0.49767750497677504,
+      "central_90": 0.9051647865516479,
+      "n": 18084
+     }
+    },
+    "q2_pre_warning": {
+     "n": 18,
+     "observed_median": 24.939999999999998,
+     "placeholder_30s": 8.132555555555554,
+     "restart_only": 7.756583606604203,
+     "situational": 12.219579974318329,
+     "observed_tempo": 8.440985625071034,
+     "coverage": {
+      "central_50": 0.0,
+      "central_90": 0.6111111111111112,
+      "n": 18
+     }
+    },
+    "q2_final_2m": {
+     "n": 524,
+     "observed_median": 19.971500000000002,
+     "placeholder_30s": 10.37749427480916,
+     "restart_only": 9.170737132796924,
+     "situational": 5.54608715786706,
+     "observed_tempo": 3.17235798750486,
+     "coverage": {
+      "central_50": 0.47900763358778625,
+      "central_90": 0.8912213740458015,
+      "n": 524
+     }
+    },
+    "q4_2m_to_5m": {
+     "n": 825,
+     "observed_median": 34.774,
+     "placeholder_30s": 8.593639999999999,
+     "restart_only": 5.630960972617015,
+     "situational": 4.270551195484414,
+     "observed_tempo": 3.015253428127326,
+     "coverage": {
+      "central_50": 0.4290909090909091,
+      "central_90": 0.8448484848484848,
+      "n": 825
+     }
+    },
+    "q4_final_2m": {
+     "n": 465,
+     "observed_median": 24.823999999999998,
+     "placeholder_30s": 10.407,
+     "restart_only": 8.356714213752234,
+     "situational": 4.392801952510042,
+     "observed_tempo": 3.312955663298159,
+     "coverage": {
+      "central_50": 0.4838709677419355,
+      "central_90": 0.8838709677419355,
+      "n": 465
+     }
+    }
+   },
+   "by_tempo_observed": {
+    "hurry": {
+     "n": 3028,
+     "observed_median": 22.060000000000002,
+     "observed_tempo_crps": 3.965024326897868,
+     "coverage": {
+      "central_50": 0.4309775429326288,
+      "central_90": 0.8312417437252312,
+      "n": 3028
+     }
+    },
+    "normal": {
+     "n": 16454,
+     "observed_median": 35.19999999999999,
+     "observed_tempo_crps": 2.4997622854385826,
+     "coverage": {
+      "central_50": 0.5002431019812812,
+      "central_90": 0.9074389206272031,
+      "n": 16454
+     }
+    },
+    "drain": {
+     "n": 434,
+     "observed_median": 38.956500000000005,
+     "observed_tempo_crps": 2.742257836045752,
+     "coverage": {
+      "central_50": 0.5161290322580645,
+      "central_90": 0.8894009216589862,
+      "n": 434
+     }
+    }
+   }
+  },
+  "two_minute_warning": {
+   "n": 462,
+   "predicted": 0.8655984242771669,
+   "observed": 0.8398268398268398,
+   "by_quarter_and_seconds_above_2m": {
+    "Q2 (0, 10]": {
+     "n": 50,
+     "predicted": 0.9997,
+     "observed": 0.96
+    },
+    "Q2 (10, 20]": {
+     "n": 63,
+     "predicted": 0.9922,
+     "observed": 0.9841
+    },
+    "Q2 (20, 30]": {
+     "n": 45,
+     "predicted": 0.9273,
+     "observed": 0.9333
+    },
+    "Q2 (30, 40]": {
+     "n": 58,
+     "predicted": 0.7657,
+     "observed": 0.7931
+    },
+    "Q4 (0, 10]": {
+     "n": 73,
+     "predicted": 1.0,
+     "observed": 0.9726
+    },
+    "Q4 (10, 20]": {
+     "n": 53,
+     "predicted": 0.9726,
+     "observed": 0.9434
+    },
+    "Q4 (20, 30]": {
+     "n": 56,
+     "predicted": 0.8047,
+     "observed": 0.625
+    },
+    "Q4 (30, 40]": {
+     "n": 64,
+     "predicted": 0.4948,
+     "observed": 0.5312
+    }
+   }
+  },
+  "timeouts": {
+   "calls": {
+    "offense|other": {
+     "dead_balls": 23995,
+     "predicted": 339.3,
+     "observed": 341
+    },
+    "offense|q2_pre_warning": {
+     "dead_balls": 82,
+     "predicted": 1.6,
+     "observed": 1
+    },
+    "offense|q2_final_2m": {
+     "dead_balls": 1932,
+     "predicted": 368.9,
+     "observed": 374
+    },
+    "offense|q4_2m_to_5m": {
+     "dead_balls": 1659,
+     "predicted": 42.2,
+     "observed": 42
+    },
+    "offense|q4_final_2m": {
+     "dead_balls": 1010,
+     "predicted": 148.0,
+     "observed": 127
+    },
+    "defense|other": {
+     "dead_balls": 23982,
+     "predicted": 133.0,
+     "observed": 145
+    },
+    "defense|q2_pre_warning": {
+     "dead_balls": 82,
+     "predicted": 3.5,
+     "observed": 11
+    },
+    "defense|q2_final_2m": {
+     "dead_balls": 2080,
+     "predicted": 292.1,
+     "observed": 323
+    },
+    "defense|q4_2m_to_5m": {
+     "dead_balls": 1696,
+     "predicted": 255.2,
+     "observed": 272
+    },
+    "defense|q4_final_2m": {
+     "dead_balls": 1079,
+     "predicted": 216.5,
+     "observed": 246
+    }
+   },
+   "delay": {
+    "defense|early": {
+     "observed_median": 1.6065000000000111,
+     "central_50": 0.4791666666666667,
+     "central_90": 0.890625,
+     "n": 384
+    },
+    "defense|late": {
+     "observed_median": 1.086500000000001,
+     "central_50": 0.5357142857142857,
+     "central_90": 0.9684873949579832,
+     "n": 476
+    },
+    "offense|early": {
+     "observed_median": 40.120000000000005,
+     "central_50": 0.5374149659863946,
+     "central_90": 0.9387755102040817,
+     "n": 294
+    },
+    "offense|late": {
+     "observed_median": 1.7609999999999992,
+     "central_50": 0.5317796610169492,
+     "central_90": 0.9745762711864406,
+     "n": 472
+    }
+   }
+  },
+  "tempo": {
+   "other": {
+    "n": 18099,
+    "predicted": [
+     0.1188,
+     0.8812,
+     0.0
+    ],
+    "observed": [
+     0.1216,
+     0.8784,
+     0.0
+    ]
+   },
+   "q2_pre_warning": {
+    "n": 216,
+    "predicted": [
+     0.0868,
+     0.0,
+     0.9132
+    ],
+    "observed": [
+     0.0417,
+     0.0,
+     0.9583
+    ]
+   },
+   "q2_final_2m": {
+    "n": 524,
+    "predicted": [
+     0.6702,
+     0.3298,
+     0.0
+    ],
+    "observed": [
+     0.6317,
+     0.3683,
+     0.0
+    ]
+   },
+   "q4_2m_to_5m": {
+    "n": 1020,
+    "predicted": [
+     0.2764,
+     0.3767,
+     0.3469
+    ],
+    "observed": [
+     0.2559,
+     0.398,
+     0.3461
+    ]
+   },
+   "q4_final_2m": {
+    "n": 465,
+    "predicted": [
+     0.4884,
+     0.1523,
+     0.3593
+    ],
+    "observed": [
+     0.4882,
+     0.1484,
+     0.3634
+    ]
+   }
+  }
+ }
+}

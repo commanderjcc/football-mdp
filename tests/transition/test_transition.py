@@ -9,6 +9,8 @@ from football_transition.core.rules import GameState, UnsupportedTransitionError
 from football_transition.kicking import KickoffEndpoint, KickoffTransition, PuntTransition
 from football_transition.transition import (
     DRIVE_RESULTS,
+    BetweenPlayClock,
+    ClockDecision,
     EmpiricalScrimmageKernel,
     Models,
     TryModel,
@@ -16,7 +18,6 @@ from football_transition.transition import (
     field_goal_outcome,
     kickoff_outcome,
     punt_outcome,
-    runoff,
     simulate_drive,
     step,
 )
@@ -211,14 +212,14 @@ def test_kneel_at_own_goal_line_is_safety(start, models):
     assert (result.state.phase, result.state.offense, result.state.yardline_100) == ("free_kick", "A", 80.0)
 
 
-def test_kneel_spike_and_runoff(models):
+def test_kneel_spike_and_clock(models):
     rng = np.random.default_rng(5)
     kneel = step(scrimmage(70.0), "kneel", "balanced_zone", rng, kernel=None, models=models)
     assert kneel.state.yardline_100 == 71.0 and kneel.state.clock_restart == "running"
     spike = step(scrimmage(70.0), "spike", "balanced_zone", rng, kernel=None, models=models)
     assert spike.state.down == 2 and spike.state.clock_restart == "snap" and spike.elapsed_seconds == 1.0
-    ran = runoff(replace(kneel.state, seconds_remaining=20.0))
-    assert ran.phase == "period_end" and ran.resume_phase == "scrimmage"
+    ran = models.clock.advance(replace(kneel.state, seconds_remaining=20.0), ClockDecision("drain"), rng)
+    assert ran.state.phase == "period_end" and ran.state.resume_phase == "scrimmage"
 
 
 @needs_data
@@ -258,7 +259,7 @@ def test_live_foul_event_metadata_and_drive_classification(family, expected_offe
     rng = np.random.default_rng(42)
     kernel = Kernel()
     state = scrimmage(40, down=4, yards_to_go=4)
-    models = SimpleNamespace(penalty=Penalty(family))
+    models = SimpleNamespace(penalty=Penalty(family), clock=BetweenPlayClock.load())
     result = step(state, "short", "balanced_zone", rng, kernel=kernel, models=models)
     assert result.info["accepted"] is True
     assert result.info["sampled_event"] == "interception"

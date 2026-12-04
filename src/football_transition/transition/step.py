@@ -2,7 +2,7 @@
 
 ``step`` returns the next ``GameState`` after the play's *live* game-clock
 time. Time between the dead ball and the next snap belongs to the separate
-clock model; see ``drive.simulate_drive`` for a placeholder.
+clock model, ``clock.BetweenPlayClock`` (``Models.clock``).
 
 Composition notes and known approximations:
 
@@ -33,6 +33,7 @@ from football_transition.kicking import FieldGoalModel, KickoffModel, PuntModel
 from football_transition.mdp_optimized.weather.nflverse_game_weather import GameWeather
 from football_transition.penalty import PenaltyModel, PresnapFoul, resolve_snap
 
+from .clock import BetweenPlayClock
 from .kernel import ScrimmageKernel, legal_outcome
 from .special_teams import (
     KICK_TIMING_FALLBACK_SECONDS,
@@ -66,6 +67,7 @@ class Models:
     game_date: date = date(2025, 9, 7)  # must follow the kicking models' history cutoffs
     weather: GameWeather | None = None
     kickoff_rules: str = "dynamic_2024"
+    clock: BetweenPlayClock = field(default_factory=BetweenPlayClock.load)  # dead ball to next snap
 
     def __post_init__(self) -> None:
         if not self.try_probabilities:

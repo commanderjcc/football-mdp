@@ -3,23 +3,21 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 import numpy as np
 
 from football_transition.core.rules import GameState, advance_period
 
+from .clock import ClockDecision, EmpiricalClockPolicy
 from .kernel import ScrimmageKernel
 from .step import Models, step
 
 # Mean call allocations (p_*) over data/dataset/scrimmage.parquet, 2021–2025.
 OFFENSE_CALL_FREQUENCY = {"run": 0.403, "screen": 0.045, "short": 0.361, "deep": 0.191}
 DEFENSE_CALL_FREQUENCY = {"prevent": 0.008, "aggressive": 0.353, "balanced_man": 0.142, "balanced_zone": 0.497}
-# PLACEHOLDER for the separate between-play clock model: seconds of dead-ball
-# runoff after a play that leaves the clock running (or restarting on the ready signal).
-BETWEEN_PLAY_RUNOFF = 30.0
-
 Policy = Callable[[GameState, np.random.Generator], tuple[str, str]]
+ClockPolicy = Callable[[GameState, np.random.Generator], ClockDecision]
 DRIVE_RESULTS = ("touchdown", "field_goal", "punt", "turnover", "downs", "other")
 
 
@@ -42,16 +40,6 @@ def baseline_policy(state: GameState, rng: np.random.Generator) -> tuple[str, st
         if not (state.yards_to_go <= 1 and state.yardline_100 <= 60):
             return "punt", defense
     return _draw(OFFENSE_CALL_FREQUENCY, rng), defense
-
-
-def runoff(state: GameState, seconds: float = BETWEEN_PLAY_RUNOFF) -> GameState:
-    """Placeholder between-play clock: deduct ``seconds`` unless the clock waits for the snap."""
-    if state.phase != "scrimmage" or state.clock_restart == "snap":
-        return state
-    remaining = max(state.seconds_remaining - seconds, 0.0)
-    if remaining == 0:
-        return replace(state, seconds_remaining=0.0, phase="period_end", resume_phase="scrimmage")
-    return replace(state, seconds_remaining=remaining)
 
 
 @dataclass(frozen=True)
@@ -97,15 +85,18 @@ def simulate_drive(
     *,
     kernel: ScrimmageKernel,
     models: Models,
-    between_play_runoff: float = BETWEEN_PLAY_RUNOFF,
+    clock_policy: ClockPolicy | None = None,
     max_plays: int = 200,
 ) -> DriveResult:
     """Step a scrimmage possession until a score, possession change or end of half.
 
     Q1/Q3 period ends are advanced in place; Q2/Q4 ends finish the drive.
+    Between plays, ``models.clock`` runs the clock to the next snap using the
+    tempo and timeout decisions of ``clock_policy`` (default: observed behaviour).
     """
     if state.phase != "scrimmage":
         raise ValueError("simulate_drive starts from a scrimmage state")
+    clock_policy = clock_policy or EmpiricalClockPolicy(models.clock)
     live = runoff_total = 0.0
     for plays in range(1, max_plays + 1):
         action, defense_call = policy(state, rng)
@@ -115,9 +106,9 @@ def simulate_drive(
         label = _classify(state, after, action, result.info["event"])
         if label is not None:
             return DriveResult(*label, plays, after, live, runoff_total)
-        ran = runoff(after, between_play_runoff)
-        runoff_total += after.seconds_remaining - ran.seconds_remaining
-        state = ran
+        ran = models.clock.advance(after, clock_policy(after, rng), rng)
+        runoff_total += ran.runoff_seconds
+        state = ran.state
         if state.phase == "period_end":
             if state.quarter in {2, 4}:
                 return DriveResult("other", "end_of_half", plays, state, live, runoff_total)

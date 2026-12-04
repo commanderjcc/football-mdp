@@ -287,9 +287,10 @@ correction.
 A kneel loses one yard. A kneel from the offense's own 1-yard line or closer
 results in a safety.
 
-* **Between-play clock** is a 30 s placeholder (`transition/drive.py`). The
-  separate runoff model (huddle, hurry-up, timeouts) belongs to the controller
-  and is not built.
+* **Between-play clock** (`transition/clock.py`) moves the dead ball to the next
+  snap: empirical runoff by restart and tempo, timeouts, the two-minute warning and
+  period ends. `simulate_drive` replays observed tempo and timeout behaviour; see
+  [the clock report](../reports/between-play-clock/results.md).
 * **Overtime** is not supported by the rules engine.
 * **Rules-engine gaps** found while composing the special-teams models: a safety
   by the kicking team on a punt or kickoff, a live foul on the last play of a

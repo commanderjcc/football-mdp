@@ -29,6 +29,7 @@ class GameState:
     ``offense`` means the team choosing the next action; on a kickoff it is
     the kicking team. Scores always follow their named teams when possession
     changes. ``seconds_remaining`` is the clock *within* ``quarter``.
+    Timeout counts follow their teams too; each team gets three per half.
     """
 
     offense: str
@@ -43,6 +44,8 @@ class GameState:
     phase: Phase = "scrimmage"
     clock_restart: ClockRestart = "snap"
     resume_phase: Phase | None = None
+    offense_timeouts: int = 3
+    defense_timeouts: int = 3
 
     def __post_init__(self) -> None:
         if not self.offense or not self.defense or self.offense == self.defense:
@@ -63,6 +66,8 @@ class GameState:
             raise ValueError(f"Unknown phase: {self.phase}")
         if self.clock_restart not in {"running", "ready", "snap"}:
             raise ValueError(f"Unknown clock restart: {self.clock_restart}")
+        if not {self.offense_timeouts, self.defense_timeouts} <= {0, 1, 2, 3}:
+            raise ValueError("Each team has 0..3 timeouts")
 
     @property
     def scores(self) -> dict[str, int]:
@@ -150,6 +155,8 @@ def _switch(state: GameState, yardline: float) -> GameState:
         defense=state.offense,
         offense_score=state.defense_score,
         defense_score=state.offense_score,
+        offense_timeouts=state.defense_timeouts,
+        defense_timeouts=state.offense_timeouts,
         yardline_100=yardline,
         down=1,
         yards_to_go=min(10.0, yardline),
@@ -318,6 +325,9 @@ def apply_outcome(
         restart = "snap" if protected else "ready"
     else:
         restart = "running"
+    # The two-minute warning stops the clock after a play that runs through 2:00 (Rule 4-3).
+    if state.quarter in {2, 4} and state.seconds_remaining > 120 >= current.seconds_remaining:
+        restart = "snap"
     current = replace(current, clock_restart=restart)
     return _end_period(_ordinary_down(current, _end_position(state, outcome), outcome.gain))
 
@@ -338,7 +348,8 @@ def advance_period(state: GameState, *, second_half_kicking_team: str | None = N
         if second_half_kicking_team not in {state.offense, state.defense}:
             raise ValueError("Supply the scheduled second-half kicking team")
         current = state if second_half_kicking_team == state.offense else _switch(state, 65.0)
-        return replace(_kickoff(current), quarter=3, seconds_remaining=900.0, resume_phase=None)
+        return replace(_kickoff(current), quarter=3, seconds_remaining=900.0, resume_phase=None,
+                       offense_timeouts=3, defense_timeouts=3)
     return replace(
         state, quarter=state.quarter + 1, seconds_remaining=900.0, phase=state.resume_phase, resume_phase=None
     )
