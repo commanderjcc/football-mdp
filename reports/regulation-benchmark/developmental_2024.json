@@ -1,0 +1,3327 @@
+{
+  "scope": "developmental: 2024 regular-season kickoff seeds; see README for component provenance",
+  "seed": 76,
+  "season": 2024,
+  "fit_seasons": [
+    2021,
+    2022,
+    2023
+  ],
+  "kernel_draws": [
+    2882,
+    2726,
+    312,
+    3909,
+    1617,
+    3218,
+    3936,
+    3793,
+    1882,
+    2257
+  ],
+  "batches": 4,
+  "seed_mode": "kickoff",
+  "kickoff": {
+    "training_games": 992,
+    "test_games": 147,
+    "evaluation": {
+      "attempts": 1438,
+      "games": 147,
+      "first_date": "2024-11-07",
+      "scores": {
+        "action_rules": {
+          "joint_log_loss": 2.0622960879280763,
+          "event_brier": 0.44910407951196324,
+          "by_action": {
+            "onside": {
+              "attempts": 26,
+              "joint_log_loss": 5.442532136035921,
+              "event_brier": 0.1514473201977708
+            },
+            "standard": {
+              "attempts": 1412,
+              "joint_log_loss": 2.000053781093229,
+              "event_brier": 0.4545850113406949
+            }
+          }
+        },
+        "location": {
+          "joint_log_loss": 2.1044638021703284,
+          "event_brier": 0.44940474299783617,
+          "by_action": {
+            "onside": {
+              "attempts": 26,
+              "joint_log_loss": 6.115781289508718,
+              "event_brier": 0.14985077917204664
+            },
+            "standard": {
+              "attempts": 1412,
+              "joint_log_loss": 2.030601015576279,
+              "event_brier": 0.45492060918726296
+            }
+          }
+        },
+        "location_weather": {
+          "joint_log_loss": 2.1017647833141826,
+          "event_brier": 0.4466724842596203,
+          "by_action": {
+            "onside": {
+              "attempts": 26,
+              "joint_log_loss": 6.122492790036447,
+              "event_brier": 0.15048555641099692
+            },
+            "standard": {
+              "attempts": 1412,
+              "joint_log_loss": 2.027728715201733,
+              "event_brier": 0.4521263512030085
+            }
+          }
+        },
+        "location_weather_history": {
+          "joint_log_loss": 2.099239713090108,
+          "event_brier": 0.44284011746496676,
+          "by_action": {
+            "onside": {
+              "attempts": 26,
+              "joint_log_loss": 6.122744412839078,
+              "event_brier": 0.1505020921669013
+            },
+            "standard": {
+              "attempts": 1412,
+              "joint_log_loss": 2.0251525160692347,
+              "event_brier": 0.44822311226507283
+            }
+          }
+        }
+      },
+      "timing": {
+        "coverage": {
+          "scored": 1432,
+          "period_end_censoring": 3,
+          "unsupported_event_cell": 1,
+          "review_aborted_or_penalty_narrative": 2
+        },
+        "scores": {
+          "action_rules": {
+            "attempts": 1432,
+            "joint_nll": 1.2479087817983907,
+            "crps_seconds": 1.4494386789511018,
+            "zero_time_brier": 0.22072879091102635,
+            "joint_endpoint_clock_nll": 3.3273664062702824,
+            "by_action": {
+              "onside": {
+                "attempts": 25,
+                "joint_nll": 1.1773059287151444,
+                "crps_seconds": 0.4069039548905927,
+                "zero_time_brier": 0.03305694802099959,
+                "joint_endpoint_clock_nll": 7.14950137441883
+              },
+              "standard": {
+                "attempts": 1407,
+                "joint_nll": 1.2491632745681713,
+                "crps_seconds": 1.4679627500964556,
+                "zero_time_brier": 0.2240634007704796,
+                "joint_endpoint_clock_nll": 3.259453560354353
+              }
+            }
+          },
+          "endpoint_context": {
+            "attempts": 1432,
+            "joint_nll": 0.6171198801066956,
+            "crps_seconds": 0.26141087869302787,
+            "zero_time_brier": 0.00041328069596363327,
+            "joint_endpoint_clock_nll": 2.696577504578588,
+            "by_action": {
+              "onside": {
+                "attempts": 25,
+                "joint_nll": 1.3736337501559044,
+                "crps_seconds": 0.39543491358869154,
+                "zero_time_brier": 0.023457099645653078,
+                "joint_endpoint_clock_nll": 7.345829195859591
+              },
+              "standard": {
+                "attempts": 1407,
+                "joint_nll": 0.6036779136879108,
+                "crps_seconds": 0.25902949925280644,
+                "zero_time_brier": 3.8311766017028976e-06,
+                "joint_endpoint_clock_nll": 2.613968199474092
+              }
+            }
+          }
+        },
+        "endpoint_context_minus_action_rules": {
+          "timing_log_loss_difference": -0.6307889016916952,
+          "game_bootstrap_95_interval": [
+            -0.6716321379123442,
+            -0.5925080958749355
+          ]
+        }
+      },
+      "full_minus_action_rules": {
+        "joint_log_loss_difference": 0.036943625162031916,
+        "game_bootstrap_95_interval": [
+          0.021997904690766824,
+          0.05198735602241639
+        ]
+      }
+    },
+    "events": {
+      "onside": {
+        "n": 26,
+        "events": {
+          "possession": 25,
+          "touchdown": 1
+        }
+      },
+      "standard": {
+        "n": 1412,
+        "events": {
+          "possession": 473,
+          "touchback": 936,
+          "touchdown": 3
+        }
+      }
+    }
+  },
+  "tries": {
+    "extra_point": {
+      "n": 1302,
+      "observed_success": 0.956221198156682,
+      "predicted_success": 0.945464079706345,
+      "outcomes": {
+        "good": 1245,
+        "failed": 44,
+        "blocked": 13
+      }
+    },
+    "two_point": {
+      "n": 148,
+      "observed_success": 0.40540540540540543,
+      "predicted_success": 0.509478672985782,
+      "outcomes": {
+        "failure": 88,
+        "success": 60
+      }
+    }
+  },
+  "paths": {
+    "cohort": {
+      "seeds": 2564,
+      "games": 272,
+      "excluded_kickoffs": {
+        "kick_penalty": 159,
+        "not_from_35": 23,
+        "overtime": 18,
+        "onside": 45,
+        "postseason": 146
+      },
+      "observed_status": {
+        "complete": 2129,
+        "half_end": 435
+      }
+    },
+    "simulation_flags": {},
+    "comparison": {
+      "seeds": 2564,
+      "simulations_per_seed": 40,
+      "continuous": {
+        "start0_yardline": {
+          "observed_n": 2550,
+          "observed_mean": 70.12627450980392,
+          "observed_mean_se": 0.10747874007436328,
+          "simulated_mean": 70.12928069608161,
+          "difference": 0.0030061862776875614,
+          "observed_quantiles": {
+            "0.1": 69.0,
+            "0.25": 70.0,
+            "0.5": 70.0,
+            "0.75": 70.0,
+            "0.9": 75.0
+          },
+          "simulated_quantiles": {
+            "0.1": 69.0,
+            "0.25": 70.0,
+            "0.5": 70.0,
+            "0.75": 70.0,
+            "0.9": 75.0
+          },
+          "pit_seeds": 2550,
+          "pit_mean": 0.4997302959779955,
+          "pit_deciles": [
+            250,
+            250,
+            256,
+            265,
+            276,
+            250,
+            250,
+            229,
+            237,
+            287
+          ],
+          "pit_ks": 0.02407335516259624,
+          "central_80_coverage": 0.7992156862745098,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 69.9332298136646,
+              "simulated_mean": 70.13831521739131
+            },
+            "2": {
+              "observed_mean": 70.2077519379845,
+              "simulated_mean": 70.15948710002324
+            },
+            "3": {
+              "observed_mean": 70.20621468926554,
+              "simulated_mean": 70.14420903954802
+            },
+            "4": {
+              "observed_mean": 70.15370705244123,
+              "simulated_mean": 70.0645219509994
+            }
+          }
+        },
+        "elapsed_seed_0": {
+          "observed_n": 2550,
+          "observed_mean": 1.88,
+          "observed_mean_se": 0.058508975202375135,
+          "simulated_mean": 1.851200799553191,
+          "difference": -0.028799200446808948,
+          "observed_quantiles": {
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 5.0,
+            "0.9": 6.0
+          },
+          "simulated_quantiles": {
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 5.0,
+            "0.9": 6.0
+          },
+          "pit_seeds": 2550,
+          "pit_mean": 0.4992521181409122,
+          "pit_deciles": [
+            278,
+            245,
+            270,
+            241,
+            268,
+            236,
+            246,
+            220,
+            248,
+            298
+          ],
+          "pit_ks": 0.018572041309052767,
+          "central_80_coverage": 0.9152941176470588,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 2.079192546583851,
+              "simulated_mean": 1.8638975155279502
+            },
+            "2": {
+              "observed_mean": 1.9410852713178295,
+              "simulated_mean": 1.810955295576044
+            },
+            "3": {
+              "observed_mean": 1.8799435028248588,
+              "simulated_mean": 1.8749646892655367
+            },
+            "4": {
+              "observed_mean": 1.576853526220615,
+              "simulated_mean": 1.8529531200649731
+            }
+          }
+        },
+        "start1_yardline": {
+          "observed_n": 2352,
+          "observed_mean": 70.71215986394557,
+          "observed_mean_se": 0.3123561055898032,
+          "simulated_mean": 71.44183373530298,
+          "difference": 0.7296738713574058,
+          "observed_quantiles": {
+            "0.1": 51.0,
+            "0.25": 67.0,
+            "0.5": 70.0,
+            "0.75": 80.0,
+            "0.9": 89.0
+          },
+          "simulated_quantiles": {
+            "0.1": 54.0,
+            "0.25": 69.0,
+            "0.5": 70.0,
+            "0.75": 80.0,
+            "0.9": 90.0
+          },
+          "pit_seeds": 2349,
+          "pit_mean": 0.4895431698806917,
+          "pit_deciles": [
+            265,
+            267,
+            230,
+            213,
+            231,
+            212,
+            215,
+            221,
+            246,
+            249
+          ],
+          "pit_ks": 0.03934653043848446,
+          "central_80_coverage": 0.7543635589612601,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 72.52950310559007,
+              "simulated_mean": 71.48660714285714
+            },
+            "2": {
+              "observed_mean": 70.3307392996109,
+              "simulated_mean": 71.18911850674324
+            },
+            "3": {
+              "observed_mean": 71.41666666666667,
+              "simulated_mean": 71.55505826271187
+            },
+            "4": {
+              "observed_mean": 67.68106995884774,
+              "simulated_mean": 71.47128789841928
+            }
+          }
+        },
+        "start1_yardline_after_kickoff": {
+          "observed_n": 957,
+          "observed_mean": 69.80459770114942,
+          "observed_mean_se": 0.23000159906680256,
+          "simulated_mean": 70.30178096757044,
+          "difference": 0.4971832664210183,
+          "observed_quantiles": {
+            "0.1": 67.60000000000001,
+            "0.25": 70.0,
+            "0.5": 70.0,
+            "0.75": 70.0,
+            "0.9": 76.0
+          },
+          "simulated_quantiles": {
+            "0.1": 69.0,
+            "0.25": 70.0,
+            "0.5": 70.0,
+            "0.75": 70.0,
+            "0.9": 75.0
+          },
+          "pit_seeds": 942,
+          "pit_mean": 0.501538321584943,
+          "pit_deciles": [
+            127,
+            58,
+            93,
+            99,
+            112,
+            79,
+            85,
+            85,
+            76,
+            128
+          ],
+          "pit_ks": 0.07484076433121019,
+          "central_80_coverage": 0.7515923566878981,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 70.34944237918215,
+              "simulated_mean": 70.25620673742502
+            },
+            "2": {
+              "observed_mean": 70.57416267942584,
+              "simulated_mean": 70.24171539961014
+            },
+            "3": {
+              "observed_mean": 70.9090909090909,
+              "simulated_mean": 70.35144927536231
+            },
+            "4": {
+              "observed_mean": 66.31318681318682,
+              "simulated_mean": 70.35249399839957
+            }
+          }
+        },
+        "start1_yardline_no_kickoff": {
+          "observed_n": 1395,
+          "observed_mean": 71.3347670250896,
+          "observed_mean_se": 0.5018545817435915,
+          "simulated_mean": 72.2180170479224,
+          "difference": 0.8832500228327973,
+          "observed_quantiles": {
+            "0.1": 44.0,
+            "0.25": 61.0,
+            "0.5": 76.0,
+            "0.75": 85.0,
+            "0.9": 92.0
+          },
+          "simulated_quantiles": {
+            "0.1": 44.0,
+            "0.25": 63.0,
+            "0.5": 77.0,
+            "0.75": 85.0,
+            "0.9": 94.0
+          },
+          "pit_seeds": 1392,
+          "pit_mean": 0.48718547028565573,
+          "pit_deciles": [
+            165,
+            150,
+            140,
+            122,
+            125,
+            129,
+            144,
+            144,
+            140,
+            133
+          ],
+          "pit_ks": 0.04058908045977012,
+          "central_80_coverage": 0.7607758620689655,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 74.09333333333333,
+              "simulated_mean": 72.3798324958124
+            },
+            "2": {
+              "observed_mean": 70.1639344262295,
+              "simulated_mean": 71.80662375063527
+            },
+            "3": {
+              "observed_mean": 71.78345498783455,
+              "simulated_mean": 72.38912302725969
+            },
+            "4": {
+              "observed_mean": 68.5,
+              "simulated_mean": 72.18237687547682
+            }
+          }
+        },
+        "elapsed_0_1": {
+          "observed_n": 2352,
+          "observed_mean": 184.18664965986395,
+          "observed_mean_se": 2.368934766843412,
+          "simulated_mean": 173.21801367056025,
+          "difference": -10.968635989303692,
+          "observed_quantiles": {
+            "0.1": 57.0,
+            "0.25": 94.0,
+            "0.5": 156.0,
+            "0.75": 261.0,
+            "0.9": 349.0
+          },
+          "simulated_quantiles": {
+            "0.1": 55.30444851812433,
+            "0.25": 92.38840486119994,
+            "0.5": 153.62127296971053,
+            "0.75": 241.93577066385626,
+            "0.9": 321.6324249656901
+          },
+          "pit_seeds": 2349,
+          "pit_mean": 0.5289748633417265,
+          "pit_deciles": [
+            211,
+            208,
+            282,
+            177,
+            203,
+            259,
+            198,
+            176,
+            246,
+            389
+          ],
+          "pit_ks": 0.07155412735687117,
+          "central_80_coverage": 0.7232865048957003,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 201.6413043478261,
+              "simulated_mean": 186.08614477348104
+            },
+            "2": {
+              "observed_mean": 161.44747081712063,
+              "simulated_mean": 161.77826066636445
+            },
+            "3": {
+              "observed_mean": 201.11581920903956,
+              "simulated_mean": 183.47546338868568
+            },
+            "4": {
+              "observed_mean": 160.44444444444446,
+              "simulated_mean": 152.54491650063383
+            }
+          }
+        },
+        "start2_yardline": {
+          "observed_n": 2129,
+          "observed_mean": 70.3273837482386,
+          "observed_mean_se": 0.3137111145686946,
+          "simulated_mean": 70.15977000659817,
+          "difference": -0.1676137416404373,
+          "observed_quantiles": {
+            "0.1": 53.0,
+            "0.25": 68.0,
+            "0.5": 70.0,
+            "0.75": 79.0,
+            "0.9": 88.0
+          },
+          "simulated_quantiles": {
+            "0.1": 52.0,
+            "0.25": 67.0,
+            "0.5": 70.0,
+            "0.75": 79.0,
+            "0.9": 89.0
+          },
+          "pit_seeds": 2122,
+          "pit_mean": 0.5034971002522284,
+          "pit_deciles": [
+            205,
+            195,
+            223,
+            197,
+            246,
+            214,
+            198,
+            191,
+            230,
+            223
+          ],
+          "pit_ks": 0.02191328934967012,
+          "central_80_coverage": 0.7799245994344958,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 71.88198757763975,
+              "simulated_mean": 70.39401203416149
+            },
+            "2": {
+              "observed_mean": 69.47560975609755,
+              "simulated_mean": 69.99123919120993
+            },
+            "3": {
+              "observed_mean": 70.82203389830508,
+              "simulated_mean": 70.29979696327683
+            },
+            "4": {
+              "observed_mean": 67.59673024523161,
+              "simulated_mean": 69.67910907793134
+            }
+          }
+        },
+        "start2_yardline_after_kickoff": {
+          "observed_n": 974,
+          "observed_mean": 69.91375770020534,
+          "observed_mean_se": 0.19770946852394727,
+          "simulated_mean": 70.31801706669711,
+          "difference": 0.40425936649177174,
+          "observed_quantiles": {
+            "0.1": 68.0,
+            "0.25": 70.0,
+            "0.5": 70.0,
+            "0.75": 70.0,
+            "0.9": 75.0
+          },
+          "simulated_quantiles": {
+            "0.1": 69.0,
+            "0.25": 70.0,
+            "0.5": 70.0,
+            "0.75": 70.0,
+            "0.9": 75.0
+          },
+          "pit_seeds": 959,
+          "pit_mean": 0.4926045075245918,
+          "pit_deciles": [
+            116,
+            74,
+            116,
+            90,
+            110,
+            87,
+            80,
+            94,
+            70,
+            122
+          ],
+          "pit_ks": 0.06517205422314912,
+          "central_80_coverage": 0.7559958289885297,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 70.58802816901408,
+              "simulated_mean": 70.41426737575647
+            },
+            "2": {
+              "observed_mean": 69.68,
+              "simulated_mean": 70.28162055335969
+            },
+            "3": {
+              "observed_mean": 70.57446808510639,
+              "simulated_mean": 70.25014553014553
+            },
+            "4": {
+              "observed_mean": 67.66459627329192,
+              "simulated_mean": 70.31593770709078
+            }
+          }
+        },
+        "start2_yardline_no_kickoff": {
+          "observed_n": 1155,
+          "observed_mean": 70.67619047619047,
+          "observed_mean_se": 0.553619163464814,
+          "simulated_mean": 70.04850199666888,
+          "difference": -0.6276884795215949,
+          "observed_quantiles": {
+            "0.1": 44.0,
+            "0.25": 60.0,
+            "0.5": 75.0,
+            "0.75": 84.0,
+            "0.9": 91.0
+          },
+          "simulated_quantiles": {
+            "0.1": 42.0,
+            "0.25": 59.0,
+            "0.5": 74.0,
+            "0.75": 84.0,
+            "0.9": 94.0
+          },
+          "pit_seeds": 1147,
+          "pit_mean": 0.5085064528610983,
+          "pit_deciles": [
+            132,
+            99,
+            108,
+            114,
+            97,
+            104,
+            121,
+            124,
+            125,
+            123
+          ],
+          "pit_ks": 0.03666085440278988,
+          "central_80_coverage": 0.7497820401046208,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 72.90277777777777,
+              "simulated_mean": 70.37914029890939
+            },
+            "2": {
+              "observed_mean": 69.28095238095239,
+              "simulated_mean": 69.80183156085509
+            },
+            "3": {
+              "observed_mean": 71.03693931398416,
+              "simulated_mean": 70.33643755753299
+            },
+            "4": {
+              "observed_mean": 67.54368932038835,
+              "simulated_mean": 69.26909333333333
+            }
+          }
+        },
+        "elapsed_1_2": {
+          "observed_n": 2129,
+          "observed_mean": 186.98403006106153,
+          "observed_mean_se": 2.585787699954163,
+          "simulated_mean": 170.39212011820433,
+          "difference": -16.5919099428572,
+          "observed_quantiles": {
+            "0.1": 55.0,
+            "0.25": 95.0,
+            "0.5": 158.0,
+            "0.75": 265.0,
+            "0.9": 363.0
+          },
+          "simulated_quantiles": {
+            "0.1": 51.93051455031939,
+            "0.25": 89.64850787875702,
+            "0.5": 146.6075461724879,
+            "0.75": 237.40217229551226,
+            "0.9": 323.31587253301524
+          },
+          "pit_seeds": 2122,
+          "pit_mean": 0.5373818594506771,
+          "pit_deciles": [
+            182,
+            178,
+            226,
+            164,
+            207,
+            236,
+            195,
+            161,
+            208,
+            365
+          ],
+          "pit_ks": 0.07313854853911406,
+          "central_80_coverage": 0.7290292177191329,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 211.38819875776397,
+              "simulated_mean": 183.76287921317044
+            },
+            "2": {
+              "observed_mean": 153.64634146341464,
+              "simulated_mean": 148.03763418460485
+            },
+            "3": {
+              "observed_mean": 201.75141242937852,
+              "simulated_mean": 184.37496477345454
+            },
+            "4": {
+              "observed_mean": 152.91553133514986,
+              "simulated_mean": 144.65786752081806
+            }
+          }
+        },
+        "points_for": {
+          "observed_n": 2564,
+          "observed_mean": 2.1322152886115444,
+          "observed_mean_se": 0.05892344691132972,
+          "simulated_mean": 2.0799629485179407,
+          "difference": -0.05225234009360369,
+          "observed_quantiles": {
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 3.0,
+            "0.9": 7.0
+          },
+          "simulated_quantiles": {
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 3.0,
+            "0.9": 7.0
+          },
+          "pit_seeds": 2564,
+          "pit_mean": 0.5036278560796117,
+          "pit_deciles": [
+            260,
+            252,
+            284,
+            243,
+            245,
+            237,
+            246,
+            239,
+            255,
+            303
+          ],
+          "pit_ks": 0.021416425786939253,
+          "central_80_coverage": 0.9652886115444618,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 2.3664596273291925,
+              "simulated_mean": 2.3763198757763977
+            },
+            "2": {
+              "observed_mean": 1.8003048780487805,
+              "simulated_mean": 1.6778963414634147
+            },
+            "3": {
+              "observed_mean": 2.3997175141242937,
+              "simulated_mean": 2.295550847457627
+            },
+            "4": {
+              "observed_mean": 1.9118705035971224,
+              "simulated_mean": 1.9365557553956834
+            }
+          }
+        },
+        "points_against": {
+          "observed_n": 2564,
+          "observed_mean": 2.0600624024961,
+          "observed_mean_se": 0.05620671580502606,
+          "simulated_mean": 1.8483716848673948,
+          "difference": -0.21169071762870506,
+          "observed_quantiles": {
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 3.0,
+            "0.9": 7.0
+          },
+          "simulated_quantiles": {
+            "0.1": 0.0,
+            "0.25": 0.0,
+            "0.5": 0.0,
+            "0.75": 3.0,
+            "0.9": 7.0
+          },
+          "pit_seeds": 2564,
+          "pit_mean": 0.5241553485308859,
+          "pit_deciles": [
+            222,
+            252,
+            232,
+            246,
+            216,
+            280,
+            273,
+            263,
+            269,
+            311
+          ],
+          "pit_ks": 0.0463315633867577,
+          "central_80_coverage": 0.9738689547581904,
+          "by_seed_quarter": {
+            "1": {
+              "observed_mean": 2.277950310559006,
+              "simulated_mean": 2.26152950310559
+            },
+            "2": {
+              "observed_mean": 1.8079268292682926,
+              "simulated_mean": 1.3004573170731708
+            },
+            "3": {
+              "observed_mean": 2.3954802259887007,
+              "simulated_mean": 2.2636299435028246
+            },
+            "4": {
+              "observed_mean": 1.6780575539568345,
+              "simulated_mean": 1.4875
+            }
+          }
+        }
+      },
+      "categorical": {
+        "status": {
+          "observed": {
+            "complete": 0.8303432137285491,
+            "half_end": 0.16965678627145087
+          },
+          "observed_se": {
+            "complete": 0.00741234163799167,
+            "half_end": 0.00741234163799167
+          },
+          "simulated": {
+            "complete": 0.8275351014040562,
+            "half_end": 0.17246489859594383
+          },
+          "seed_log_score": -0.13292189676694083,
+          "pooled_simulated_log_score": -0.45536939453280484
+        },
+        "result0": {
+          "observed": {
+            "None": 0.00546021840873635,
+            "downs": 0.06357254290171607,
+            "field_goal": 0.15288611544461778,
+            "other": 0.08853354134165367,
+            "punt": 0.3459438377535101,
+            "touchdown": 0.2265990639625585,
+            "turnover": 0.11700468018720749
+          },
+          "observed_se": {
+            "None": 0.0014553152383340055,
+            "downs": 0.004818510957889067,
+            "field_goal": 0.007107157055765477,
+            "other": 0.0056100309021912785,
+            "punt": 0.009394016311595,
+            "touchdown": 0.008267465514124803,
+            "turnover": 0.006347779133096918
+          },
+          "simulated": {
+            "None": 0.004904446177847114,
+            "downs": 0.04971723868954758,
+            "field_goal": 0.1375682527301092,
+            "other": 0.11187597503900155,
+            "punt": 0.36936427457098286,
+            "touchdown": 0.22079758190327614,
+            "turnover": 0.10577223088923557
+          },
+          "seed_log_score": -1.6210538176377496,
+          "pooled_simulated_log_score": -1.6667088365824443
+        },
+        "result1": {
+          "observed": {
+            "None": 0.08268330733229329,
+            "downs": 0.035491419656786274,
+            "field_goal": 0.17121684867394696,
+            "other": 0.09321372854914196,
+            "punt": 0.3159126365054602,
+            "touchdown": 0.2125585023400936,
+            "turnover": 0.08892355694227769
+          },
+          "observed_se": {
+            "None": 0.005438881014070199,
+            "downs": 0.003653892139109762,
+            "field_goal": 0.007439344939020347,
+            "other": 0.005741606142160582,
+            "punt": 0.009180794633049971,
+            "touchdown": 0.008079591048230226,
+            "turnover": 0.005621171186522848
+          },
+          "simulated": {
+            "None": 0.09442277691107644,
+            "downs": 0.04492979719188767,
+            "field_goal": 0.12616029641185647,
+            "other": 0.10344188767550702,
+            "punt": 0.33406786271450856,
+            "touchdown": 0.20166731669266771,
+            "turnover": 0.09531006240249609
+          },
+          "seed_log_score": -1.5221822134616998,
+          "pooled_simulated_log_score": -1.7669109914472054
+        },
+        "start1_same_team": {
+          "observed": {
+            "False": 0.8997659906396256,
+            "None": 0.08268330733229329,
+            "True": 0.017550702028081122
+          },
+          "observed_se": {
+            "False": 0.005930800665993582,
+            "None": 0.005438881014070199,
+            "True": 0.002593243567848017
+          },
+          "simulated": {
+            "False": 0.8858521840873635,
+            "None": 0.09442277691107644,
+            "True": 0.01972503900156006
+          },
+          "seed_log_score": -0.18633081301179852,
+          "pooled_simulated_log_score": -0.3730894450970636
+        },
+        "start1_after_kickoff": {
+          "observed": {
+            "False": 0.5440717628705148,
+            "None": 0.08268330733229329,
+            "True": 0.37324492979719187
+          },
+          "observed_se": {
+            "False": 0.009835973004457514,
+            "None": 0.005438881014070199,
+            "True": 0.009551836412571553
+          },
+          "simulated": {
+            "False": 0.5387675507020281,
+            "None": 0.09442277691107644,
+            "True": 0.3668096723868955
+          },
+          "seed_log_score": -0.7180413866555633,
+          "pooled_simulated_log_score": -0.9059553645940501
+        }
+      }
+    },
+    "batch_statistics": [
+      {
+        "draw": 2882,
+        "batch": 0,
+        "start1_yardline": 71.59801809564843,
+        "elapsed_0_1": 173.1658984911618,
+        "elapsed_1_2": 168.81088430887866,
+        "points_for": 2.0066302652106085,
+        "points_against": 1.8404836193447738,
+        "result0_touchdown": 0.21645865834633385,
+        "result0_downs": 0.054602184087363496
+      },
+      {
+        "draw": 2882,
+        "batch": 1,
+        "start1_yardline": 71.17055267702936,
+        "elapsed_0_1": 172.35866656599384,
+        "elapsed_1_2": 170.1739618745351,
+        "points_for": 2.000780031201248,
+        "points_against": 1.8525741029641185,
+        "result0_touchdown": 0.2078783151326053,
+        "result0_downs": 0.049531981279251174
+      },
+      {
+        "draw": 2882,
+        "batch": 2,
+        "start1_yardline": 71.20799312419425,
+        "elapsed_0_1": 176.8056407581513,
+        "elapsed_1_2": 168.4528212445539,
+        "points_for": 2.155616224648986,
+        "points_against": 1.8541341653666146,
+        "result0_touchdown": 0.2312792511700468,
+        "result0_downs": 0.0530421216848674
+      },
+      {
+        "draw": 2882,
+        "batch": 3,
+        "start1_yardline": 71.60554600171969,
+        "elapsed_0_1": 176.59676211430948,
+        "elapsed_1_2": 173.68358278264847,
+        "points_for": 2.1107644305772233,
+        "points_against": 1.8693447737909517,
+        "result0_touchdown": 0.22581903276131046,
+        "result0_downs": 0.04719188767550702
+      },
+      {
+        "draw": 2726,
+        "batch": 0,
+        "start1_yardline": 71.3451403887689,
+        "elapsed_0_1": 170.41557983650546,
+        "elapsed_1_2": 172.34923233382605,
+        "points_for": 2.108034321372855,
+        "points_against": 1.8837753510140405,
+        "result0_touchdown": 0.22386895475819032,
+        "result0_downs": 0.040171606864274574
+      },
+      {
+        "draw": 2726,
+        "batch": 1,
+        "start1_yardline": 71.40924805531547,
+        "elapsed_0_1": 170.5665423586224,
+        "elapsed_1_2": 172.11679025596283,
+        "points_for": 2.0444617784711387,
+        "points_against": 1.78393135725429,
+        "result0_touchdown": 0.21918876755070202,
+        "result0_downs": 0.052652106084243366
+      },
+      {
+        "draw": 2726,
+        "batch": 2,
+        "start1_yardline": 71.13331892826275,
+        "elapsed_0_1": 173.58870431643894,
+        "elapsed_1_2": 171.81006745893075,
+        "points_for": 2.0249609984399375,
+        "points_against": 1.8319032761310452,
+        "result0_touchdown": 0.2109984399375975,
+        "result0_downs": 0.05382215288611544
+      },
+      {
+        "draw": 2726,
+        "batch": 3,
+        "start1_yardline": 71.04155900086133,
+        "elapsed_0_1": 174.46886204370054,
+        "elapsed_1_2": 169.07619263953683,
+        "points_for": 2.090483619344774,
+        "points_against": 1.8853354134165368,
+        "result0_touchdown": 0.22425897035881434,
+        "result0_downs": 0.05070202808112324
+      },
+      {
+        "draw": 312,
+        "batch": 0,
+        "start1_yardline": 71.50560828300259,
+        "elapsed_0_1": 171.20802981853842,
+        "elapsed_1_2": 171.24481119361732,
+        "points_for": 2.0261310452418098,
+        "points_against": 1.9344773790951637,
+        "result0_touchdown": 0.21177847113884554,
+        "result0_downs": 0.05031201248049922
+      },
+      {
+        "draw": 312,
+        "batch": 1,
+        "start1_yardline": 71.45058264997841,
+        "elapsed_0_1": 174.91939315055447,
+        "elapsed_1_2": 166.367647910044,
+        "points_for": 2.112714508580343,
+        "points_against": 1.813182527301092,
+        "result0_touchdown": 0.22776911076443057,
+        "result0_downs": 0.0514820592823713
+      },
+      {
+        "draw": 312,
+        "batch": 2,
+        "start1_yardline": 71.97491349480968,
+        "elapsed_0_1": 175.88829045452945,
+        "elapsed_1_2": 170.87587794362923,
+        "points_for": 2.0510920436817472,
+        "points_against": 1.7550702028081124,
+        "result0_touchdown": 0.21489859594383776,
+        "result0_downs": 0.04875195007800312
+      },
+      {
+        "draw": 312,
+        "batch": 3,
+        "start1_yardline": 72.03861003861005,
+        "elapsed_0_1": 172.9858193883913,
+        "elapsed_1_2": 171.58655214530964,
+        "points_for": 2.1454758190327614,
+        "points_against": 1.826833073322933,
+        "result0_touchdown": 0.23478939157566303,
+        "result0_downs": 0.05694227769110764
+      },
+      {
+        "draw": 3909,
+        "batch": 0,
+        "start1_yardline": 71.62101293103449,
+        "elapsed_0_1": 172.79782813143814,
+        "elapsed_1_2": 172.44510007614528,
+        "points_for": 2.1146645865834635,
+        "points_against": 1.7874414976599065,
+        "result0_touchdown": 0.23010920436817472,
+        "result0_downs": 0.0514820592823713
+      },
+      {
+        "draw": 3909,
+        "batch": 1,
+        "start1_yardline": 71.29188255613126,
+        "elapsed_0_1": 174.54640342533457,
+        "elapsed_1_2": 167.71615477867078,
+        "points_for": 2.216848673946958,
+        "points_against": 1.890405616224649,
+        "result0_touchdown": 0.23985959438377535,
+        "result0_downs": 0.044851794071762874
+      },
+      {
+        "draw": 3909,
+        "batch": 2,
+        "start1_yardline": 71.19701557093425,
+        "elapsed_0_1": 175.29896255188967,
+        "elapsed_1_2": 167.11027669367968,
+        "points_for": 2.1314352574102964,
+        "points_against": 1.8755850234009361,
+        "result0_touchdown": 0.2328393135725429,
+        "result0_downs": 0.05694227769110764
+      },
+      {
+        "draw": 3909,
+        "batch": 3,
+        "start1_yardline": 71.57447266465778,
+        "elapsed_0_1": 179.4526107202075,
+        "elapsed_1_2": 172.1497666032544,
+        "points_for": 2.2086583463338534,
+        "points_against": 1.8549141965678626,
+        "result0_touchdown": 0.2375195007800312,
+        "result0_downs": 0.0483619344773791
+      },
+      {
+        "draw": 1617,
+        "batch": 0,
+        "start1_yardline": 70.87242268041237,
+        "elapsed_0_1": 174.13280197890563,
+        "elapsed_1_2": 169.41129325366728,
+        "points_for": 2.0588923556942276,
+        "points_against": 1.9251170046801873,
+        "result0_touchdown": 0.21762870514820593,
+        "result0_downs": 0.05499219968798752
+      },
+      {
+        "draw": 1617,
+        "batch": 1,
+        "start1_yardline": 71.70240653201547,
+        "elapsed_0_1": 172.7491776578653,
+        "elapsed_1_2": 169.9275149903458,
+        "points_for": 2.0709828393135727,
+        "points_against": 1.796801872074883,
+        "result0_touchdown": 0.22113884555382216,
+        "result0_downs": 0.04719188767550702
+      },
+      {
+        "draw": 1617,
+        "batch": 2,
+        "start1_yardline": 71.30320512820512,
+        "elapsed_0_1": 170.2113423016916,
+        "elapsed_1_2": 169.7557287818153,
+        "points_for": 2.068642745709828,
+        "points_against": 1.906786271450858,
+        "result0_touchdown": 0.22269890795631825,
+        "result0_downs": 0.042901716068642744
+      },
+      {
+        "draw": 1617,
+        "batch": 3,
+        "start1_yardline": 71.36166092943202,
+        "elapsed_0_1": 172.17923096759657,
+        "elapsed_1_2": 167.03074413943918,
+        "points_for": 2.030421216848674,
+        "points_against": 1.8365834633385336,
+        "result0_touchdown": 0.21567862714508582,
+        "result0_downs": 0.04563182527301092
+      },
+      {
+        "draw": 3218,
+        "batch": 0,
+        "start1_yardline": 70.7949377949378,
+        "elapsed_0_1": 171.97750119942327,
+        "elapsed_1_2": 174.3372747000296,
+        "points_for": 2.1146645865834635,
+        "points_against": 1.9032761310452417,
+        "result0_touchdown": 0.22308892355694226,
+        "result0_downs": 0.047971918876755074
+      },
+      {
+        "draw": 3218,
+        "batch": 1,
+        "start1_yardline": 71.78651443343387,
+        "elapsed_0_1": 171.63502929084763,
+        "elapsed_1_2": 174.3626095813034,
+        "points_for": 2.1376755070202806,
+        "points_against": 1.890795631825273,
+        "result0_touchdown": 0.23010920436817472,
+        "result0_downs": 0.05811232449297972
+      },
+      {
+        "draw": 3218,
+        "batch": 2,
+        "start1_yardline": 71.40643906655143,
+        "elapsed_0_1": 173.80040598271324,
+        "elapsed_1_2": 173.2494339865329,
+        "points_for": 2.107254290171607,
+        "points_against": 1.7769110764430578,
+        "result0_touchdown": 0.22425897035881434,
+        "result0_downs": 0.052652106084243366
+      },
+      {
+        "draw": 3218,
+        "batch": 3,
+        "start1_yardline": 72.00622584800344,
+        "elapsed_0_1": 178.5483135269451,
+        "elapsed_1_2": 171.45763719291193,
+        "points_for": 2.1314352574102964,
+        "points_against": 1.8365834633385336,
+        "result0_touchdown": 0.21918876755070202,
+        "result0_downs": 0.05187207488299532
+      },
+      {
+        "draw": 3936,
+        "batch": 0,
+        "start1_yardline": 71.0786758383491,
+        "elapsed_0_1": 170.5283860963574,
+        "elapsed_1_2": 170.66948357566767,
+        "points_for": 2.0659126365054603,
+        "points_against": 1.9173166926677068,
+        "result0_touchdown": 0.21801872074882994,
+        "result0_downs": 0.042901716068642744
+      },
+      {
+        "draw": 3936,
+        "batch": 1,
+        "start1_yardline": 71.53514445881845,
+        "elapsed_0_1": 171.704179521694,
+        "elapsed_1_2": 171.38650594518572,
+        "points_for": 2.1337753510140405,
+        "points_against": 1.81201248049922,
+        "result0_touchdown": 0.22425897035881434,
+        "result0_downs": 0.05070202808112324
+      },
+      {
+        "draw": 3936,
+        "batch": 2,
+        "start1_yardline": 71.38843683083512,
+        "elapsed_0_1": 171.46960341870007,
+        "elapsed_1_2": 172.91058988083716,
+        "points_for": 2.026911076443058,
+        "points_against": 1.858814352574103,
+        "result0_touchdown": 0.20865834633385336,
+        "result0_downs": 0.046801872074883
+      },
+      {
+        "draw": 3936,
+        "batch": 3,
+        "start1_yardline": 71.43580353295994,
+        "elapsed_0_1": 174.86023273798392,
+        "elapsed_1_2": 166.97618600805527,
+        "points_for": 1.99804992199688,
+        "points_against": 1.8408736349453978,
+        "result0_touchdown": 0.21762870514820593,
+        "result0_downs": 0.0499219968798752
+      },
+      {
+        "draw": 3793,
+        "batch": 0,
+        "start1_yardline": 71.78917990553886,
+        "elapsed_0_1": 174.82830573770534,
+        "elapsed_1_2": 165.7990722728348,
+        "points_for": 2.0717628705148208,
+        "points_against": 1.7550702028081124,
+        "result0_touchdown": 0.218798751950078,
+        "result0_downs": 0.05382215288611544
+      },
+      {
+        "draw": 3793,
+        "batch": 1,
+        "start1_yardline": 71.32452339688042,
+        "elapsed_0_1": 170.84946678708445,
+        "elapsed_1_2": 172.4517948046247,
+        "points_for": 2.0526521060842433,
+        "points_against": 1.8514040561622465,
+        "result0_touchdown": 0.22074882995319814,
+        "result0_downs": 0.0436817472698908
+      },
+      {
+        "draw": 3793,
+        "batch": 2,
+        "start1_yardline": 71.47779675491033,
+        "elapsed_0_1": 169.83635467716488,
+        "elapsed_1_2": 169.79018749214126,
+        "points_for": 2.0982839313572543,
+        "points_against": 1.9126365054602184,
+        "result0_touchdown": 0.22191887675507022,
+        "result0_downs": 0.04914196567862714
+      },
+      {
+        "draw": 3793,
+        "batch": 3,
+        "start1_yardline": 71.06683915480811,
+        "elapsed_0_1": 172.34239767919405,
+        "elapsed_1_2": 168.05154917392653,
+        "points_for": 2.0881435257410295,
+        "points_against": 1.8826053042121684,
+        "result0_touchdown": 0.21840873634945399,
+        "result0_downs": 0.056162246489859596
+      },
+      {
+        "draw": 1882,
+        "batch": 0,
+        "start1_yardline": 71.68430182133565,
+        "elapsed_0_1": 173.94166238441198,
+        "elapsed_1_2": 170.32806972522198,
+        "points_for": 2.0674726989079564,
+        "points_against": 1.8104524180967239,
+        "result0_touchdown": 0.2141185647425897,
+        "result0_downs": 0.054602184087363496
+      },
+      {
+        "draw": 1882,
+        "batch": 1,
+        "start1_yardline": 71.28629900904782,
+        "elapsed_0_1": 177.0761872481282,
+        "elapsed_1_2": 171.70307390895292,
+        "points_for": 2.1474258970358813,
+        "points_against": 1.9134165366614664,
+        "result0_touchdown": 0.22425897035881434,
+        "result0_downs": 0.046021840873634944
+      },
+      {
+        "draw": 1882,
+        "batch": 2,
+        "start1_yardline": 71.26668110918544,
+        "elapsed_0_1": 175.1469028793441,
+        "elapsed_1_2": 170.48404341974017,
+        "points_for": 2.045241809672387,
+        "points_against": 1.888455538221529,
+        "result0_touchdown": 0.20904836193447737,
+        "result0_downs": 0.0452418096723869
+      },
+      {
+        "draw": 1882,
+        "batch": 3,
+        "start1_yardline": 71.59978540772532,
+        "elapsed_0_1": 173.604391388732,
+        "elapsed_1_2": 170.99805958995296,
+        "points_for": 2.0815132605304214,
+        "points_against": 1.827613104524181,
+        "result0_touchdown": 0.21840873634945399,
+        "result0_downs": 0.049531981279251174
+      },
+      {
+        "draw": 2257,
+        "batch": 0,
+        "start1_yardline": 71.43277491408935,
+        "elapsed_0_1": 168.23159011806743,
+        "elapsed_1_2": 169.52697715242124,
+        "points_for": 1.9730889235569422,
+        "points_against": 1.8244929797191887,
+        "result0_touchdown": 0.20553822152886114,
+        "result0_downs": 0.0421216848673947
+      },
+      {
+        "draw": 2257,
+        "batch": 1,
+        "start1_yardline": 71.07219827586206,
+        "elapsed_0_1": 170.43435404529168,
+        "elapsed_1_2": 169.2431221073629,
+        "points_for": 2.0889235569422775,
+        "points_against": 1.858034321372855,
+        "result0_touchdown": 0.2234789391575663,
+        "result0_downs": 0.04563182527301092
+      },
+      {
+        "draw": 2257,
+        "batch": 2,
+        "start1_yardline": 71.97968885047537,
+        "elapsed_0_1": 172.9511055661793,
+        "elapsed_1_2": 169.01353896193547,
+        "points_for": 2.0507020280811235,
+        "points_against": 1.7940717628705147,
+        "result0_touchdown": 0.22269890795631825,
+        "result0_downs": 0.046021840873634944
+      },
+      {
+        "draw": 2257,
+        "batch": 3,
+        "start1_yardline": 71.85398799313894,
+        "elapsed_0_1": 170.67987412997246,
+        "elapsed_1_2": 170.9878442191585,
+        "points_for": 1.9399375975039002,
+        "points_against": 1.7753510140405617,
+        "result0_touchdown": 0.20280811232449297,
+        "result0_downs": 0.054212168486739466
+      }
+    ],
+    "uncertainty": {
+      "start1_yardline": {
+        "draws": 10,
+        "batches": 4,
+        "within_draw": 0.09694411417963968,
+        "between_draw_means": 0.020629605856209446,
+        "parameter_component": 0.0,
+        "draw_means": [
+          71.74242861660018,
+          71.30992381751625,
+          71.45926683682356,
+          71.58466250839143,
+          71.23231659330212,
+          71.39552747464793,
+          71.49852928573164,
+          71.41458480303443,
+          71.42109593068945,
+          71.35951516524065
+        ]
+      },
+      "elapsed_0_1": {
+        "draws": 10,
+        "batches": 4,
+        "within_draw": 4.909638531992444,
+        "between_draw_means": 2.5457797272094678,
+        "parameter_component": 1.3183700942113568,
+        "draw_means": [
+          173.75038320300342,
+          172.31813822651478,
+          174.94228597515408,
+          170.5742309648777,
+          172.25992213881682,
+          174.73174198240412,
+          173.9903124999823,
+          171.9641312202872,
+          175.52395120721746,
+          172.14060044368384
+        ]
+      },
+      "elapsed_1_2": {
+        "draws": 10,
+        "batches": 4,
+        "within_draw": 4.116030883408799,
+        "between_draw_means": 1.617118295416552,
+        "parameter_component": 0.5881105745643522,
+        "draw_means": [
+          170.01872229815004,
+          169.0313202913169,
+          170.878311660967,
+          169.69287061021953,
+          171.33807067206413,
+          170.28031255265404,
+          173.35173886519448,
+          169.02315093588183,
+          169.85532453793755,
+          170.48569135243645
+        ]
+      },
+      "points_for": {
+        "draws": 10,
+        "batches": 4,
+        "within_draw": 0.0024220300910320325,
+        "between_draw_means": 0.0017178670522405887,
+        "parameter_component": 0.0011123595294825804,
+        "draw_means": [
+          2.083853354134165,
+          2.057234789391576,
+          2.0854134165366616,
+          2.013163026521061,
+          2.066985179407176,
+          2.0684477379095165,
+          2.122757410296412,
+          2.0777106084243373,
+          2.1679017160686427,
+          2.0561622464898597
+        ]
+      },
+      "points_against": {
+        "draws": 10,
+        "batches": 4,
+        "within_draw": 0.0027434025403137783,
+        "between_draw_means": 0.0002346212949532043,
+        "parameter_component": 0.0,
+        "draw_means": [
+          1.8323907956318253,
+          1.8663221528861156,
+          1.859984399375975,
+          1.8129875195007799,
+          1.8462363494539782,
+          1.8541341653666148,
+          1.8518915756630265,
+          1.8504290171606863,
+          1.8520865834633384,
+          1.857254290171607
+        ]
+      },
+      "result0_touchdown": {
+        "draws": 10,
+        "batches": 4,
+        "within_draw": 5.1828418690569796e-05,
+        "between_draw_means": 3.398280919536317e-05,
+        "parameter_component": 2.102570452272072e-05,
+        "draw_means": [
+          0.22230889235569423,
+          0.21928627145085802,
+          0.21645865834633385,
+          0.21363104524180965,
+          0.21957878315132606,
+          0.2203588143525741,
+          0.22416146645865834,
+          0.21996879875195008,
+          0.23508190327613104,
+          0.2171411856474259
+        ]
+      },
+      "result0_downs": {
+        "draws": 10,
+        "batches": 4,
+        "within_draw": 2.209809531226802e-05,
+        "between_draw_means": 3.7340368419729e-06,
+        "parameter_component": 0.0,
+        "draw_means": [
+          0.05187207488299532,
+          0.04767940717628705,
+          0.04884945397815913,
+          0.046996879875195005,
+          0.04933697347893916,
+          0.05109204368174727,
+          0.052652106084243366,
+          0.05070202808112324,
+          0.050409516380655224,
+          0.04758190327613104
+        ]
+      }
+    }
+  },
+  "fourth_down": {
+    "cohort": {
+      "decisions": 3623,
+      "go_attempts": 752
+    },
+    "choice_strata": [
+      {
+        "distance": "<=1",
+        "field": "1-10",
+        "n": 53,
+        "observed": {
+          "go": 45,
+          "punt": 0,
+          "field_goal": 8
+        },
+        "policy_expected": {
+          "go": 44.948377581120944,
+          "punt": 0.15634218289085547,
+          "field_goal": 7.895280235988202
+        }
+      },
+      {
+        "distance": "<=1",
+        "field": "11-20",
+        "n": 40,
+        "observed": {
+          "go": 32,
+          "punt": 0,
+          "field_goal": 8
+        },
+        "policy_expected": {
+          "go": 30.695443645083927,
+          "punt": 0.19184652278177455,
+          "field_goal": 9.112709832134291
+        }
+      },
+      {
+        "distance": "<=1",
+        "field": "21-30",
+        "n": 43,
+        "observed": {
+          "go": 40,
+          "punt": 0,
+          "field_goal": 3
+        },
+        "policy_expected": {
+          "go": 31.724444444444444,
+          "punt": 0.19111111111111112,
+          "field_goal": 11.084444444444443
+        }
+      },
+      {
+        "distance": "<=1",
+        "field": "31-40",
+        "n": 51,
+        "observed": {
+          "go": 46,
+          "punt": 0,
+          "field_goal": 5
+        },
+        "policy_expected": {
+          "go": 45.49162011173185,
+          "punt": 0.7597765363128492,
+          "field_goal": 4.748603351955307
+        }
+      },
+      {
+        "distance": "<=1",
+        "field": "41-50",
+        "n": 58,
+        "observed": {
+          "go": 55,
+          "punt": 3,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 49.57619047619048,
+          "punt": 8.147619047619047,
+          "field_goal": 0.2761904761904762
+        }
+      },
+      {
+        "distance": "<=1",
+        "field": "51-60",
+        "n": 44,
+        "observed": {
+          "go": 30,
+          "punt": 14,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 29.333333333333336,
+          "punt": 14.507246376811596,
+          "field_goal": 0.15942028985507248
+        }
+      },
+      {
+        "distance": "<=1",
+        "field": "61-70",
+        "n": 90,
+        "observed": {
+          "go": 44,
+          "punt": 46,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 37.72727272727273,
+          "punt": 52.04545454545455,
+          "field_goal": 0.22727272727272727
+        }
+      },
+      {
+        "distance": "<=1",
+        "field": "71-99",
+        "n": 36,
+        "observed": {
+          "go": 4,
+          "punt": 32,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 8.285714285714286,
+          "punt": 27.571428571428573,
+          "field_goal": 0.14285714285714288
+        }
+      },
+      {
+        "distance": "2-3",
+        "field": "1-10",
+        "n": 103,
+        "observed": {
+          "go": 46,
+          "punt": 0,
+          "field_goal": 57
+        },
+        "policy_expected": {
+          "go": 43.58179581795818,
+          "punt": 0.25338253382533826,
+          "field_goal": 59.16482164821648
+        }
+      },
+      {
+        "distance": "2-3",
+        "field": "11-20",
+        "n": 40,
+        "observed": {
+          "go": 15,
+          "punt": 0,
+          "field_goal": 25
+        },
+        "policy_expected": {
+          "go": 12.787524366471734,
+          "punt": 0.15594541910331383,
+          "field_goal": 27.056530214424946
+        }
+      },
+      {
+        "distance": "2-3",
+        "field": "21-30",
+        "n": 66,
+        "observed": {
+          "go": 30,
+          "punt": 0,
+          "field_goal": 36
+        },
+        "policy_expected": {
+          "go": 24.999999999999996,
+          "punt": 0.24999999999999997,
+          "field_goal": 40.74999999999999
+        }
+      },
+      {
+        "distance": "2-3",
+        "field": "31-40",
+        "n": 75,
+        "observed": {
+          "go": 47,
+          "punt": 1,
+          "field_goal": 27
+        },
+        "policy_expected": {
+          "go": 41.019417475728154,
+          "punt": 2.4271844660194173,
+          "field_goal": 31.553398058252423
+        }
+      },
+      {
+        "distance": "2-3",
+        "field": "41-50",
+        "n": 67,
+        "observed": {
+          "go": 37,
+          "punt": 30,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 38.732689210950085,
+          "punt": 27.404186795491142,
+          "field_goal": 0.8631239935587762
+        }
+      },
+      {
+        "distance": "2-3",
+        "field": "51-60",
+        "n": 56,
+        "observed": {
+          "go": 16,
+          "punt": 40,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 10.72965879265092,
+          "punt": 45.1233595800525,
+          "field_goal": 0.14698162729658792
+        }
+      },
+      {
+        "distance": "2-3",
+        "field": "61-70",
+        "n": 107,
+        "observed": {
+          "go": 17,
+          "punt": 90,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 12.272401433691757,
+          "punt": 94.5358422939068,
+          "field_goal": 0.1917562724014337
+        }
+      },
+      {
+        "distance": "2-3",
+        "field": "71-99",
+        "n": 48,
+        "observed": {
+          "go": 2,
+          "punt": 46,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 4.317460317460317,
+          "punt": 43.55555555555556,
+          "field_goal": 0.126984126984127
+        }
+      },
+      {
+        "distance": "4-6",
+        "field": "1-10",
+        "n": 84,
+        "observed": {
+          "go": 15,
+          "punt": 0,
+          "field_goal": 69
+        },
+        "policy_expected": {
+          "go": 12.170212765957448,
+          "punt": 0.17021276595744683,
+          "field_goal": 71.65957446808511
+        }
+      },
+      {
+        "distance": "4-6",
+        "field": "11-20",
+        "n": 82,
+        "observed": {
+          "go": 10,
+          "punt": 0,
+          "field_goal": 72
+        },
+        "policy_expected": {
+          "go": 11.432192648922687,
+          "punt": 0.20785804816223066,
+          "field_goal": 70.35994930291508
+        }
+      },
+      {
+        "distance": "4-6",
+        "field": "21-30",
+        "n": 84,
+        "observed": {
+          "go": 13,
+          "punt": 0,
+          "field_goal": 71
+        },
+        "policy_expected": {
+          "go": 12.169230769230769,
+          "punt": 0.5384615384615384,
+          "field_goal": 71.29230769230769
+        }
+      },
+      {
+        "distance": "4-6",
+        "field": "31-40",
+        "n": 99,
+        "observed": {
+          "go": 22,
+          "punt": 3,
+          "field_goal": 74
+        },
+        "policy_expected": {
+          "go": 38.067857142857136,
+          "punt": 8.367857142857142,
+          "field_goal": 52.56428571428572
+        }
+      },
+      {
+        "distance": "4-6",
+        "field": "41-50",
+        "n": 72,
+        "observed": {
+          "go": 23,
+          "punt": 48,
+          "field_goal": 1
+        },
+        "policy_expected": {
+          "go": 20.340425531914892,
+          "punt": 50.97872340425532,
+          "field_goal": 0.6808510638297872
+        }
+      },
+      {
+        "distance": "4-6",
+        "field": "51-60",
+        "n": 109,
+        "observed": {
+          "go": 18,
+          "punt": 91,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 11.654088050314463,
+          "punt": 97.15004492362982,
+          "field_goal": 0.1958670260557053
+        }
+      },
+      {
+        "distance": "4-6",
+        "field": "61-70",
+        "n": 181,
+        "observed": {
+          "go": 18,
+          "punt": 163,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 10.542456140350875,
+          "punt": 170.20350877192982,
+          "field_goal": 0.2540350877192982
+        }
+      },
+      {
+        "distance": "4-6",
+        "field": "71-99",
+        "n": 108,
+        "observed": {
+          "go": 4,
+          "punt": 104,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 5.950413223140496,
+          "punt": 101.90082644628099,
+          "field_goal": 0.14876033057851237
+        }
+      },
+      {
+        "distance": "7-10",
+        "field": "1-10",
+        "n": 66,
+        "observed": {
+          "go": 7,
+          "punt": 0,
+          "field_goal": 59
+        },
+        "policy_expected": {
+          "go": 4.964102564102564,
+          "punt": 0.22564102564102564,
+          "field_goal": 60.81025641025641
+        }
+      },
+      {
+        "distance": "7-10",
+        "field": "11-20",
+        "n": 90,
+        "observed": {
+          "go": 5,
+          "punt": 0,
+          "field_goal": 85
+        },
+        "policy_expected": {
+          "go": 6.0,
+          "punt": 0.20338983050847462,
+          "field_goal": 83.79661016949153
+        }
+      },
+      {
+        "distance": "7-10",
+        "field": "21-30",
+        "n": 90,
+        "observed": {
+          "go": 8,
+          "punt": 0,
+          "field_goal": 82
+        },
+        "policy_expected": {
+          "go": 12.972972972972974,
+          "punt": 0.20270270270270271,
+          "field_goal": 76.82432432432432
+        }
+      },
+      {
+        "distance": "7-10",
+        "field": "31-40",
+        "n": 112,
+        "observed": {
+          "go": 11,
+          "punt": 12,
+          "field_goal": 89
+        },
+        "policy_expected": {
+          "go": 18.47289504036909,
+          "punt": 22.7358708189158,
+          "field_goal": 70.7912341407151
+        }
+      },
+      {
+        "distance": "7-10",
+        "field": "41-50",
+        "n": 112,
+        "observed": {
+          "go": 11,
+          "punt": 98,
+          "field_goal": 3
+        },
+        "policy_expected": {
+          "go": 17.24756335282651,
+          "punt": 92.89668615984405,
+          "field_goal": 1.8557504873294346
+        }
+      },
+      {
+        "distance": "7-10",
+        "field": "51-60",
+        "n": 140,
+        "observed": {
+          "go": 15,
+          "punt": 125,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 12.149229521492295,
+          "punt": 127.62368207623682,
+          "field_goal": 0.227088402270884
+        }
+      },
+      {
+        "distance": "7-10",
+        "field": "61-70",
+        "n": 189,
+        "observed": {
+          "go": 14,
+          "punt": 175,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 18.141361256544503,
+          "punt": 170.5287958115183,
+          "field_goal": 0.32984293193717273
+        }
+      },
+      {
+        "distance": "7-10",
+        "field": "71-99",
+        "n": 133,
+        "observed": {
+          "go": 5,
+          "punt": 128,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 5.663956639566396,
+          "punt": 127.23306233062331,
+          "field_goal": 0.10298102981029812
+        }
+      },
+      {
+        "distance": "11+",
+        "field": "11-20",
+        "n": 94,
+        "observed": {
+          "go": 6,
+          "punt": 0,
+          "field_goal": 88
+        },
+        "policy_expected": {
+          "go": 7.250688705234158,
+          "punt": 0.2589531680440771,
+          "field_goal": 86.49035812672176
+        }
+      },
+      {
+        "distance": "11+",
+        "field": "21-30",
+        "n": 80,
+        "observed": {
+          "go": 3,
+          "punt": 0,
+          "field_goal": 77
+        },
+        "policy_expected": {
+          "go": 8.398950131233594,
+          "punt": 0.5249343832020996,
+          "field_goal": 71.0761154855643
+        }
+      },
+      {
+        "distance": "11+",
+        "field": "31-40",
+        "n": 85,
+        "observed": {
+          "go": 9,
+          "punt": 14,
+          "field_goal": 62
+        },
+        "policy_expected": {
+          "go": 7.215980024968788,
+          "punt": 21.541822721598,
+          "field_goal": 56.242197253433204
+        }
+      },
+      {
+        "distance": "11+",
+        "field": "41-50",
+        "n": 101,
+        "observed": {
+          "go": 7,
+          "punt": 87,
+          "field_goal": 7
+        },
+        "policy_expected": {
+          "go": 9.44537037037037,
+          "punt": 88.28148148148148,
+          "field_goal": 3.273148148148148
+        }
+      },
+      {
+        "distance": "11+",
+        "field": "51-60",
+        "n": 103,
+        "observed": {
+          "go": 11,
+          "punt": 92,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 8.18307426597582,
+          "punt": 94.6390328151986,
+          "field_goal": 0.1778929188255613
+        }
+      },
+      {
+        "distance": "11+",
+        "field": "61-70",
+        "n": 125,
+        "observed": {
+          "go": 5,
+          "punt": 120,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 7.293946024799416,
+          "punt": 117.52370532458059,
+          "field_goal": 0.18234865061998543
+        }
+      },
+      {
+        "distance": "11+",
+        "field": "71-99",
+        "n": 307,
+        "observed": {
+          "go": 6,
+          "punt": 301,
+          "field_goal": 0
+        },
+        "policy_expected": {
+          "go": 12.066306630663066,
+          "punt": 294.7494749474947,
+          "field_goal": 0.1842184218421842
+        }
+      }
+    ],
+    "choice_log_likelihood": {
+      "policy": -1467.4260926532543,
+      "pooled_evaluation_rates": -3711.0625628514617
+    },
+    "conversion_by_distance": {
+      "<=1": {
+        "attempts": 296,
+        "observed": 213,
+        "observed_rate": 0.7195945945945946,
+        "simulated_rate": 0.7220945945658472,
+        "variance": {
+          "draws": 10,
+          "batches": 4,
+          "within_draw": 0.0008753378404976079,
+          "between_draw_means": 0.00026464796131146193,
+          "parameter_component": 4.581350118705994e-05,
+          "draw_means": [
+            0.6961893315018315,
+            0.7220940094600481,
+            0.7086827751775799,
+            0.7473561449661608,
+            0.7205517956425398,
+            0.7219629036456301,
+            0.7125062542117984,
+            0.7159792112493557,
+            0.7493645916293503,
+            0.7262589281741775
+          ]
+        }
+      },
+      "2-3": {
+        "attempts": 210,
+        "observed": 120,
+        "observed_rate": 0.5714285714285714,
+        "simulated_rate": 0.5599783098888791,
+        "variance": {
+          "draws": 10,
+          "batches": 4,
+          "within_draw": 0.0011265218326522294,
+          "between_draw_means": 0.0003036809485005828,
+          "parameter_component": 2.2050490337525432e-05,
+          "draw_means": [
+            0.5776560410703485,
+            0.5748316163968379,
+            0.5519460500963391,
+            0.5735609911255714,
+            0.5426840660944707,
+            0.5836728384910618,
+            0.5552886330319028,
+            0.5575982548542993,
+            0.5547443231578977,
+            0.5278002845700615
+          ]
+        }
+      },
+      "4-6": {
+        "attempts": 123,
+        "observed": 59,
+        "observed_rate": 0.4796747967479675,
+        "simulated_rate": 0.46257885615154326,
+        "variance": {
+          "draws": 10,
+          "batches": 4,
+          "within_draw": 0.0026009541088922723,
+          "between_draw_means": 0.0006139703444348922,
+          "parameter_component": 0.0,
+          "draw_means": [
+            0.47054110105580693,
+            0.47765484499492306,
+            0.4779639340503909,
+            0.43582792376678525,
+            0.4869797733084705,
+            0.4601201448878216,
+            0.44531286198690007,
+            0.45368435248006295,
+            0.4993257475174951,
+            0.41837787746677624
+          ]
+        }
+      },
+      "7-10": {
+        "attempts": 76,
+        "observed": 25,
+        "observed_rate": 0.32894736842105265,
+        "simulated_rate": 0.3276812559509497,
+        "variance": {
+          "draws": 10,
+          "batches": 4,
+          "within_draw": 0.0021587886841743344,
+          "between_draw_means": 0.00036933839496941463,
+          "parameter_component": 0.0,
+          "draw_means": [
+            0.3662469317866899,
+            0.3092695100891822,
+            0.32204301075268815,
+            0.3196554710151978,
+            0.3472510633433316,
+            0.3431877444589309,
+            0.3023366798642534,
+            0.32102714743330907,
+            0.3276785517609387,
+            0.3181164490049751
+          ]
+        }
+      },
+      "11+": {
+        "attempts": 47,
+        "observed": 12,
+        "observed_rate": 0.2553191489361702,
+        "simulated_rate": 0.19128272243743627,
+        "variance": {
+          "draws": 10,
+          "batches": 4,
+          "within_draw": 0.004205748611177676,
+          "between_draw_means": 0.000524068634596793,
+          "parameter_component": 0.0,
+          "draw_means": [
+            0.14068223443223443,
+            0.20203625203625203,
+            0.16762314681970347,
+            0.18846998258762965,
+            0.21303258145363407,
+            0.20222431077694236,
+            0.1803306342780027,
+            0.2130867709815078,
+            0.19910881801125702,
+            0.20623249299719887
+          ]
+        }
+      }
+    },
+    "conversion_batches": [
+      {
+        "draw": 2882,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.6901960784313725,
+          "2-3": 0.55,
+          "4-6": 0.49523809523809526,
+          "7-10": 0.38461538461538464,
+          "11+": 0.19047619047619047
+        },
+        "eligible": {
+          "<=1": 255,
+          "2-3": 180,
+          "4-6": 105,
+          "7-10": 65,
+          "11+": 42
+        },
+        "penalty_excluded": {
+          "<=1": 41,
+          "2-3": 30,
+          "4-6": 18,
+          "7-10": 11,
+          "11+": 5
+        }
+      },
+      {
+        "draw": 2882,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.765625,
+          "2-3": 0.5953757225433526,
+          "4-6": 0.45871559633027525,
+          "7-10": 0.288135593220339,
+          "11+": 0.18421052631578946
+        },
+        "eligible": {
+          "<=1": 256,
+          "2-3": 173,
+          "4-6": 109,
+          "7-10": 59,
+          "11+": 38
+        },
+        "penalty_excluded": {
+          "<=1": 40,
+          "2-3": 37,
+          "4-6": 14,
+          "7-10": 17,
+          "11+": 9
+        }
+      },
+      {
+        "draw": 2882,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.7248062015503876,
+          "2-3": 0.6162162162162163,
+          "4-6": 0.42574257425742573,
+          "7-10": 0.4,
+          "11+": 0.25
+        },
+        "eligible": {
+          "<=1": 258,
+          "2-3": 185,
+          "4-6": 101,
+          "7-10": 60,
+          "11+": 36
+        },
+        "penalty_excluded": {
+          "<=1": 38,
+          "2-3": 25,
+          "4-6": 22,
+          "7-10": 16,
+          "11+": 11
+        }
+      },
+      {
+        "draw": 2882,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.7072243346007605,
+          "2-3": 0.5730994152046783,
+          "4-6": 0.46078431372549017,
+          "7-10": 0.3,
+          "11+": 0.18421052631578946
+        },
+        "eligible": {
+          "<=1": 263,
+          "2-3": 171,
+          "4-6": 102,
+          "7-10": 60,
+          "11+": 38
+        },
+        "penalty_excluded": {
+          "<=1": 33,
+          "2-3": 39,
+          "4-6": 21,
+          "7-10": 16,
+          "11+": 9
+        }
+      },
+      {
+        "draw": 2726,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.6515151515151515,
+          "2-3": 0.5555555555555556,
+          "4-6": 0.5102040816326531,
+          "7-10": 0.3225806451612903,
+          "11+": 0.2631578947368421
+        },
+        "eligible": {
+          "<=1": 264,
+          "2-3": 162,
+          "4-6": 98,
+          "7-10": 62,
+          "11+": 38
+        },
+        "penalty_excluded": {
+          "<=1": 32,
+          "2-3": 48,
+          "4-6": 25,
+          "7-10": 14,
+          "11+": 9
+        }
+      },
+      {
+        "draw": 2726,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.7164750957854407,
+          "2-3": 0.5227272727272727,
+          "4-6": 0.46601941747572817,
+          "7-10": 0.3793103448275862,
+          "11+": 0.19047619047619047
+        },
+        "eligible": {
+          "<=1": 261,
+          "2-3": 176,
+          "4-6": 103,
+          "7-10": 58,
+          "11+": 42
+        },
+        "penalty_excluded": {
+          "<=1": 35,
+          "2-3": 34,
+          "4-6": 20,
+          "7-10": 18,
+          "11+": 5
+        }
+      },
+      {
+        "draw": 2726,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.749034749034749,
+          "2-3": 0.5722222222222222,
+          "4-6": 0.48598130841121495,
+          "7-10": 0.36507936507936506,
+          "11+": 0.18421052631578946
+        },
+        "eligible": {
+          "<=1": 259,
+          "2-3": 180,
+          "4-6": 107,
+          "7-10": 63,
+          "11+": 38
+        },
+        "penalty_excluded": {
+          "<=1": 37,
+          "2-3": 30,
+          "4-6": 16,
+          "7-10": 13,
+          "11+": 9
+        }
+      },
+      {
+        "draw": 2726,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.7651821862348178,
+          "2-3": 0.5202312138728323,
+          "4-6": 0.4857142857142857,
+          "7-10": 0.3220338983050847,
+          "11+": 0.21428571428571427
+        },
+        "eligible": {
+          "<=1": 247,
+          "2-3": 173,
+          "4-6": 105,
+          "7-10": 59,
+          "11+": 42
+        },
+        "penalty_excluded": {
+          "<=1": 49,
+          "2-3": 37,
+          "4-6": 18,
+          "7-10": 17,
+          "11+": 5
+        }
+      },
+      {
+        "draw": 312,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.6666666666666666,
+          "2-3": 0.5955056179775281,
+          "4-6": 0.37254901960784315,
+          "7-10": 0.3076923076923077,
+          "11+": 0.125
+        },
+        "eligible": {
+          "<=1": 255,
+          "2-3": 178,
+          "4-6": 102,
+          "7-10": 65,
+          "11+": 40
+        },
+        "penalty_excluded": {
+          "<=1": 41,
+          "2-3": 32,
+          "4-6": 21,
+          "7-10": 11,
+          "11+": 7
+        }
+      },
+      {
+        "draw": 312,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.71875,
+          "2-3": 0.5698324022346368,
+          "4-6": 0.5238095238095238,
+          "7-10": 0.3793103448275862,
+          "11+": 0.14285714285714285
+        },
+        "eligible": {
+          "<=1": 256,
+          "2-3": 179,
+          "4-6": 105,
+          "7-10": 58,
+          "11+": 42
+        },
+        "penalty_excluded": {
+          "<=1": 40,
+          "2-3": 31,
+          "4-6": 18,
+          "7-10": 18,
+          "11+": 5
+        }
+      },
+      {
+        "draw": 312,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.6593406593406593,
+          "2-3": 0.5780346820809249,
+          "4-6": 0.5096153846153846,
+          "7-10": 0.375,
+          "11+": 0.16666666666666666
+        },
+        "eligible": {
+          "<=1": 273,
+          "2-3": 173,
+          "4-6": 104,
+          "7-10": 64,
+          "11+": 36
+        },
+        "penalty_excluded": {
+          "<=1": 23,
+          "2-3": 37,
+          "4-6": 19,
+          "7-10": 12,
+          "11+": 11
+        }
+      },
+      {
+        "draw": 312,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.74,
+          "2-3": 0.5672514619883041,
+          "4-6": 0.47619047619047616,
+          "7-10": 0.40298507462686567,
+          "11+": 0.1282051282051282
+        },
+        "eligible": {
+          "<=1": 250,
+          "2-3": 171,
+          "4-6": 105,
+          "7-10": 67,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 46,
+          "2-3": 39,
+          "4-6": 18,
+          "7-10": 9,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 3909,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.7204724409448819,
+          "2-3": 0.5056179775280899,
+          "4-6": 0.49038461538461536,
+          "7-10": 0.208955223880597,
+          "11+": 0.21951219512195122
+        },
+        "eligible": {
+          "<=1": 254,
+          "2-3": 178,
+          "4-6": 104,
+          "7-10": 67,
+          "11+": 41
+        },
+        "penalty_excluded": {
+          "<=1": 42,
+          "2-3": 32,
+          "4-6": 19,
+          "7-10": 9,
+          "11+": 6
+        }
+      },
+      {
+        "draw": 3909,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.767175572519084,
+          "2-3": 0.5581395348837209,
+          "4-6": 0.4854368932038835,
+          "7-10": 0.3968253968253968,
+          "11+": 0.1794871794871795
+        },
+        "eligible": {
+          "<=1": 262,
+          "2-3": 172,
+          "4-6": 103,
+          "7-10": 63,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 34,
+          "2-3": 38,
+          "4-6": 20,
+          "7-10": 13,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 3909,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.76171875,
+          "2-3": 0.5892857142857143,
+          "4-6": 0.48148148148148145,
+          "7-10": 0.38235294117647056,
+          "11+": 0.16666666666666666
+        },
+        "eligible": {
+          "<=1": 256,
+          "2-3": 168,
+          "4-6": 108,
+          "7-10": 68,
+          "11+": 36
+        },
+        "penalty_excluded": {
+          "<=1": 40,
+          "2-3": 42,
+          "4-6": 15,
+          "7-10": 8,
+          "11+": 11
+        }
+      },
+      {
+        "draw": 3909,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.7480916030534351,
+          "2-3": 0.5659340659340659,
+          "4-6": 0.54,
+          "7-10": 0.3225806451612903,
+          "11+": 0.23076923076923078
+        },
+        "eligible": {
+          "<=1": 262,
+          "2-3": 182,
+          "4-6": 100,
+          "7-10": 62,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 34,
+          "2-3": 28,
+          "4-6": 23,
+          "7-10": 14,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 1617,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.7261904761904762,
+          "2-3": 0.5706214689265536,
+          "4-6": 0.3711340206185567,
+          "7-10": 0.2727272727272727,
+          "11+": 0.37142857142857144
+        },
+        "eligible": {
+          "<=1": 252,
+          "2-3": 177,
+          "4-6": 97,
+          "7-10": 66,
+          "11+": 35
+        },
+        "penalty_excluded": {
+          "<=1": 44,
+          "2-3": 33,
+          "4-6": 26,
+          "7-10": 10,
+          "11+": 12
+        }
+      },
+      {
+        "draw": 1617,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.7549407114624506,
+          "2-3": 0.532967032967033,
+          "4-6": 0.5,
+          "7-10": 0.2857142857142857,
+          "11+": 0.24324324324324326
+        },
+        "eligible": {
+          "<=1": 253,
+          "2-3": 182,
+          "4-6": 102,
+          "7-10": 63,
+          "11+": 37
+        },
+        "penalty_excluded": {
+          "<=1": 43,
+          "2-3": 28,
+          "4-6": 21,
+          "7-10": 13,
+          "11+": 10
+        }
+      },
+      {
+        "draw": 1617,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.703125,
+          "2-3": 0.6243093922651933,
+          "4-6": 0.5612244897959183,
+          "7-10": 0.30158730158730157,
+          "11+": 0.09090909090909091
+        },
+        "eligible": {
+          "<=1": 256,
+          "2-3": 181,
+          "4-6": 98,
+          "7-10": 63,
+          "11+": 44
+        },
+        "penalty_excluded": {
+          "<=1": 40,
+          "2-3": 29,
+          "4-6": 25,
+          "7-10": 13,
+          "11+": 3
+        }
+      },
+      {
+        "draw": 1617,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.704119850187266,
+          "2-3": 0.5714285714285714,
+          "4-6": 0.4782608695652174,
+          "7-10": 0.3770491803278688,
+          "11+": 0.10256410256410256
+        },
+        "eligible": {
+          "<=1": 267,
+          "2-3": 182,
+          "4-6": 115,
+          "7-10": 61,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 29,
+          "2-3": 28,
+          "4-6": 8,
+          "7-10": 15,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 3218,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.701195219123506,
+          "2-3": 0.5085714285714286,
+          "4-6": 0.4803921568627451,
+          "7-10": 0.265625,
+          "11+": 0.1282051282051282
+        },
+        "eligible": {
+          "<=1": 251,
+          "2-3": 175,
+          "4-6": 102,
+          "7-10": 64,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 45,
+          "2-3": 35,
+          "4-6": 21,
+          "7-10": 12,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 3218,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.7203065134099617,
+          "2-3": 0.6193181818181818,
+          "4-6": 0.49473684210526314,
+          "7-10": 0.3125,
+          "11+": 0.13157894736842105
+        },
+        "eligible": {
+          "<=1": 261,
+          "2-3": 176,
+          "4-6": 95,
+          "7-10": 64,
+          "11+": 38
+        },
+        "penalty_excluded": {
+          "<=1": 35,
+          "2-3": 34,
+          "4-6": 28,
+          "7-10": 12,
+          "11+": 9
+        }
+      },
+      {
+        "draw": 3218,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.7019607843137254,
+          "2-3": 0.5730337078651685,
+          "4-6": 0.41836734693877553,
+          "7-10": 0.3235294117647059,
+          "11+": 0.1794871794871795
+        },
+        "eligible": {
+          "<=1": 255,
+          "2-3": 178,
+          "4-6": 98,
+          "7-10": 68,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 41,
+          "2-3": 32,
+          "4-6": 25,
+          "7-10": 8,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 3218,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.7265625,
+          "2-3": 0.5202312138728323,
+          "4-6": 0.3877551020408163,
+          "7-10": 0.3076923076923077,
+          "11+": 0.28205128205128205
+        },
+        "eligible": {
+          "<=1": 256,
+          "2-3": 173,
+          "4-6": 98,
+          "7-10": 65,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 40,
+          "2-3": 37,
+          "4-6": 25,
+          "7-10": 11,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 3936,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.7125984251968503,
+          "2-3": 0.5166666666666667,
+          "4-6": 0.4105263157894737,
+          "7-10": 0.29850746268656714,
+          "11+": 0.11904761904761904
+        },
+        "eligible": {
+          "<=1": 254,
+          "2-3": 180,
+          "4-6": 95,
+          "7-10": 67,
+          "11+": 42
+        },
+        "penalty_excluded": {
+          "<=1": 42,
+          "2-3": 30,
+          "4-6": 28,
+          "7-10": 9,
+          "11+": 5
+        }
+      },
+      {
+        "draw": 3936,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.7633587786259542,
+          "2-3": 0.5344827586206896,
+          "4-6": 0.4666666666666667,
+          "7-10": 0.34375,
+          "11+": 0.20588235294117646
+        },
+        "eligible": {
+          "<=1": 262,
+          "2-3": 174,
+          "4-6": 105,
+          "7-10": 64,
+          "11+": 34
+        },
+        "penalty_excluded": {
+          "<=1": 34,
+          "2-3": 36,
+          "4-6": 18,
+          "7-10": 12,
+          "11+": 13
+        }
+      },
+      {
+        "draw": 3936,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.7215686274509804,
+          "2-3": 0.5659340659340659,
+          "4-6": 0.49019607843137253,
+          "7-10": 0.3333333333333333,
+          "11+": 0.21052631578947367
+        },
+        "eligible": {
+          "<=1": 255,
+          "2-3": 182,
+          "4-6": 102,
+          "7-10": 63,
+          "11+": 38
+        },
+        "penalty_excluded": {
+          "<=1": 41,
+          "2-3": 28,
+          "4-6": 21,
+          "7-10": 13,
+          "11+": 9
+        }
+      },
+      {
+        "draw": 3936,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.7075098814229249,
+          "2-3": 0.49411764705882355,
+          "4-6": 0.30612244897959184,
+          "7-10": 0.296875,
+          "11+": 0.2894736842105263
+        },
+        "eligible": {
+          "<=1": 253,
+          "2-3": 170,
+          "4-6": 98,
+          "7-10": 64,
+          "11+": 38
+        },
+        "penalty_excluded": {
+          "<=1": 43,
+          "2-3": 40,
+          "4-6": 25,
+          "7-10": 12,
+          "11+": 9
+        }
+      },
+      {
+        "draw": 3793,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.7322834645669292,
+          "2-3": 0.6011560693641619,
+          "4-6": 0.4954128440366973,
+          "7-10": 0.25862068965517243,
+          "11+": 0.15
+        },
+        "eligible": {
+          "<=1": 254,
+          "2-3": 173,
+          "4-6": 109,
+          "7-10": 58,
+          "11+": 40
+        },
+        "penalty_excluded": {
+          "<=1": 42,
+          "2-3": 37,
+          "4-6": 14,
+          "7-10": 18,
+          "11+": 7
+        }
+      },
+      {
+        "draw": 3793,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.6782945736434108,
+          "2-3": 0.5238095238095238,
+          "4-6": 0.40625,
+          "7-10": 0.31666666666666665,
+          "11+": 0.25
+        },
+        "eligible": {
+          "<=1": 258,
+          "2-3": 168,
+          "4-6": 96,
+          "7-10": 60,
+          "11+": 40
+        },
+        "penalty_excluded": {
+          "<=1": 38,
+          "2-3": 42,
+          "4-6": 27,
+          "7-10": 16,
+          "11+": 7
+        }
+      },
+      {
+        "draw": 3793,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.7023809523809523,
+          "2-3": 0.5380116959064327,
+          "4-6": 0.4636363636363636,
+          "7-10": 0.38095238095238093,
+          "11+": 0.1891891891891892
+        },
+        "eligible": {
+          "<=1": 252,
+          "2-3": 171,
+          "4-6": 110,
+          "7-10": 63,
+          "11+": 37
+        },
+        "penalty_excluded": {
+          "<=1": 44,
+          "2-3": 39,
+          "4-6": 13,
+          "7-10": 13,
+          "11+": 10
+        }
+      },
+      {
+        "draw": 3793,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.7509578544061303,
+          "2-3": 0.5674157303370787,
+          "4-6": 0.449438202247191,
+          "7-10": 0.32786885245901637,
+          "11+": 0.2631578947368421
+        },
+        "eligible": {
+          "<=1": 261,
+          "2-3": 178,
+          "4-6": 89,
+          "7-10": 61,
+          "11+": 38
+        },
+        "penalty_excluded": {
+          "<=1": 35,
+          "2-3": 32,
+          "4-6": 34,
+          "7-10": 15,
+          "11+": 9
+        }
+      },
+      {
+        "draw": 1882,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.720754716981132,
+          "2-3": 0.5944444444444444,
+          "4-6": 0.48514851485148514,
+          "7-10": 0.3548387096774194,
+          "11+": 0.21951219512195122
+        },
+        "eligible": {
+          "<=1": 265,
+          "2-3": 180,
+          "4-6": 101,
+          "7-10": 62,
+          "11+": 41
+        },
+        "penalty_excluded": {
+          "<=1": 31,
+          "2-3": 30,
+          "4-6": 22,
+          "7-10": 14,
+          "11+": 6
+        }
+      },
+      {
+        "draw": 1882,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.6961538461538461,
+          "2-3": 0.56,
+          "4-6": 0.47959183673469385,
+          "7-10": 0.2727272727272727,
+          "11+": 0.1282051282051282
+        },
+        "eligible": {
+          "<=1": 260,
+          "2-3": 175,
+          "4-6": 98,
+          "7-10": 66,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 36,
+          "2-3": 35,
+          "4-6": 25,
+          "7-10": 10,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 1882,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.7276264591439688,
+          "2-3": 0.5388888888888889,
+          "4-6": 0.5096153846153846,
+          "7-10": 0.32727272727272727,
+          "11+": 0.11764705882352941
+        },
+        "eligible": {
+          "<=1": 257,
+          "2-3": 180,
+          "4-6": 104,
+          "7-10": 55,
+          "11+": 34
+        },
+        "penalty_excluded": {
+          "<=1": 39,
+          "2-3": 30,
+          "4-6": 19,
+          "7-10": 21,
+          "11+": 13
+        }
+      },
+      {
+        "draw": 1882,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.6901960784313725,
+          "2-3": 0.5144508670520231,
+          "4-6": 0.4375,
+          "7-10": 0.3333333333333333,
+          "11+": 0.20512820512820512
+        },
+        "eligible": {
+          "<=1": 255,
+          "2-3": 173,
+          "4-6": 96,
+          "7-10": 57,
+          "11+": 39
+        },
+        "penalty_excluded": {
+          "<=1": 41,
+          "2-3": 37,
+          "4-6": 27,
+          "7-10": 19,
+          "11+": 8
+        }
+      },
+      {
+        "draw": 2257,
+        "batch": 0,
+        "rate": {
+          "<=1": 0.7735849056603774,
+          "2-3": 0.5290697674418605,
+          "4-6": 0.4368932038834951,
+          "7-10": 0.2923076923076923,
+          "11+": 0.14705882352941177
+        },
+        "eligible": {
+          "<=1": 265,
+          "2-3": 172,
+          "4-6": 103,
+          "7-10": 65,
+          "11+": 34
+        },
+        "penalty_excluded": {
+          "<=1": 31,
+          "2-3": 38,
+          "4-6": 20,
+          "7-10": 11,
+          "11+": 13
+        }
+      },
+      {
+        "draw": 2257,
+        "batch": 1,
+        "rate": {
+          "<=1": 0.751937984496124,
+          "2-3": 0.6107784431137725,
+          "4-6": 0.4423076923076923,
+          "7-10": 0.3728813559322034,
+          "11+": 0.2972972972972973
+        },
+        "eligible": {
+          "<=1": 258,
+          "2-3": 167,
+          "4-6": 104,
+          "7-10": 59,
+          "11+": 37
+        },
+        "penalty_excluded": {
+          "<=1": 38,
+          "2-3": 43,
+          "4-6": 19,
+          "7-10": 17,
+          "11+": 10
+        }
+      },
+      {
+        "draw": 2257,
+        "batch": 2,
+        "rate": {
+          "<=1": 0.7380952380952381,
+          "2-3": 0.5795454545454546,
+          "4-6": 0.4811320754716981,
+          "7-10": 0.3,
+          "11+": 0.16666666666666666
+        },
+        "eligible": {
+          "<=1": 252,
+          "2-3": 176,
+          "4-6": 106,
+          "7-10": 60,
+          "11+": 36
+        },
+        "penalty_excluded": {
+          "<=1": 44,
+          "2-3": 34,
+          "4-6": 17,
+          "7-10": 16,
+          "11+": 11
+        }
+      },
+      {
+        "draw": 2257,
+        "batch": 3,
+        "rate": {
+          "<=1": 0.7258064516129032,
+          "2-3": 0.5748502994011976,
+          "4-6": 0.3829787234042553,
+          "7-10": 0.31343283582089554,
+          "11+": 0.14285714285714285
+        },
+        "eligible": {
+          "<=1": 248,
+          "2-3": 167,
+          "4-6": 94,
+          "7-10": 67,
+          "11+": 35
+        },
+        "penalty_excluded": {
+          "<=1": 48,
+          "2-3": 43,
+          "4-6": 29,
+          "7-10": 9,
+          "11+": 12
+        }
+      }
+    ],
+    "note": "Regular season, regulation, no-penalty plays. Observed conversion: first down or offensive TD. Simulated plays with a foul are excluded from the simulated denominator."
+  },
+  "inputs_sha256": {
+    "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+    "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+    "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+    "scrimmage.parquet": "16f2c08126434f43198c3caaf9c5e543d9d3b7c70777d94656f8050db45ff21d",
+    "cells.npz": "4f773ecbd4827da4eb2ca5a7e1b2fab0f4a21fa0a1a3d64f67002595399dfdb8",
+    "conjugate.npz": "a95dcd59b51bfeb61066dac8d59b48b071613f95766268bb792e63f8ff7cc391",
+    "penalty_model.json": "5875918be15bfb1e044877ad55f5e5f060d08629fe374a4f217c1f114b9a4bb0",
+    "punt_model.json": "b87271e9f34d45c0b6a26cc2af984b553794a249ff2a507b9bba51b50ecd4bed",
+    "kickoff_model.json": "218406f99fff041f3ad5ce8b95f8700ad76ccc99c404b98cda53d413dd1bc56c",
+    "model.json": "da3b26270b174134fd19c506382300ac66d20da36f9f83f6f273e2ed464a2743",
+    "between_play_clock.json": "19000148cce10531008cbbc1ba2bb2d63bb8901f192c37f182c3202c32d3259f"
+  }
+}
