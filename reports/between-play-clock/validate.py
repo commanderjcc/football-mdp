@@ -126,12 +126,22 @@ def timeout_checks(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
     calls = {}
     for caller in CALLERS:
         eligible = decided[decided[f"{caller}_timeouts"] > 0]
-        rate = np.array([model.timeout_rate[f"{r}|{w}|{s}|{caller}"]
-                         for r, w, s in zip(eligible.restart, eligible.window, eligible.score)])
+        # advance() charges a chosen timeout only if its delay ends before 2:00 (Q2/Q4) or 0:00.
+        charged = []
+        for r, w, s, q, dead, late in zip(eligible.restart, eligible.window, eligible.score, eligible.quarter,
+                                          eligible.dead, eligible.late):
+            rate = model.timeout_rate[f"{r}|{w}|{s}|{caller}"]
+            if r != "snap":
+                room = dead - (WARNING_SECONDS if q in (2, 4) and dead > WARNING_SECONDS else 0.0)
+                table = model.delay_table(r, caller, late)
+                rate *= float(cdf(table, np.array([np.nextafter(room, 0)]))[0]) if room > 0 else 0.0
+            charged.append(rate)
+        charged = np.array(charged)
         called = (eligible.kind.eq("timeout") & eligible.caller.eq(caller)).to_numpy()
         for window in WINDOWS:
             m = (eligible.window == window).to_numpy()
-            calls[f"{caller}|{window}"] = {"dead_balls": int(m.sum()), "predicted": round(float(rate[m].sum()), 1),
+            calls[f"{caller}|{window}"] = {"dead_balls": int(m.sum()),
+                                           "predicted": round(float(charged[m].sum()), 1),
                                            "observed": int(called[m].sum())}
     timeouts = events[events.kind.eq("timeout") & events.restart.isin(["running", "ready"])].reset_index(drop=True)
     delay = {}

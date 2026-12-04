@@ -147,23 +147,24 @@ often it did. Timeouts are excluded.
 
 Each cell is predicted vs observed, with 44–74 dead balls per cell.
 
-**Timeouts called** (predicted vs observed):
+**Timeouts charged** (predicted vs observed):
 
 | Caller, window | 2024 | 2025 |
 |---|---|---|
-| Offense, other | 323 vs 332 | 312 vs 315 |
-| Offense, Q2 2:40–2:00 | 2.5 vs 3 | 2.3 vs 1 |
-| Offense, Q2 final 2:00 | 382 vs 391 | 364 vs 369 |
-| Offense, Q4 5:00–2:00 | 41 vs 41 | 41 vs 39 |
-| Offense, Q4 final 2:00 | 156 vs 159 | 144 vs 127 |
-| Defense, other | 125 vs 128 | 121 vs 130 |
-| Defense, Q2 2:40–2:00 | 4.9 vs 5 | 5.6 vs 11 |
-| Defense, Q2 final 2:00 | 292 vs 325 | 286 vs 318 |
-| Defense, Q4 5:00–2:00 | 259 vs 253 | 257 vs 269 |
-| Defense, Q4 final 2:00 | 227 vs 222 | 219 vs 240 |
+| Offense, other | 317 vs 332 | 306 vs 315 |
+| Offense, Q2 2:40–2:00 | 1.1 vs 3 | 0.8 vs 1 |
+| Offense, Q2 final 2:00 | 359 vs 391 | 340 vs 369 |
+| Offense, Q4 5:00–2:00 | 35 vs 41 | 34 vs 39 |
+| Offense, Q4 final 2:00 | 151 vs 159 | 138 vs 127 |
+| Defense, other | 125 vs 128 | 120 vs 130 |
+| Defense, Q2 2:40–2:00 | 4.3 vs 5 | 4.9 vs 11 |
+| Defense, Q2 final 2:00 | 288 vs 325 | 282 vs 318 |
+| Defense, Q4 5:00–2:00 | 252 vs 253 | 250 vs 269 |
+| Defense, Q4 final 2:00 | 226 vs 222 | 218 vs 240 |
 
-The predicted count is the sum of policy rates over eligible dead balls. Delays are short, so
-the simulator rarely cancels a chosen timeout at a boundary.
+The predicted count is the expected number the simulator charges on the same dead balls.
+It is each policy rate times the chance that the drawn delay ends before 2:00 (Q2/Q4) or 0:00.
+A delay that would cross either boundary cancels the timeout.
 
 Timeout-delay central 90% intervals cover 0.90–0.96 of held-out timeouts in each caller × late cell.
 
@@ -175,8 +176,10 @@ disturb the drive model; they do not test endgame behaviour.
 
 ## Known gaps
 
-- **Defensive timeouts in the final 2:00 of Q2 are under-predicted** by about 10% in both
-  held-out seasons (292 vs 325, 286 vs 318). This may be a trend after 2023.
+- **Timeouts in the final 2:00 of Q2 are under-charged** by 8–11% for both teams in both
+  held-out seasons. The delay is drawn regardless of the time left: a play-clock-saving delay
+  of about 40 s can cancel a timeout that a team short of time would call at once. Part of the
+  gap may also be a trend after 2023.
 - **In Q4, reaching the warning from 10–30 s out is over-predicted** by about 0.15. Some of
   those offenses snap early, perhaps because the defense still has timeouts. The cells hold
   50–75 dead balls.

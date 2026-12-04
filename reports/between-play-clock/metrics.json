@@ -201,52 +201,52 @@
    "calls": {
     "offense|other": {
      "dead_balls": 24908,
-     "predicted": 323.1,
+     "predicted": 317.3,
      "observed": 332
     },
     "offense|q2_pre_warning": {
      "dead_balls": 270,
-     "predicted": 2.5,
+     "predicted": 1.1,
      "observed": 3
     },
     "offense|q2_final_2m": {
      "dead_balls": 2109,
-     "predicted": 382.4,
+     "predicted": 358.9,
      "observed": 391
     },
     "offense|q4_2m_to_5m": {
      "dead_balls": 1803,
-     "predicted": 41.1,
+     "predicted": 34.6,
      "observed": 41
     },
     "offense|q4_final_2m": {
      "dead_balls": 1234,
-     "predicted": 156.1,
+     "predicted": 150.6,
      "observed": 159
     },
     "defense|other": {
      "dead_balls": 24889,
-     "predicted": 125.1,
+     "predicted": 124.8,
      "observed": 128
     },
     "defense|q2_pre_warning": {
      "dead_balls": 270,
-     "predicted": 4.9,
+     "predicted": 4.3,
      "observed": 5
     },
     "defense|q2_final_2m": {
      "dead_balls": 2213,
-     "predicted": 291.8,
+     "predicted": 288.1,
      "observed": 325
     },
     "defense|q4_2m_to_5m": {
      "dead_balls": 1809,
-     "predicted": 258.8,
+     "predicted": 252.2,
      "observed": 253
     },
     "defense|q4_final_2m": {
      "dead_balls": 1259,
-     "predicted": 226.5,
+     "predicted": 225.8,
      "observed": 222
     }
    },
@@ -536,52 +536,52 @@
    "calls": {
     "offense|other": {
      "dead_balls": 24252,
-     "predicted": 312.3,
+     "predicted": 306.1,
      "observed": 315
     },
     "offense|q2_pre_warning": {
      "dead_balls": 272,
-     "predicted": 2.3,
+     "predicted": 0.8,
      "observed": 1
     },
     "offense|q2_final_2m": {
      "dead_balls": 2024,
-     "predicted": 363.9,
+     "predicted": 339.5,
      "observed": 369
     },
     "offense|q4_2m_to_5m": {
      "dead_balls": 1824,
-     "predicted": 40.5,
+     "predicted": 34.3,
      "observed": 39
     },
     "offense|q4_final_2m": {
      "dead_balls": 1127,
-     "predicted": 143.7,
+     "predicted": 138.4,
      "observed": 127
     },
     "defense|other": {
      "dead_balls": 24240,
-     "predicted": 120.5,
+     "predicted": 120.1,
      "observed": 130
     },
     "defense|q2_pre_warning": {
      "dead_balls": 269,
-     "predicted": 5.6,
+     "predicted": 4.9,
      "observed": 11
     },
     "defense|q2_final_2m": {
      "dead_balls": 2170,
-     "predicted": 285.8,
+     "predicted": 281.5,
      "observed": 318
     },
     "defense|q4_2m_to_5m": {
      "dead_balls": 1839,
-     "predicted": 256.8,
+     "predicted": 250.0,
      "observed": 269
     },
     "defense|q4_final_2m": {
      "dead_balls": 1147,
-     "predicted": 218.5,
+     "predicted": 217.5,
      "observed": 240
     }
    },
