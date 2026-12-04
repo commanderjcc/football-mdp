@@ -76,6 +76,27 @@ def test_punt_adapter_rare_cells():
         punt_outcome(state, PuntTransition("muff", "kicking", None, 2))
 
 
+@pytest.mark.parametrize(("punt", "expected", "plays", "offense", "phase"), [
+    (PuntTransition("muff", "kicking", 30), "other", 2, "A", "period_end"),
+    (PuntTransition("muff", "receiving", 70), "punt", 1, "B", "scrimmage"),
+    (PuntTransition("blocked", "kicking", 78), "punt", 1, "B", "scrimmage"),
+    (PuntTransition("return", "receiving", None, -6), "punt", 1, "B", "try"),
+])
+def test_drive_punt_recovery(monkeypatch, models, punt, expected, plays, offense, phase):
+    monkeypatch.setattr(models.punt, "sample", lambda *args, **kwargs: punt)
+    calls = []
+
+    def policy(state, rng):
+        calls.append(state)
+        return ("punt" if len(calls) == 1 else "kneel"), "balanced_zone"
+
+    result = simulate_drive(scrimmage(70, down=4, yards_to_go=5, quarter=2, seconds_remaining=20),
+                            policy, np.random.default_rng(0), kernel=None, models=models)
+    assert (result.result, result.plays, result.state.offense, result.state.phase) == (expected, plays, offense, phase)
+    if plays == 2:
+        assert (calls[1].offense, calls[1].down, calls[1].yardline_100) == ("A", 1, 30)
+
+
 def test_kickoff_adapter_round_trips(models):
     rng = np.random.default_rng(1)
     for kick_type, yardline in (("standard", 65.0), ("onside", 65.0), ("standard", 80.0)):

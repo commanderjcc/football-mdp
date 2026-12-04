@@ -67,7 +67,13 @@ class DriveResult:
 def _classify(before: GameState, after: GameState, action: str, event: str) -> tuple[str, str] | None:
     scored = after.scores != before.scores
     if action == "punt":
-        return "punt", "punt"
+        # A retained muff continues this possession; use its eventual result in
+        # the nflverse comparison instead of labeling the attempted punt.
+        if scored or after.offense != before.offense or (
+            after.phase not in {"scrimmage", "period_end"}
+        ):
+            return "punt", "punt"
+        return None
     if action == "field_goal":
         made = after.scores[before.offense] > before.offense_score
         return ("field_goal", "field_goal") if made else ("other", "missed_field_goal")

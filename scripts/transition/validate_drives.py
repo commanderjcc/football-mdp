@@ -39,10 +39,27 @@ SNAPS = {"run", "pass", "no_play", "punt", "field_goal", "qb_kneel", "qb_spike"}
 
 def empirical_drives(raw_root: Path, season: int) -> pd.DataFrame:
     pbp = pd.read_parquet(raw_root / f"play_by_play_{season}.parquet")
+    # nflverse splits a possession when the kicking team recovers a muff or
+    # return fumble. Join those segments to match simulate_drive's boundary.
+    snaps = pbp[pbp.posteam.notna() & pbp.play_type.isin(SNAPS)].sort_values(["game_id", "order_sequence"])
+    groups = snaps.groupby(["game_id", "fixed_drive"], sort=False)
+    starts, ends = groups.head(1), groups.tail(1)
+    segments = starts.set_index(["game_id", "fixed_drive"])[["posteam", "drive_start_transition",
+                                                            "fixed_drive_result", "drive_play_count"]].copy()
+    end_types = ends.set_index(["game_id", "fixed_drive"]).play_type
+    for game_id, drive in reversed(segments.index.tolist()):
+        previous = (game_id, drive - 1)
+        if (previous in segments.index and end_types.get(previous) == "punt"
+                and segments.at[(game_id, drive), "drive_start_transition"] in {"MUFFED_PUNT", "FUMBLE"}
+                and segments.at[previous, "posteam"] == segments.at[(game_id, drive), "posteam"]):
+            segments.at[previous, "fixed_drive_result"] = segments.at[(game_id, drive), "fixed_drive_result"]
+            segments.at[previous, "drive_play_count"] += segments.at[(game_id, drive), "drive_play_count"]
     pbp = pbp[(pbp.drive_start_transition == "KICKOFF") & pbp.drive_quarter_start.isin([1, 3])
               & pbp.posteam.notna() & pbp.play_type.isin(SNAPS) & (pbp.down == 1)]
     first = pbp.sort_values(["game_id", "order_sequence"]).groupby(["game_id", "fixed_drive"]).head(1)
     first = first[first.qtr.isin([1, 3]) & first.yardline_100.between(1, 99)]
+    first = first.drop(columns=["fixed_drive_result", "drive_play_count"]).join(
+        segments[["fixed_drive_result", "drive_play_count"]], on=["game_id", "fixed_drive"])
     return first.assign(result=first.fixed_drive_result.map(NFLVERSE_RESULT).fillna("other"))
 
 
