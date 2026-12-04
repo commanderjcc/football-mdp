@@ -24,7 +24,8 @@ Experiment tracking (`digest`, `write_json`, `Run`) is `football_transition.trac
 
 The MDP transition model predicts only game-clock time from snap to dead ball, plus
 whether the clock is still running when the ball is dead. Time between the dead ball and
-the next snap is a separate model. `clock_evidence` labels snap-to-dead time only where
+the next snap is a separate model, `transition.clock`
+([report](../reports/between-play-clock/results.md)). `clock_evidence` labels snap-to-dead time only where
 play-by-play identifies it: plays whose outcome stops the clock. On running-clock plays
 the next-record clock difference includes between-play runoff, so those rows stay
 unlabeled.
