@@ -213,3 +213,59 @@ def test_thousand_drives_from_own_25(kernel, models):
     assert 0.06 < rates["field_goal"] < 0.30
     assert 0.25 < rates["punt"] < 0.65
     assert 0.05 < rates["turnover"] < 0.20
+
+
+@pytest.mark.parametrize(("family", "expected_offense"),
+                         [("defense_holding_5", "A"), ("intentional_grounding", "B")])
+def test_live_foul_event_metadata_and_drive_classification(family, expected_offense):
+    from types import SimpleNamespace
+
+    from football_transition.core.rules import TransitionOutcome
+    from football_transition.penalty.rules import LIVE_FOULS
+
+    class Kernel:
+        def sample(self, *args):
+            return TransitionOutcome("interception", 10), 3.0
+
+    class Penalty:
+        def __init__(self, family):
+            self.foul = LIVE_FOULS[family]
+
+        def sample(self, state, call=None, **kwargs):
+            return self.foul if call else None
+
+    rng = np.random.default_rng(42)
+    kernel = Kernel()
+    state = scrimmage(40, down=4, yards_to_go=4)
+    models = SimpleNamespace(penalty=Penalty(family))
+    result = step(state, "short", "balanced_zone", rng, kernel=kernel, models=models)
+    assert result.info["accepted"] is True
+    assert result.info["sampled_event"] == "interception"
+    assert result.info["event"] == "penalty"
+    assert result.state.offense == expected_offense
+    if expected_offense == "B":
+        drive = simulate_drive(state, lambda *_: ("short", "balanced_zone"), rng,
+                               kernel=kernel, models=models)
+        assert (drive.result, drive.detail) == ("downs", "downs")
+
+
+@pytest.mark.parametrize("family", ["defense_holding_5", "offense_holding_10"])
+def test_last_second_flag_leaves_sampled_event_standing(family):
+    from types import SimpleNamespace
+
+    from football_transition.core.rules import TransitionOutcome
+    from football_transition.penalty.rules import LIVE_FOULS
+
+    class Kernel:
+        def sample(self, *args):
+            return TransitionOutcome("interception", 10), 3.0
+
+    class Penalty:
+        def sample(self, state, call=None, **kwargs):
+            return LIVE_FOULS[family] if call else None
+
+    result = step(scrimmage(40, seconds_remaining=3), "short", "balanced_zone",
+                  np.random.default_rng(42), kernel=Kernel(), models=SimpleNamespace(penalty=Penalty()))
+    assert result.info["foul_unadministered"] == family
+    assert result.info["event"] == "interception"
+    assert result.state.offense == "B"
