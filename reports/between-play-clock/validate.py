@@ -108,7 +108,9 @@ def coverage(cdfs: np.ndarray, y: np.ndarray) -> dict:
             "central_90": float(((pit >= 0.05) & (pit <= 0.95)).mean()), "n": len(y)}
 
 
-def runoff_checks(model: BetweenPlayClock, pooled: BetweenPlayClock, events: pd.DataFrame) -> dict:
+def runoff_checks(model: BetweenPlayClock, pooled: BetweenPlayClock, events: pd.DataFrame,
+                  fixed_shares: np.ndarray) -> dict:
+    """Runoff CRPS on held-out snaps, and the tempo log loss against fixed training shares."""
     rows = events[events.kind.eq("snap") & events.restart.isin(["running", "ready"])].reset_index(drop=True)
     y = rows.runoff.to_numpy()
     situational = predictive_cdfs(model, rows, observed_tempo=False)
@@ -129,7 +131,12 @@ def runoff_checks(model: BetweenPlayClock, pooled: BetweenPlayClock, events: pd.
         m = (rows.tempo == tempo).to_numpy()
         by_tempo[tempo] = {"n": int(m.sum()), "observed_median": float(np.median(y[m])),
                            "coverage": coverage(oracle[m], y[m])}
+    policy = EmpiricalClockPolicy(model)
+    mix = np.array([policy.probabilities(state_of(row))[0] for row in rows.itertuples()])
+    observed = np.array([TEMPOS.index(t) for t in rows.tempo])
     return {
+        "tempo_log_loss": {"model": float(-np.log(mix[np.arange(len(rows)), observed]).mean()),
+                           "fixed_shares": float(-np.log(fixed_shares[observed]).mean())},
         "n": len(rows), "observed_mean": float(y.mean()), "observed_median": float(np.median(y)),
         "crps": {k: float(v.mean()) for k, v in scores.items()},
         "situational_minus_placeholder": bootstrap(scores["situational"] - scores["placeholder_30s"], games),
@@ -154,7 +161,7 @@ def late_half(model: BetweenPlayClock, events: pd.DataFrame, seed: int) -> dict:
     consumed = np.select([rows.kind == "snap", rows.kind == "timeout", rows.kind == "warning"],
                          [rows.runoff, rows.delay, rows.dead - WARNING_SECONDS], rows.dead).clip(min=0)
     policy, rng = EmpiricalClockPolicy(model), np.random.default_rng(seed)
-    sim_mean, sim_crps, sim_pit, sim_events = [], [], [], []
+    sim_mean, sim_crps, sim_cover, sim_events = [], [], [], []
     for row, obs in zip(rows.itertuples(), consumed):
         state, draws, kinds = state_of(row), [], []
         for _ in range(SIMULATIONS):
@@ -165,10 +172,12 @@ def late_half(model: BetweenPlayClock, events: pd.DataFrame, seed: int) -> dict:
         d = np.array(draws)
         sim_mean.append(d.mean())
         sim_crps.append(np.abs(d - obs).mean() - 0.5 * np.abs(d[:, None] - d[None, :]).mean())
-        sim_pit.append((d < obs).mean() + 0.5 * (d == obs).mean())
+        q05, q25, q75, q95 = np.quantile(d, [0.05, 0.25, 0.75, 0.95])
+        sim_cover.append((q25 <= obs <= q75, q05 <= obs <= q95))
         sim_events.append([kinds.count(e) / SIMULATIONS for e in EVENTS])
     frame = rows.assign(consumed=consumed, event=observed_event, sim_mean=sim_mean, sim_crps=sim_crps,
-                        pit=sim_pit, **{f"p_{e}": np.array(sim_events)[:, i] for i, e in enumerate(EVENTS)})
+                        in_50=[c[0] for c in sim_cover], in_90=[c[1] for c in sim_cover],
+                        **{f"p_{e}": np.array(sim_events)[:, i] for i, e in enumerate(EVENTS)})
     frame["late"] = frame.dead <= 180
     frame["band"] = pd.cut(frame.dead, [0, 60, 120, 180, 300, 480, 900],
                            labels=["0:00-1:00", "1:00-2:00", "2:00-3:00", "3:00-5:00", "5:00-8:00", "8:00-15:00"])
@@ -178,8 +187,8 @@ def late_half(model: BetweenPlayClock, events: pd.DataFrame, seed: int) -> dict:
         return {"n": len(part), "observed_seconds": round(float(part.consumed.mean()), 2),
                 "simulated_seconds": round(float(part.sim_mean.mean()), 2),
                 "crps": round(float(part.sim_crps.mean()), 3),
-                "central_50": round(float(part.pit.between(0.25, 0.75).mean()), 3),
-                "central_90": round(float(part.pit.between(0.05, 0.95).mean()), 3),
+                "central_50": round(float(part.in_50.mean()), 3),
+                "central_90": round(float(part.in_90.mean()), 3),
                 "events_observed": {e: round(float((part.event == e).mean()), 3) for e in EVENTS},
                 "events_simulated": {e: round(float(part[f"p_{e}"].mean()), 3) for e in EVENTS}}
 
@@ -192,6 +201,11 @@ def late_half(model: BetweenPlayClock, events: pd.DataFrame, seed: int) -> dict:
     trailing = frame[(frame.quarter == 4) & (frame.score_diff < 0) & ~frame.late]
     for (band, margin), part in trailing.groupby(["band", "margin"], observed=True):
         groups[f"Q4 {band} {margin}"] = summary(part)
+    two_three_scores = frame[(frame.quarter == 4) & frame.score_diff.between(-21, -14)]
+    groups["Q4 final 3:00 trail 14-21"] = summary(two_three_scores[two_three_scores.late])
+    groups["Q4 15:00-3:00 trail 14-21"] = summary(two_three_scores[~two_three_scores.late])
+    for band, part in two_three_scores[~two_three_scores.late].groupby("band", observed=True):
+        groups[f"Q4 {band} trail 14-21"] = summary(part)
     return groups
 
 
@@ -214,7 +228,8 @@ def warning_check(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
 
 
 def timeout_checks(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
-    """Expected charged timeouts: P(choose) x P(delay ends before 2:00 or 0:00), as advance() applies."""
+    """Expected charged timeouts. advance() draws a chosen timeout's delay before 2:00 or 0:00, so
+    every choice with time left on the clock is charged."""
     decided = events[events.kind.isin(["snap", "timeout", "warning", "expired"])]
     policy = EmpiricalClockPolicy(model)
     calls = {}
@@ -223,12 +238,7 @@ def timeout_checks(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
         charged = []
         for row in eligible.itertuples():
             state = state_of(row)
-            rate = policy.probabilities(state)[1][caller] if row.dead > 0 else 0.0
-            if row.dead > 0 and row.restart != "snap":
-                room = row.dead - (WARNING_SECONDS if row.quarter in (2, 4) and row.dead > WARNING_SECONDS else 0.0)
-                table = model.delay_table(row.restart, caller, row.zone)
-                rate *= float(cdf(table, np.array([np.nextafter(room, 0)]))[0]) if room > 0 else 0.0
-            charged.append(rate)
+            charged.append(policy.probabilities(state)[1][caller] if row.dead > 0 else 0.0)
         charged = np.array(charged)
         called = (eligible.kind.eq("timeout") & eligible.caller.eq(caller)).to_numpy()
         segments = np.array([segment(q, s) for q, s in zip(eligible.quarter, eligible.dead)])
@@ -260,11 +270,13 @@ def main() -> None:
     runoff = {f"{restart}|{tempo}|any": km_quantiles(group.runoff, group.kind.ne("snap"))
               for restart, group in rows.groupby("restart") for tempo in TEMPOS}
     pooled = BetweenPlayClock(runoff, model.delay, model.tempo, model.timeout)
+    snaps = train[train.kind.eq("snap") & train.restart.isin(["running", "ready"])]
+    fixed_shares = snaps.tempo.value_counts(normalize=True).reindex(TEMPOS).to_numpy()
     report = {"train_seasons": list(TRAIN_SEASONS), "train_events": train.kind.value_counts().to_dict()}
     for split, season in HELD_OUT.items():
         events = load_events(args.raw_root, (season,))
         report[split] = {"season": season, "events": events.kind.value_counts().to_dict(),
-                         "runoff": runoff_checks(model, pooled, events),
+                         "runoff": runoff_checks(model, pooled, events, fixed_shares),
                          "late_half": late_half(model, events, seed=season),
                          "two_minute_warning": warning_check(model, events),
                          "timeouts": timeout_checks(model, events)}

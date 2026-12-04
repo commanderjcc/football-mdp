@@ -16,27 +16,28 @@ down two or three scores. Coaches manage it there, so that is where the model is
 
 - **Final 3:00 of each half.** Simulating the policy and the clock from every held-out
   running-clock dead ball, the CRPS of game seconds used before the next snap, timeout,
-  warning or period end is **4.52 s in both seasons**. The first version of this model, which
-  used coarse situation tables, scored 5.43 and 5.61. The simulated mix of next events is within
-  0.04 of what happened.
-- **All snaps.** Runoff CRPS is 3.20 s (2024) and 3.12 s (2025), against 6.14 and 6.20 for the
+  warning or period end is **4.46 s (2024) and 4.48 s (2025)**. The first version of this model,
+  which used coarse situation tables, scored 5.40 and 5.57 on the same rows. The simulated mix
+  of next events is within 0.02 of what happened.
+- **Q4, offense down 14–21, before 3:00.** CRPS is 4.46 and 4.55, against 5.70 and 5.65.
+- **All snaps.** Runoff CRPS is 2.99 s (2024) and 2.92 s (2025), against 5.99 and 6.08 for the
   placeholder. Its 50% and 90% intervals are calibrated.
 
 | Runoff CRPS (s), all running- and ready-restart snaps | 2024 | 2025 |
 |---|---|---|
-| Snaps scored | 20,552 | 19,783 |
-| Observed mean / median runoff | 32.4 / 33.9 | 33.0 / 34.5 |
-| 30 s placeholder (absolute error) | 6.14 | 6.20 |
-| One distribution per restart type | 3.68 | 3.54 |
-| **Situational (shipped default)** | **3.20** | **3.12** |
-| Observed tempo (decision known) | 2.15 | 2.08 |
-| Situational − placeholder, game bootstrap 95% CI | −2.94 [−3.01, −2.86] | −3.08 [−3.15, −3.00] |
-| Situational − restart-only, game bootstrap 95% CI | −0.47 [−0.52, −0.44] | −0.42 [−0.46, −0.38] |
-| Central 50% / 90% interval coverage | 0.504 / 0.905 | 0.492 / 0.905 |
+| Snaps scored | 19,804 | 19,077 |
+| Observed mean / median runoff | 32.5 / 34.1 | 33.2 / 34.6 |
+| 30 s placeholder (absolute error) | 5.99 | 6.08 |
+| One distribution per restart type | 3.50 | 3.37 |
+| **Situational (shipped default)** | **2.99** | **2.92** |
+| Situational − placeholder, game bootstrap 95% CI | −3.00 [−3.07, −2.92] | −3.16 [−3.24, −3.08] |
+| Situational − restart-only, game bootstrap 95% CI | −0.50 [−0.55, −0.46] | −0.44 [−0.49, −0.40] |
+| Central 50% / 90% interval coverage | 0.501 / 0.904 | 0.492 / 0.903 |
+| Tempo log loss: model vs fixed 2022–23 shares | 0.934 vs 1.022 | 0.907 vs 0.995 |
 
 "Situational" mixes the tempo runoff distributions with the `EmpiricalClockPolicy` tempo
-probabilities. "Observed tempo" uses the labelled tempo of the next snap. The gap between the
-two rows is what a controller that chooses its own tempo gains over replaying league behaviour.
+probabilities. If the tempo of each snap were known, the CRPS would be 1.77 and 1.71. That is
+optimistic, though, because drain and normal are split by the play clock the snap used.
 
 ## Transition
 
@@ -53,15 +54,15 @@ from `step` to the state at the next snap:
   - `hurry`: no huddle.
   - `normal`: a huddle that snaps with more than 3 s left on the 40 s play clock.
   - `drain`: snapping with 3 s or less left.
-- **Timeouts.** `GameState` now carries `offense_timeouts` and `defense_timeouts`. They follow
+- **Timeouts.** `GameState` carries `offense_timeouts` and `defense_timeouts`. They follow
   their teams on a change of possession and reset to three at halftime. A timeout called
-  while the clock runs stops it after the empirical delay. The clock then starts on the
-  snap, and the caller loses one timeout. A timeout on a stopped clock costs no time.
+  while the clock runs stops it after an empirical delay, drawn conditional on coming before
+  2:00 or 0:00, as every observed timeout did. The clock then starts on the snap, and the
+  caller loses one timeout. A timeout on a stopped clock costs no time.
 - **Two-minute warning.** A running clock that reaches 2:00 in Q2 or Q4 stops at exactly
   2:00 and restarts on the snap. In 1,273 of 1,487 2022–2025 crossings the next snap is at
-  2:00. A timeout that would have come after the warning is not charged. A live play that
-  runs through 2:00 now ends with `clock_restart == "snap"` in `rules.apply_outcome`,
-  matching the `live_time` label (Rule 4-3).
+  2:00. A live play that runs through 2:00 now ends with `clock_restart == "snap"` in
+  `rules.apply_outcome`, matching the `live_time` label (Rule 4-3).
 - **Period end.** A runoff that reaches 0:00 ends the period, with `resume_phase` set to `scrimmage`.
 
 ## Model
@@ -83,11 +84,9 @@ one-hot features with a ridge penalty (C = 1, chosen on 2024 log loss):
 - The restart, and restart × clock.
 - The timeouts the side holds, by zone, and the timeouts its opponent holds.
 
-The tempo log loss on 2024 is 0.926, against 1.030 for fixed tempo shares.
-
 **Censored runoffs.** A dead ball where the warning or the period end came first is a
 right-censored runoff of unknown tempo. The fit uses EM. Each such row is spread over the
-tempos in proportion to P(tempo | situation) × P(runoff > censoring point | tempo). The
+tempos in proportion to P(tempo | situation) × P(runoff ≥ censoring point | tempo). The
 weighted Kaplan–Meier tables and the tempo model are then refit, for 25 rounds. Between 25
 and 50 rounds the mean tempo shares move by 0.001.
 
@@ -95,24 +94,24 @@ Policy examples, as hurry / normal / drain and P(timeout) for offense, defense, 
 
 | Situation | Tempo | Timeout (off, def) |
 |---|---|---|
-| Q2 0:40, tied | 0.85 / 0.04 / 0.11 | 0.60, 0.13 |
-| Q2 1:40, tied | 0.53 / 0.36 / 0.11 | 0.05, 0.20 |
+| Q2 0:40, tied | 0.86 / 0.04 / 0.10 | 0.60, 0.15 |
+| Q2 1:40, tied | 0.55 / 0.36 / 0.10 | 0.05, 0.20 |
 | Q2 2:30, tied | 0.10 / 0.03 / 0.87 | 0.01, 0.03 |
-| Q4 1:40, up 4 | 0.01 / 0.43 / 0.56 | 0.10, 0.84 |
-| Q4 1:40, up 21 | 0.01 / 0.30 / 0.69 | 0.10, 0.05 |
-| Q4 1:40, down 4 | 0.70 / 0.19 / 0.11 | 0.16, 0.20 |
-| Q4 1:40, down 4, no offensive timeouts | 0.92 / 0.06 / 0.03 | 0, 0.21 |
-| Q4 6:00, down 14 | 0.52 / 0.31 / 0.17 | 0.01, 0.01 |
-| Q4 10:00, tied | 0.12 / 0.37 / 0.51 | 0.02, 0.01 |
-| Q4 10:00, down 21 | 0.57 / 0.27 / 0.16 | 0.01, 0.00 |
+| Q4 1:40, up 4 | 0.01 / 0.42 / 0.57 | 0.11, 0.84 |
+| Q4 1:40, up 21 | 0.01 / 0.29 / 0.70 | 0.10, 0.06 |
+| Q4 1:40, down 4 | 0.69 / 0.20 / 0.10 | 0.17, 0.21 |
+| Q4 1:40, down 4, no offensive timeouts | 0.93 / 0.06 / 0.02 | 0, 0.22 |
+| Q4 6:00, down 14 | 0.55 / 0.33 / 0.12 | 0.01, 0.01 |
+| Q4 10:00, tied | 0.13 / 0.40 / 0.47 | 0.02, 0.01 |
+| Q4 10:00, down 21 | 0.61 / 0.30 / 0.10 | 0.01, 0.00 |
 
 Runoff tables (running restart, game-clock seconds, 10th / 50th / 90th percentile):
 
 | Tempo | Earlier | Q2/Q4 2:40–2:00 | Final 2:00 | Final minute |
 |---|---|---|---|---|
-| hurry | 16.7 / 22.2 / 31.4 | 13.8 / 18.9 / 26.1 | 13.4 / 16.8 / 23.5 | 8.6 / 14.4 / 20.6 |
-| normal | 28.7 / 33.4 / 36.3 | pooled | 25.0 / 32.4 / 36.1 | 9.5 / 26.0 / 34.5 |
-| drain | 34.7 / 38.7 / 41.5 | 38.7 / 40.0 / 40.0 | 37.2 / 39.7 / 41.4 | 38.6 / 41.7 / 43.5 |
+| hurry | 16.7 / 22.2 / 31.4 | 13.9 / 19.0 / 26.1 | 13.4 / 16.8 / 23.5 | 8.6 / 14.4 / 20.6 |
+| normal | 28.7 / 33.4 / 36.3 | 26.3 / 32.2 / 36.8 | 25.0 / 32.4 / 36.1 | 9.5 / 26.0 / 34.5 |
+| drain | 37.1 / 38.9 / 41.4 | 38.7 / 40.0 / 40.0 | 37.5 / 39.8 / 41.4 | 39.0 / 41.7 / 43.5 |
 
 After a ready restart the runoff is about 4.5 s shorter (normal median 28.8 s), because the
 clock waits for the ball to be spotted. Timeout delays after a running-clock dead ball:
@@ -130,73 +129,86 @@ that follows in the same quarter sets the kind:
 
 | Kind | Meaning | 2022–23 rows |
 |---|---|---|
-| `snap` | next snap, nothing in between; runoff = dead-ball clock − next snap clock | 55,593 |
+| `snap` | next snap, nothing in between; runoff = dead-ball clock − next snap clock | 54,057 |
 | `timeout` | a `Timeout #n` record first; delay = dead-ball clock − the timeout's clock | 3,607 |
 | `warning` | clock stopped at 2:00 by the warning; runoff right-censored at dead − 2:00 | 812 |
 | `expired` | the period ended; runoff right-censored at the dead-ball clock | 1,431 |
-| `other` | a foul, nullified snap, review, injury or administrative record first: dropped | 5,911 |
+| `other` | a foul, nullified snap, review, injury or administrative record first, or a stoppage: dropped | 7,447 |
 
 Play clock used is the time from the dead ball (`end_clock_time`) to the next snap
 (`time_of_day`). On running restarts it tracks the game-clock runoff (median difference
-0.04 s). nflverse's `play_clock` column is always 0 in this snapshot.
+0.04 s). A gap over 45 s after a running or ready restart is longer than the play clock
+allows. That means an unrecorded stoppage, such as an injury, so those 1,536 training snaps
+are `other`. nflverse's `play_clock` column is always 0 in this snapshot.
 
 ## Final 3:00 of each half
 
 Every running- or ready-restart dead ball in the final 3:00 of Q2 or Q4 is simulated 200
 times with the policy and `advance`, and compared with what came next. "Seconds" is game
 clock used until the next snap, timeout, warning or period end. CRPS scores that
-distribution. v1 is the first version of this PR, which used coarse situation tables.
+distribution. v1 is the first version of this PR, which used coarse situation tables, scored
+on the same rows.
 
 | Clock (2024 / 2025) | n | Seconds: observed | v2 | v1 | CRPS v1 → v2 |
 |---|---|---|---|---|---|
-| All final 3:00 | 3,135 / 3,012 | 16.7 / 16.6 | 17.0 / 16.9 | 17.1 / 17.0 | 5.43 → 4.52 / 5.61 → 4.52 |
-| Q2 1:00–0:00 | 706 / 698 | 7.5 / 7.1 | 8.6 / 8.6 | 11.4 / 11.4 | 4.62 → 4.01 / 4.54 → 3.81 |
-| Q2 2:00–1:00 | 607 / 567 | 17.2 / 18.5 | 17.8 / 17.8 | 14.3 / 14.3 | 7.74 → 7.39 / 8.31 → 7.61 |
-| Q2 3:00–2:00 | 339 / 348 | 25.0 / 24.4 | 23.7 / 23.7 | 24.7 / 24.6 | 1.92 → 1.98 / 2.15 → 2.21 |
-| Q4 1:00–0:00 | 410 / 391 | 17.6 / 16.9 | 17.0 / 16.5 | 17.4 / 17.1 | 5.04 → 3.68 / 5.34 → 3.89 |
-| Q4 2:00–1:00 | 598 / 558 | 21.3 / 21.3 | 21.1 / 21.3 | 19.3 / 19.5 | 6.66 → 4.63 / 6.95 → 4.83 |
-| Q4 3:00–2:00 | 475 / 450 | 17.2 / 17.1 | 18.8 / 18.5 | 20.8 / 20.4 | 5.00 → 4.00 / 5.09 → 3.64 |
+| All final 3:00 | 3,111 / 2,990 | 16.6 / 16.6 | 16.8 / 16.7 | 17.1 / 17.0 | 5.40 → 4.46 / 5.57 → 4.48 |
+| Q2 1:00–0:00 | 706 / 698 | 7.5 / 7.1 | 8.1 / 8.1 | 11.4 / 11.3 | 4.62 → 3.98 / 4.56 → 3.75 |
+| Q2 2:00–1:00 | 604 / 566 | 17.1 / 18.5 | 17.6 / 17.6 | 14.2 / 14.2 | 7.73 → 7.38 / 8.30 → 7.65 |
+| Q2 3:00–2:00 | 332 / 342 | 24.9 / 24.5 | 23.7 / 23.9 | 24.5 / 24.7 | 1.72 → 1.76 / 2.10 → 2.17 |
+| Q4 1:00–0:00 | 409 / 391 | 17.6 / 16.9 | 17.2 / 16.5 | 17.4 / 17.2 | 5.01 → 3.72 / 5.28 → 3.90 |
+| Q4 2:00–1:00 | 593 / 556 | 21.1 / 21.2 | 21.0 / 21.4 | 19.3 / 19.6 | 6.63 → 4.54 / 6.80 → 4.74 |
+| Q4 3:00–2:00 | 467 / 437 | 17.3 / 16.9 | 18.5 / 18.1 | 20.8 / 20.4 | 4.96 → 3.90 / 5.05 → 3.52 |
 
 The biggest v1 errors were in timeout timing, which v2 fixes:
 
 | Event share (2024; 2025 in brackets) | Observed | v2 | v1 |
 |---|---|---|---|
-| Q2 final minute: offensive timeout | 0.47 (0.45) | 0.43 (0.42) | 0.22 (0.21) |
-| Q2 2:00–1:00: offensive timeout | 0.05 (0.06) | 0.06 (0.06) | 0.28 (0.28) |
-| Q2 2:00–1:00: defensive timeout | 0.32 (0.30) | 0.27 (0.28) | 0.20 (0.20) |
-| Q4 final 3:00, defense down 1–8: defensive timeout | 0.46 (0.48) | 0.42 (0.42) | 0.28 (0.27) |
-| Q4 final 3:00, defense down 9+: defensive timeout | 0.13 (0.17) | 0.12 (0.16) | 0.27 (0.30) |
+| Q2 final minute: offensive timeout | 0.47 (0.45) | 0.47 (0.46) | 0.22 (0.21) |
+| Q2 2:00–1:00: offensive timeout | 0.05 (0.06) | 0.05 (0.06) | 0.28 (0.28) |
+| Q2 2:00–1:00: defensive timeout | 0.32 (0.30) | 0.28 (0.28) | 0.20 (0.20) |
+| Q4 final 3:00, defense down 1–8: defensive timeout | 0.46 (0.48) | 0.43 (0.43) | 0.28 (0.27) |
+| Q4 final 3:00, defense down 9+: defensive timeout | 0.13 (0.18) | 0.12 (0.16) | 0.27 (0.30) |
 | Q4 final 3:00, offense down 17+: offensive timeout | 0.03 (0.02) | 0.04 (0.04) | 0.11 (0.10) |
 
 By margin, Q4 final 3:00 (seconds observed / v2 / v1; CRPS v1 → v2):
 
 | Offense | 2024 | 2025 |
 |---|---|---|
-| Leading 9+ | 28.4 / 26.4 / 22.1; 6.38 → 3.53 | 27.5 / 26.2 / 21.6; 7.14 → 3.74 |
-| Leading 1–8 | 16.7 / 17.9 / 21.7; 5.67 → 3.79 | 16.2 / 17.9 / 22.1; 5.85 → 3.72 |
-| Tied | 15.8 / 13.9 / 14.0; 6.50 → 6.08 | 11.9 / 13.4 / 14.6; 6.39 → 5.82 |
-| Trailing 1–8 | 15.3 / 15.8 / 17.1; 5.46 → 4.74 | 14.5 / 15.2 / 16.4; 5.33 → 4.71 |
-| Trailing 9–16 | 14.2 / 18.0 / 18.4; 4.19 → 3.61 | 16.1 / 17.6 / 18.9; 4.13 → 3.56 |
-| Trailing 17+ | 21.9 / 21.3 / 17.8; 5.88 → 4.26 | 22.5 / 20.7 / 17.6; 5.88 → 4.20 |
+| Leading 9+ | 28.2 / 26.8 / 22.2; 6.18 → 3.32 | 27.3 / 26.5 / 21.9; 6.83 → 3.61 |
+| Leading 1–8 | 16.7 / 18.0 / 21.8; 5.70 → 3.76 | 16.2 / 17.9 / 22.2; 5.83 → 3.61 |
+| Tied | 15.8 / 13.5 / 13.8; 6.42 → 6.03 | 11.9 / 13.2 / 14.5; 6.40 → 5.82 |
+| Trailing 1–8 | 15.3 / 15.6 / 17.1; 5.52 → 4.78 | 14.5 / 15.1 / 16.4; 5.37 → 4.68 |
+| Trailing 9–16 | 14.2 / 17.3 / 18.2; 4.01 → 3.39 | 16.1 / 16.9 / 18.6; 4.02 → 3.38 |
+| Trailing 17+ | 21.9 / 21.0 / 17.8; 5.93 → 4.31 | 22.4 / 20.4 / 17.5; 5.76 → 4.24 |
+| Trailing 14–21 | 18.7 / 19.1 / 18.1; 4.56 → 3.54 | 18.0 / 18.2 / 18.1; 4.63 → 3.78 |
 
-In Q2 every margin improves by 0.2–0.9 s of CRPS. Seconds per dead ball stay within 1 s of observed.
+In Q2, every margin improves by 0.2–0.8 s of CRPS. Seconds per dead ball stay within 1 s of observed.
+
+The simulated intervals are a little wide here. 58% of outcomes land in the central 50% and
+95% in the central 90% (v1: 55% and 92%).
 
 ## Q4 before 3:00, offense trailing
 
-The clock also matters earlier in Q4 when the offense is down two or three scores. These
-offenses hurry: those down 17+ go no-huddle on about half their snaps from 15:00 on, and those
+The clock also matters earlier in Q4 when the offense is down two or three scores. Those
+offenses hurry: teams down 17+ go no-huddle on about half their snaps from 15:00 on, and teams
 down 9–16 from about 8:00. v1 treated them like any other team.
 
 | Q4 clock, offense | Seconds 2024: obs / v2 / v1 | CRPS v1 → v2 | Seconds 2025: obs / v2 / v1 | CRPS v1 → v2 |
 |---|---|---|---|---|
-| 5:00–3:00, down 9–16 | 21.2 / 26.5 / 29.1 | 6.45 → 4.91 | 22.2 / 26.6 / 29.3 | 6.41 → 5.12 |
-| 5:00–3:00, down 17+ | 26.2 / 27.0 / 29.2 | 5.22 → 4.74 | 27.6 / 26.9 / 29.3 | 5.18 → 4.98 |
-| 8:00–5:00, down 9–16 | 25.6 / 28.1 / 32.1 | 6.74 → 5.02 | 25.3 / 28.0 / 31.9 | 7.06 → 5.30 |
-| 8:00–5:00, down 17+ | 26.2 / 27.0 / 32.0 | 6.26 → 4.73 | 26.6 / 27.1 / 32.0 | 6.47 → 5.08 |
-| 15:00–8:00, down 9–16 | 29.9 / 31.5 / 32.2 | 4.48 → 4.33 | 31.4 / 31.3 / 32.1 | 3.87 → 3.80 |
-| 15:00–8:00, down 17+ | 27.4 / 28.6 / 32.1 | 5.51 → 4.45 | 27.8 / 28.6 / 32.0 | 5.55 → 4.80 |
+| **15:00–3:00, down 14–21** | 26.4 / 28.4 / 31.6 | 5.70 → 4.46 | 26.8 / 28.3 / 31.5 | 5.65 → 4.55 |
+| 5:00–3:00, down 14–21 | 23.4 / 26.4 / 29.2 | 5.41 → 4.11 | 23.8 / 26.0 / 29.2 | 5.91 → 4.77 |
+| 8:00–5:00, down 14–21 | 24.6 / 26.7 / 31.9 | 7.00 → 4.67 | 25.1 / 26.9 / 31.9 | 7.04 → 5.00 |
+| 15:00–8:00, down 14–21 | 28.1 / 29.8 / 32.2 | 5.22 → 4.49 | 28.7 / 29.8 / 32.1 | 4.93 → 4.27 |
+| 5:00–3:00, down 9–16 | 21.5 / 26.0 / 29.3 | 6.44 → 4.55 | 22.4 / 26.0 / 29.3 | 6.40 → 4.96 |
+| 5:00–3:00, down 17+ | 26.3 / 26.7 / 29.3 | 4.99 → 4.54 | 27.7 / 26.7 / 29.2 | 5.24 → 5.06 |
+| 8:00–5:00, down 9–16 | 26.0 / 27.7 / 32.1 | 6.50 → 4.85 | 25.5 / 27.6 / 31.9 | 6.85 → 5.11 |
+| 8:00–5:00, down 17+ | 26.4 / 26.4 / 32.0 | 6.21 → 4.68 | 26.6 / 26.5 / 31.9 | 6.32 → 4.92 |
+| 15:00–8:00, down 9–16 | 30.2 / 31.5 / 32.2 | 4.22 → 4.09 | 31.6 / 31.3 / 32.1 | 3.66 → 3.62 |
+| 15:00–8:00, down 17+ | 27.6 / 28.3 / 32.1 | 5.34 → 4.34 | 28.0 / 28.3 / 32.1 | 5.53 → 4.84 |
 
-Offenses down 1–8 were already close. v2 keeps them within 1.5 s and improves CRPS by 0–0.4.
+For the 14–21 slice from 15:00 to 3:00, the central 90% interval covers 0.88 and 0.86 of
+outcomes (v1: 0.82 and 0.79). Offenses down 1–8 were already close. v2 keeps them within
+1.9 s and improves CRPS by 0–0.45.
 
 ## Other held-out checks
 
@@ -205,43 +217,43 @@ a selected sample, so the warning check below is the fairer test there.
 
 | Segment | n (2024) | Placeholder | Restart-only | Situational | 50% / 90% coverage |
 |---|---|---|---|---|---|
-| Earlier | 18,517 | 5.74 | 3.23 | 3.10 | 0.51 / 0.91 |
-| Q4 5:00–3:00 | 673 | 8.29 | 5.39 | 3.50 | 0.50 / 0.88 |
-| Q2 3:00–2:00 | 127 | 6.13 | 3.58 | 3.77 | 0.49 / 0.87 |
-| Q4 3:00–2:00 | 179 | 10.15 | 8.40 | 4.46 | 0.47 / 0.87 |
-| Q2 final 2:00 | 545 | 11.28 | 10.20 | 5.00 | 0.52 / 0.90 |
-| Q4 final 2:00 | 511 | 11.01 | 8.90 | 3.97 | 0.47 / 0.90 |
+| Earlier | 17,829 | 5.58 | 3.03 | 2.89 | 0.50 / 0.90 |
+| Q4 5:00–3:00 | 637 | 8.12 | 5.22 | 3.22 | 0.48 / 0.88 |
+| Q2 3:00–2:00 | 120 | 5.76 | 3.15 | 3.29 | 0.51 / 0.89 |
+| Q4 3:00–2:00 | 171 | 9.90 | 8.24 | 3.96 | 0.48 / 0.90 |
+| Q2 final 2:00 | 542 | 11.24 | 10.38 | 4.94 | 0.52 / 0.90 |
+| Q4 final 2:00 | 505 | 10.88 | 8.94 | 3.87 | 0.45 / 0.90 |
 
-2025 is within ±0.3 s of these situational CRPS values.
+2025 is within ±0.25 s of these situational CRPS values.
 
 **Two-minute warning.** For dead balls 0–40 s above 2:00, this compares the predicted chance
 that the clock reaches the warning before the snap with how often it did (timeouts excluded):
 
 | Seconds above 2:00 | Q2 2024 | Q2 2025 | Q4 2024 | Q4 2025 |
 |---|---|---|---|---|
-| 0–10 | 0.99 vs 1.00 | 0.99 vs 0.96 | 1.00 vs 0.98 | 1.00 vs 0.97 |
-| 10–20 | 0.96 vs 1.00 | 0.96 vs 0.98 | 0.92 vs 0.85 | 0.91 vs 0.94 |
-| 20–30 | 0.82 vs 0.92 | 0.84 vs 0.93 | 0.65 vs 0.65 | 0.67 vs 0.62 |
-| 30–40 | 0.60 vs 0.80 | 0.70 vs 0.79 | 0.52 vs 0.52 | 0.51 vs 0.53 |
+| 0–10 | 1.00 vs 1.00 | 1.00 vs 1.00 | 1.00 vs 1.00 | 1.00 vs 1.00 |
+| 10–20 | 0.96 vs 1.00 | 0.97 vs 0.98 | 0.92 vs 0.85 | 0.91 vs 0.94 |
+| 20–30 | 0.83 vs 0.92 | 0.85 vs 0.93 | 0.64 vs 0.66 | 0.66 vs 0.63 |
+| 30–40 | 0.61 vs 0.81 | 0.71 vs 0.79 | 0.53 vs 0.55 | 0.51 vs 0.55 |
 
-Each cell is predicted vs observed, with 44–74 dead balls per cell.
+Each cell is predicted vs observed, with 44–73 dead balls per cell.
 
-**Timeouts charged** (predicted vs observed). The prediction is each choice probability times
-the chance its delay ends before 2:00 (Q2/Q4) or 0:00, as `advance` applies.
+**Timeouts charged** (predicted vs observed). A chosen timeout's delay is drawn to land before
+2:00 or 0:00, so every choice with time on the clock is charged.
 
 | Caller, clock | 2024 | 2025 |
 |---|---|---|
-| Offense, earlier | 314 vs 328 | 301 vs 309 |
-| Offense, Q4 5:00–3:00 | 28 vs 32 | 29 vs 33 |
-| Offense, Q2 3:00–2:00 | 4 vs 7 | 4 vs 7 |
-| Offense, Q4 3:00–2:00 | 12 vs 9 | 12 vs 6 |
-| Offense, Q2 final 2:00 | 375 vs 391 | 362 vs 369 |
-| Offense, Q4 final 2:00 | 155 vs 159 | 158 vs 127 |
-| Defense, earlier | 124 vs 123 | 121 vs 125 |
-| Defense, Q4 5:00–3:00 | 149 vs 146 | 143 vs 158 |
+| Offense, earlier | 320 vs 328 | 307 vs 309 |
+| Offense, Q4 5:00–3:00 | 27 vs 32 | 28 vs 33 |
+| Offense, Q2 3:00–2:00 | 4 vs 7 | 5 vs 7 |
+| Offense, Q4 3:00–2:00 | 13 vs 9 | 13 vs 6 |
+| Offense, Q2 final 2:00 | 399 vs 391 | 386 vs 369 |
+| Offense, Q4 final 2:00 | 157 vs 159 | 162 vs 127 |
+| Defense, earlier | 126 vs 123 | 122 vs 125 |
+| Defense, Q4 5:00–3:00 | 148 vs 146 | 144 vs 158 |
 | Defense, Q2 3:00–2:00 | 9 vs 10 | 10 vs 16 |
-| Defense, Q4 3:00–2:00 | 104 vs 107 | 101 vs 111 |
-| Defense, Q2 final 2:00 | 301 vs 325 | 288 vs 318 |
+| Defense, Q4 3:00–2:00 | 112 vs 107 | 106 vs 111 |
+| Defense, Q2 final 2:00 | 301 vs 325 | 290 vs 318 |
 | Defense, Q4 final 2:00 | 229 vs 222 | 212 vs 240 |
 
 Timeout-delay central 90% intervals cover 0.88–0.97 of held-out timeouts in each caller × zone cell.
@@ -253,20 +265,20 @@ start in Q1 or Q3, where the clock rarely binds.
 
 ## Known gaps
 
-- **Q4 offenses down 9–16 with 3:00–8:00 left are 2.5–4 s faster than predicted** in both
-  held-out seasons. The model matches 2022–23. Their no-huddle share at 5:00–3:00 rose from
-  0.71 to 0.84 in 2024, so this looks like a trend.
-- **In Q2, reaching the warning from 20–40 s out is under-predicted** by 0.1–0.2 (0.60–0.84
-  predicted against 0.79–0.93). The first version labelled every huddle there as drain and fit
-  this band better, but it over-predicted the warning in Q4 by up to 0.2.
-- **Final minute of each half.** Q4 expiries are under-predicted (0.36/0.32 against
-  0.42/0.38). Q2 expiries are over-predicted (0.24 against 0.21/0.19), so the Q2 final minute
-  runs about 1.5 s long.
-- **Defensive timeouts:** under-predicted by 7–10% in Q2's final 2:00, and in a tied Q4 final
-  3:00 (0.26 against 0.31/0.44, n≈100).
+- **Q4 offenses down 9–21 with 3:00–8:00 left are 1.7–4.5 s faster than predicted** in both
+  held-out seasons. The model matches 2022–23. The no-huddle share of offenses down 9–16 at
+  5:00–3:00 rose from 0.71 to 0.84 in 2024, so this looks like a trend.
+- **In Q2, reaching the warning from 20–40 s out is under-predicted** by 0.1–0.2 (0.61–0.85
+  predicted against 0.79–0.93).
+- **Final minute of each half.** Q4 expiries are under-predicted (0.36/0.31 against
+  0.42/0.38), and the Q2 final minute runs about 1 s long (8.1 against 7.1–7.5).
+- **Timeout counts:**
+  - Defensive timeouts are under-predicted by 7–9% in Q2's final 2:00, and in a tied Q4 final
+    3:00 (0.27 against 0.31/0.44, n≈100).
+  - Offensive timeouts in Q4's final 2:00 are over-predicted in 2025 (162 against 127).
+- **Final-3:00 intervals are slightly wide**, covering 0.57–0.58 and 0.95 rather than 0.50 and 0.90.
 - **Not in the features:** team tempo (about 1 s across-team SD in neutral situations, per
-  public pace data) and down and distance. Hurry runoffs are under-dispersed: their 90%
-  intervals cover 0.86–0.87.
+  public pace data) and down and distance.
 - **Not modelled here:** 10-second runoffs inside 2:00 (penalty and injury administration),
   injury and replay stoppages, overtime (two timeouts in a regular-season period; the rules
   engine has no overtime), and the play clock as state. Delay of game belongs to the penalty

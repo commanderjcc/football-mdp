@@ -57,6 +57,7 @@ RESTARTS: tuple[ClockRestart, ...] = ("running", "ready", "snap")
 WARNING_SECONDS = 120.0
 TIMEOUTS_PER_HALF = 3
 DRAIN_PLAY_CLOCK = 37.0  # play-clock seconds used: a drain snap leaves 3 s or less of the 40
+MAX_PLAY_CLOCK = 45.0  # longer dead-ball-to-snap gaps on a running clock are stoppages
 # Quarter-clock buckets for Q2 and Q4 (upper edges, seconds); Q1 and Q3 share one bucket.
 CLOCK_EDGES = (30, 60, 120, 160, 180, 300, 480, 600)
 # Score margin buckets from the offense's view: trail 17+, 9-16, 1-8, tied, lead 1-8, 9-16, 17+.
@@ -173,14 +174,17 @@ def km_quantiles(times: np.ndarray, censored: np.ndarray, weight: np.ndarray | N
     return times[np.minimum(np.searchsorted(cdf, LEVELS - 1e-12), len(times) - 1)]
 
 
-def survival(table: np.ndarray, x: np.ndarray) -> np.ndarray:
-    """P(value > x) under a quantile table."""
-    inside = 1 - np.interp(x, table, LEVELS)
-    return np.where(x < table[0], 1.0, np.where(x >= table[-1], 0.0, inside))
+def survival(table: np.ndarray, x: np.ndarray | float) -> np.ndarray:
+    """P(value >= x) under a quantile table: a runoff that reaches a boundary exactly counts."""
+    x = np.asarray(x, float)
+    inside = 1 - np.interp(np.nextafter(x, -np.inf), table, LEVELS)
+    return np.where(x <= table[0], 1.0, np.where(x > table[-1], 0.0, inside))
 
 
-def _sample(table: np.ndarray, rng: np.random.Generator) -> float:
-    return float(np.interp(rng.random(), LEVELS, table))
+def _sample(table: np.ndarray, rng: np.random.Generator, below: float | None = None) -> float:
+    """Draw from a quantile table, optionally conditional on a value below ``below``."""
+    top = 1.0 if below is None else float(1 - survival(table, below))
+    return float(np.interp(rng.random() * top, LEVELS, table))
 
 
 def _zoned_tables(frame: pd.DataFrame, by: str, min_cell: int, quantiles) -> dict[str, np.ndarray]:
@@ -225,7 +229,10 @@ class BetweenPlayClock:
         if restart == "snap":
             elapsed = 0.0
         elif caller is not None:
-            elapsed = max(_sample(self.delay_table(restart, caller, zone), rng), 0.0)
+            # Observed timeouts all came before the warning or the period end, so the
+            # delay is drawn conditional on that: a chosen timeout is charged.
+            boundary = WARNING_SECONDS if state.quarter in {2, 4} and dead > WARNING_SECONDS else 0.0
+            elapsed = max(_sample(self.delay_table(restart, caller, zone), rng, below=dead - boundary), 0.0)
         else:
             elapsed = max(_sample(self.runoff_table(restart, decision.tempo, zone), rng), 0.0)
         stop = dead - elapsed
@@ -387,7 +394,8 @@ def clock_events(raw: pd.DataFrame) -> pd.DataFrame:
       timeout is at 2:00. ``runoff`` is the censoring point, dead-ball clock - 2:00.
     - ``expired``: the quarter or game ended. ``runoff`` is the censoring point, the
       dead-ball clock.
-    - ``other``: a foul, nullified snap, review, injury, score or kick first. Not used.
+    - ``other``: a foul, nullified snap, review, injury, score or kick first, or a running-clock
+      snap more than ``MAX_PLAY_CLOCK`` after the dead ball (an unrecorded stoppage). Not used.
 
     ``tempo`` of a snap: ``drain`` if it used ``DRAIN_PLAY_CLOCK`` or more of the play
     clock, otherwise ``hurry`` if nflverse marks it no-huddle, else ``normal``. When the
@@ -457,6 +465,11 @@ def clock_events(raw: pd.DataFrame) -> pd.DataFrame:
     play_clock = np.where(kind == "snap", np.where(np.isfinite(play_clock), play_clock, runoff), np.nan)
     no_huddle = pd.to_numeric(p.no_huddle, errors="coerce").to_numpy(float)[nxt] == 1
     drain = play_clock >= DRAIN_PLAY_CLOCK
+    # A dead-ball-to-snap gap beyond the 40 s play clock plus lag means a stoppage
+    # (injury, review, official timeout) in a running clock, so the row is not a clean runoff.
+    stoppage = (kind == "snap") & np.isin(restart, ["running", "ready"]) & (play_clock > MAX_PLAY_CLOCK)
+    kind = np.where(stoppage, "other", kind)
+    runoff = np.where(stoppage, np.nan, runoff)
     out = pd.DataFrame({
         "season": p.season.to_numpy()[rows], "game_id": game[rows], "play_id": p.play_id.to_numpy()[rows],
         "quarter": qtr[rows], "dead": dead[rows], "restart": restart, "kind": kind, "runoff": runoff,

@@ -18,6 +18,7 @@ from football_transition.transition.clock import (
     clock_zone,
     km_quantiles,
     margin_bucket,
+    survival,
 )
 
 RUNOFF = {"hurry": 15.0, "normal": 35.0, "drain": 39.0}
@@ -224,3 +225,19 @@ def test_km_quantiles_account_for_censoring():
     assert np.allclose(censored[LEVELS < 0.49], uncensored[LEVELS < 0.49])
     assert (censored[LEVELS > 0.5] == 50.0).all()
     assert np.quantile(np.minimum(times, 50.0)[times <= 50], 0.75) < censored[np.searchsorted(LEVELS, 0.75)]
+
+
+def test_a_chosen_timeout_is_called_before_the_warning_or_period_end(clock):
+    spread = replace(clock, delay={"running|offense|any": np.linspace(0.0, 40.0, len(LEVELS)),
+                                   "running|defense|any": np.linspace(0.0, 40.0, len(LEVELS))})
+    rng = np.random.default_rng(4)
+    for quarter, seconds, floor in ((4, 130.0, 120.0), (2, 8.0, 0.0)):
+        for _ in range(200):
+            result = spread.advance(dead_ball(quarter, seconds), ClockDecision("normal", "defense"), rng)
+            assert result.info["clock_event"] == "timeout" and result.state.seconds_remaining > floor
+
+
+def test_survival_counts_values_that_reach_the_point():
+    table = np.concatenate([np.linspace(30.0, 39.0, 15), np.full(len(LEVELS) - 15, 40.0)])
+    assert survival(table, 40.0) == pytest.approx(1 - LEVELS[14], abs=0.01)
+    assert survival(table, 40.01) == 0.0 and survival(table, 30.0) == 1.0
