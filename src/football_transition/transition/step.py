@@ -155,7 +155,8 @@ def step(
             outcome, seconds = field_goal_outcome(state, bool(rng.random() < p))
             return _apply(state, action, outcome, seconds, make_probability=p)
         if action == "kneel":
-            gain = -min(1.0, (99.5 - state.yardline_100))
+            # Stop at the half-yard line, or at the start if already inside it.
+            gain = -min(1.0, max(0.0, 99.5 - state.yardline_100))
             return _apply(state, action, TransitionOutcome("normal", gain),
                           min(KNEEL_SECONDS, state.seconds_remaining))
         if action == "spike":
