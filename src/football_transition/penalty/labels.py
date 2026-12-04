@@ -18,7 +18,7 @@ EXCLUDED_FLAGS = (
 COLUMNS = (
     "season", "game_id", "play_id", "play_type", "qtr", "down", "ydstogo", "yardline_100",
     "posteam", "defteam", "home_team", "desc", "qb_dropback", "pass_length",
-    "penalty", "penalty_team", "penalty_type", "penalty_yards", *EXCLUDED_FLAGS,
+    "penalty", "penalty_team", "penalty_type", "penalty_yards", "safety", *EXCLUDED_FLAGS,
 )
 PENALTY = re.compile(r"\bpenalty\s+(?:on\s+([^,]+),\s*([^,.;]+)|declined\b)", re.IGNORECASE)
 FLAG = re.compile(r"\bpenalty on\b|\bpenalty declined\b|\boffsetting\b", re.IGNORECASE)
@@ -131,6 +131,7 @@ def label_opportunities(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
             "game_id": row.game_id, "play_id": row.play_id, "family": family, "flagged": flagged,
             "status": status, "declined_only": declined_only, "call": call, "dropback": dropback,
             "home": home, "dpi_yards": dpi_yards,
+            "yardline_100": row.yardline_100, "safety": row.safety == 1,
             "context": context(row.down, row.ydstogo, row.yardline_100, home) if valid_context else None,
         })
     frame = pd.DataFrame.from_records(records)

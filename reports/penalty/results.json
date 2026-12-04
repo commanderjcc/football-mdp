@@ -1,17 +1,17 @@
 {
   "artifact_fit_dpi_yards": 1067,
-  "artifact_fit_opportunities": 149266,
+  "artifact_fit_opportunities": 149255,
   "cohort_audits": {
     "2021": {
-      "clean": 37495,
-      "clean_declined_only": 348,
-      "clean_flagged": 3141,
-      "clean_presnap": 845,
-      "clean_share": 0.9961477151965994,
-      "flagged": 3286,
-      "opportunities": 37640,
+      "clean": 37491,
+      "clean_declined_only": 344,
+      "clean_flagged": 3137,
+      "clean_presnap": 841,
+      "clean_share": 0.9961473057710702,
+      "flagged": 3282,
+      "opportunities": 37636,
       "status": {
-        "clean": 37495,
+        "clean": 37491,
         "missing_context": 26,
         "multiple_flags": 69,
         "offsetting": 50
@@ -19,15 +19,15 @@
       "unknown_call_among_clean_snaps": 2376
     },
     "2022": {
-      "clean": 37111,
-      "clean_declined_only": 353,
-      "clean_flagged": 2966,
-      "clean_presnap": 827,
-      "clean_share": 0.9965092237050562,
-      "flagged": 3096,
-      "opportunities": 37241,
+      "clean": 37106,
+      "clean_declined_only": 348,
+      "clean_flagged": 2961,
+      "clean_presnap": 822,
+      "clean_share": 0.9965087549683103,
+      "flagged": 3091,
+      "opportunities": 37236,
       "status": {
-        "clean": 37111,
+        "clean": 37106,
         "missing_context": 17,
         "multiple_flags": 64,
         "offsetting": 49
@@ -35,15 +35,15 @@
       "unknown_call_among_clean_snaps": 2420
     },
     "2023": {
-      "clean": 37472,
-      "clean_declined_only": 358,
-      "clean_flagged": 3090,
-      "clean_presnap": 897,
-      "clean_share": 0.9965692401797824,
-      "flagged": 3219,
-      "opportunities": 37601,
+      "clean": 37470,
+      "clean_declined_only": 356,
+      "clean_flagged": 3088,
+      "clean_presnap": 895,
+      "clean_share": 0.9965690576877044,
+      "flagged": 3217,
+      "opportunities": 37599,
       "status": {
-        "clean": 37472,
+        "clean": 37470,
         "missing_context": 16,
         "multiple_flags": 67,
         "offsetting": 46
@@ -84,15 +84,15 @@
     }
   },
   "development_rates": {
-    "any_flag_per_opportunity": 0.08448675518872349,
-    "declined_only_share_of_flags": 0.11363095710094362,
+    "any_flag_per_opportunity": 0.0844192824360993,
+    "declined_only_share_of_flags": 0.11285714285714285,
     "families": {
       "defense_holding_5": 1462,
       "defense_live_5_no_first": 770,
       "defense_live_other": 34,
       "defense_pass_interference": 1156,
       "defense_personal_15": 1261,
-      "defense_presnap_5": 612,
+      "defense_presnap_5": 611,
       "defense_presnap_other": 18,
       "intentional_grounding": 154,
       "offense_holding_10": 2373,
@@ -101,11 +101,109 @@
       "offense_pass_interference_10": 322,
       "offense_personal_15": 124,
       "offense_personal_15_dead_ball": 216,
-      "offense_presnap_5": 2905
+      "offense_presnap_5": 2895
     },
     "live_flag_per_dropback": 0.07627610856696079,
     "live_flag_per_run": 0.03977646870383883,
-    "presnap_share_of_flags": 0.28031083974308146
+    "presnap_share_of_flags": 0.2796825396825397
+  },
+  "end_zone_safety": {
+    "cuts_yards_to_own_goal": [
+      4,
+      8,
+      12,
+      20
+    ],
+    "fit_counts": {
+      "intentional_grounding": [
+        {
+          "fouls": 1,
+          "safeties": 1
+        },
+        {
+          "fouls": 3,
+          "safeties": 3
+        },
+        {
+          "fouls": 5,
+          "safeties": 1
+        },
+        {
+          "fouls": 13,
+          "safeties": 2
+        }
+      ],
+      "offense_holding_10": [
+        {
+          "fouls": 4,
+          "safeties": 1
+        },
+        {
+          "fouls": 17,
+          "safeties": 0
+        },
+        {
+          "fouls": 27,
+          "safeties": 0
+        },
+        {
+          "fouls": 104,
+          "safeties": 0
+        }
+      ]
+    },
+    "holdout_2025_counts": {
+      "intentional_grounding": [
+        {
+          "fouls": 1,
+          "safeties": 1
+        },
+        {
+          "fouls": 0,
+          "safeties": 0
+        },
+        {
+          "fouls": 1,
+          "safeties": 0
+        },
+        {
+          "fouls": 2,
+          "safeties": 0
+        }
+      ],
+      "offense_holding_10": [
+        {
+          "fouls": 1,
+          "safeties": 0
+        },
+        {
+          "fouls": 2,
+          "safeties": 1
+        },
+        {
+          "fouls": 8,
+          "safeties": 0
+        },
+        {
+          "fouls": 21,
+          "safeties": 0
+        }
+      ]
+    },
+    "rates": {
+      "intentional_grounding": [
+        0.75,
+        0.875,
+        0.25,
+        0.17857142857142858
+      ],
+      "offense_holding_10": [
+        0.3,
+        0.027777777777777776,
+        0.017857142857142856,
+        0.004761904761904762
+      ]
+    }
   },
   "holdout_2025": {
     "live": {
@@ -115,47 +213,47 @@
         "home_away": {
           "away": {
             "observed_flag_rate": 0.06162021595341738,
-            "predicted_flag_rate": 0.05924621917049427,
+            "predicted_flag_rate": 0.05924622717141991,
             "rows": 17689
           },
           "home": {
             "observed_flag_rate": 0.06732485497545738,
-            "predicted_flag_rate": 0.062333353016343795,
+            "predicted_flag_rate": 0.062333553459888946,
             "rows": 17928
           }
         },
         "offensive_call": {
-          "deep_pass": {
+          "long_pass": {
             "observed_flag_rate": 0.12099837221920781,
-            "predicted_flag_rate": 0.12112468287633248,
+            "predicted_flag_rate": 0.12112553655777837,
             "rows": 3686
           },
           "run": {
             "observed_flag_rate": 0.040140743932213126,
-            "predicted_flag_rate": 0.038270141207977025,
+            "predicted_flag_rate": 0.03827009893972886,
             "rows": 13926
           },
           "short_pass": {
             "observed_flag_rate": 0.06799713969966846,
-            "predicted_flag_rate": 0.06084429660679526,
+            "predicted_flag_rate": 0.06084443646564415,
             "rows": 15383
           },
           "unknown": {
             "observed_flag_rate": 0.09382151029748284,
-            "predicted_flag_rate": 0.09539868098287699,
+            "predicted_flag_rate": 0.09539830935411771,
             "rows": 2622
           }
         }
       },
-      "model_log_loss_per_opportunity": 0.3494379600276952,
-      "model_log_loss_per_stage_row": 0.3585621788789673,
+      "model_log_loss_per_opportunity": 0.3494379186828412,
+      "model_log_loss_per_stage_row": 0.35856213645455254,
       "model_minus_baseline": {
         "confidence_interval_95": [
-          -0.01800174800898678,
-          -0.014360566110274644
+          -0.01800177692391145,
+          -0.014360607884769084
         ],
         "games": 285,
-        "point": -0.016173319419600724,
+        "point": -0.016173360764454723,
         "replicates": 2000,
         "seed": 42
       },
@@ -163,31 +261,31 @@
       "stage_rows": 35617
     },
     "presnap": {
-      "baseline_log_loss_per_opportunity": 0.12969648580802948,
-      "baseline_log_loss_per_stage_row": 0.12969648580802948,
+      "baseline_log_loss_per_opportunity": 0.1297104199998941,
+      "baseline_log_loss_per_stage_row": 0.1297104199998941,
       "calibration": {
         "home_away": {
           "away": {
             "observed_flag_rate": 0.02486218302094818,
-            "predicted_flag_rate": 0.023822646326329012,
+            "predicted_flag_rate": 0.023744025962050597,
             "rows": 18140
           },
           "home": {
             "observed_flag_rate": 0.02602270875210518,
-            "predicted_flag_rate": 0.022825476813548226,
+            "predicted_flag_rate": 0.02269077958748262,
             "rows": 18407
           }
         }
       },
-      "model_log_loss_per_opportunity": 0.12590431131493518,
-      "model_log_loss_per_stage_row": 0.12590431131493518,
+      "model_log_loss_per_opportunity": 0.12594222696726876,
+      "model_log_loss_per_stage_row": 0.12594222696726876,
       "model_minus_baseline": {
         "confidence_interval_95": [
-          -0.004688999541577015,
-          -0.00283261618143919
+          -0.004653342634999659,
+          -0.002818274893181491
         ],
         "games": 285,
-        "point": -0.0037921744930943333,
+        "point": -0.003768193032625314,
         "replicates": 2000,
         "seed": 42
       },
@@ -226,27 +324,27 @@
   "sources": [
     {
       "season": 2021,
-      "sha256": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+      "sha256": "333ad34378e5339d5172717cc83378e908daf02c8699416ab3e17c2ec10f78d8",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2021.parquet"
     },
     {
       "season": 2022,
-      "sha256": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+      "sha256": "931121d8897779d7944e2a293e92ed8799c8e5cceef84096ac42339003fedc09",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2022.parquet"
     },
     {
       "season": 2023,
-      "sha256": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+      "sha256": "bd3484731408def6b0ec93225bba2bd7b2c65769ca707a2b9444d891abdc6776",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2023.parquet"
     },
     {
       "season": 2024,
-      "sha256": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+      "sha256": "6e6996601f9c29dd10c8d6a15eca255b836ba1dd4718f12bfb69137da1e07c1e",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2024.parquet"
     },
     {
       "season": 2025,
-      "sha256": "4137176d4fd558c95a9d857509452ac22c1b3d043a963471aff5fb66c666c7ce",
+      "sha256": "6b7f629136def21702592bf7d70876d746aafe3207c675d9920632e9d7fd6d2d",
       "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2025.parquet"
     }
   ],
@@ -255,15 +353,15 @@
       "baseline": 0.3880893712313403,
       "cells_200": 0.3751772476700747,
       "cells_50": 0.37924739403369273,
-      "logit_0.1": 0.37290867575387054,
-      "logit_1": 0.3727045335755514
+      "logit_0.1": 0.37290867539038003,
+      "logit_1": 0.37270456122553564
     },
     "presnap": {
-      "baseline": 0.13301157689488843,
-      "cells_200": 0.1311660707246413,
-      "cells_50": 0.13146096690132,
-      "logit_0.1": 0.13019835298343901,
-      "logit_1": 0.13024363746705708
+      "baseline": 0.13302604878711638,
+      "cells_200": 0.13121367073566084,
+      "cells_50": 0.13149497841900987,
+      "logit_0.1": 0.13022649802455757,
+      "logit_1": 0.1302683715379578
     }
   }
 }

@@ -13,7 +13,7 @@ from football_transition.core.evaluation import chronological_split, paired_game
 from football_transition.tracking import digest, write_json
 
 from .labels import COLUMNS, label_opportunities
-from .model import CALLS, LABELS, LEVELS, Stage
+from .model import CALLS, LABELS, LEVELS, SAFETY_CUTS, SAFETY_FAMILIES, Stage, safety_bin
 
 PBP_RELEASE = "https://github.com/nflverse/nflverse-data/releases/download/pbp/"
 CANDIDATES = {"cells_50": 50, "cells_200": 200, "logit_0.1": 0.1, "logit_1": 1.0}
@@ -123,6 +123,21 @@ def _rates(frame: pd.DataFrame) -> dict:
     }
 
 
+def end_zone_safety(frame: pd.DataFrame) -> tuple[dict[str, list[float]], dict]:
+    """Jeffreys-smoothed share of accepted fouls that were own-end-zone safeties."""
+    bins = frame.yardline_100.map(safety_bin)
+    rates, counts = {}, {}
+    for family in SAFETY_FAMILIES:
+        accepted = frame.family.eq(family) & ~frame.declined_only
+        rates[family], counts[family] = [], []
+        for index in range(len(SAFETY_CUTS)):
+            rows = frame.loc[accepted & bins.eq(index)]
+            safeties = int(rows.safety.sum())
+            rates[family].append((safeties + 0.5) / (len(rows) + 1))
+            counts[family].append({"fouls": len(rows), "safeties": safeties})
+    return rates, counts
+
+
 def train(raw_root: Path, output: Path, report: Path) -> None:
     audits = {}
     sources = []
@@ -159,15 +174,17 @@ def train(raw_root: Path, output: Path, report: Path) -> None:
     chronological_split(pd.concat([development, test], ignore_index=True))
     holdout = {stage: evaluate(test, stage, frozen[stage], baselines[stage]) for stage in stages}
 
+    safety_rates, safety_counts = end_zone_safety(development)
     dpi_counts = development.dpi_yards.dropna().round().astype(int).value_counts().sort_index()
     shipped = {
-        "schema_version": 1,
+        "schema_version": 2,
         "fit_seasons": [2021, 2022, 2023, 2024],
         "sources": sources[:-1],
         "selected": selected,
         "labels": LABELS,
         "home_share": float(development.home.mean()),
         "dpi_yards": {int(k): float(v / dpi_counts.sum()) for k, v in dpi_counts.items()},
+        "end_zone_safety": {"cuts": list(SAFETY_CUTS), "rates": safety_rates},
         "tables": {
             stage: fit(development, stage, selected[stage]).reshape(-1, len(LABELS[stage])).tolist()
             for stage in stages
@@ -179,6 +196,10 @@ def train(raw_root: Path, output: Path, report: Path) -> None:
         "development_rates": _rates(development), "holdout_rates": _rates(test),
         "validation_log_loss_per_stage_row": validation_scores, "holdout_2025": holdout,
         "artifact_fit_opportunities": len(development), "artifact_fit_dpi_yards": int(dpi_counts.sum()),
+        "end_zone_safety": {
+            "cuts_yards_to_own_goal": list(SAFETY_CUTS), "rates": safety_rates,
+            "fit_counts": safety_counts, "holdout_2025_counts": end_zone_safety(test)[1],
+        },
     })
 
 

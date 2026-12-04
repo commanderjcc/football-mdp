@@ -63,10 +63,10 @@ The caller can use `enforce_foul` directly for known single-foul administration.
 | `offense_presnap_5` | False start, offensive delay, formation, offside and offensive substitution whistles | Previous spot | 5 | Replay |
 | `defense_presnap_5` | Defensive offside, encroachment, neutral zone infraction and defensive substitution whistles | Previous spot | 5 | Replay or first by yards |
 | `offense_presnap_other`, `defense_presnap_other` | Other identifiable whistles, e.g. disconcerting signals | Previous spot | 5 | Replay or first by yards |
-| `offense_holding_10` | Offensive holding | Previous spot | 10 | Replay |
+| `offense_holding_10` | Offensive holding | Previous spot, or a safety near the offense's own goal | 10 | Replay |
 | `offense_pass_interference_10` | Offensive pass interference | Previous spot | 10 | Replay |
 | `offense_live_5` | Illegal shift, motion, ineligible receiver downfield, illegal touch pass or live formation, offside and substitution | Previous spot | 5 | Replay |
-| `intentional_grounding` | Intentional grounding | Approximate spot of pass | 10 | Loss of down |
+| `intentional_grounding` | Intentional grounding | Previous spot, or a safety near the offense's own goal | 10 | Loss of down |
 | `defense_pass_interference` | Defensive pass interference | Foul spot | Sampled | Automatic first |
 | `defense_holding_5` | Defensive holding, illegal contact and defensive illegal use of hands | Previous spot | 5 | Automatic first |
 | `defense_personal_15` | Roughing the passer, unnecessary roughness, face mask and other personal or unsportsmanlike fouls | End of a play the offense keeps past the line; otherwise previous spot | 15 | Automatic first |
@@ -89,7 +89,19 @@ half the distance when snapped inside the 2. After an automatic first down
 the new series is first and 10 or first and goal. On a replay the line to
 gain stays fixed, as under NFL rules, so offensive holding on 2nd & 7 gives
 2nd & 17. A defensive foul whose yards reach the line to gain awards a first
-down.
+down. An offensive dead-ball foul after a play that gained a first down
+gives first and 10 from the enforced spot, not first and 25 (NFL Rule
+14-1-2-Item 4).
+
+Offensive holding and grounding can happen in the offense's own end zone,
+which is a safety (NFL Rules 11-5-1-a and 8-2-1-c). PBP does not record
+where the foul happened, so the live law splits each family by the share
+of accepted 2021–2024 fouls that were safeties. The share is binned by
+yards to the offense's own goal line (1–4, 5–8, 9–12 and 13–20) with a
+Jeffreys half-count, and is zero farther out. Grounding safeties come from
+passers who drop or scramble back, so its bins reach 20 yards. The counts
+are small: 7 grounding and 1 holding safety in the fit seasons. The report
+lists fit and 2025 counts for each bin.
 
 ## Fit and scope
 
@@ -111,7 +123,7 @@ calibration and the archived source SHA-256 hashes. The live hazard reflects
 observed calls and outcomes in selected PBP records. It does not identify a
 causal probability for an intended play call.
 
-The cohort cleanly labels 185,813 of 186,538 opportunities (99.61%), including
+The cohort cleanly labels 185,802 of 186,527 opportunities (99.61%), including
 36,547 of 36,704 in 2025 (99.57%). Among clean 2025 records, 8.83% drew a
 flag. Pre-snap whistles made up 28.82% of labeled flags and 12.46% were
 declined-only. Live flag rates were 8.00% for dropbacks and 4.01% for runs.
@@ -124,19 +136,20 @@ resample games.
 
 | Stage | Model | Context-free baseline | Difference | 95% interval |
 | --- | ---: | ---: | ---: | ---: |
-| Pre-snap | 0.12590 | 0.12970 | −0.00379 | [−0.00469, −0.00283] |
+| Pre-snap | 0.12594 | 0.12971 | −0.00377 | [−0.00465, −0.00282] |
 | Live | 0.34944 | 0.36561 | −0.01617 | [−0.01800, −0.01436] |
 
 The 35,617 snapped plays alone had live-stage log loss 0.35856 versus
-0.37516. The pre-snap prediction for home offenses averaged 2.28% against an
+0.37516. The pre-snap prediction for home offenses averaged 2.27% against an
 observed 2.60%. Live short-pass prediction averaged 6.08% against 6.80%
-observed. The shipped artifact refits on 149,266 clean 2021–2024
+observed. The shipped artifact refits on 149,255 clean 2021–2024
 opportunities, including 1,067 accepted DPI records with usable yards.
 
 Accepted penalties use the core adapter's snap restart. The model omits
 10-second runoffs, untimed-down administration, compound and offsetting
-fouls, special-teams penalties, and offense fouls that create a safety.
-Grounding uses a ten-yard estimate with half-distance protection. The core
+fouls and special-teams penalties. Outside the end zone, grounding uses a
+ten-yard estimate with half-distance protection, although about half of
+accepted grounding fouls are enforced from a spot more than 10 yards back. The core
 adapter requires separate administration when a live foul uses the last
 remaining game-clock seconds in a period. Pre-snap defensive whistles are
 enforced immediately, and scoring and possession-change edge cases follow

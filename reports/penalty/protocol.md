@@ -41,6 +41,10 @@ from rulebook fouls to modeled families.
   selected specifications on 2021–2024 for the package. Estimate the DPI
   spot-yard histogram from the 2021–2024 accepted flags with usable enforcement
   yards. Score family hazards separately from this yardage approximation.
+- Estimate the share of accepted offensive holding and grounding fouls that
+  were own-end-zone safeties from the same 2021–2024 records, binned by yards
+  to the offense's own goal line with a Jeffreys half-count. The report gives
+  the 2025 counts for each bin as a check, not a scored comparison.
 
 Reproduce with the archived files identified by SHA-256 in
 [results.json](results.json).
