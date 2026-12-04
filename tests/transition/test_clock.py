@@ -97,10 +97,13 @@ def test_timeout_on_a_stopped_clock_costs_no_time(clock):
     assert result.state.seconds_remaining == 100.0 and result.state.offense_timeouts == 2
 
 
-def test_two_minute_warning_comes_before_a_later_timeout(clock):
+def test_a_timeout_just_before_the_boundary_is_called_at_once(clock):
+    # The 1 s delay table has no mass before 2:00, so the timeout is called at once.
     result = advance(clock, dead_ball(4, 121.0), timeout="defense")
-    assert result.info["clock_event"] == "two_minute_warning"
-    assert result.state.seconds_remaining == 120.0 and result.state.defense_timeouts == 3
+    assert result.info["clock_event"] == "timeout"
+    assert result.state.seconds_remaining == 121.0 and result.state.defense_timeouts == 2
+    # Without a timeout the running clock still stops at the warning.
+    assert advance(clock, dead_ball(4, 121.0)).info["clock_event"] == "two_minute_warning"
 
 
 def test_timeout_requires_one_left(clock):
@@ -113,9 +116,9 @@ def test_running_out_the_clock_ends_the_period(clock, quarter):
     result = advance(clock, dead_ball(quarter, 30.0), "drain")
     assert result.state.phase == "period_end" and result.state.resume_phase == "scrimmage"
     assert result.state.seconds_remaining == 0 and result.runoff_seconds == 30.0
-    # Too late for the timeout: time expires first, and none is charged.
+    # A timeout with half a second left is called at once and charged.
     late = advance(clock, dead_ball(quarter, 0.5), timeout="defense")
-    assert late.state.phase == "period_end" and late.state.defense_timeouts == 3
+    assert late.state.seconds_remaining == 0.5 and late.state.defense_timeouts == 2
 
 
 def test_live_play_through_two_minutes_stops_the_clock():

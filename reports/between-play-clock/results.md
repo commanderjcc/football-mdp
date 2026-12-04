@@ -19,7 +19,7 @@ down two or three scores. Coaches manage it there, so that is where the model is
   warning or period end is **4.46 s (2024) and 4.48 s (2025)**. The first version of this model,
   which used coarse situation tables, scored 5.40 and 5.57 on the same rows. The simulated mix
   of next events is within 0.02 of what happened.
-- **Q4, offense down 14–21, before 3:00.** CRPS is 4.46 and 4.55, against 5.70 and 5.65.
+- **Q4, offense down 14–21, before 3:00.** CRPS is 4.46 and 4.57, against 5.70 and 5.65.
 - **All snaps.** Runoff CRPS is 2.99 s (2024) and 2.92 s (2025), against 5.99 and 6.08 for the
   placeholder. Its 50% and 90% intervals are calibrated.
 
@@ -152,19 +152,19 @@ on the same rows.
 | Clock (2024 / 2025) | n | Seconds: observed | v2 | v1 | CRPS v1 → v2 |
 |---|---|---|---|---|---|
 | All final 3:00 | 3,111 / 2,990 | 16.6 / 16.6 | 16.8 / 16.7 | 17.1 / 17.0 | 5.40 → 4.46 / 5.57 → 4.48 |
-| Q2 1:00–0:00 | 706 / 698 | 7.5 / 7.1 | 8.1 / 8.1 | 11.4 / 11.3 | 4.62 → 3.98 / 4.56 → 3.75 |
-| Q2 2:00–1:00 | 604 / 566 | 17.1 / 18.5 | 17.6 / 17.6 | 14.2 / 14.2 | 7.73 → 7.38 / 8.30 → 7.65 |
-| Q2 3:00–2:00 | 332 / 342 | 24.9 / 24.5 | 23.7 / 23.9 | 24.5 / 24.7 | 1.72 → 1.76 / 2.10 → 2.17 |
-| Q4 1:00–0:00 | 409 / 391 | 17.6 / 16.9 | 17.2 / 16.5 | 17.4 / 17.2 | 5.01 → 3.72 / 5.28 → 3.90 |
-| Q4 2:00–1:00 | 593 / 556 | 21.1 / 21.2 | 21.0 / 21.4 | 19.3 / 19.6 | 6.63 → 4.54 / 6.80 → 4.74 |
-| Q4 3:00–2:00 | 467 / 437 | 17.3 / 16.9 | 18.5 / 18.1 | 20.8 / 20.4 | 4.96 → 3.90 / 5.05 → 3.52 |
+| Q2 1:00–0:00 | 706 / 698 | 7.5 / 7.1 | 8.1 / 8.1 | 11.4 / 11.3 | 4.62 → 4.00 / 4.56 → 3.75 |
+| Q2 2:00–1:00 | 604 / 566 | 17.1 / 18.5 | 17.6 / 17.6 | 14.2 / 14.2 | 7.73 → 7.35 / 8.30 → 7.63 |
+| Q2 3:00–2:00 | 332 / 342 | 24.9 / 24.5 | 23.6 / 23.8 | 24.5 / 24.7 | 1.72 → 1.77 / 2.10 → 2.16 |
+| Q4 1:00–0:00 | 409 / 391 | 17.6 / 16.9 | 17.2 / 16.5 | 17.4 / 17.2 | 5.01 → 3.72 / 5.28 → 3.88 |
+| Q4 2:00–1:00 | 593 / 556 | 21.1 / 21.2 | 21.0 / 21.4 | 19.3 / 19.6 | 6.63 → 4.52 / 6.80 → 4.77 |
+| Q4 3:00–2:00 | 467 / 437 | 17.3 / 16.9 | 18.5 / 18.1 | 20.8 / 20.4 | 4.96 → 3.91 / 5.05 → 3.52 |
 
 The biggest v1 errors were in timeout timing, which v2 fixes:
 
 | Event share (2024; 2025 in brackets) | Observed | v2 | v1 |
 |---|---|---|---|
 | Q2 final minute: offensive timeout | 0.47 (0.45) | 0.47 (0.46) | 0.22 (0.21) |
-| Q2 2:00–1:00: offensive timeout | 0.05 (0.06) | 0.05 (0.06) | 0.28 (0.28) |
+| Q2 2:00–1:00: offensive timeout | 0.05 (0.06) | 0.06 (0.06) | 0.28 (0.28) |
 | Q2 2:00–1:00: defensive timeout | 0.32 (0.30) | 0.28 (0.28) | 0.20 (0.20) |
 | Q4 final 3:00, defense down 1–8: defensive timeout | 0.46 (0.48) | 0.43 (0.43) | 0.28 (0.27) |
 | Q4 final 3:00, defense down 9+: defensive timeout | 0.13 (0.18) | 0.12 (0.16) | 0.27 (0.30) |
@@ -174,18 +174,18 @@ By margin, Q4 final 3:00 (seconds observed / v2 / v1; CRPS v1 → v2):
 
 | Offense | 2024 | 2025 |
 |---|---|---|
-| Leading 9+ | 28.2 / 26.8 / 22.2; 6.18 → 3.32 | 27.3 / 26.5 / 21.9; 6.83 → 3.61 |
-| Leading 1–8 | 16.7 / 18.0 / 21.8; 5.70 → 3.76 | 16.2 / 17.9 / 22.2; 5.83 → 3.61 |
-| Tied | 15.8 / 13.5 / 13.8; 6.42 → 6.03 | 11.9 / 13.2 / 14.5; 6.40 → 5.82 |
-| Trailing 1–8 | 15.3 / 15.6 / 17.1; 5.52 → 4.78 | 14.5 / 15.1 / 16.4; 5.37 → 4.68 |
-| Trailing 9–16 | 14.2 / 17.3 / 18.2; 4.01 → 3.39 | 16.1 / 16.9 / 18.6; 4.02 → 3.38 |
-| Trailing 17+ | 21.9 / 21.0 / 17.8; 5.93 → 4.31 | 22.4 / 20.4 / 17.5; 5.76 → 4.24 |
-| Trailing 14–21 | 18.7 / 19.1 / 18.1; 4.56 → 3.54 | 18.0 / 18.2 / 18.1; 4.63 → 3.78 |
+| Leading 9+ | 28.2 / 26.8 / 22.2; 6.18 → 3.31 | 27.3 / 26.5 / 21.9; 6.83 → 3.64 |
+| Leading 1–8 | 16.7 / 18.0 / 21.8; 5.70 → 3.78 | 16.2 / 18.0 / 22.2; 5.83 → 3.62 |
+| Tied | 15.8 / 13.5 / 13.8; 6.42 → 5.99 | 11.9 / 13.2 / 14.5; 6.40 → 5.75 |
+| Trailing 1–8 | 15.3 / 15.6 / 17.1; 5.52 → 4.77 | 14.5 / 15.0 / 16.4; 5.37 → 4.72 |
+| Trailing 9–16 | 14.2 / 17.4 / 18.2; 4.01 → 3.41 | 16.1 / 16.8 / 18.6; 4.02 → 3.38 |
+| Trailing 17+ | 21.9 / 20.9 / 17.8; 5.93 → 4.27 | 22.4 / 20.4 / 17.5; 5.76 → 4.20 |
+| Trailing 14–21 | 18.7 / 19.2 / 18.1; 4.56 → 3.50 | 18.0 / 18.2 / 18.1; 4.63 → 3.76 |
 
 In Q2, every margin improves by 0.2–0.8 s of CRPS. Seconds per dead ball stay within 1 s of observed.
 
-The simulated intervals are a little wide here. 58% of outcomes land in the central 50% and
-95% in the central 90% (v1: 55% and 92%).
+The simulated intervals are a little wide here. 56–58% of outcomes land in the central 50% and
+94–95% in the central 90% (v1: 55% and 92%).
 
 ## Q4 before 3:00, offense trailing
 
@@ -195,18 +195,18 @@ down 9–16 from about 8:00. v1 treated them like any other team.
 
 | Q4 clock, offense | Seconds 2024: obs / v2 / v1 | CRPS v1 → v2 | Seconds 2025: obs / v2 / v1 | CRPS v1 → v2 |
 |---|---|---|---|---|
-| **15:00–3:00, down 14–21** | 26.4 / 28.4 / 31.6 | 5.70 → 4.46 | 26.8 / 28.3 / 31.5 | 5.65 → 4.55 |
-| 5:00–3:00, down 14–21 | 23.4 / 26.4 / 29.2 | 5.41 → 4.11 | 23.8 / 26.0 / 29.2 | 5.91 → 4.77 |
-| 8:00–5:00, down 14–21 | 24.6 / 26.7 / 31.9 | 7.00 → 4.67 | 25.1 / 26.9 / 31.9 | 7.04 → 5.00 |
+| **15:00–3:00, down 14–21** | 26.4 / 28.4 / 31.6 | 5.70 → 4.46 | 26.8 / 28.4 / 31.5 | 5.65 → 4.57 |
+| 5:00–3:00, down 14–21 | 23.4 / 26.4 / 29.2 | 5.41 → 4.11 | 23.8 / 26.1 / 29.2 | 5.91 → 4.86 |
+| 8:00–5:00, down 14–21 | 24.6 / 26.8 / 31.9 | 7.00 → 4.67 | 25.1 / 26.9 / 31.9 | 7.04 → 5.00 |
 | 15:00–8:00, down 14–21 | 28.1 / 29.8 / 32.2 | 5.22 → 4.49 | 28.7 / 29.8 / 32.1 | 4.93 → 4.27 |
-| 5:00–3:00, down 9–16 | 21.5 / 26.0 / 29.3 | 6.44 → 4.55 | 22.4 / 26.0 / 29.3 | 6.40 → 4.96 |
-| 5:00–3:00, down 17+ | 26.3 / 26.7 / 29.3 | 4.99 → 4.54 | 27.7 / 26.7 / 29.2 | 5.24 → 5.06 |
-| 8:00–5:00, down 9–16 | 26.0 / 27.7 / 32.1 | 6.50 → 4.85 | 25.5 / 27.6 / 31.9 | 6.85 → 5.11 |
-| 8:00–5:00, down 17+ | 26.4 / 26.4 / 32.0 | 6.21 → 4.68 | 26.6 / 26.5 / 31.9 | 6.32 → 4.92 |
-| 15:00–8:00, down 9–16 | 30.2 / 31.5 / 32.2 | 4.22 → 4.09 | 31.6 / 31.3 / 32.1 | 3.66 → 3.62 |
-| 15:00–8:00, down 17+ | 27.6 / 28.3 / 32.1 | 5.34 → 4.34 | 28.0 / 28.3 / 32.1 | 5.53 → 4.84 |
+| 5:00–3:00, down 9–16 | 21.5 / 26.0 / 29.3 | 6.44 → 4.56 | 22.4 / 25.9 / 29.3 | 6.40 → 4.91 |
+| 5:00–3:00, down 17+ | 26.3 / 26.7 / 29.3 | 4.99 → 4.56 | 27.7 / 26.6 / 29.2 | 5.24 → 5.08 |
+| 8:00–5:00, down 9–16 | 26.0 / 27.7 / 32.1 | 6.50 → 4.86 | 25.5 / 27.6 / 31.9 | 6.85 → 5.09 |
+| 8:00–5:00, down 17+ | 26.4 / 26.5 / 32.0 | 6.21 → 4.67 | 26.6 / 26.5 / 31.9 | 6.32 → 4.92 |
+| 15:00–8:00, down 9–16 | 30.2 / 31.5 / 32.2 | 4.22 → 4.10 | 31.6 / 31.2 / 32.1 | 3.66 → 3.61 |
+| 15:00–8:00, down 17+ | 27.6 / 28.3 / 32.1 | 5.34 → 4.34 | 28.0 / 28.3 / 32.1 | 5.53 → 4.86 |
 
-For the 14–21 slice from 15:00 to 3:00, the central 90% interval covers 0.88 and 0.86 of
+For the 14–21 slice from 15:00 to 3:00, the central 90% interval covers 0.87 and 0.86 of
 outcomes (v1: 0.82 and 0.79). Offenses down 1–8 were already close. v2 keeps them within
 1.9 s and improves CRPS by 0–0.45.
 
@@ -276,7 +276,7 @@ start in Q1 or Q3, where the clock rarely binds.
   - Defensive timeouts are under-predicted by 7–9% in Q2's final 2:00, and in a tied Q4 final
     3:00 (0.27 against 0.31/0.44, n≈100).
   - Offensive timeouts in Q4's final 2:00 are over-predicted in 2025 (162 against 127).
-- **Final-3:00 intervals are slightly wide**, covering 0.57–0.58 and 0.95 rather than 0.50 and 0.90.
+- **Final-3:00 intervals are slightly wide**, covering 0.56–0.58 and 0.94–0.95 rather than 0.50 and 0.90.
 - **Not in the features:** team tempo (about 1 s across-team SD in neutral situations, per
   public pace data) and down and distance.
 - **Not modelled here:** 10-second runoffs inside 2:00 (penalty and injury administration),

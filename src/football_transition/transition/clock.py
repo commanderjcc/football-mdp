@@ -182,8 +182,13 @@ def survival(table: np.ndarray, x: np.ndarray | float) -> np.ndarray:
 
 
 def _sample(table: np.ndarray, rng: np.random.Generator, below: float | None = None) -> float:
-    """Draw from a quantile table, optionally conditional on a value below ``below``."""
+    """Draw from a quantile table, optionally conditional on a value below ``below``.
+
+    With no table mass below ``below`` the draw is 0: the event happens at once.
+    """
     top = 1.0 if below is None else float(1 - survival(table, below))
+    if top <= 0:
+        return 0.0
     return float(np.interp(rng.random() * top, LEVELS, table))
 
 

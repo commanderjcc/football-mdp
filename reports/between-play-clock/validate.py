@@ -249,7 +249,14 @@ def timeout_checks(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
     timeouts = events[events.kind.eq("timeout") & events.restart.isin(["running", "ready"])].reset_index(drop=True)
     delay = {}
     for (caller, zone), group in timeouts.groupby(["caller", "zone"]):
-        tables = np.array([cdf(model.delay_table(r, caller, zone), GRID) for r in group.restart])
+        # The delay advance() draws: conditional on landing before 2:00 or 0:00, else 0.
+        tables = []
+        for row in group.itertuples():
+            full = cdf(model.delay_table(row.restart, caller, zone), GRID)
+            cut = row.dead - (WARNING_SECONDS if row.quarter in (2, 4) and row.dead > WARNING_SECONDS else 0.0)
+            mass = float(np.interp(np.nextafter(cut, -np.inf), GRID, full)) if cut > 0 else 0.0
+            tables.append(np.where(GRID < cut, full / mass, 1.0) if mass > 0 else np.ones(len(GRID)))
+        tables = np.array(tables)
         delay[f"{caller}|{zone}"] = {"observed_median": float(group.delay.median()),
                                      **coverage(tables, group.delay.to_numpy())}
     return {"calls": calls, "delay": delay}
