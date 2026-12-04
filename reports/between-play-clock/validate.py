@@ -131,7 +131,9 @@ def timeout_checks(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
         for r, w, s, q, dead, late in zip(eligible.restart, eligible.window, eligible.score, eligible.quarter,
                                           eligible.dead, eligible.late):
             rate = model.timeout_rate[f"{r}|{w}|{s}|{caller}"]
-            if r != "snap":
+            if dead <= 0:  # the period ends before any timeout
+                rate = 0.0
+            elif r != "snap":
                 room = dead - (WARNING_SECONDS if q in (2, 4) and dead > WARNING_SECONDS else 0.0)
                 table = model.delay_table(r, caller, late)
                 rate *= float(cdf(table, np.array([np.nextafter(room, 0)]))[0]) if room > 0 else 0.0
