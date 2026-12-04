@@ -256,6 +256,13 @@ by down and distance, and 4th-down choices by distance and field position, from
 followed a kickoff in Q1 or Q3, two simulations per drive start for each of 20
 posterior draws (60,760 drives).
 
+For comparison with nflverse's drive-result categories, a punt muff recovered
+by the kicking team continues the simulated possession and receives its eventual
+result label, rather than `Punt`. nflverse splits that possession into separate
+drives, so validation joins consecutive same-team segments after a muff or
+return fumble and uses the final segment's result. The table below predates this
+correction.
+
 | Drive result | Real 2024 | Simulated | Posterior 90% |
 |---|---|---|---|
 | Touchdown | 0.252 | 0.251 | [0.237, 0.262] |
