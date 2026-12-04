@@ -230,7 +230,7 @@ class BetweenPlayClock:
                 tempo_mix[_cell(window, score)] = (counts + PRIOR_STRENGTH * prior) / (
                     counts.sum() + PRIOR_STRENGTH)
 
-        decided = events[events.kind.isin(["snap", "timeout"])]
+        decided = events[events.kind.isin(["snap", "timeout", "warning", "expired"])]
         timeout_rate = {}
         for caller in CALLERS:
             eligible = decided[decided[f"{caller}_timeouts"] > 0]
@@ -243,6 +243,10 @@ class BetweenPlayClock:
                         mask = in_restart & eligible.window.eq(window) & eligible.score.eq(score)
                         timeout_rate[_cell(restart, window, score, caller)] = float(
                             (called[mask].sum() + PRIOR_STRENGTH * pooled) / (mask.sum() + PRIOR_STRENGTH))
+        missing = [_cell("running", t, "any") for t in TEMPOS if _cell("running", t, "any") not in runoff] + [
+            _cell("running", c, "any") for c in CALLERS if _cell("running", c, "any") not in delay]
+        if missing:
+            raise ValueError(f"Too few events to fit the fallback cells: {missing}")
         return cls(runoff, delay, tempo_mix, timeout_rate)
 
 
@@ -354,7 +358,10 @@ def clock_events(raw: pd.DataFrame) -> pd.DataFrame:
                & np.isin(restart, ["running", "ready"]))
     stopped = np.isin(restart, ["running", "ready"])
     expired = stopped & period_over[rows]
-    kind = np.select([expired, ~same_quarter, warning, tmo >= 0, adjacent],
+    # Anything else first (a foul, nullified snap, review) changes the clock administration.
+    first = adjacent | (tmo == rows + 1)
+    warning &= first
+    kind = np.select([expired, ~same_quarter, warning, first & (tmo >= 0), adjacent],
                      ["expired", "other", "warning", "timeout", "snap"], "other")
     # Scores and kicks lead to tries and kickoffs, never straight to a snap; the
     # remaining snap-restart rows are possession changes and incompletions.
@@ -370,7 +377,8 @@ def clock_events(raw: pd.DataFrame) -> pd.DataFrame:
         "defense_timeouts": np.where(retained, def_to, pos_to),
         "no_huddle": (pd.to_numeric(p.no_huddle, errors="coerce").to_numpy(float)[nxt] == 1) & (kind == "snap"),
     })
-    out = out[np.isfinite(out.dead) & out.score_diff.notna()].reset_index(drop=True)
+    out = out[np.isfinite(out.dead) & out.score_diff.notna() & out.quarter.isin([1, 2, 3, 4])]
+    out = out.reset_index(drop=True)
     out["window"] = [clock_window(q, s) for q, s in zip(out.quarter, out.dead)]
     out["score"] = [score_state(d) for d in out.score_diff]
     out["late"] = out.window.isin(LATE_WINDOWS)

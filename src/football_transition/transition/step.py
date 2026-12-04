@@ -101,6 +101,7 @@ def _kicking_team_safety(state: GameState, seconds: float) -> StepResult:
     """+2 for the kicking team; the receiving team then free-kicks from its 20."""
     after = replace(state, offense=state.defense, defense=state.offense,
                     offense_score=state.defense_score, defense_score=state.offense_score + 2,
+                    offense_timeouts=state.defense_timeouts, defense_timeouts=state.offense_timeouts,
                     seconds_remaining=state.seconds_remaining - seconds, phase="free_kick",
                     yardline_100=80.0, down=1, yards_to_go=10.0, clock_restart="snap", resume_phase=None)
     if after.seconds_remaining == 0:

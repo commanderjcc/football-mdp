@@ -151,17 +151,20 @@ def test_fit_pools_small_cells_and_shrinks_rates():
     rng = np.random.default_rng(1)
     n = 400
     events = pd.DataFrame({
-        "restart": "running", "kind": "snap", "tempo": rng.choice(["hurry", "normal"], n),
+        "restart": "running", "kind": "snap", "tempo": np.repeat(["hurry", "normal", "drain"], [100, 200, 100]),
         "runoff": rng.uniform(10, 40, n), "delay": np.nan, "caller": None, "late": rng.random(n) < 0.1,
         "window": "other", "score": "tied", "offense_timeouts": 3, "defense_timeouts": 3})
-    events.loc[:9, ["kind", "delay", "caller"]] = ["timeout", 1.0, "defense"]
+    events.loc[100:129, ["kind", "delay", "caller"]] = ["timeout", 1.0, "defense"]
+    events.loc[130:159, ["kind", "delay", "caller"]] = ["timeout", 2.0, "offense"]
+    with pytest.raises(ValueError, match="fallback"):
+        BetweenPlayClock.fit(events[events.tempo != "drain"])
     model = BetweenPlayClock.fit(events)
     assert "running|normal|any" in model.runoff and "running|normal|late" not in model.runoff
     assert np.array_equal(model.runoff_table("running", "normal", True), model.runoff["running|normal|any"])
     mix = model.tempo_mix["q4_final_2m|lead"]
     assert mix[TEMPOS.index("normal")] == 0 and mix.sum() == pytest.approx(1)
-    assert model.timeout_rate["running|other|tied|defense"] == pytest.approx(10 / n)
-    assert model.timeout_rate["running|q2_final_2m|tied|defense"] == pytest.approx(10 / n)
+    assert model.timeout_rate["running|other|tied|defense"] == pytest.approx(30 / n)
+    assert model.timeout_rate["running|q2_final_2m|tied|defense"] == pytest.approx(30 / n)
 
 
 # -------------------------------------------------------------- shipped artifact

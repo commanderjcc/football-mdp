@@ -23,6 +23,7 @@ from football_transition.transition.clock import (
     WARNING_SECONDS,
     WINDOWS,
     BetweenPlayClock,
+    km_quantiles,
     load_events,
 )
 
@@ -121,7 +122,7 @@ def warning_check(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
 
 
 def timeout_checks(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
-    decided = events[events.kind.isin(["snap", "timeout"])]
+    decided = events[events.kind.isin(["snap", "timeout", "warning", "expired"])]
     calls = {}
     for caller in CALLERS:
         eligible = decided[decided[f"{caller}_timeouts"] > 0]
@@ -163,9 +164,11 @@ def main() -> None:
     if model.to_json() != shipped.to_json():
         raise SystemExit("between_play_clock.json is stale: refit with python -m football_transition.transition.clock")
     # Restart-only baseline: one runoff distribution per restart type, tempo and situation ignored.
-    pooled = BetweenPlayClock.fit(train.assign(tempo="normal", late=False))
-    pooled = BetweenPlayClock(pooled.runoff, pooled.delay,
-                              {k: np.array([0.0, 1.0, 0.0]) for k in model.tempo_mix}, pooled.timeout_rate)
+    rows = train[train.restart.isin(["running", "ready"]) & train.kind.isin(["snap", "warning", "expired"])]
+    runoff = {f"{restart}|{tempo}|any": km_quantiles(group.runoff, group.kind.ne("snap"))
+              for restart, group in rows.groupby("restart") for tempo in TEMPOS}
+    pooled = BetweenPlayClock(runoff, model.delay, {k: np.array([0.0, 1.0, 0.0]) for k in model.tempo_mix},
+                              model.timeout_rate)
     report = {"train_seasons": list(TRAIN_SEASONS), "train_events": train.kind.value_counts().to_dict()}
     for split, season in HELD_OUT.items():
         events = load_events(args.raw_root, (season,))
