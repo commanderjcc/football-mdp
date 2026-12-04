@@ -15,7 +15,7 @@ Outputs per play-by-play row (chronologically ordered):
   from NFL Rule 4 as a function of the outcome, in ``rules.ClockRestart`` terms.
   ``ready`` stops the clock at the dead ball until the ready-for-play signal.
 - ``timeout_before``: a charged team timeout between the previous snap's dead
-  ball and this snap, carrying across pre-snap fouls and counting nullified snaps.
+  ball and this snap, carrying across dead-ball fouls and counting nullified snaps.
 """
 from __future__ import annotations
 
@@ -43,7 +43,9 @@ LABEL_DEFINITION = {
     'clock_running_at_dead': "True only for clock_restart == 'running', missing if restart is unknown.",
     'timeout_before': 'A charged team timeout assigned to the next snap in the same quarter: a "Timeout #n" '
                       'row or a timeout charged after a snap or no-play penalty (unsuccessful challenge). '
-                      'Pre-snap fouls do not consume the timeout. Nullified live snaps do.',
+                      'Dead-ball fouls leave the timeout pending. A no-play penalty can consume it '
+                      'with described action, a plausible snap-to-end duration, or declined '
+                      'defensive offside on a penalty-only field-goal record.',
     'sources': ['https://nflreadr.nflverse.com/articles/dictionary_pbp.html',
                 'https://operations.nfl.com/the-rules/nfl-rulebook/ (Rule 4, Sections 3-4)'],
 }
@@ -98,16 +100,31 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     snap = play_type.isin(SNAP_PLAY_TYPES)
     penalty = _flag(p, 'penalty') | desc.str.contains(r'PENALTY|offsetting', case=False, regex=True)
     penalty_type = _text(p, 'penalty_type').str.strip()
-    # nflverse uses no_play for both dead-ball fouls and nullified snaps. For
-    # fouls that can go either way, the dead-ball description opens with the foul
-    # after any clock, formation, and eligibility notes.
-    penalty_opening = r'^\s*(?:\([^)]*\)\s*)*(?:[^.]* reported in as eligible\.\s*)?PENALTY on [^,]+,\s*'
+    start, end = _timestamp(p.time_of_day), _timestamp(p.end_clock_time)
+    seconds = (end - start).dt.total_seconds()
+    valid = seconds.where(seconds.gt(0) & seconds.le(MAX_LIVE_SECONDS))
+    description_opening = r'^\s*(?:\([^)]*\)\s*)*(?:.*? reported in as eligible\.\s*)?'
+    penalty_opening = rf'{description_opening}PENALTY on [^,]+,\s*'
     pre_snap = (
         penalty_type.str.fullmatch(PRE_SNAP_FOULS, case=False)
         | desc.str.contains(rf'\bPENALTY on [^,]+,\s*(?:{PRE_SNAP_FOULS})\b', case=False)
         | desc.str.match(rf'{penalty_opening}(?:{POSSIBLE_PRE_SNAP_FOULS})\b', case=False)
     )
-    nullified_snap = play_type.isin(['no_play']) & (penalty | penalty_type.ne('')) & ~pre_snap
+    # A formation note or penalty flag alone does not establish a snap. Some
+    # nullified kicks are described only as a foul but still have live timing.
+    describes_snap = desc.str.match(
+        rf'{description_opening}(?:two-point conversion attempt\.\s*|QB change to \S+\.\s*)?'
+        r'(?:\d+-\S+\s+(?!\s|reported in as eligible)\S|direct snap\b|pass incomplete\b|lateral\b)',
+        case=False,
+    )
+    # In 2023 HOU–CAR the kick has no end timestamp or action text. The
+    # penalty-only field-goal record includes the declined defensive offside.
+    declined_offside_on_kick = desc.str.contains(
+        r'\(Field Goal formation\)\s+PENALTY\b.*\bPenalty on [^,]+,\s*Defensive Offside,\s*declined\b',
+        case=False,
+    )
+    nullified_snap = (play_type.isin(['no_play']) & (penalty | penalty_type.ne('')) & ~pre_snap
+                      & (describes_snap | declined_offside_on_kick | valid.notna()))
     standalone_timeout, charged_after = timeout_records(p)
     timeout_recipient = (snap | nullified_snap) & ~standalone_timeout
     # Timeouts after snap k or before snap k+1 belong to snap k+1
@@ -123,8 +140,6 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     hit = lookup.isin(events.index) & timeout_recipient.to_numpy()
     timeout_team = pd.Series(events.reindex(lookup).to_numpy(), index=p.index).where(hit)
 
-    start, end = _timestamp(p.time_of_day), _timestamp(p.end_clock_time)
-    seconds = (end - start).dt.total_seconds()
     remaining = pd.to_numeric(p.quarter_seconds_remaining, errors='coerce')
     tries = play_type.eq('extra_point') | _flag(p, 'two_point_attempt')
     review = _flag(p, 'replay_or_challenge') | desc.str.contains(
@@ -147,8 +162,6 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     game_clock = np.minimum(live, remaining).where(ok)
     game_clock = game_clock.mask(tries & snap, 0.0)
 
-    # Invalid durations must not place the dead ball on the clock.
-    valid = seconds.where(seconds.gt(0) & seconds.le(MAX_LIVE_SECONDS))
     restart, reason = clock_restart(p, valid, remaining, tries=tries, penalty=penalty)
     out = p[['game_id', 'play_id', 'season', 'qtr', 'quarter_seconds_remaining', 'play_type']].copy()
     out['timestamp_seconds'] = seconds

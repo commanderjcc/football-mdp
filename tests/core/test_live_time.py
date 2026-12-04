@@ -234,12 +234,71 @@ def test_timeout_before_carries_through_pre_snap_fouls_to_the_punt():
     assert out.timeout_before_team[~out.timeout_before].isna().all()
 
 
-def test_timeout_before_is_consumed_by_a_pass_nullified_by_interference():
+def test_timeout_before_reaches_field_goal_after_dead_ball_roughness():
+    raw = frame([
+        {'qtr': 2, 'clock': 2, 'play_type': 'no_play', 'desc': 'Timeout #3 by DET at 00:02.',
+         'timeout': 1, 'timeout_team': 'DET', 'end': None},
+        {'qtr': 2, 'clock': 2, 'play_type': 'no_play', 'penalty': 1, 'penalty_type': 'Unnecessary Roughness',
+         'desc': '(:02) (Field Goal formation) PENALTY on GB-29-R.Douglas, Unnecessary Roughness, '
+                 '15 yards, enforced at GB 30 - No Play.', 'end': None},
+        {'qtr': 2, 'clock': 2, 'play_type': 'field_goal', 'fg': 'made'},
+    ]).assign(play_id=[1961, 1950, 1986])
+    out = live_time_labels(raw).set_index('play_id')
+    assert out.timeout_before.tolist() == [False, False, True]
+    assert out.timeout_before_team.loc[1986] == 'DET'
+    assert pd.isna(out.timeout_before_team.loc[1950])
+
+
+def test_timeout_before_reaches_nullified_kick_with_penalty_only_description():
+    raw = frame([
+        {'qtr': 4, 'clock': 3, 'play_type': 'no_play', 'desc': 'Timeout #2 by CAR at 00:03.',
+         'timeout': 1, 'timeout_team': 'CAR', 'end': None},
+        {'qtr': 4, 'clock': 3, 'play_type': 'no_play', 'penalty': 1, 'penalty_type': 'Unnecessary Roughness',
+         'desc': '(:03) (Field Goal formation) PENALTY on HOU-4-T.Thomas, Unnecessary Roughness, '
+                 '10 yards, enforced at HOU 20 - No Play. Penalty on HOU-4-T.Thomas, Defensive Offside, declined.',
+         'end': None},
+        {'qtr': 4, 'clock': 3, 'play_type': 'no_play', 'penalty': 1, 'penalty_type': 'Unsportsmanlike Conduct',
+         'desc': '(:03) (Field Goal formation) PENALTY on HOU-4-T.Thomas, Unsportsmanlike Conduct, '
+                 '5 yards, enforced at HOU 10 - No Play.', 'start': 20, 'end': 22.913},
+        {'qtr': 4, 'clock': 3, 'play_type': 'field_goal', 'fg': 'made'},
+    ]).assign(play_id=[3939, 3927, 3958, 3988])
+    out = live_time_labels(raw).set_index('play_id')
+    assert out.timeout_before.tolist() == [False, True, False, False]
+    assert out.timeout_before_team.loc[3927] == 'CAR'
+    assert pd.isna(out.live_seconds.loc[3927])
+
+
+@pytest.mark.parametrize('penalty_type', ['Defensive Offside', None])
+def test_timeout_before_carries_through_penalty_without_description_or_timing(penalty_type):
+    out = label([
+        {'play_type': 'no_play', 'desc': 'Timeout #1 by KC at 04:52.', 'timeout': 1, 'timeout_team': 'KC'},
+        {'play_type': 'no_play', 'desc': None, 'penalty': 1, 'penalty_type': penalty_type, 'end': None},
+        {'play_type': 'punt'},
+    ])
+    assert out.timeout_before.tolist() == [False, False, True]
+    assert out.timeout_before_team.iloc[2] == 'KC'
+
+
+def test_timeout_before_is_consumed_by_a_timed_snap_without_description():
+    out = label([
+        {'play_type': 'no_play', 'desc': 'Timeout #1 by KC at 04:52.', 'timeout': 1, 'timeout_team': 'KC'},
+        {'play_type': 'no_play', 'desc': None, 'penalty': 1, 'start': 10, 'end': 13},
+        {'play_type': 'punt'},
+    ])
+    assert out.timeout_before.tolist() == [False, True, False]
+    assert out.timeout_before_team.iloc[1] == 'KC'
+
+
+@pytest.mark.parametrize('action', [
+    '(:48) (Shotgun) Pass incomplete deep left.',
+    '(:48) Lateral 5-White to 82-Crowder. (Shotgun) 82-J.Crowder pass incomplete deep left.',
+])
+def test_timeout_before_is_consumed_by_a_pass_nullified_by_interference(action):
     out = label([
         {'qtr': 4, 'play_type': 'no_play', 'desc': 'Timeout #3 by CIN at 00:48.', 'timeout': 1,
          'timeout_team': 'CIN'},
         {'qtr': 4, 'play_type': 'no_play', 'penalty_type': 'Defensive Pass Interference', 'penalty': 1,
-         'desc': '(:48) (Shotgun) Pass incomplete deep left. PENALTY on CIN, Defensive Pass Interference, No Play.',
+         'desc': f'{action} PENALTY on CIN, Defensive Pass Interference, No Play.',
          'end': None},
         {'qtr': 4, 'play_type': 'pass'},
     ])
@@ -247,6 +306,18 @@ def test_timeout_before_is_consumed_by_a_pass_nullified_by_interference():
     assert out.timeout_before_team.iloc[1] == 'CIN'
     assert out.timeout_before_team[~out.timeout_before].isna().all()
     assert pd.isna(out.live_seconds.iloc[1])
+
+
+def test_timeout_before_is_consumed_by_a_nullified_two_point_try_without_timing():
+    out = label([
+        {'qtr': 4, 'play_type': 'no_play', 'desc': 'Timeout #3 by BAL at 00:00.', 'timeout': 1, 'timeout_team': 'BAL'},
+        {'qtr': 4, 'play_type': 'no_play', 'penalty': 1, 'penalty_type': 'Offensive Holding', 'end': None,
+         'desc': 'TWO-POINT CONVERSION ATTEMPT. 9-J.Dobbs rushes right end. ATTEMPT SUCCEEDS. '
+                 'PENALTY on ARI-70-P.Johnson, Offensive Holding, 10 yards, enforced at BAL 2 - No Play.'},
+        {'qtr': 4, 'play_type': 'pass', 'two_point_attempt': 1, 'end': None},
+    ])
+    assert out.timeout_before.tolist() == [False, True, False]
+    assert out.timeout_before_team.iloc[1] == 'BAL'
 
 
 def test_missing_nullable_penalty_flag_still_allows_description_fallback():
