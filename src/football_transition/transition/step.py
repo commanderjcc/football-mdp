@@ -33,7 +33,7 @@ from football_transition.kicking import FieldGoalModel, KickoffModel, PuntModel
 from football_transition.mdp_optimized.weather.nflverse_game_weather import GameWeather
 from football_transition.penalty import PenaltyModel, PresnapFoul, resolve_snap
 
-from .kernel import ScrimmageKernel
+from .kernel import ScrimmageKernel, legal_outcome
 from .special_teams import (
     KICK_TIMING_FALLBACK_SECONDS,
     field_goal_distance,
@@ -155,9 +155,7 @@ def step(
             outcome, seconds = field_goal_outcome(state, bool(rng.random() < p))
             return _apply(state, action, outcome, seconds, make_probability=p)
         if action == "kneel":
-            # Stop at the half-yard line, or at the start if already inside it.
-            gain = -min(1.0, max(0.0, 99.5 - state.yardline_100))
-            return _apply(state, action, TransitionOutcome("normal", gain),
+            return _apply(state, action, legal_outcome(state, "normal", -1.0),
                           min(KNEEL_SECONDS, state.seconds_remaining))
         if action == "spike":
             return _apply(state, action, TransitionOutcome("incomplete", 0.0),

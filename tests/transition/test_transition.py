@@ -173,13 +173,21 @@ def test_penalties_occur_and_last_second_fouls_are_flagged(kernel, models):
     assert flagged > 0
 
 
-@pytest.mark.parametrize(("start", "end"), [(99.75, 99.75), (99.25, 99.5), (50.0, 51.0)])
+@pytest.mark.parametrize(("start", "end"), [(98.75, 99.75), (50.0, 51.0)])
 def test_kneel_endpoint(start, end, models):
     result = step(scrimmage(start), "kneel", "balanced_zone", np.random.default_rng(5),
                   kernel=None, models=models)
     assert result.state.yardline_100 == end
-    assert start <= result.state.yardline_100 <= max(start, 99.5)
     assert result.state.phase == "scrimmage"
+
+
+@pytest.mark.parametrize("start", [99.0, 99.25, 99.75])
+def test_kneel_at_own_goal_line_is_safety(start, models):
+    result = step(scrimmage(start), "kneel", "balanced_zone", np.random.default_rng(5),
+                  kernel=None, models=models)
+    assert result.info["event"] == "safety"
+    assert result.state.scores == {"A": 0, "B": 2}
+    assert (result.state.phase, result.state.offense, result.state.yardline_100) == ("free_kick", "A", 80.0)
 
 
 def test_kneel_spike_and_runoff(models):
