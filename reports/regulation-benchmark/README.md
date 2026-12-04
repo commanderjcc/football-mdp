@@ -48,7 +48,7 @@ Seeds are deterministic: two identical invocations produce byte-identical JSON. 
 
 | Metric | Observed (± s.e.) | Simulated | Seed PIT mean / 80% coverage |
 | --- | --- | --- | --- |
-| Points for receiving team, 3 possessions | 2.24 ± 0.06 | 2.12 | 0.51 / 0.96 |
+| Points for receiving team, 3 possessions | 2.24 ± 0.06 | 2.12 | 0.51 / 0.95 |
 | Points against | 2.03 ± 0.06 | 1.85 | 0.52 / 0.97 |
 | 2nd start yardline, no kickoff before it | 71.4 ± 0.5 | 72.1 | 0.49 / 0.74 |
 | 3rd start yardline, no kickoff before it | 70.6 ± 0.6 | 70.0 | 0.52 / 0.75 |
@@ -62,7 +62,7 @@ Seed-matched categorical scores beat the pooled simulated distribution (e.g. sec
 
 **Findings that need model work (adverse results are kept):**
 
-1. **Clock runs fast.** Simulated time between possession starts is 15–17 s short, about 6 s.e., and the result repeats in 2024 (11–17 s). The gap is largest for Q1/Q3 seeds (20–25 s) and smaller for Q2/Q4 seeds (3–12 s). The between-draw standard deviation of the batch means is about 1.9 s, so posterior parameter uncertainty does not explain it. Low 80% coverage (0.76) also indicates underdispersion.
+1. **Clock runs fast.** Simulated time between possession starts is 15–17 s short, about 6 s.e., and the result repeats in 2024 (11–17 s). The gap is largest for Q1/Q3 seeds (16–25 s in 2025) and smaller for Q2/Q4 seeds (3–12 s). The between-draw standard deviation of the batch means is about 1.9 s, so posterior parameter uncertainty does not explain it. Low 80% coverage (0.76) also indicates underdispersion.
 2. **Fourth-down policy drift, not transition error.**
    * 2025 teams went for it 860 times versus 765 expected from the 2021–24 policy, with the excess concentrated in short-yardage (≤3 yards) strata. This explains the higher observed turnover-on-downs rate (7.3% vs 5.2%).
    * In 2024, policy fit on 2021–23 matched choices (752 observed vs 744 expected), and forced-go conversion matched within 2 points for ≤1, 2–3, 4–6 and 7–10 yards.
@@ -73,7 +73,7 @@ Seed-matched categorical scores beat the pooled simulated distribution (e.g. sec
    * In 2024, simulated kickoff starts match (second start after a kickoff 70.3 vs 69.8, coverage 0.75).
    * The standalone kickoff study in `developmental_2024.json` still shows the action/rules baseline (joint log loss 2.062) beating the full endpoint model (2.099).
    * In 2025 the simulator cannot represent the new touchback at the 35. Post-kickoff starts are off by 1.4 yards with 28% coverage, and those rows are reported separately (`*_after_kickoff`). Adding a 2025 kickoff rule era is required before the 2025 holdout can cover kickoffs.
-5. **Tries** (2025): extra points 95.8% observed vs 94.8% predicted (n = 1,324); two-point tries 46.2% vs 48.3% (n = 130).
+5. **Tries** (2025): extra points 95.8% observed vs 94.8% predicted (n = 1,324); two-point tries 46.2% vs 48.2% (n = 130). Try counts include the postseason.
 
 **Variance.** For every batch statistic, Monte Carlo variance at this size exceeds the parameter component. For example, elapsed time between starts has within-draw variance 4.0 s² against a parameter component of 2.4 s², and the touchdown rate has 1e-4 against 2e-5. The observed-vs-simulated gaps above are an order of magnitude larger than either, so they are structural rather than posterior uncertainty.
 

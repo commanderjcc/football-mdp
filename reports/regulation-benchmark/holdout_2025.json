@@ -1,5 +1,5 @@
 {
-  "scope": "developmental: 2025 regular-season kickoff seeds; see README for component provenance",
+  "scope": "holdout: 2025 regular-season kickoff seeds; see README for component provenance",
   "seed": 76,
   "season": 2025,
   "fit_seasons": [

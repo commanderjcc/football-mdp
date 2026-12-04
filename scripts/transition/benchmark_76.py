@@ -317,7 +317,8 @@ def main():
                          [(d, kernel.draw(d, np.random.default_rng([args.seed, 1, d]))) for d in draw_ids],
                          models, args.seed, args.batches)
 
-    output = {"scope": f"developmental: {args.season} regular-season kickoff seeds; see README for component provenance",
+    output = {"scope": (f"{'holdout' if args.season > 2024 else 'developmental'}: "
+                        f"{args.season} regular-season kickoff seeds; see README for component provenance"),
               "seed": args.seed, "season": args.season, "fit_seasons": list(fit_seasons), "kernel_draws": draw_ids,
               "batches": args.batches,
               "seed_mode": args.seed_mode, "kickoff": kickoff_result,
