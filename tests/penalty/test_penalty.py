@@ -145,3 +145,41 @@ def test_defensive_personal_foul_on_safety_uses_previous_spot():
     clean = apply_outcome(state, "dropback", TransitionOutcome("safety", -5), elapsed_seconds=4)
     result = resolve_snap(state, "short_pass", clean, 4, LIVE_FOULS["defense_personal_15"])
     assert (result.offense, result.yardline_100, result.down, result.scores) == ("BUF", 80, 1, state.scores)
+
+
+def test_offensive_dead_ball_foul_after_first_down_is_first_and_ten():
+    # NFL Rule 14-1-2-Item 4: first and 10 after enforcement, not first and 25.
+    state = GameState("BUF", "KC", 50, down=3, yards_to_go=5)
+    foul = LIVE_FOULS["offense_personal_15_dead_ball"]
+    gained = apply_outcome(state, "run", TransitionOutcome("normal", 10), elapsed_seconds=5)
+    result = resolve_snap(state, "run", gained, 5, foul)
+    assert (result.yardline_100, result.down, result.yards_to_go) == (55, 1, 10)
+    short = apply_outcome(state, "run", TransitionOutcome("normal", 2), elapsed_seconds=5)
+    result = resolve_snap(state, "run", short, 5, foul)
+    assert (result.yardline_100, result.down, result.yards_to_go) == (63, 4, 18)
+
+
+def test_offensive_foul_in_own_end_zone_is_a_safety():
+    state = GameState("BUF", "KC", 97, down=2, quarter=2, seconds_remaining=600)
+    for family in ("offense_holding_10", "intentional_grounding"):
+        foul = replace(LIVE_FOULS[family], safety=True)
+        clean = apply_outcome(state, "run", TransitionOutcome("normal", 2), elapsed_seconds=4)
+        result = resolve_snap(state, "short_pass", clean, 4, foul)
+        assert result.phase == "free_kick"
+        assert result.offense == "BUF"
+        assert (result.offense_score, result.defense_score) == (0, 2)
+        assert result.seconds_remaining == 596
+    with pytest.raises(ValueError, match="safety"):
+        replace(LIVE_FOULS["defense_holding_5"], safety=True)
+
+
+def test_safety_variant_only_near_own_goal_line():
+    model = PenaltyModel.load()
+    deep = model.live_proba(GameState("BUF", "KC", 98, down=2), "short_pass")
+    assert sum(deep.values()) == pytest.approx(1)
+    safeties = [foul for foul in deep if foul is not None and foul.safety]
+    assert {foul.family for foul in safeties} == {"offense_holding_10", "intentional_grounding"}
+    grounding = LIVE_FOULS["intentional_grounding"]
+    assert deep[replace(grounding, safety=True)] > deep[grounding]
+    midfield = model.live_proba(GameState("BUF", "KC", 50, down=2), "short_pass")
+    assert not any(foul is not None and foul.safety for foul in midfield)

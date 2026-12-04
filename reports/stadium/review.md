@@ -1,6 +1,8 @@
 # Stadium feature review ledger
 
-The reviewed behavior diff uses base `9850cd2660a1f064291180835b530b52a76267ba` and the paths `src/football_transition/explainable/stadium.py`, `src/football_transition/explainable/stadium_probe.py`, `tests/explainable/test_stadium.py`, `reports/stadium/README.md` and `reports/stadium/results.json`.
+At review time (historical record), the reviewed behavior diff used base `9850cd2660a1f064291180835b530b52a76267ba` and the paths `src/football_transition/explainable/stadium.py`, `src/football_transition/explainable/stadium_probe.py`, `tests/explainable/test_stadium.py`, `reports/stadium/README.md` and `reports/stadium/results.json`.
+
+Current paths on `main`: `src/football_transition/mdp_optimized/stadium/__init__.py`, `src/football_transition/mdp_optimized/stadium/nflverse_schedule.py`, `src/football_transition/mdp_optimized/stadium/nflverse_schedule_probe.py`, `tests/mdp_optimized/test_stadium.py`, `reports/stadium/README.md` and `reports/stadium/results.json`.
 
 | Attempt | Provider / model / effort | Result | Findings and disposition |
 | --- | --- | --- | --- |
@@ -13,4 +15,4 @@ The behavior diff was 5 files and 826 added lines before and after review. This 
 
 Reviewed with sol-loop, one completed round with GPT-6.1 Sol on medium. Sol verdict approved.
 
-The prepared PR title is `Evaluate game-specific stadium context for NFL transitions`. Its exact body is in [pr-body.md](pr-body.md), targeting `t3/explainable-football-transition-model` while parent PR #9 remains open.
+At preparation time (historical record), the prepared PR title was `Evaluate game-specific stadium context for NFL transitions` with exact body in [pr-body.md](pr-body.md), targeting `t3/explainable-football-transition-model` while parent PR #9 remained open. PR #9 was later closed unmerged, and the stadium feature merged to `main` in PR #12.

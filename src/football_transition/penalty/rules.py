@@ -20,12 +20,15 @@ class Foul:
     basis: Basis
     auto_first: bool = False
     loss_of_down: bool = False
+    safety: bool = False
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.yards) or self.yards <= 0:
             raise ValueError("Foul yards must be positive and finite")
         if self.auto_first and self.loss_of_down:
             raise ValueError("Conflicting foul down administration")
+        if self.safety and self.side != "offense":
+            raise ValueError("Only an offensive foul in its own end zone is a safety")
 
 
 @dataclass(frozen=True)
@@ -76,7 +79,15 @@ def enforce_foul(
     Core accepts a net gain and adjudicated down treatment. This layer supplies
     both from the foul and endpoint. A replayed down keeps the original line
     to gain (NFL Rule 14), so 2nd & 7 after offensive holding is 2nd & 17.
+    After an offensive dead-ball foul that follows a gained first down, the
+    new series is first and 10 from the enforced spot (NFL Rule 14-1-2-Item 4).
     """
+    if foul.safety:
+        # An offensive foul behind its own goal line is a safety when enforced
+        # at the spot (NFL Rules 11-5-1-a and 8-2-1-c for grounding).
+        outcome = TransitionOutcome("safety", state.yardline_100 - 100)
+        return apply_outcome(state, "run", outcome, elapsed_seconds=play_elapsed_seconds)
+
     spot = state.yardline_100
     retained = play_state_after is not None and play_state_after.offense == state.offense
     play_stands = foul.basis == "end_of_play"
@@ -99,7 +110,6 @@ def enforce_foul(
         if position <= 0:
             position = min(1.0, spot / 2)
     elif foul.side == "offense":
-        # TODO: End-zone grounding and other spot fouls that create a safety.
         position = spot + min(foul.yards, (100 - spot) / 2)
     else:
         position = spot - min(foul.yards, spot / 2)
