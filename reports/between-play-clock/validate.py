@@ -26,6 +26,7 @@ from football_transition.transition.clock import (
     EmpiricalClockPolicy,
     km_quantiles,
     load_events,
+    survival,
 )
 
 OUT = Path(__file__).resolve().parent
@@ -249,16 +250,21 @@ def timeout_checks(model: BetweenPlayClock, events: pd.DataFrame) -> dict:
     timeouts = events[events.kind.eq("timeout") & events.restart.isin(["running", "ready"])].reset_index(drop=True)
     delay = {}
     for (caller, zone), group in timeouts.groupby(["caller", "zone"]):
-        # The delay advance() draws: conditional on landing before 2:00 or 0:00, else 0.
-        tables = []
+        # The delay advance() draws (_sample with ``below``): the table's quantiles rescaled to the
+        # mass before 2:00 or 0:00, or 0 s when there is none.
+        inside = []
         for row in group.itertuples():
-            full = cdf(model.delay_table(row.restart, caller, zone), GRID)
+            table = model.delay_table(row.restart, caller, zone)
             cut = row.dead - (WARNING_SECONDS if row.quarter in (2, 4) and row.dead > WARNING_SECONDS else 0.0)
-            mass = float(np.interp(np.nextafter(cut, -np.inf), GRID, full)) if cut > 0 else 0.0
-            tables.append(np.where(GRID < cut, full / mass, 1.0) if mass > 0 else np.ones(len(GRID)))
-        tables = np.array(tables)
+            top = float(1 - survival(table, cut))
+            q05, q25, q75, q95 = (np.interp(np.array([0.05, 0.25, 0.75, 0.95]) * top, LEVELS, table)
+                                  if top > 0 else np.zeros(4))
+            observed = max(row.delay, 0.0)  # the tables are fitted on delays clipped at 0
+            inside.append((q25 <= observed <= q75, q05 <= observed <= q95))
+        inside = np.array(inside)
         delay[f"{caller}|{zone}"] = {"observed_median": float(group.delay.median()),
-                                     **coverage(tables, group.delay.to_numpy())}
+                                     "central_50": float(inside[:, 0].mean()),
+                                     "central_90": float(inside[:, 1].mean()), "n": len(group)}
     return {"calls": calls, "delay": delay}
 
 

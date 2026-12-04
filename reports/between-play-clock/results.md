@@ -256,7 +256,8 @@ Each cell is predicted vs observed, with 44–73 dead balls per cell.
 | Defense, Q2 final 2:00 | 301 vs 325 | 290 vs 318 |
 | Defense, Q4 final 2:00 | 229 vs 222 | 212 vs 240 |
 
-Timeout-delay central 90% intervals cover 0.88–0.97 of held-out timeouts in each caller × zone cell.
+Timeout-delay central 90% intervals, from the same conditional draw `advance` makes, cover 0.88–0.97
+of held-out timeouts in each caller × zone cell with 30 or more timeouts.
 
 **Drives.** `scripts/transition/validate_drives.py --reps 2 --draws 20` on 2024 kickoff drives
 gives the same result rates with this clock as with the 30 s placeholder. Every difference from
