@@ -144,7 +144,7 @@ under the protocol's rule, and it is worse than PR #11 by 0.95 mnats
 when their own rating is higher and fewer when the opponent's rating is
 higher. In the 269 games with a regulation winner, the pregame rating picks
 the winner 66.9% of the time, against 54.3% for always picking the home team.
-Its forecast correlates 0.38 with the game's logit dominance.
+Its forecast correlates 0.38 with the game's logit dominance over all 285 games (0.39 over the 269 with a regulation winner).
 One game-level number per team carries less per-play information
 than play-level ridges or market lines. It needs no betting data, so it is
 still available as a candidate feature where lines are missing.
