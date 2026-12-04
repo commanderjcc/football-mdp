@@ -1,0 +1,684 @@
+{
+  "scope": "developmental, selected 2024 data; two possessions from observed first snap, not a full-game holdout",
+  "seed": 76,
+  "training_games": 992,
+  "test_games": 147,
+  "kickoff": {
+    "evaluation": {
+      "attempts": 1438,
+      "games": 147,
+      "first_date": "2024-11-07",
+      "scores": {
+        "action_rules": {
+          "joint_log_loss": 2.0622960879280763,
+          "event_brier": 0.44910407951196324,
+          "by_action": {
+            "onside": {
+              "attempts": 26,
+              "joint_log_loss": 5.442532136035921,
+              "event_brier": 0.1514473201977708
+            },
+            "standard": {
+              "attempts": 1412,
+              "joint_log_loss": 2.000053781093229,
+              "event_brier": 0.4545850113406949
+            }
+          }
+        },
+        "location": {
+          "joint_log_loss": 2.1044638021703284,
+          "event_brier": 0.44940474299783617,
+          "by_action": {
+            "onside": {
+              "attempts": 26,
+              "joint_log_loss": 6.115781289508718,
+              "event_brier": 0.14985077917204664
+            },
+            "standard": {
+              "attempts": 1412,
+              "joint_log_loss": 2.030601015576279,
+              "event_brier": 0.45492060918726296
+            }
+          }
+        },
+        "location_weather": {
+          "joint_log_loss": 2.1017647833141826,
+          "event_brier": 0.4466724842596203,
+          "by_action": {
+            "onside": {
+              "attempts": 26,
+              "joint_log_loss": 6.122492790036447,
+              "event_brier": 0.15048555641099692
+            },
+            "standard": {
+              "attempts": 1412,
+              "joint_log_loss": 2.027728715201733,
+              "event_brier": 0.4521263512030085
+            }
+          }
+        },
+        "location_weather_history": {
+          "joint_log_loss": 2.099239713090108,
+          "event_brier": 0.44284011746496676,
+          "by_action": {
+            "onside": {
+              "attempts": 26,
+              "joint_log_loss": 6.122744412839078,
+              "event_brier": 0.1505020921669013
+            },
+            "standard": {
+              "attempts": 1412,
+              "joint_log_loss": 2.0251525160692347,
+              "event_brier": 0.44822311226507283
+            }
+          }
+        }
+      },
+      "timing": {
+        "coverage": {
+          "scored": 1432,
+          "period_end_censoring": 3,
+          "unsupported_event_cell": 1,
+          "review_aborted_or_penalty_narrative": 2
+        },
+        "scores": {
+          "action_rules": {
+            "attempts": 1432,
+            "joint_nll": 1.2479087817983907,
+            "crps_seconds": 1.4494386789511018,
+            "zero_time_brier": 0.22072879091102635,
+            "joint_endpoint_clock_nll": 3.3273664062702824,
+            "by_action": {
+              "onside": {
+                "attempts": 25,
+                "joint_nll": 1.1773059287151444,
+                "crps_seconds": 0.4069039548905927,
+                "zero_time_brier": 0.03305694802099959,
+                "joint_endpoint_clock_nll": 7.14950137441883
+              },
+              "standard": {
+                "attempts": 1407,
+                "joint_nll": 1.2491632745681713,
+                "crps_seconds": 1.4679627500964556,
+                "zero_time_brier": 0.2240634007704796,
+                "joint_endpoint_clock_nll": 3.259453560354353
+              }
+            }
+          },
+          "endpoint_context": {
+            "attempts": 1432,
+            "joint_nll": 0.6171198801066956,
+            "crps_seconds": 0.26141087869302787,
+            "zero_time_brier": 0.00041328069596363327,
+            "joint_endpoint_clock_nll": 2.696577504578588,
+            "by_action": {
+              "onside": {
+                "attempts": 25,
+                "joint_nll": 1.3736337501559044,
+                "crps_seconds": 0.39543491358869154,
+                "zero_time_brier": 0.023457099645653078,
+                "joint_endpoint_clock_nll": 7.345829195859591
+              },
+              "standard": {
+                "attempts": 1407,
+                "joint_nll": 0.6036779136879108,
+                "crps_seconds": 0.25902949925280644,
+                "zero_time_brier": 3.8311766017028976e-06,
+                "joint_endpoint_clock_nll": 2.613968199474092
+              }
+            }
+          }
+        },
+        "endpoint_context_minus_action_rules": {
+          "timing_log_loss_difference": -0.6307889016916952,
+          "game_bootstrap_95_interval": [
+            -0.6716321379123442,
+            -0.5925080958749355
+          ]
+        }
+      },
+      "full_minus_action_rules": {
+        "joint_log_loss_difference": 0.036943625162031916,
+        "game_bootstrap_95_interval": [
+          0.021997904690766824,
+          0.05198735602241639
+        ]
+      }
+    },
+    "events": {
+      "onside": {
+        "n": 26,
+        "events": {
+          "possession": 25,
+          "touchdown": 1
+        }
+      },
+      "standard": {
+        "n": 1412,
+        "events": {
+          "possession": 473,
+          "touchback": 936,
+          "touchdown": 3
+        }
+      }
+    }
+  },
+  "tries": {
+    "extra_point": {
+      "n": 1302,
+      "observed_success": 0.956221198156682,
+      "predicted_success": 0.945464079706345,
+      "outcomes": {
+        "good": 1245,
+        "failed": 44,
+        "blocked": 13
+      }
+    },
+    "two_point": {
+      "n": 148,
+      "observed_success": 0.40540540540540543,
+      "predicted_success": 0.509478672985782,
+      "outcomes": {
+        "failure": 88,
+        "success": 60
+      }
+    }
+  },
+  "fourth_down": {
+    "choice_observed": {
+      "field_goal": 1055,
+      "punt": 1932,
+      "go": 803
+    },
+    "choice_simulated": {
+      "field_goal": 1016,
+      "punt": 1979,
+      "go": 795
+    },
+    "conversion_first_300_go_attempts": {
+      "attempts": 300,
+      "observed": 161,
+      "simulated_eligible": 255,
+      "simulated": 132,
+      "simulated_penalty_excluded": 45,
+      "simulated_replayed_down": 23
+    },
+    "caveat": "Conditional go calls use fourth-down call distribution; observed and simulated penalty plays excluded; developmental."
+  },
+  "rollout": [
+    {
+      "draw": 2261,
+      "batch": 0,
+      "runs": 40,
+      "status": {
+        "two_possessions_complete": 40
+      },
+      "flags": {},
+      "second_start_yardline_100_mean": 72.85,
+      "second_start_seconds_mean": 697.5575372140739,
+      "examples": [
+        [
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 900.0,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          },
+          {
+            "team": "BUF",
+            "yardline_100": 18.0,
+            "quarter": 1,
+            "seconds": 884.6423785799444,
+            "scores": {
+              "BUF": 0,
+              "ARI": 0
+            },
+            "timeouts": {
+              "BUF": 3,
+              "ARI": 3
+            }
+          },
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 797.7185247362204,
+            "scores": {
+              "ARI": 0,
+              "BUF": 7
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "draw": 2261,
+      "batch": 1,
+      "runs": 40,
+      "status": {
+        "two_possessions_complete": 40
+      },
+      "flags": {},
+      "second_start_yardline_100_mean": 69.5625,
+      "second_start_seconds_mean": 716.339487281743,
+      "examples": [
+        [
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 900.0,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          },
+          {
+            "team": "BUF",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 733.5792327749047,
+            "scores": {
+              "BUF": 0,
+              "ARI": 7
+            },
+            "timeouts": {
+              "BUF": 3,
+              "ARI": 3
+            }
+          },
+          {
+            "team": "ARI",
+            "yardline_100": 59.0,
+            "quarter": 1,
+            "seconds": 606.6539373537588,
+            "scores": {
+              "ARI": 7,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "draw": 3942,
+      "batch": 0,
+      "runs": 40,
+      "status": {
+        "two_possessions_complete": 40
+      },
+      "flags": {},
+      "second_start_yardline_100_mean": 70.7,
+      "second_start_seconds_mean": 692.9914530596004,
+      "examples": [
+        [
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 900.0,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          },
+          {
+            "team": "BUF",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 698.3221979572847,
+            "scores": {
+              "BUF": 0,
+              "ARI": 7
+            },
+            "timeouts": {
+              "BUF": 3,
+              "ARI": 3
+            }
+          },
+          {
+            "team": "ARI",
+            "yardline_100": 67.0,
+            "quarter": 1,
+            "seconds": 542.7745292260507,
+            "scores": {
+              "ARI": 7,
+              "BUF": 3
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "draw": 3942,
+      "batch": 1,
+      "runs": 40,
+      "status": {
+        "two_possessions_complete": 40
+      },
+      "flags": {},
+      "second_start_yardline_100_mean": 68.825,
+      "second_start_seconds_mean": 691.8199343480063,
+      "examples": [
+        [
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 900.0,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          },
+          {
+            "team": "BUF",
+            "yardline_100": 67.0,
+            "quarter": 1,
+            "seconds": 701.825787794218,
+            "scores": {
+              "BUF": 0,
+              "ARI": 7
+            },
+            "timeouts": {
+              "BUF": 3,
+              "ARI": 3
+            }
+          },
+          {
+            "team": "ARI",
+            "yardline_100": 69.0,
+            "quarter": 1,
+            "seconds": 398.19057461495055,
+            "scores": {
+              "ARI": 7,
+              "BUF": 3
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "draw": 1885,
+      "batch": 0,
+      "runs": 40,
+      "status": {
+        "two_possessions_complete": 40
+      },
+      "flags": {},
+      "second_start_yardline_100_mean": 69.55,
+      "second_start_seconds_mean": 705.9266359060921,
+      "examples": [
+        [
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 900.0,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          },
+          {
+            "team": "BUF",
+            "yardline_100": 76.0,
+            "quarter": 1,
+            "seconds": 661.1440146825561,
+            "scores": {
+              "BUF": 0,
+              "ARI": 7
+            },
+            "timeouts": {
+              "BUF": 3,
+              "ARI": 3
+            }
+          },
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 344.38442304089074,
+            "scores": {
+              "ARI": 7,
+              "BUF": 3
+            },
+            "timeouts": {
+              "ARI": 2,
+              "BUF": 3
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "draw": 1885,
+      "batch": 1,
+      "runs": 40,
+      "status": {
+        "two_possessions_complete": 40
+      },
+      "flags": {},
+      "second_start_yardline_100_mean": 73.75,
+      "second_start_seconds_mean": 750.0519586098968,
+      "examples": [
+        [
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 900.0,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          },
+          {
+            "team": "BUF",
+            "yardline_100": 80.0,
+            "quarter": 1,
+            "seconds": 846.4821020542622,
+            "scores": {
+              "BUF": 0,
+              "ARI": 0
+            },
+            "timeouts": {
+              "BUF": 3,
+              "ARI": 3
+            }
+          },
+          {
+            "team": "ARI",
+            "yardline_100": 68.0,
+            "quarter": 1,
+            "seconds": 517.7358338239529,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "draw": 3223,
+      "batch": 0,
+      "runs": 40,
+      "status": {
+        "two_possessions_complete": 40
+      },
+      "flags": {},
+      "second_start_yardline_100_mean": 73.15,
+      "second_start_seconds_mean": 712.4378197563116,
+      "examples": [
+        [
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 900.0,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          },
+          {
+            "team": "BUF",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 654.3367929623503,
+            "scores": {
+              "BUF": 0,
+              "ARI": 7
+            },
+            "timeouts": {
+              "BUF": 3,
+              "ARI": 3
+            }
+          },
+          {
+            "team": "ARI",
+            "yardline_100": 63.0,
+            "quarter": 1,
+            "seconds": 614.3505247675383,
+            "scores": {
+              "ARI": 7,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "draw": 3223,
+      "batch": 1,
+      "runs": 40,
+      "status": {
+        "two_possessions_complete": 40
+      },
+      "flags": {},
+      "second_start_yardline_100_mean": 74.075,
+      "second_start_seconds_mean": 686.0280311074763,
+      "examples": [
+        [
+          {
+            "team": "ARI",
+            "yardline_100": 70.0,
+            "quarter": 1,
+            "seconds": 900.0,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 3,
+              "BUF": 3
+            }
+          },
+          {
+            "team": "BUF",
+            "yardline_100": 59.0,
+            "quarter": 1,
+            "seconds": 725.5786187727593,
+            "scores": {
+              "BUF": 0,
+              "ARI": 0
+            },
+            "timeouts": {
+              "BUF": 3,
+              "ARI": 2
+            }
+          },
+          {
+            "team": "ARI",
+            "yardline_100": 50.0,
+            "quarter": 1,
+            "seconds": 643.2881615804192,
+            "scores": {
+              "ARI": 0,
+              "BUF": 0
+            },
+            "timeouts": {
+              "ARI": 2,
+              "BUF": 3
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "uncertainty": {
+    "within_batch_variance": 4.102363281249997,
+    "between_draw_means_variance_includes_simulation_noise": 2.5256608072916795
+  },
+  "inputs_sha256": {
+    "play_by_play_2021.parquet": "525f86e44e53ca39d51931816b464e76a3522491e295af957dc397ad458aa4e4",
+    "play_by_play_2022.parquet": "4c5cb1a1659ee858fcef2fbe33f5cbf5de6c9a3e4d2cd9ed89209092ff0b4d63",
+    "play_by_play_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+    "play_by_play_2024.parquet": "01c6467c21672ef192dcd1cff42604be378dcda4fa7476f3d0f7c0e509775a3f",
+    "scrimmage.parquet": "16f2c08126434f43198c3caaf9c5e543d9d3b7c70777d94656f8050db45ff21d",
+    "cells.npz": "4f773ecbd4827da4eb2ca5a7e1b2fab0f4a21fa0a1a3d64f67002595399dfdb8",
+    "conjugate.npz": "a95dcd59b51bfeb61066dac8d59b48b071613f95766268bb792e63f8ff7cc391",
+    "penalty_model.json": "5875918be15bfb1e044877ad55f5e5f060d08629fe374a4f217c1f114b9a4bb0",
+    "punt_model.json": "b87271e9f34d45c0b6a26cc2af984b553794a249ff2a507b9bba51b50ecd4bed",
+    "kickoff_model.json": "218406f99fff041f3ad5ce8b95f8700ad76ccc99c404b98cda53d413dd1bc56c",
+    "model.json": "da3b26270b174134fd19c506382300ac66d20da36f9f83f6f273e2ed464a2743",
+    "between_play_clock.json": "19000148cce10531008cbbc1ba2bb2d63bb8901f192c37f182c3202c32d3259f"
+  }
+}
