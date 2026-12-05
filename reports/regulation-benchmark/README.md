@@ -30,13 +30,13 @@ Seeds are deterministic: two identical invocations produce byte-identical JSON. 
 ## Method
 
 * **Cohort** (`possession_paths.kickoff_cohort`): regular-season, regulation kickoffs from the 35. Every exclusion is counted in `paths.cohort.excluded_kickoffs`. In 2025 the exclusions were 298 kicks with any penalty (including offsetting-penalty no-plays), 47 onside kicks, 22 not from the 35, 22 in overtime, 133 postseason, and 28 with no receiving drive of their own (e.g. a kicking-team recovery).
-* **Observed path** (`game_possessions`, `observed_path`): ordered scrimmage possessions from nflverse `fixed_drive`. Tries are not possessions. A punt muff recovered by the punting team continues the same possession. The path is censored at the end of the half. Horizon scores are the score at the third possession's first snap, or at the last play of the half.
+* **Observed path** (`game_possessions`, `observed_path`): ordered scrimmage possessions from nflverse `fixed_drive`. Tries are not possessions. A punt muff recovered by the punting team continues the same possession. A drive ending in a punt is labelled `punt` even if the return scores, matching `simulate_drive`. The path is censored at the end of the half. Horizon scores are the score at the third possession's first snap, or at the last play of the half.
 * **Simulated path** (`simulate_path`): plays the kick (kickoff mode), then drives, tries, kickoffs, period changes and the between-play clock until three possession starts or the end of the half. 40 simulations per seed (10 posterior kernel draws × 4 batches).
 * **Comparison** (`compare_paths`):
   * Cohort means and quantiles for continuous metrics: start field position, elapsed game clock between possession starts (quarter-aware), and points for and against over the horizon. Each is also broken down by the seed's quarter.
   * Distributions for the categorical metrics: drive results, censoring, and whether the next start followed a kickoff.
   * Seed-level checks of each observed value against its own seed's simulations:
-    * randomized PIT, which should be uniform with mean 0.5 if calibrated
+    * randomized PIT, the observation's rank among itself and its simulations, which should be uniform with mean 0.5 if calibrated
     * coverage of the 80% interval
     * a categorical log score next to the pooled-simulation log score
 * **Variance** (`variance_split`): for batch-level means, within-draw (Monte Carlo) variance versus variance of draw means; `parameter_component` = between − within/batches.
@@ -55,20 +55,21 @@ Seeds are deterministic: two identical invocations produce byte-identical JSON. 
 | Game seconds, 1st → 2nd start | 187.3 ± 2.4 | 170.6 | 0.55 / 0.76 |
 | Game seconds, 2nd → 3rd start | 186.4 ± 2.6 | 171.1 | 0.54 / 0.76 |
 | Half ends before 3rd possession | 17.1% | 16.9% | |
-| 1st drive: TD / FG / punt / turnover | 23.6 / 16.1 / 34.9 / 10.8% | 22.7 / 13.9 / 36.3 / 10.5% | |
+| 1st drive: TD / FG / punt / turnover | 23.6 / 16.1 / 35.1 / 10.6% | 22.7 / 13.9 / 36.3 / 10.5% | |
 | 1st drive: downs / other | 7.3 / 7.4% | 5.2 / 11.4% | |
 
-Seed-matched categorical scores beat the pooled simulated distribution (e.g. second drive result −1.53 vs −1.76 nats), so the simulator carries real information from the seed state into later possessions.
+Seed-matched categorical scores beat the pooled simulated distribution (e.g. second drive result −1.53 vs −1.75 nats), so the simulator carries real information from the seed state into later possessions.
 
 **Findings that need model work (adverse results are kept):**
 
-1. **Clock runs fast.** Simulated time between possession starts is 15–17 s short, about 6 s.e., and the result repeats in 2024 (11–17 s). The gap is largest for Q1/Q3 seeds (16–25 s in 2025) and smaller for Q2/Q4 seeds (3–12 s). The between-draw standard deviation of the batch means is about 1.9 s, so posterior parameter uncertainty does not explain it. Low 80% coverage (0.76) also indicates underdispersion.
-2. **Fourth-down policy drift, not transition error.**
-   * 2025 teams went for it 860 times versus 765 expected from the 2021–24 policy, with the excess concentrated in short-yardage (≤3 yards) strata. This explains the higher observed turnover-on-downs rate (7.3% vs 5.2%).
+1. **Simulated paths reach later possessions sooner.** Game time between possession starts is 15–17 s shorter in simulation, about 6 s.e., and the result repeats in 2024 (11–17 s). The gap is largest for Q1/Q3 seeds (16–25 s in 2025) and smaller for Q2/Q4 seeds (3–12 s). The between-draw standard deviation of the batch means is about 1.9 s, so posterior parameter uncertainty does not explain it. This benchmark measures the path-level gap only; it does not separate the between-play clock from drive length or play mix. The 80% coverage (0.76) is below nominal, which the mean bias alone could produce.
+2. **Fourth down: two separate gaps.**
+   * Choice: 2025 teams went for it 860 times versus 765 expected from the 2021–24 policy, with the excess concentrated in short-yardage (≤3 yards) strata.
+   * Turnover on downs is higher in real 2025 drives (7.3% vs 5.2%). The choice gap and the conversion gaps below both bear on it; this benchmark does not apportion the difference between them.
    * In 2024, policy fit on 2021–23 matched choices (752 observed vs 744 expected), and forced-go conversion matched within 2 points for ≤1, 2–3, 4–6 and 7–10 yards.
    * In 2025 the simulator overstates ≤1-yard conversion (72.6% vs 65.9%, n = 349). At 11+ yards, the simulator understates conversion in both years (2025: 17.7% vs 24.1%, n = 54; 2024: 19.1% vs 25.5%, n = 47).
    * The policy has no time or score inputs, so late-game behaviour is not modelled.
-3. **"Other" drive endings are too frequent in simulation** (missed field goals, end of half, safeties: 11.4% vs 7.4%), and field-goal drives are slightly too rare.
+3. **"Other" drive endings are too frequent in simulation** (missed field goals, end of half, safeties: 11.4% vs 7.4%), and field-goal drives are slightly too rare (13.9% vs 16.1%). The benchmark does not break "other" down by cause.
 4. **Kickoffs.**
    * In 2024, simulated kickoff starts match (second start after a kickoff 70.3 vs 69.8, coverage 0.75).
    * The standalone kickoff study in `developmental_2024.json` still shows the action/rules baseline (joint log loss 2.062) beating the full endpoint model (2.099).
@@ -95,4 +96,4 @@ Seed-matched categorical scores beat the pooled simulated distribution (e.g. sec
 
 ## Limits
 
-Overtime, kick and try penalties, onside-kick decisions, defensive try returns and blocked-kick returns are outside the simulator (#80). The cohort excludes them explicitly. Paths cover three possessions within a half, not full games. The empirical policy does not condition on clock or score.
+Overtime, kick and try penalties, onside-kick decisions, defensive try returns and blocked-kick returns are outside the simulator (#80). The cohort filters apply to the **seed kick** only: seeds with a penalty, onside kick, overtime or postseason are excluded. The same events can still occur later inside an observed path (for example, 23 complete 2025 paths contain a later onside kick), where the simulator cannot reproduce them. Paths cover three possessions within a half, not full games. The empirical policy does not condition on clock or score.

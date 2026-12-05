@@ -91,6 +91,11 @@ def game_possessions(pbp: pd.DataFrame) -> dict[str, list[Possession]]:
             previous.result, previous.last_play = current.result, current.last_play
             continue
         game.append(current)
+    for game in games.values():
+        for possession in game:
+            # simulate_drive labels any drive ending in a punt "punt", even a return touchdown.
+            if possession.last_play == "punt":
+                possession.result = "punt"
     return games
 
 
