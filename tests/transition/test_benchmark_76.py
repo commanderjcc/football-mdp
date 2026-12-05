@@ -18,7 +18,8 @@ from football_transition.core.rules import GameState
 
 def play(order, qtr, qsec, posteam, defteam, play_type, drive, result, transition="KICKOFF",
          yardline=75.0, pos_score=0, def_score=0, **extra):
-    return {"game_id": "G", "order_sequence": float(order), "qtr": qtr, "quarter_seconds_remaining": float(qsec),
+    return {"game_id": "G", "play_id": float(order), "season": 2025,
+            "time_of_day": None, "end_clock_time": None, "order_sequence": float(order), "qtr": qtr, "quarter_seconds_remaining": float(qsec),
             "game_seconds_remaining": float((4 - qtr) * 900 + qsec), "posteam": posteam, "defteam": defteam,
             "play_type": play_type, "fixed_drive": float(drive), "fixed_drive_result": result,
             "drive_start_transition": transition, "yardline_100": yardline, "posteam_score": pos_score,
@@ -196,3 +197,131 @@ def test_pit_never_pins_an_out_of_range_observation_to_zero_or_one():
     # Below every simulation: uniform on (0, 1/11), not a point mass at 0; above: (10/11, 1).
     assert benchmark.randomized_pit(-5.0, sims, 0.5) == 0.5 / 11
     assert benchmark.randomized_pit(50.0, sims, 0.5) == 10.5 / 11
+
+
+def test_physical_snap_count_matches_known_drive_and_constructed_simulation(monkeypatch):
+    # Dallas's opening possession, 2025 Week 1 at Philadelphia. The DPI at
+    # 11:56 nullified the pass but there was a physical snap. The PAT was a try.
+    rows = [
+        play(71, 1, 894, "DAL", "PHI", "run", 1, "Touchdown"),
+        play(112, 1, 862, "DAL", "PHI", "run", 1, "Touchdown"),
+        play(141, 1, 827, "DAL", "PHI", "pass", 1, "Touchdown"),
+        play(166, 1, 784, "DAL", "PHI", "run", 1, "Touchdown"),
+        play(188, 1, 742, "DAL", "PHI", "pass", 1, "Touchdown"),
+        play(213, 1, 716, "DAL", "PHI", "no_play", 1, "Touchdown", penalty=1,
+             penalty_type="Defensive Pass Interference"),
+        play(247, 1, 712, "DAL", "PHI", "run", 1, "Touchdown"),
+        play(270, 1, 712, "DAL", "PHI", "extra_point", 1, "Touchdown", down=np.nan),
+    ]
+    rows[5]["desc"] = ("(11:56) (No Huddle, Shotgun) 4-D.Prescott pass incomplete short right to "
+                       "88-C.Lamb. PENALTY on PHI-8.A.Jackson, Defensive Pass Interference, "
+                       "0 yards, enforced at PHI 1 - No Play.")
+    observed = paths.game_possessions(game_pbp(rows))["G"][0].timing
+    assert observed["plays"] == 7
+    assert observed["gap_counts"]["penalty"] == 1
+
+    # Insert a presnap whistle into the constructed drive. It may move the
+    # clock but adds no snap. The live foul adds a snap even when accepted.
+    opportunities = [
+        (894, "run", None), (870, "run", "presnap"), (862, "run", None),
+        (827, "short", None), (784, "run", None), (742, "deep", None),
+        (716, "short", "live"), (712, "run", None),
+    ]
+    seed = GameState("DAL", "PHI", 68, seconds_remaining=894)
+    action, stage = None, None
+
+    def drive(state, policy, rng, *, kernel, models, clock_policy):
+        nonlocal action, stage
+        for seconds, action, stage in opportunities:
+            snap = replace(state, seconds_remaining=seconds)
+            assert policy(snap, rng) == (action, "balanced_zone")
+            if models.penalty.sample(snap) is None:
+                models.penalty.sample(snap, action)
+            models.clock.advance(replace(snap, clock_restart="running"), None, rng)
+        return SimpleNamespace(result="touchdown")
+
+    def sample(state, call=None):
+        return object() if stage == ("presnap" if call is None else "live") else None
+
+    monkeypatch.setattr(paths, "simulate_drive", drive)
+    models = SimpleNamespace(penalty=SimpleNamespace(sample=sample),
+                             clock=SimpleNamespace(advance=lambda *args: None))
+    _, simulated = paths._measure_drive(seed, lambda *args: (action, "balanced_zone"), None, models, None, None)
+    assert simulated["plays"] == observed["plays"]
+    assert sum(simulated["gap_counts"].values()) == sum(observed["gap_counts"].values()) == 6
+    assert simulated["gap_counts"]["penalty"] == 2
+
+
+def test_kneel_and_spike_count_but_presnap_penalty_and_tries_do_not():
+    rows = [
+        play(1, 2, 100, "A", "B", "no_play", 1, "End of half", penalty=1,
+             penalty_type="False Start"),
+        play(2, 2, 98, "A", "B", "qb_spike", 1, "End of half"),
+        play(3, 2, 97, "A", "B", "qb_kneel", 1, "End of half", yardline=41, yards_gained=-1),
+        play(4, 2, 96, "A", "B", "run", 1, "End of half", down=np.nan, two_point_attempt=1),
+    ]
+    possession = paths.game_possessions(game_pbp(rows))["G"][0]
+    assert possession.timing["plays"] == 2
+    assert possession.timing["gap_counts"] == {"snap": 1}
+    assert possession.detail == "end_of_half_in_range"
+
+
+@pytest.mark.parametrize("missing_restart", [None, np.nan, pd.NA])
+def test_clock_components_sum_exactly_overall_and_by_seed_quarter(missing_restart):
+    from possession_timing import Opportunity, drive_timing, timing_interval
+
+    def row(start, end, snaps, kickoff=None):
+        timing = timing_interval(drive_timing(snaps), start, end, kickoff)
+        return {
+            **{k: None for k in (*benchmark.CONTINUOUS, *benchmark.CATEGORICAL)},
+            "elapsed_0_1": start - end, "timing0": {**timing, "elapsed": start - end},
+        }
+
+    observed = [
+        row(3050, 3000, [Opportunity(3048, 1, "run", restart="running"), Opportunity(3006, 1, "punt")]),
+        row(1790, 1750, [Opportunity(1790, 3, "run", restart="ready"),
+                         Opportunity(1760, 3, "pass")], kickoff=1758),
+    ]
+    simulated = [[
+        row(3050, 3020, [Opportunity(3050, 1, "run", penalty=True), Opportunity(3025, 1, "punt")]),
+        row(1790, 1770, [Opportunity(1790, 3, "run", restart=missing_restart),
+                         Opportunity(1785, 3, "run")]),
+    ]]
+    comparison = benchmark.compare_paths(observed, simulated, [1, 3], np.random.default_rng(0))
+    timing = comparison["timing"]["elapsed_0_1"]
+    assert sum(timing["contributions"].values()) == timing["difference"] == -20
+    assert timing["difference"] == comparison["continuous"]["elapsed_0_1"]["difference"]
+    for quarter in ("1", "3"):
+        breakdown = timing["by_seed_quarter"][quarter]
+        assert sum(breakdown["contributions"].values()) == breakdown["difference"] == -20
+    assert timing["observed"]["special_teams"] == 7
+    assert timing["observed"]["other"] == 1
+    assert timing["observed"]["before_first_snap"] == 1
+    assert timing["observed"]["by_restart"]["running"]["seconds_per_gap"] == 42
+    assert timing["observed"]["by_restart"]["ready"]["seconds_per_gap"] == 30
+    assert timing["simulated"]["by_restart"]["penalty"]["seconds_per_gap"] == 25
+    assert timing["simulated"]["by_restart"]["unknown"]["seconds_per_gap"] == 5
+
+
+@pytest.mark.parametrize(("result", "yardline", "gain", "detail"), [
+    ("Missed field goal", 24, 0, "missed_field_goal"),
+    ("Safety", 98, -2, "safety"),
+    ("End of half", 43, 1, "end_of_half_in_range"),
+    ("End of half", 42, -1, "end_of_half_out_of_range"),
+    ("End of half", 42, np.nan, "end_of_half_unknown_range"),
+])
+def test_observed_other_endings_use_postplay_position(result, yardline, gain, detail):
+    rows = [play(1, 2, 20, "A", "B", "run", 1, result, yardline=yardline, yards_gained=gain)]
+    assert paths.game_possessions(game_pbp(rows))["G"][0].detail == detail
+
+
+
+def test_half_ending_after_grounding_uses_the_enforced_spot():
+    # Atlanta's last first-half possession at San Francisco in 2025 Week 7 ended at
+    # the SF 35 after 13 yards of grounding enforcement from the SF 22.
+    grounding = {"penalty": 1, "penalty_type": "Intentional Grounding", "penalty_team": "ATL",
+                 "penalty_yards": 13, "yards_gained": 0}
+    in_range = play(1, 2, 17, "ATL", "SF", "pass", 1, "End of half", yardline=22, **grounding)
+    lost_range = play(2, 2, 17, "ATL", "SF", "pass", 2, "End of half", yardline=31, **grounding)
+    possessions = paths.game_possessions(game_pbp([in_range, lost_range]))["G"]
+    assert [p.detail for p in possessions] == ["end_of_half_in_range", "end_of_half_out_of_range"]

@@ -14,13 +14,17 @@ possession on both sides (as in ``validate_drives.empirical_drives``).
 from __future__ import annotations
 
 from collections import Counter
+from copy import copy
 from dataclasses import dataclass, field
+from fractions import Fraction
 from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
+from possession_timing import Opportunity, drive_timing, half_ending, timing_interval
 from validate_drives import NFLVERSE_RESULT, SNAPS, start_state
 
+from football_transition.core.live_time import live_time_labels
 from football_transition.core.rules import GameState, UnsupportedTransitionError, advance_period
 from football_transition.transition import simulate_drive, step
 from football_transition.transition.clock import EmpiricalClockPolicy
@@ -53,6 +57,9 @@ class Possession:
     last_play: str | None = None
     order: float | None = None  # order_sequence of the first snap
     drive: float | None = None  # nflverse fixed_drive
+    detail: str | None = None
+    timing: dict | None = None
+    next_kickoff: float | None = None  # first free kick between this drive and the next start
 
 
 @dataclass
@@ -71,32 +78,85 @@ class Path:
 def game_possessions(pbp: pd.DataFrame) -> dict[str, list[Possession]]:
     """Ordered scrimmage possessions per game, with muffed-punt continuations joined."""
     # Tries (two-point attempts, try no_plays) have no down and are not possessions.
+    labels = live_time_labels(pbp).set_index(["game_id", "play_id"])
     snaps = pbp[pbp.posteam.notna() & pbp.play_type.isin(SNAPS) & pbp.qtr.isin([1, 2, 3, 4, 5])
                 & pbp.down.isin([1, 2, 3, 4])]
     snaps = snaps.sort_values(["game_id", "order_sequence"])
     groups = snaps.groupby(["game_id", "fixed_drive"], sort=False)
-    last_play = groups.tail(1).set_index(["game_id", "fixed_drive"]).play_type
+    endings = groups.tail(1).set_index(["game_id", "fixed_drive"])
     games: dict[str, list[Possession]] = {}
+    opportunities: dict[tuple[str, float], list[Opportunity]] = {}
+    for row in snaps.join(labels[["nullified_snap", "clock_restart", "clock_stop_reason"]],
+                          on=["game_id", "play_id"]).itertuples():
+        if row.qtr <= 4:
+            is_try = getattr(row, "two_point_attempt", 0) == 1 or getattr(row, "extra_point_attempt", 0) == 1
+            if not is_try:
+                opportunities.setdefault((row.game_id, row.fixed_drive), []).append(Opportunity(
+                    row.game_seconds_remaining, row.qtr, row.play_type,
+                    row.play_type != "no_play" or row.nullified_snap,
+                    row.play_type == "no_play" or row.clock_stop_reason == "penalty",
+                    row.clock_restart))
+    merged: dict[tuple[str, float], list[Opportunity]] = {}
+    end_order = {}
     for row in groups.head(1).itertuples():
+        key = (row.game_id, row.fixed_drive)
+        last = endings.loc[key]
+        detail = _observed_ending(row.fixed_drive_result, last)
         current = Possession(
             row.posteam, row.defteam, float(row.yardline_100), int(row.qtr),
             float(row.game_seconds_remaining) if row.qtr <= 4 else -1.0,
             {row.posteam: int(row.posteam_score), row.defteam: int(row.defteam_score)},
             NFLVERSE_RESULT.get(row.fixed_drive_result, "other"), row.drive_start_transition,
-            last_play[(row.game_id, row.fixed_drive)], float(row.order_sequence), float(row.fixed_drive))
+            last.play_type, float(row.order_sequence), float(row.fixed_drive), detail=detail)
         game = games.setdefault(row.game_id, [])
         previous = game[-1] if game else None
         if (previous is not None and previous.last_play == "punt" and previous.team == current.team
                 and current.transition in {"MUFFED_PUNT", "FUMBLE"}):
-            previous.result, previous.last_play = current.result, current.last_play
-            continue
-        game.append(current)
-    for game in games.values():
-        for possession in game:
+            previous.result, previous.last_play, previous.detail = current.result, current.last_play, current.detail
+            key = (row.game_id, previous.drive)
+        else:
+            game.append(current)
+        merged.setdefault(key, []).extend(opportunities.get((row.game_id, row.fixed_drive), []))
+        end_order[key] = last.order_sequence
+    kicks = {
+        game_id: (group.order_sequence.to_numpy(), group.game_seconds_remaining.to_numpy())
+        for game_id, group in pbp[pbp.play_type.eq("kickoff")].sort_values("order_sequence").groupby("game_id")
+    }
+    for game_id, game in games.items():
+        for i, possession in enumerate(game):
+            key = (game_id, possession.drive)
+            possession.timing = drive_timing(merged[key])
+            if i + 1 < len(game) and game_id in kicks:
+                orders, clocks = kicks[game_id]
+                idx = orders.searchsorted(end_order[key], side="right")
+                if idx < len(orders) and orders[idx] < game[i + 1].order:
+                    possession.next_kickoff = float(clocks[idx])
             # simulate_drive labels any drive ending in a punt "punt", even a return touchdown.
             if possession.last_play == "punt":
                 possession.result = "punt"
     return games
+
+
+def _observed_ending(result, last):
+    if result == "Missed field goal":
+        return "missed_field_goal"
+    if result == "Safety":
+        return "safety"
+    if result == "End of half":
+        # nflverse's drive_end_yard_line repeats the final row's *pre*-snap spot.
+        # Use the post-play spot where the last row has usable gain/enforcement.
+        gain = last.get("yards_gained", np.nan)
+        if last.play_type == "no_play" or last.get("penalty_type") == "Intentional Grounding":
+            yards = last.get("penalty_yards", np.nan)
+            team = last.get("penalty_team")
+            if pd.isna(team) or team not in (last.posteam, last.defteam):
+                gain = np.nan
+            else:
+                gain = -yards if team == last.posteam else yards
+        elif last.get("penalty") == 1:
+            gain = np.nan
+        return half_ending(last.yardline_100 - gain)
+    return None
 
 
 def half_end_scores(pbp: pd.DataFrame) -> dict[tuple[str, int], dict[str, int]]:
@@ -139,7 +199,7 @@ def _record(state: GameState, kicked: bool) -> Possession:
                       "KICKOFF" if kicked else "OTHER")
 
 
-def _to_scrimmage(state, policy, kernel, models, rng, clock_policy, flags, at_snap):
+def _to_scrimmage(state, policy, kernel, models, rng, clock_policy, flags, at_snap, previous=None):
     """Play non-scrimmage phases until the next snap.
 
     Returns (state, status, kicked): status is None at a snap, and ``kicked``
@@ -160,6 +220,8 @@ def _to_scrimmage(state, policy, kernel, models, rng, clock_policy, flags, at_sn
             state, at_snap = models.clock.advance(state, clock_policy(state, rng), rng).state, True
             continue
         kicker = state.offense if state.phase in ("kickoff", "free_kick") else None
+        if kicker is not None and previous is not None and previous.next_kickoff is None:
+            previous.next_kickoff = game_seconds(state.quarter, state.seconds_remaining)
         action, defense = policy(state, rng)
         result = step(state, action, defense, rng, kernel=kernel, models=models)
         if kicker is not None:
@@ -170,6 +232,33 @@ def _to_scrimmage(state, policy, kernel, models, rng, clock_policy, flags, at_sn
                 flags[key] += 1
         state, at_snap = result.state, False
     return state, "play_limit", kicked
+
+
+def _measure_drive(state, policy, kernel, models, rng, clock_policy):
+    """Observe the drive through its existing policy, penalty and clock interfaces."""
+    events: list[Opportunity] = []
+    instrumented = copy(models)
+
+    def choose(before, random):
+        action, defense = policy(before, random)
+        events.append(Opportunity(game_seconds(before.quarter, before.seconds_remaining), before.quarter, action))
+        return action, defense
+
+    def sample(before, *args, **kwargs):
+        foul = models.penalty.sample(before, *args, **kwargs)
+        if foul is not None:
+            events[-1].penalty = True
+            events[-1].snapped = bool(args)  # live sample supplies the offensive call
+        return foul
+
+    def advance(after, decision, random):
+        events[-1].restart = after.clock_restart
+        return models.clock.advance(after, decision, random)
+
+    instrumented.penalty = SimpleNamespace(sample=sample)
+    instrumented.clock = SimpleNamespace(advance=advance)
+    drive = simulate_drive(state, choose, rng, kernel=kernel, models=instrumented, clock_policy=clock_policy)
+    return drive, drive_timing(events)
 
 
 def simulate_path(state: GameState, receiver: str, policy, kernel, models, rng, clock_policy=None,
@@ -193,13 +282,16 @@ def simulate_path(state: GameState, receiver: str, policy, kernel, models, rng, 
             path.starts.append(_record(state, kicked))
             if len(path.starts) == POSSESSIONS:
                 break
-            drive = simulate_drive(state, policy, rng, kernel=kernel, models=models, clock_policy=clock_policy)
+            drive, path.starts[-1].timing = _measure_drive(state, policy, kernel, models, rng, clock_policy)
             path.results.append(drive.result)
+            path.starts[-1].detail = (
+                half_ending(drive.state.yardline_100) if drive.detail == "end_of_half" else drive.detail
+            )
             if drive.detail == "end_of_half":
                 state, status = drive.state, "half_end"
                 break
             state, status, kicked = _to_scrimmage(drive.state, policy, kernel, models, rng, clock_policy, flags,
-                                          at_snap=False)
+                                          at_snap=False, previous=path.starts[-1])
     except UnsupportedTransitionError as error:
         path.status = "unsupported"
         flags[f"unsupported: {error}"] += 1
@@ -233,6 +325,12 @@ def features(path: Path) -> dict:
         out[f"start{i}_after_kickoff"] = None if start is None else kicked
         out[f"start{i}_yardline_after_kickoff"] = start.yardline_100 if start is not None and kicked else None
         out[f"start{i}_yardline_no_kickoff"] = start.yardline_100 if start is not None and not kicked else None
+    for i, start in enumerate(starts[:2]):
+        out[f"detail{i}"] = start.detail
+        if len(starts) > i + 1 and start.timing is not None:
+            stop = starts[i + 1].game_seconds
+            out[f"timing{i}"] = timing_interval(start.timing, start.game_seconds, stop, start.next_kickoff)
+            out[f"timing{i}"]["elapsed"] = Fraction(start.game_seconds) - Fraction(stop)
     scores = path.horizon_scores
     if scores is not None and path.status in ("complete", "half_end"):
         opponent = next(team for team in path.seed_scores if team != receiver)

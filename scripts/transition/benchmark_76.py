@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from possession_paths import features, kickoff_cohort, simulate_path
+from possession_timing import comparison_diagnostics
 from validate_drives import start_state
 
 from football_transition.core.dataset import DEFENSE, OFFENSE
@@ -209,6 +210,7 @@ def compare_paths(observed: list[dict], simulated: list[list[dict]], quarters: l
             "simulated": {c: sims[c] / total for c in categories},
             "seed_log_score": float(np.mean(seed_ll)),
             "pooled_simulated_log_score": float(np.mean(marginal_ll))}
+    out.update(comparison_diagnostics(observed, simulated, quarters))
     return out
 
 
@@ -336,7 +338,7 @@ def main():
                   *(Path("src/football_transition") / p for p in ["penalty/penalty_model.json", "kicking/punt_model.json",
                     "kicking/kickoff_model.json", "kicking/model.json", "transition/between_play_clock.json"]) ]}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2) + "\n")
+    args.output.write_text(json.dumps(output, indent=2, default=float) + "\n")
     print(f"Wrote {args.output}; {len(seeds)} kickoff seeds; {len(jobs)} simulated batches")
 
 
