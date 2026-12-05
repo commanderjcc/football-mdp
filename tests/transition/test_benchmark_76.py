@@ -179,3 +179,20 @@ def test_simulated_conversion_excludes_safety_and_accepts_period_end_first_down(
     first_down = replace(before, phase="period_end", resume_phase="scrimmage", down=1, seconds_remaining=0)
     assert not benchmark.simulated_conversion(before, safety)
     assert benchmark.simulated_conversion(before, first_down)
+
+
+def test_punt_return_touchdown_is_a_punt_on_both_sides():
+    """nflverse calls a punt-return TD "Opp touchdown"; simulate_drive calls it "punt"."""
+    pbp = game_pbp([
+        play(1, 1, 900, "A", "B", "run", 1, "Opp touchdown"),
+        play(2, 1, 860, "A", "B", "punt", 1, "Opp touchdown"),
+        play(3, 1, 850, "A", "B", "run", 2, "Punt", transition="KICKOFF", def_score=7, home=7),
+    ])
+    assert [p.result for p in paths.game_possessions(pbp)["G"]] == ["punt", "punt"]
+
+
+def test_pit_never_pins_an_out_of_range_observation_to_zero_or_one():
+    sims = np.arange(10.0)
+    # Below every simulation: uniform on (0, 1/11), not a point mass at 0; above: (10/11, 1).
+    assert benchmark.randomized_pit(-5.0, sims, 0.5) == 0.5 / 11
+    assert benchmark.randomized_pit(50.0, sims, 0.5) == 10.5 / 11

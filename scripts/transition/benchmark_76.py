@@ -136,7 +136,8 @@ def variance_split(values):
 
 
 def randomized_pit(observed: float, simulated: np.ndarray, u: float) -> float:
-    return float((np.sum(simulated < observed) + u * np.sum(simulated == observed)) / len(simulated))
+    """Rank of the observation among itself and the simulations; uniform if calibrated."""
+    return float((np.sum(simulated < observed) + u * (np.sum(simulated == observed) + 1)) / (len(simulated) + 1))
 
 
 def pit_summary(pits: np.ndarray, inside: list[bool]) -> dict:
