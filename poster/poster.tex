@@ -78,7 +78,7 @@
 \newcommand{\placeholder}[2]{\par\noindent\fcolorbox{red}{red!5}{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering\color{red}\textbf{#2}}}\par}
 \newcommand{\fig}[2][1]{\par\smallskip\noindent\includegraphics[width=#1\linewidth]{#2}\par\smallskip}
 \newcommand{\callout}[1]{\par\medskip\noindent\colorbox{lace}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
-  \vspace{2mm}\RaggedRight\leftskip=2mm #1\vspace{2mm}}}\par\medskip}
+  \vspace{2mm}\setlength{\RaggedRightRightskip}{2mm plus 2em}\RaggedRight\leftskip=2mm #1\vspace{2mm}}}\par\medskip}
 \newcommand{\bignum}[2]{\begin{minipage}[t]{0.32\linewidth}\centering
   {\fontsize{64}{64}\selectfont\bfseries\color{hard}#1}\\[2mm]{\small #2\par}\end{minipage}}
 \renewcommand{\arraystretch}{1.12}
@@ -113,7 +113,7 @@ transition function:
   \item $o$: run, screen, short, deep
   \item $d$: \pv{Prevent}, aggressive, man, zone
 \end{itemize}
-\textbf{Transition pipeline for one snap:}\par\smallskip
+\medskip\textbf{Transition pipeline for one snap:}\par\medskip
 \centering
 \begin{tikzpicture}[font=\normalsize, node distance=9mm and 6mm,
   box/.style={rounded corners=5pt, draw=#1, line width=2pt, fill=#1!9, align=center,
@@ -188,7 +188,7 @@ Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
 \fig{end_of_half}
 \begin{itemize}
   \item Last 2:00: \hl{2--4 pp too few incompletions} in both seasons
-  \item Q2 out-of-bounds given a play: +3.0 pp (2024), +1.6 pp (2025), so clock stops are under-predicted
+  \item Q2 last 2:00, out-of-bounds given a play: +3.0 pp (2024), +1.6 pp (2025), so clock stops are under-predicted
 \end{itemize}
 }
 
@@ -202,10 +202,10 @@ Priors and imputations are \textbf{testable conjectures}, not beliefs.
 \toprule
 \textbf{Conjecture} & \textbf{Test that could refute it} \\
 \midrule
-Calls + field position suffice & 2 holdouts; drive sims; end-of-half \\
-Shrink to main effects, $\mathcal{HN}(1)$ & prior predictive; $\sigma\in[0.25,2.5]$ \\
-TD = gain past the goal line & TD rate 4.2\% vs 4.0\% \\
-Labels are calibrated & held-out charted games \\
+Calls + field position suffice & 2 holdouts; drive sims; end-of-half \\ \addlinespace[3pt]
+Shrink to main effects, $\mathcal{HN}(1)$ & prior predictive; $\sigma\in[0.25,2.5]$ \\ \addlinespace[3pt]
+TD = gain reaches the goal line & TD rate 4.2\% vs 4.0\% \\ \addlinespace[3pt]
+Labels are calibrated & held-out charted games \\ \addlinespace[3pt]
 Imputation is harmless & hard / charted / multiple imputation \\
 \bottomrule
 \end{tabularx}}
@@ -229,7 +229,7 @@ Imputation is harmless & hard / charted / multiple imputation \\
 % ================================ 5. Prevent and decisions ================================
 \column{0.2}
 \block{\faUserSecret\enspace \textcolor{prev!60!white}{Prevent} Coverage}{
-\textbf{Rare:} 579 training snaps; \textbf{14/28} cells empty
+\textbf{Rare:} 579 weighted snaps; \textbf{14/28} cells empty
 \fig{prevent_support}
 \textbf{Subjective:} detector precision 82\% vs film, 23\% vs NGS\par\smallskip
 \textbf{Confounded} with late-half short passing:
@@ -238,9 +238,9 @@ Coverage and offense effects are \emph{not separately identifiable}.
 }
 
 \block{\faChessKnight\enspace Decision Uncertainty}{
-One-play zero-sum game per posterior draw. Cells: \% of draws in the equilibrium support.
+One-play zero-sum game per posterior draw. Cells: \% of draws giving the call positive weight.
 \fig{decision_support}
-\pv{Prevent}, the least-supported call, is the equilibrium defense in 3 of 4 states. A call decision flips in \textbf{38--77\%} of draws.
+\pv{Prevent}, the least-supported call, is the equilibrium defense at the posterior mean in 3 of 4 states. Support or best response differs from that reference in \textbf{38--77\%} of draws.
 }
 
 \block{\faTrophy\enspace Conclusions}{

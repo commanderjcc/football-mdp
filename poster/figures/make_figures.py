@@ -187,12 +187,13 @@ def feature_forest() -> None:
         ax.plot([lo, hi], [yi, yi], color=c, lw=4)
         ax.scatter(mean, yi, s=190, color=c, zorder=3, edgecolor="white", lw=1.5)
         if mean < 0:
-            ax.text(lo - 0.35, yi, f"{mean:+.1f}", va="center", ha="right", fontsize=17, color=c)
+            ax.annotate(f"{mean:+.1f}".replace("-", "−"), (lo, yi), xytext=(-6, 0), textcoords="offset points",
+                        ha="right", va="center", fontsize=17, color=c)
         else:
             ax.text(hi * 1.3 if hi > 2 else hi + 0.4, yi, f"{mean:+.1f}", va="center", fontsize=17, color=c)
     ax.axvline(0, color=INK, lw=1.4)
     ax.set_xscale("symlog", linthresh=2, linscale=1.0)
-    ax.set_xlim(-14, 3000)
+    ax.set_xlim(-40, 3000)
     ax.set_xticks([-2, 0, 2, 10, 100])
     ax.set_xticklabels(["−2", "0", "2", "10", "100"])
     ax.set_yticks(y)
@@ -263,7 +264,7 @@ def recovery_slopes() -> None:
     x = np.arange(len(names))
     w = 0.26
     series = [("one_hot_slope", "true calls", GREY), ("soft_slope", "soft labels", HARD),
-              ("mixing_prediction_slope", "predicted by M", EASY)]
+              ("mixing_prediction_slope", "predicted by $M$", EASY)]
     for i, (key, label, colour) in enumerate(series):
         vals = [rec[n][key] for n, _ in names]
         bars = ax.bar(x + (i - 1) * w, vals, w, color=colour, label=label)
@@ -416,6 +417,7 @@ def decision_support() -> None:
     order = [("third_and_5", "3rd & 5\nown 35"), ("third_and_10", "3rd & 10\nmidfield"),
              ("goal_from_8", "2nd & goal\nopp. 8"), ("chunk_play", "2-min chunk\nown 25")]
     fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.4), sharey=True)
+    fig.get_layout_engine().set(wspace=0.02)
     for ax, side, labels, cmap in [(axes[0], "offense", ["Run", "Scr", "Shrt", "Deep"], "Oranges"),
                                    (axes[1], "defense", ["Prev", "Aggr", "Man", "Zone"], "RdPu")]:
         m = 100 * np.array([states[k]["baseline"][f"support_probability_{side}"] for k, _ in order])
@@ -445,8 +447,8 @@ def prior_sensitivity() -> None:
     rows = [("shipped", "Shipped"), ("sigma025", "σ = 0.25"), ("sigma05", "σ = 0.5"),
             ("sigma25", "σ = 2.5"), ("base10", "Base N(0,10)"), ("hard", "Hard labels"),
             ("charted", "Charted only"), ("multiple_imputation", "Mult. imput.")]
-    panels = [("run_prevent_minus_zone_conversion", None, "3rd & 5 run:\nPrev. − Zone", "✗ not forced", GREY),
-              ("deep_minus_short_explosive_by_defense", 0, "10+ yd | play, Prev.:\ndeep − short", "✓ survives all", GOOD)]
+    panels = [("run_prevent_minus_zone_conversion", None, "3rd & 5 run:\nPrev. − Zone", "✗ CrI includes 0", GREY),
+              ("deep_minus_short_explosive_by_defense", 0, "10+ yd | play, Prev.:\ndeep − short", "✓ robust to all", GOOD)]
     fig, axes = plt.subplots(1, 2, figsize=(COL_W, 4.3), sharey=True)
     for ax, (key, pick, title, verdict, tone) in zip(axes, panels, strict=True):
         for i, (name, _) in enumerate(rows):

@@ -53,8 +53,9 @@ Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Unce
 9. **Prevent Coverage.** It is rare, subjective, under-charted by the providers, and confounded with the
    end-of-half situation.
 10. **Decision Uncertainty.** Posterior draws flow into the solver. The key question is
-    whether the uncertainty changes the decision. It does for the *defense*: in 3 of 4 test states the defense's
-    equilibrium call is Prevent, the least-supported call, and a call decision flips in 38–77% of posterior draws. The
+    whether the uncertainty changes the decision. It does for the *defense*: in the game solved at the posterior mean,
+    Prevent, the least-supported call, is the defense's equilibrium call in 3 of 4 test states, and the equilibrium support or
+    a best response differs from that reference in 38–77% of posterior draws. The
     offense's plan is robust: sticking with the posterior-mean plan costs at most 1.6 pp at the 95th percentile.
 11. **Conclusions.** Rules and simple fits handle most components; yardage is calibrated but defense effects are
     weak; plan over posterior draws and restrict Prevent to observed situations. (Off-poster, if asked: simulating the
