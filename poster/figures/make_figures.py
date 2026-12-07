@@ -125,8 +125,8 @@ def easy_scorecard() -> None:
     y = np.arange(len(rows))[::-1]
     for yi, (label, pred, obs, g) in zip(y, rows):
         ax.plot([obs, pred], [yi, yi], color=colour[g], lw=3, alpha=0.5)
-        ax.scatter(obs, yi, s=170, facecolor="white", edgecolor=INK, lw=2.2, zorder=3)
-        ax.scatter(pred, yi, s=170, color=colour[g], zorder=4)
+        ax.scatter(obs, yi, s=240, facecolor="none", edgecolor=INK, lw=2.2, zorder=4)
+        ax.scatter(pred, yi, s=100, color=colour[g], zorder=3)
     ax.set_xscale("log")
     ax.set_xticks([1, 3, 10, 30, 100])
     ax.set_xticklabels(["1%", "3%", "10%", "30%", "100%"])
@@ -135,7 +135,7 @@ def easy_scorecard() -> None:
     ax.set_yticklabels([r[0] for r in rows], fontsize=17)
     ax.grid(axis="x", color="#DDDDDD", lw=1)
     ax.set_xlabel("rate, 2025 holdout (FG: 2024), log scale")
-    handles = [plt.Line2D([], [], marker="o", ls="", ms=13, mfc="white", mec=INK, mew=2),
+    handles = [plt.Line2D([], [], marker="o", ls="", ms=14, mfc="none", mec=INK, mew=2),
                plt.Line2D([], [], marker="o", ls="", ms=13, color=EASY),
                plt.Line2D([], [], marker="o", ls="", ms=13, color=GOOD),
                plt.Line2D([], [], marker="o", ls="", ms=13, color=HARD)]
@@ -186,10 +186,13 @@ def feature_forest() -> None:
         c = GOOD if kept else (HARD if mean < 0 else GREY)
         ax.plot([lo, hi], [yi, yi], color=c, lw=4)
         ax.scatter(mean, yi, s=190, color=c, zorder=3, edgecolor="white", lw=1.5)
-        ax.text(hi * 1.3 if hi > 2 else hi + 0.4, yi, f"{mean:+.1f}", va="center", fontsize=16, color=c)
+        if mean < 0:
+            ax.text(lo - 0.35, yi, f"{mean:+.1f}", va="center", ha="right", fontsize=17, color=c)
+        else:
+            ax.text(hi * 1.3 if hi > 2 else hi + 0.4, yi, f"{mean:+.1f}", va="center", fontsize=17, color=c)
     ax.axvline(0, color=INK, lw=1.4)
     ax.set_xscale("symlog", linthresh=2, linscale=1.0)
-    ax.set_xlim(-6, 3000)
+    ax.set_xlim(-14, 3000)
     ax.set_xticks([-2, 0, 2, 10, 100])
     ax.set_xticklabels(["−2", "0", "2", "10", "100"])
     ax.set_yticks(y)
@@ -206,7 +209,7 @@ def goal_line_censoring(kernel_dir: Path) -> None:
 
     k = ScrimmageKernel.load(kernel_dir)
     o, d = OFFENSE.index("short"), DEFENSE.index("balanced_zone")
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 4.0), sharey=True)
     for ax, y in zip(axes, [50, 8]):
         pmf = k._play_pmf[o, d, int(band_of(y))]
         g = np.asarray(GAIN_GRID)
@@ -215,12 +218,13 @@ def goal_line_censoring(kernel_dir: Path) -> None:
         td = pmf[g >= y].sum()
         ax.bar(g[live], 100 * pmf[live], width=0.9, color=HARD, alpha=0.85)
         if y <= 45:  # every gain past the goal line is a touchdown: one censored bar, drawn clipped
-            ax.bar([y + 2.5], [15], width=4, color=GRASS)
-            ax.text(y + 2.5, 7.5, f"TD\n{100 * td:.0f}%", ha="center", va="center", fontsize=19,
-                    color="white", fontweight="bold")
+            ax.axvspan(y - 0.5, 13, color=GRASS, alpha=0.18, lw=0)
+            ax.text(y + 2.25, 7.5, f"TD\n{100 * td:.0f}%", ha="center", va="center", fontsize=19,
+                    color=GRASS, fontweight="bold")
             ax.axvline(y - 0.5, color=INK, lw=2, ls="--")
-            ax.text(y - 1, 14.5, "goal\nline", ha="right", va="top", fontsize=16)
-        ax.set_title(f"ball on the {'50' if y == 50 else f'opp. {y}'}", loc="left", fontsize=19, fontweight="bold")
+            ax.text(y - 1, 14.5, "goal\nline", ha="right", va="top", fontsize=17)
+        ax.set_title(f"ball on the {'50' if y == 50 else f'opp. {y}'}", loc="left", fontsize=19, fontweight="bold",
+                     pad=8)
         ax.set_xlabel("yards gained")
         ax.set_xlim(-9, 46 if y == 50 else 13)
     axes[0].set_ylabel("% of completed plays")
@@ -265,8 +269,8 @@ def recovery_slopes() -> None:
         bars = ax.bar(x + (i - 1) * w, vals, w, color=colour, label=label)
         if key == "soft_slope":
             for b, v in zip(bars, vals):
-                ax.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.2f}", ha="center", va="bottom",
-                        fontsize=17, color=HARD, fontweight="bold")
+                ax.text(b.get_x() + b.get_width() / 2, v / 2, f"{v:.2f}", ha="center", va="center",
+                        rotation=90, fontsize=18, color="white", fontweight="bold")
     ax.axhline(1, color=INK, lw=1.4, ls="--")
     ax.set_xticks(x)
     ax.set_xticklabels([n for _, n in names])
@@ -332,7 +336,7 @@ def prevent_support() -> None:
     r = load("reports/prevent-difficulty/results.json")
     cells = np.array(r["train_support"]["cells"])[:, DEFENSE.index("prevent"), :]  # [offense, defense, band]
     bands = r["bands_yards_to_goal"]
-    fig, ax = plt.subplots(figsize=(COL_W, 2.8))
+    fig, ax = plt.subplots(figsize=(COL_W, 2.5))
     shown = np.log10(cells + 1)
     ax.imshow(shown, cmap="RdPu", vmin=0, vmax=2.6, aspect="auto")
     for i in range(cells.shape[0]):
@@ -342,7 +346,7 @@ def prevent_support() -> None:
                     color="white" if shown[i, j] > 1.6 else (GREY if v == 0 else INK),
                     fontweight="bold" if v > 0 else "normal")
     ax.set_xticks(range(len(bands)))
-    ax.set_xticklabels(bands, fontsize=16)
+    ax.set_xticklabels(bands, fontsize=17)
     ax.set_yticks(range(4))
     ax.set_yticklabels(["Run", "Screen", "Short", "Deep"])
     ax.set_xlabel("yards to the goal line")
@@ -359,7 +363,7 @@ def prevent_confounding() -> None:
     rows = [("inside_minus_outside", "last 2:00 vs rest\n(no Prevent)", GREY),
             ("Prevent_minus_inside", "Prevent vs rest\nof last 2:00", PREVENT)]
     metrics = [("incomplete", "Incomplete"), ("oob", "Out of bounds")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 2.7), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 2.5), sharey=True)
     for ax, (m, title) in zip(axes, metrics):
         for yi, (key, _, colour) in zip([1, 0], rows):
             v = c[key][m]
@@ -372,7 +376,7 @@ def prevent_confounding() -> None:
         ax.set_xlabel("difference (pp)")
         ax.grid(axis="x", color="#E3E3E3", lw=1)
     axes[0].set_yticks([1, 0])
-    axes[0].set_yticklabels([r[1] for r in rows], fontsize=16)
+    axes[0].set_yticklabels([r[1] for r in rows], fontsize=17)
     axes[0].set_ylim(-0.6, 1.6)
     save(fig, "prevent_confounding")
 
@@ -384,7 +388,7 @@ def end_of_half() -> None:
     strata = [("Q2 final 2:00", "Q2, last 2:00"), ("Q4 final 2:00", "Q4, last 2:00"),
               ("Everything else", "rest of game")]
     metrics = [("Incomplete", "Incomplete"), ("OOB | observed play/gain", "OOB | play")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.1), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.6), sharey=True)
     for ax, (m, title) in zip(axes, metrics):
         for k, (season, colour, dy) in enumerate([("2024", GREY, 0.14), ("2025", EASY, -0.14)]):
             for yi, (stratum, _) in zip([2, 1, 0], strata):
@@ -400,7 +404,8 @@ def end_of_half() -> None:
         ax.grid(axis="x", color="#E3E3E3", lw=1)
     axes[0].set_yticks([2, 1, 0])
     axes[0].set_yticklabels([s[1] for s in strata], fontsize=17)
-    axes[1].legend(frameon=False, loc="lower right", fontsize=16, handlelength=1.0)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside upper center", ncol=2, frameon=False, fontsize=17,
+               handlelength=1.2)
     save(fig, "end_of_half")
 
 
@@ -408,11 +413,11 @@ def end_of_half() -> None:
 def decision_support() -> None:
     """Share of posterior draws in which each call is in the one-play equilibrium support."""
     states = load("reports/decision-uncertainty/results.json")["states"]
-    order = [("third_and_5", "3rd & 5"), ("third_and_10", "3rd & 10"),
-             ("goal_from_8", "2nd & goal"), ("chunk_play", "2-min chunk")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.2), sharey=True)
-    for ax, side, labels, cmap in [(axes[0], "offense", ["Run", "Scr.", "Short", "Deep"], "Oranges"),
-                                   (axes[1], "defense", ["Prev.", "Aggr.", "Man", "Zone"], "RdPu")]:
+    order = [("third_and_5", "3rd & 5\nown 35"), ("third_and_10", "3rd & 10\nmidfield"),
+             ("goal_from_8", "2nd & goal\nopp. 8"), ("chunk_play", "2-min chunk\nown 25")]
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.4), sharey=True)
+    for ax, side, labels, cmap in [(axes[0], "offense", ["Run", "Scr", "Shrt", "Deep"], "Oranges"),
+                                   (axes[1], "defense", ["Prev", "Aggr", "Man", "Zone"], "RdPu")]:
         m = 100 * np.array([states[k]["baseline"][f"support_probability_{side}"] for k, _ in order])
         ax.imshow(m, cmap=cmap, vmin=0, vmax=130, aspect="auto")
         for i in range(m.shape[0]):
@@ -429,7 +434,7 @@ def decision_support() -> None:
     axes[1].get_xticklabels()[0].set_color(PREVENT)
     axes[1].get_xticklabels()[0].set_fontweight("bold")
     axes[0].set_yticks(range(4))
-    axes[0].set_yticklabels([n for _, n in order], fontsize=17)
+    axes[0].set_yticklabels([n for _, n in order], fontsize=17, linespacing=1.0)
     save(fig, "decision_support")
 
 
@@ -456,7 +461,7 @@ def prior_sensitivity() -> None:
         ax.grid(axis="x", color="#E3E3E3", lw=1)
     axes[0].set_yticks(range(len(rows)))
     axes[0].set_yticklabels([label for _, label in reversed(rows)], fontsize=17)
-    fig.supxlabel("difference, percentage points (dot = median, bar = 90% CrI)", fontsize=16)
+    fig.supxlabel("difference, percentage points (dot = median, bar = 90% CrI)", fontsize=17)
     axes[0].axhspan(-0.5, 2.5, color="#EEF3EA", zorder=-2)
     axes[1].axhspan(-0.5, 2.5, color="#EEF3EA", zorder=-2)
     axes[1].set_xlim(left=-2)

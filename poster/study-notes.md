@@ -23,36 +23,43 @@ Numbers are from committed reports. The section 7 source map gives the file for 
 
 ### Two minutes, one sentence per block (point at the poster as you go)
 
-1. **Problem.** The downstream solver needs P(next state, clock | state, offense call, defense
+The block headings, in reading order: Motivation, Data | Component Validation, Features | Yardage Model,
+Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Uncertainty, Conclusions.
+
+1. **Motivation.** The downstream solver needs P(next state, clock | state, offense call, defense
    call). It must answer counterfactual call pairs, get the tails right, get the clock exact, and
-   be honest about uncertainty, because an optimiser exploits confident mistakes.
-2. **Design choice.** The learned part sees only the two calls and field position. Down, distance,
-   score and clock act through *which calls get chosen* (the solver's job) and through the
-   deterministic rules.
-3. **Data.** nflverse play-by-play for 2021–25 (about 173k clean scrimmage snaps). FTN charting,
+   be honest about uncertainty, because an optimiser exploits confident mistakes. The pipeline is:
+   pre-snap foul? → scrimmage kernel → live foul → rules engine → between-play clock. Special teams is a
+   separate branch. **Design choice:** the learned part sees only the two calls and field position. Down,
+   distance, score and clock act through *which calls get chosen* (the solver's job) and through the rules.
+2. **Data.** nflverse play-by-play for 2021–25 (about 173k clean scrimmage snaps). FTN charting,
    Big Data Bowl tracking and NGS give partial call labels. Train on 2021–23 (kernel: 2022–23),
    validate on 2024, test on 2025.
-4. **Decomposition.** The step is: pre-snap foul? → scrimmage kernel → live foul → rules engine →
-   between-play clock. Special teams is a separate branch.
-5. **Easy parts.** These are low-dimensional, scoreboard-observed, and mostly fixed by the rulebook.
-   Each was validated on a held-out season. Extra features rarely helped, so the simple models were kept.
-6. **Feature engineering.** The calls are never recorded, so each snap gets soft labels. Every
+3. **Component Validation.** The rule-based and simple parts are low-dimensional, scoreboard-observed, and
+   mostly fixed by the rulebook. Each was validated on a held-out season. Extra features rarely helped, so the
+   simple models were kept.
+4. **Features.** The calls are never recorded, so each snap gets soft labels. Every
    candidate feature (team strength, weather, stadium) was tested on the 2024 holdout. Each was a
    separate study with its own control model and target, so the effect sizes are not strictly comparable.
    Only field position earned a place.
-7. **Hard part.** A hierarchical Bayesian ANOVA over (offense call, defense call, field band),
-   with goal lines treated as censoring, fit by NUTS. It is calibrated on held-out seasons. The
-   defense call adds only 0.004–0.005 nats/snap.
-8. **Prevent.** It is rare, subjective, under-charted by the providers, and confounded with the
-   end-of-half situation.
-9. **Identifiability.** Soft labels mix the cells, so in the recovery simulation defense effects are attenuated by 20–50%.
+5. **Yardage Model.** A hierarchical Bayesian ANOVA over (offense call, defense call, field band),
+   with goal lines treated as censoring, fit by NUTS. The defense call adds only 0.004–0.005 nats/snap.
+6. **Calibration.** Scored one snap ahead in the last two minutes, the kernel predicts 2–4 pp too few
+   incompletions and too few Q2 out-of-bounds plays, so it under-predicts clock stops.
+7. **Model Criticism.** Priors and label imputations are conjectures, each paired with a test that could refute
+   it. The prior failed as a football simulator but survived as a regulariser; labels move results more than priors.
+8. **Identifiability.** Soft labels mix the cells, so in the recovery simulation defense effects are attenuated by 20–50%.
    The Fisher rank shows what is and isn't identified.
-10. **Uncertainty quantification.** Posterior draws flow into the solver. The key question is
+9. **Prevent Coverage.** It is rare, subjective, under-charted by the providers, and confounded with the
+   end-of-half situation.
+10. **Decision Uncertainty.** Posterior draws flow into the solver. The key question is
     whether the uncertainty changes the decision. It does for the *defense*: in 3 of 4 test states the defense's
-    favourite call is Prevent, the least-supported call, and the equilibrium shifts in 38–77% of posterior draws. The
+    equilibrium call is Prevent, the least-supported call, and a call decision flips in 38–77% of posterior draws. The
     offense's plan is robust: sticking with the posterior-mean plan costs at most 1.6 pp at the 95th percentile.
-11. **Validation and take-aways.** Simulate the next three possessions after real 2025 kickoffs.
-    It is close on average, with known structural gaps (the between-possession clock runs 15–17 s fast).
+11. **Conclusions.** Rules and simple fits handle most components; yardage is calibrated but defense effects are
+    weak; plan over posterior draws and restrict Prevent to observed situations. (Off-poster, if asked: simulating the
+    next three possessions after real 2025 kickoffs is close on average, with known gaps; the between-possession
+    clock runs 15–17 s fast.)
 
 ---
 
@@ -247,7 +254,7 @@ probabilities*, which are well-determined combinations.
     * The de-attenuation bound (defense contrasts scaled by 1/0.53) adds a little screen to the offense's mix (18% on 3rd & 5).
   * **How to say it:** "Parameter uncertainty mostly moves the *defense's* best call, and it pushes the defense toward
     the call we know least about. That is exactly the exploitation risk the requirements warned about, which is why the
-    take-away says to plan with posterior draws and fence Prevent in to the situations where it was observed." This is a
+    Conclusions block says to plan over posterior draws and restrict Prevent to the situations where it was observed." This is a
     one-play illustration, not the MDP solution: no future downs, timeouts or score.
 
 ---
@@ -323,7 +330,7 @@ The refits used 14 alternative fits. Each trained on 2022–23, used 2024 for va
   move odds more than ~7×"), and I report what changes when I vary it.
 * **"Where the data are silent, your answer is just your prior."** Yes, and I mark exactly where: the 14 empty Prevent
   cells, the 21 goal-line directions the Fisher analysis shows are unidentified, and the gauge freedoms of the ANOVA. A good
-  explanation says where it's ignorant. The take-away tells the solver not to exploit those cells.
+  explanation says where it's ignorant. The Conclusions block tells the solver not to exploit those cells.
 * **"Imputation invents data."** It doesn't invent outcomes. It assigns a probability to *which call* was made, using
   only pre-snap evidence for the defense. The imputer is itself a conjecture, tested on held-out charted games under a
   decision rule fixed in advance. Its downstream effect was also tested: it shrinks defense effects 20–50% (recovery
@@ -530,7 +537,7 @@ harder conjecture to defend. The labels, not the priors, are what move results, 
 * The between-possession clock runs fast. The play-calling policy in the benchmark ignores clock and score.
 * Not modelled: overtime, penalties on kicks and tries, blocked-kick returns.
 
-Framing that works: "Each of these is quantified on the poster, and the take-away tells the solver
+Framing that works: "Each of these is quantified on the poster, and the Conclusions block tells the solver
 how to use the model safely: plan with posterior draws and restrict Prevent to where it was observed."
 
 ---
