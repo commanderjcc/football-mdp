@@ -47,7 +47,9 @@ Numbers are from committed reports. The section 7 source map gives the file for 
 9. **Identifiability.** Soft labels mix the cells, so defense effects are attenuated by 20–50%.
    The Fisher rank shows what is and isn't identified.
 10. **Uncertainty quantification.** Posterior draws flow into the solver. The key question is
-    whether the uncertainty changes the decision. TBD-C
+    whether the uncertainty changes the decision. It does for the *defense*: in 3 of 4 test states the defense's
+    favourite call is Prevent, the least-supported call, and the equilibrium shifts in 38–77% of posterior draws. The
+    offense's plan is robust: sticking with the posterior-mean plan costs at most 1.6 pp at the 95th percentile.
 11. **Validation and take-aways.** Simulate the next three possessions after real 2025 kickoffs.
     It is close on average, with known structural gaps (the between-possession clock runs 15–17 s fast).
 
@@ -224,7 +226,23 @@ probabilities*, which are well-determined combinations.
   variance sources, so they are **structural** (model misspecification), not posterior uncertainty.
 * **What the credible intervals omit (say this proactively).** Label uncertainty (the weights are treated as fixed),
   model misspecification, and the Student-t vs Normal approximation for log duration.
-* **Decision-level analysis** (PR TBD-C): TBD-C
+* **Decision-level analysis** (PR #108). For each of the 4,000 posterior draws, build the 4×4 one-play payoff
+  matrix and solve the zero-sum game by linear programming. The states: 3rd & 5 at own 35 and 3rd & 10 at midfield (P first down), 2nd & goal at the 8 (P TD), and
+  1st & 10 at own 25 (P gain ≥ 15 or TD, a two-minute "chunk play" proxy).
+  * Game values, 90% CrI: 51.2% [48.1, 53.0]; 27.6% [25.4, 28.9]; 25.0% [22.2, 27.8]; 22.6% [20.5, 23.6].
+  * Posterior-mean equilibrium: the offense plays short / deep / short / deep. The **defense plays Prevent in the first three states**
+    and zone in the chunk-play state.
+  * Share of draws whose equilibrium support or best response differs from the mean game's ("flip rate"):
+    64%, 77%, 76%, 38%. Most of the flips are on the *defense* side.
+  * Regret of just using the posterior-mean strategy (95th percentile): offense ≤ 1.6 pp; defense up to 6.4 pp.
+  * Sensitivity:
+    * Removing Prevent turns the defense to man coverage; the offense call doesn't change (short on 3rd & 5).
+    * Pinning Prevent cells to their 5th / 95th percentiles swings the defense between Prevent and man.
+    * The de-attenuation bound (defense contrasts scaled by 1/0.53) adds a little screen to the offense's mix (18% on 3rd & 5).
+  * **How to say it:** "Parameter uncertainty mostly moves the *defense's* best call, and it pushes the defense toward
+    the call we know least about. That is exactly the exploitation risk the requirements warned about, which is why the
+    take-away says to plan with posterior draws and fence Prevent in to the situations where it was observed." This is a
+    one-play illustration, not the MDP solution: no future downs, timeouts or score.
 
 ---
 
@@ -375,7 +393,9 @@ A: Five reasons:
 A: The downstream study is about end-of-half decisions, where Prevent is *the* defensive decision.
 Dropping it would answer a different question. The safer approach: keep it, pool it, report its uncertainty,
 restrict the solver to the situations where it was observed, and check whether decisions flip across its
-posterior. TBD-C
+posterior. We did the one-play version (PR #108). With Prevent removed, the offense's equilibrium call barely changes (only 3rd & 10
+picks up ~10% short), and the game value moves by ≤ 1 pp. With Prevent available, it becomes the defense's favourite in 3 of 4
+states. That's the case for fencing it in.
 
 **Q: How uncertain are the Prevent cells, concretely?**
 A: At midfield, P(incomplete | short pass vs Prevent) has a 90% interval 8.3 pp wide, against 1.6 pp for short pass vs
@@ -395,6 +415,13 @@ over-predicts them (−1.4 pp). Out-of-bounds is under-predicted in the Q2 final
 window it studies. Issue #89 (clock-aware out-of-bounds) is the planned fix. Live-play seconds are 0.1–0.2 s too long in
 Q2, and the 90% intervals still cover 90–92%. The log score is actually *better* in the last 2:00 (−2.16 vs −2.34) because
 those plays are more predictable (more incompletions, shorter gains).
+
+**Q: Why does the solver love Prevent if its effect is "weak"?**
+A: The cells are close to each other, so small differences decide the equilibrium. Prevent's cells are the *widest*
+(least data), so in many draws they land on the defense-friendly side by chance. An optimiser picks the best-looking
+option. With wide intervals, the best-looking option is often the least-known one (the "optimiser's curse"). Solving
+per draw makes that visible: Prevent is in the equilibrium in only 49–62% of draws on the three short-yardage states,
+and 30% on the chunk-play state.
 
 **Q: What would you do with more time or data?**
 A: (1) A clock-aware out-of-bounds rate (#89), since sideline throws stop the clock. (2) Propagate label
@@ -491,4 +518,4 @@ how to use the model safely: plan with posterior draws and restrict Prevent to w
 | Kneel/spike | `src/football_transition/transition/step.py` (PR #103) |
 | End-of-half calibration | `reports/end-of-half-calibration/` (PR #107) |
 | Prevent difficulty | `reports/prevent-difficulty/` (PR #106) |
-| Decision uncertainty | `reports/decision-uncertainty/` (TBD-C) |
+| Decision uncertainty | `reports/decision-uncertainty/` (PR #108) |
