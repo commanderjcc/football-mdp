@@ -144,8 +144,9 @@ def test_a_leader_who_can_kneel_out_ends_the_half(planner):
     # Kneeling from the 1-yard line concedes a safety, so it is no floor there.
     assert cont.own_ball(1)[4, 98, 0, 0] < 0.99
     # Drain runoffs can fall short of the play clock: from 2:00, kneels are not a sure thing.
-    assert 0.5 < Planner(planner.params, planner.models, leaf, horizon=120).game(4, 0, False).cont.kneel_out()[
-        120, 0] < 1
+    kneel = Planner(planner.params, planner.models, leaf, horizon=180).game(4, 0, False).cont.kneel_out()
+    assert 0.5 < kneel[120, 0] < 1
+    assert (kneel[121:] == 0).all()  # the two-minute warning would stop a runoff
 
 
 def test_leading_offense_kneels_out_the_clock(solved):

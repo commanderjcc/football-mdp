@@ -86,6 +86,8 @@ class Continuation:
 
         The defense stops the first runoffs with its timeouts, called at once. The others
         are drain-tempo runoffs from the planning laws. Each kneel takes ``KNEEL_SECONDS``.
+        Above the two-minute warning (horizons beyond 120 s) the warning would stop a runoff,
+        so no floor is claimed there.
         """
         T = len(self.t)
         drained = np.zeros((T, 4))  # P(the unstopped runoffs drain at least s seconds)
@@ -99,6 +101,8 @@ class Continuation:
         need = np.maximum(np.ceil(self.t - 4 * KNEEL_SECONDS), 0).astype(int)
         for d in range(NT):
             drained[:, d] = reach[max(0, 3 - d), need]
+        if self.q in (2, 4):
+            drained[self.t > WARNING_SECONDS] = 0.0
         return drained
 
     # ------------------------------------------------------------ leaf states
