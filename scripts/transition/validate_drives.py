@@ -53,13 +53,17 @@ def empirical_drives(raw_root: Path, season: int) -> pd.DataFrame:
                 and segments.at[previous, "posteam"] == segments.at[(game_id, drive), "posteam"]):
             segments.at[previous, "fixed_drive_result"] = segments.at[(game_id, drive), "fixed_drive_result"]
             segments.at[previous, "drive_play_count"] += segments.at[(game_id, drive), "drive_play_count"]
+            end_types[previous] = end_types[(game_id, drive)]
     pbp = pbp[(pbp.drive_start_transition == "KICKOFF") & pbp.drive_quarter_start.isin([1, 3])
               & pbp.posteam.notna() & pbp.play_type.isin(SNAPS) & (pbp.down == 1)]
     first = pbp.sort_values(["game_id", "order_sequence"]).groupby(["game_id", "fixed_drive"]).head(1)
     first = first[first.qtr.isin([1, 3]) & first.yardline_100.between(1, 99)]
     first = first.drop(columns=["fixed_drive_result", "drive_play_count"]).join(
         segments[["fixed_drive_result", "drive_play_count"]], on=["game_id", "fixed_drive"])
-    return first.assign(result=first.fixed_drive_result.map(NFLVERSE_RESULT).fillna("other"))
+    # simulate_drive labels any drive ending in a punt "punt", even one that scores.
+    ended_in_punt = end_types.reindex(pd.MultiIndex.from_frame(first[["game_id", "fixed_drive"]])).eq("punt")
+    result = first.fixed_drive_result.map(NFLVERSE_RESULT).fillna("other")
+    return first.assign(result=result.where(~ended_in_punt.to_numpy(), "punt"))
 
 
 def start_state(row) -> GameState:

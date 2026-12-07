@@ -260,8 +260,9 @@ For comparison with nflverse's drive-result categories, a punt muff recovered
 by the kicking team continues the simulated possession and receives its eventual
 result label, rather than `Punt`. nflverse splits that possession into separate
 drives, so validation joins consecutive same-team segments after a muff or
-return fumble and uses the final segment's result. The table below predates this
-correction.
+return fumble and uses the final segment's result. As in `simulate_drive`, a
+drive whose last snap is a punt is labelled `Punt` even if the kick scores.
+The table below predates these corrections.
 
 | Drive result | Real 2024 | Simulated | Posterior 90% |
 |---|---|---|---|
