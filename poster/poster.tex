@@ -6,7 +6,7 @@
 % Analysis figures come straight from reports/, so the poster cannot drift from the reports.
 % study-notes.md maps every number to its source.
 \documentclass[25pt, a0paper, landscape, margin=0mm, innermargin=16mm,
-  blockverticalspace=12mm, colspace=15mm, subcolspace=8mm]{tikzposter}
+  blockverticalspace=9mm, colspace=15mm, subcolspace=8mm]{tikzposter}
 \geometry{paperwidth=36in, paperheight=48in}  % course template size (36 x 48 in, landscape)
 
 \usepackage[T1]{fontenc}
@@ -51,11 +51,11 @@
   \node[anchor=base east, inner sep=0pt, text=chalk, opacity=0.8, font=\fieldnum] at (#1+10-0.25, \numbase) {\tens};
   \node[anchor=base west, inner sep=0pt, text=chalk, opacity=0.8, font=\fieldnum] at (#1+10+0.25, \numbase) {0};
 }
-\newcommand{\fieldnum}{\fontsize{104}{104}\selectfont\bfseries}
+\newcommand{\fieldnum}{\fontsize{90}{90}\selectfont\bfseries}
 \definebackgroundstyle{Field}{
   \begin{scope}[shift={(bottomleft)}, x=\paperwidth/120, y=1mm]
     \pgfmathsetmacro{\top}{\paperheight/1mm}
-    \def\numbase{17}   % baseline of the yard numbers, mm above the bottom sideline
+    \def\numbase{14}   % baseline of the yard numbers, mm above the bottom sideline
     % turf: end zones, then 5-yard mown stripes
     \fill[grassEZ] (0,0) rectangle (10,\top);
     \fill[grassEZ] (110,0) rectangle (120,\top);
@@ -80,10 +80,10 @@
     \foreach \yl/\n in {10/10, 20/20, 30/30, 40/40, 50/50, 60/40, 70/30, 80/20, 90/10} {
       \yardnumber{\yl}{\n}
       \ifnum\yl<50
-        \fill[chalk, opacity=0.8] (\yl+10-4.2, \numbase+14) -- ++(0.9,5) -- ++(0,-10) -- cycle;
+        \fill[chalk, opacity=0.8] (\yl+10-4.2, \numbase+12) -- ++(0.9,4.5) -- ++(0,-9) -- cycle;
       \fi
       \ifnum\yl>50
-        \fill[chalk, opacity=0.8] (\yl+10+4.2, \numbase+14) -- ++(-0.9,5) -- ++(0,-10) -- cycle;
+        \fill[chalk, opacity=0.8] (\yl+10+4.2, \numbase+12) -- ++(-0.9,4.5) -- ++(0,-9) -- cycle;
       \fi
     }
   \end{scope}
@@ -193,16 +193,25 @@ Only features that improved the log score by at least 0.01 nats per snap were ke
 }
 
 \block{Yardage Model}{
-A \textbf{hierarchical Bayesian ANOVA} models the logits of five play mechanisms and 17 yardage bins:
+A \textbf{hierarchical Bayesian ANOVA} predicts each snap in two stages. First comes the \emph{mechanism}:
+an ordinary play (run, completion or scramble), an incompletion, a sack, an interception or a lost fumble.
+Ordinary plays then gain yards in one of 17 bins. Both stages share one log-odds model:
 \[
 \eta_{odf}=\beta+A_o+B_d+(AB)_{od}+(AF)_{of}+C_f
 \]
-Each block's spread has a half-normal prior and is learned, so sparse cells shrink toward the main effects.
-Touchdowns are not modeled as a separate outcome. A play scores when its gain reaches the goal line, which cuts off
-the yardage gained.
+Here $o$ is the offense call, $d$ the defense call and $f$ one of seven field bands. $\beta$ is the league
+baseline, $A_o$ and $B_d$ are each call's main effect, $(AB)_{od}$ is the call-pair interaction, $(AF)_{of}$
+lets an offense call change with field position, and $C_f$ is the field-position effect. A softmax turns
+log-odds into probabilities.
+
+\medskip
+Each block's spread has a half-normal prior and is learned, so sparse cells (like Prevent near the goal line)
+shrink toward the main effects. Touchdowns are not modeled as a separate outcome. A play scores when its gain
+reaches the goal line, which cuts off the yardage distribution (right panel). Snaps are weighted by their label
+probabilities, and NUTS (a Hamiltonian Monte Carlo sampler) gives 4{,}000 posterior draws.
 \fig{goal_line_censoring}
-On held-out games the offense call improves the log score by \textbf{0.29} nats per snap. The defense call
-adds only \textbf{0.004}.
+The \emph{log score} is the average log-probability of what actually happened, in nats per snap. Held out,
+the offense call raises it by \textbf{0.29} and the defense call by only \textbf{0.004}.
 }
 
 % ================================ Results ================================
@@ -233,11 +242,15 @@ goal line, where every such gain is a touchdown.
 
 \column{0.2}
 \block{Decision Uncertainty}{
-For four end-of-half situations we solve a one-play zero-sum game per posterior draw. Cells show the share
-of draws in which each call is played.
+Each situation is a one-play zero-sum game in which the offense maximizes its chance of success and the
+defense minimizes it. We test 3rd \& 5 at the offense's 35 and 3rd \& 10 at midfield (success is a first down
+or touchdown), 2nd \& goal at the 8 (a touchdown) and a two-minute chunk play from the 25 (15+ yards). A cell
+is the share of the 4{,}000 posterior draws in which that call is played at all.
 \fig{decision_support}
-At posterior-mean payoffs \pv{Prevent}, the rarest defense in training, is the only equilibrium defense in 3
-of 4 situations. One side's equilibrium or best response changes in \textbf{38 to 77\%} of draws.
+At the posterior mean the offense throws short on 3rd \& 5 and 2nd \& goal and deep otherwise. That plan is
+robust, costing at most 1.6 points of success probability in 95\% of draws. The defense's plan is not. \pv{Prevent}, the rarest defense in training, is its only equilibrium call in 3 of 4 situations, and
+one side's equilibrium or best response changes in \textbf{38 to 77\%} of draws. Dropping Prevent moves the
+game's value by under 1 point.
 }
 
 \block{Calibration}{

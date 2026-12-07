@@ -180,7 +180,7 @@ def feature_forest() -> None:
         ("Snap weather", -1.712, -2.700, -0.719, False),  # weather/results.md
         ("Stadium", -1.882, -2.785, -1.048, False),  # stadium/README.md
     ]
-    fig, ax = plt.subplots(figsize=(COL_W, 4.3))
+    fig, ax = plt.subplots(figsize=(COL_W, 3.7))
     y = np.arange(len(rows))[::-1]
     for yi, (label, mean, lo, hi, kept) in zip(y, rows):
         c = GOOD if kept else (HARD if mean < 0 else GREY)
@@ -210,7 +210,7 @@ def goal_line_censoring(kernel_dir: Path) -> None:
 
     k = ScrimmageKernel.load(kernel_dir)
     o, d = OFFENSE.index("short"), DEFENSE.index("balanced_zone")
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.1), sharey=True)
     for ax, y in zip(axes, [50, 8]):
         pmf = k._play_pmf[o, d, int(band_of(y))]
         g = np.asarray(GAIN_GRID)
@@ -389,7 +389,7 @@ def end_of_half() -> None:
     strata = [("Q2 final 2:00", "Q2, last 2:00"), ("Q4 final 2:00", "Q4, last 2:00"),
               ("Everything else", "rest of game")]
     metrics = [("Incomplete", "Incomplete"), ("OOB | observed play/gain", "OOB | play")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 2.9), sharey=True)
     for ax, (m, title) in zip(axes, metrics):
         for k, (season, colour, dy) in enumerate([("2024", GREY, 0.14), ("2025", EASY, -0.14)]):
             for yi, (stratum, _) in zip([2, 1, 0], strata):
@@ -416,7 +416,7 @@ def decision_support() -> None:
     states = load("reports/decision-uncertainty/results.json")["states"]
     order = [("third_and_5", "3rd & 5\nown 35"), ("third_and_10", "3rd & 10\nmidfield"),
              ("goal_from_8", "2nd & goal\nopp. 8"), ("chunk_play", "2-min chunk\nown 25")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.1), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 2.9), sharey=True)
     fig.get_layout_engine().set(wspace=0.02)
     for ax, side, labels, cmap in [(axes[0], "offense", ["Run", "Scr", "Shrt", "Deep"], "Oranges"),
                                    (axes[1], "defense", ["Prev", "Aggr", "Man", "Zone"], "RdPu")]:
