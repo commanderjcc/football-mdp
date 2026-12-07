@@ -1,0 +1,2712 @@
+{
+  "deattenuation_slope": 0.5305021052994116,
+  "defense_calls": [
+    "prevent",
+    "aggressive",
+    "balanced_man",
+    "balanced_zone"
+  ],
+  "draws": 4000,
+  "inputs_sha256": {
+    "data/kernel/cells.npz": "4f773ecbd4827da4eb2ca5a7e1b2fab0f4a21fa0a1a3d64f67002595399dfdb8",
+    "reports/kernel/identifiability.json": "e939c38e0e97ba1c459205e8f9c659a7fa5158cc9dd7980c24fb5d6261a0bb0a"
+  },
+  "offense_calls": [
+    "run",
+    "screen",
+    "short",
+    "deep"
+  ],
+  "states": {
+    "chunk_play": {
+      "baseline": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.37625,
+          "defense_support": 0.37625,
+          "either_support": 0.37625,
+          "offense_pure_best_response": 0.0,
+          "offense_support": 0.0,
+          "support_or_best_response": 0.37625
+        },
+        "mean_matrix": [
+          [
+            0.07448648787573245,
+            0.06341152741868437,
+            0.060891902023649865,
+            0.05230597535706842
+          ],
+          [
+            0.11826946436528928,
+            0.11352716390738073,
+            0.10628894127572176,
+            0.08883617699435024
+          ],
+          [
+            0.1214454779358159,
+            0.13682862667061726,
+            0.11992800813544918,
+            0.10372044933820976
+          ],
+          [
+            0.24012994147147798,
+            0.24387564770787226,
+            0.24027509166422603,
+            0.2284686771182654
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pure_best_response_defense": 3,
+          "pure_best_response_offense": 3,
+          "value": 0.2284686771182654
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.02393706040950545,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.299,
+          0.00725,
+          0.07,
+          0.62375
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.299,
+          0.00725,
+          0.07,
+          0.62375
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "value": {
+          "hi": 0.23602541835984003,
+          "lo": 0.20475034862850844,
+          "median": 0.22572890023565198
+        }
+      },
+      "deattenuated_bound": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.37625,
+          "defense_support": 0.37625,
+          "either_support": 0.37625,
+          "offense_pure_best_response": 0.0,
+          "offense_support": 0.00075,
+          "support_or_best_response": 0.37625
+        },
+        "mean_matrix": [
+          [
+            0.08485214136066697,
+            0.06397576717399449,
+            0.05922625653140772,
+            0.043041727609066126
+          ],
+          [
+            0.12848158072038454,
+            0.11954231278810756,
+            0.10589821494315421,
+            0.07299963809109557
+          ],
+          [
+            0.12229936547163918,
+            0.15129670324114622,
+            0.11943892479627129,
+            0.08888756857103573
+          ],
+          [
+            0.24184915715642755,
+            0.24890983834690006,
+            0.24212276623600962,
+            0.21986759622250554
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pure_best_response_defense": 3,
+          "pure_best_response_offense": 3,
+          "value": 0.21986759622250554
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.04512151821903807,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.299,
+          0.00725,
+          0.07,
+          0.62375
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.299,
+          0.00725,
+          0.07,
+          0.6245
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.00075,
+          0.0,
+          1.0
+        ],
+        "value": {
+          "hi": 0.22856133127110362,
+          "lo": 0.1834563782013219,
+          "median": 0.21405626283967233
+        }
+      },
+      "no_prevent": {
+        "defense": {
+          "hi": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.118,
+          "defense_support": 0.118,
+          "either_support": 0.118,
+          "offense_pure_best_response": 0.0,
+          "offense_support": 0.0,
+          "support_or_best_response": 0.118
+        },
+        "mean_matrix": [
+          [
+            0.06341152741868437,
+            0.060891902023649865,
+            0.05230597535706842
+          ],
+          [
+            0.11352716390738073,
+            0.10628894127572176,
+            0.08883617699435024
+          ],
+          [
+            0.13682862667061726,
+            0.11992800813544918,
+            0.10372044933820976
+          ],
+          [
+            0.24387564770787226,
+            0.24027509166422603,
+            0.2284686771182654
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pure_best_response_defense": 2,
+          "pure_best_response_offense": 3,
+          "value": 0.2284686771182654
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.00422802577671649,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.013,
+          0.105,
+          0.882
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.013,
+          0.105,
+          0.882
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "value": {
+          "hi": 0.23738678963577847,
+          "lo": 0.21867165349376255,
+          "median": 0.22799887949056347
+        }
+      },
+      "prevent_p05": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lo": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.00025,
+          "defense_support": 0.00025,
+          "either_support": 0.00025,
+          "offense_pure_best_response": 0.0,
+          "offense_support": 0.0,
+          "support_or_best_response": 0.00025
+        },
+        "mean_matrix": [
+          [
+            0.05719896143895804,
+            0.06341152741868437,
+            0.060891902023649865,
+            0.05230597535706842
+          ],
+          [
+            0.09013811133987439,
+            0.11352716390738073,
+            0.10628894127572176,
+            0.08883617699435024
+          ],
+          [
+            0.09843838328582087,
+            0.13682862667061726,
+            0.11992800813544918,
+            0.10372044933820976
+          ],
+          [
+            0.20477010771810236,
+            0.24387564770787226,
+            0.24027509166422603,
+            0.2284686771182654
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 3,
+          "value": 0.20477010771810236
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.99975,
+          0.0,
+          0.00025,
+          0.0
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.99975,
+          0.0,
+          0.00025,
+          0.0
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "value": {
+          "hi": 0.20477010771809176,
+          "lo": 0.20477010771809176,
+          "median": 0.20477010771809176
+        }
+      },
+      "prevent_p95": {
+        "defense": {
+          "hi": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.118,
+          "defense_support": 0.118,
+          "either_support": 0.118,
+          "offense_pure_best_response": 0.0,
+          "offense_support": 0.0,
+          "support_or_best_response": 0.118
+        },
+        "mean_matrix": [
+          [
+            0.09722958271908053,
+            0.06341152741868437,
+            0.060891902023649865,
+            0.05230597535706842
+          ],
+          [
+            0.15394444259569376,
+            0.11352716390738073,
+            0.10628894127572176,
+            0.08883617699435024
+          ],
+          [
+            0.14819720828961574,
+            0.13682862667061726,
+            0.11992800813544918,
+            0.10372044933820976
+          ],
+          [
+            0.27733182297186865,
+            0.24387564770787226,
+            0.24027509166422603,
+            0.2284686771182654
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pure_best_response_defense": 3,
+          "pure_best_response_offense": 3,
+          "value": 0.2284686771182654
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.00422802577671649,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.0,
+          0.013,
+          0.105,
+          0.882
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.0,
+          0.013,
+          0.105,
+          0.882
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "value": {
+          "hi": 0.23738678963577847,
+          "lo": 0.21867165349376255,
+          "median": 0.22799887949056347
+        }
+      }
+    },
+    "goal_from_8": {
+      "baseline": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.0,
+            1.0,
+            0.09708922526070816
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.7074259490135215,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.49375,
+          "defense_support": 0.751,
+          "either_support": 0.75675,
+          "offense_pure_best_response": 0.451,
+          "offense_support": 0.30475,
+          "support_or_best_response": 0.75675
+        },
+        "mean_matrix": [
+          [
+            0.17599410913643868,
+            0.12265809523683309,
+            0.13008371942379915,
+            0.13696197497563378
+          ],
+          [
+            0.24997748277263554,
+            0.21426243594631664,
+            0.2077664591515764,
+            0.213109265604584
+          ],
+          [
+            0.25641989976538876,
+            0.29053749322840006,
+            0.25730088626455705,
+            0.2782233248132922
+          ],
+          [
+            0.2092185683795505,
+            0.18977132661715115,
+            0.19349794099166165,
+            0.20860888270252656
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.7146808912100576,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.21938748211389203,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 2,
+          "value": 0.25641989976538876
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.06383980577611748,
+          "lo": 0.0,
+          "median": 0.012841480601709546
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.01634981741716166,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.50625,
+          0.0,
+          0.4765,
+          0.01725
+        ],
+        "pure_best_response_probability_offense": [
+          0.00125,
+          0.42025,
+          0.549,
+          0.0295
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.49025,
+          0.03325,
+          0.69875,
+          0.05925
+        ],
+        "support_probability_offense": [
+          0.00025,
+          0.27475,
+          0.9735,
+          0.033
+        ],
+        "value": {
+          "hi": 0.2781241370110467,
+          "lo": 0.22187629260436606,
+          "median": 0.25021692275694674
+        }
+      },
+      "deattenuated_bound": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.05265043765757716,
+            1.0,
+            0.3091712055204108
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.7947336866414816,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.507,
+          "defense_support": 0.6565,
+          "either_support": 0.7145,
+          "offense_pure_best_response": 0.51775,
+          "offense_support": 0.61775,
+          "support_or_best_response": 0.80875
+        },
+        "mean_matrix": [
+          [
+            0.20658846574605225,
+            0.10604972449166387,
+            0.12004707551588858,
+            0.1330126330191007
+          ],
+          [
+            0.2753759099516747,
+            0.2080528089318192,
+            0.19580784943052884,
+            0.20587907516109008
+          ],
+          [
+            0.24385236162529386,
+            0.3081642524211926,
+            0.24551302704088088,
+            0.28495196298426817
+          ],
+          [
+            0.217134411927181,
+            0.18047623174630786,
+            0.1875009246500388,
+            0.21598515036736243
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.812883722559356,
+            1.0,
+            0.47750250589391546
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.10433568197148123,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.9955589675422705,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.6119162529899361,
+            0.0,
+            0.3880837470100638,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.020444311989830675,
+            0.9795556880101693,
+            0.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 1,
+          "value": 0.2444968388823049
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.07167639073537065,
+          "lo": 0.0010816129786074408,
+          "median": 0.01812817574775305
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.03873335791271154,
+          "lo": 0.0001724638311606089,
+          "median": 0.0017152222359699543
+        },
+        "pure_best_response_probability_defense": [
+          0.493,
+          0.0,
+          0.48975,
+          0.01725
+        ],
+        "pure_best_response_probability_offense": [
+          0.00075,
+          0.48225,
+          0.47625,
+          0.04075
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": true
+        },
+        "support_probability_defense": [
+          0.49125,
+          0.06225,
+          0.845,
+          0.08775
+        ],
+        "support_probability_offense": [
+          0.00975,
+          0.42375,
+          0.96725,
+          0.0855
+        ],
+        "value": {
+          "hi": 0.26644506629405157,
+          "lo": 0.20500142659887693,
+          "median": 0.23627700511065247
+        }
+      },
+      "no_prevent": {
+        "defense": {
+          "hi": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.05925,
+          "defense_support": 0.10725,
+          "either_support": 0.1255,
+          "offense_pure_best_response": 0.067,
+          "offense_support": 0.06675,
+          "support_or_best_response": 0.1255
+        },
+        "mean_matrix": [
+          [
+            0.12265809523683309,
+            0.13008371942379915,
+            0.13696197497563378
+          ],
+          [
+            0.21426243594631664,
+            0.2077664591515764,
+            0.213109265604584
+          ],
+          [
+            0.29053749322840006,
+            0.25730088626455705,
+            0.2782233248132922
+          ],
+          [
+            0.18977132661715115,
+            0.19349794099166165,
+            0.20860888270252656
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.5173482396132929,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.3679521526604465,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pure_best_response_defense": 1,
+          "pure_best_response_offense": 2,
+          "value": 0.25730088626455705
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.004292520297877873,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0028574044100512066,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.0005,
+          0.94075,
+          0.05875
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.05825,
+          0.933,
+          0.00875
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.02775,
+          0.9385,
+          0.0805
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.05825,
+          0.97925,
+          0.00925
+        ],
+        "value": {
+          "hi": 0.2836066755990147,
+          "lo": 0.23277199807840893,
+          "median": 0.25698178598288096
+        }
+      },
+      "prevent_p05": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lo": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.00325,
+          "defense_support": 0.00325,
+          "either_support": 0.00325,
+          "offense_pure_best_response": 0.0,
+          "offense_support": 0.002,
+          "support_or_best_response": 0.00325
+        },
+        "mean_matrix": [
+          [
+            0.1399250796503533,
+            0.12265809523683309,
+            0.13008371942379915,
+            0.13696197497563378
+          ],
+          [
+            0.18958753961530256,
+            0.21426243594631664,
+            0.2077664591515764,
+            0.213109265604584
+          ],
+          [
+            0.2161344632577315,
+            0.29053749322840006,
+            0.25730088626455705,
+            0.2782233248132922
+          ],
+          [
+            0.1658992954482546,
+            0.18977132661715115,
+            0.19349794099166165,
+            0.20860888270252656
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 2,
+          "value": 0.2161344632577315
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.99675,
+          0.0,
+          0.00325,
+          0.0
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.99875,
+          0.0,
+          0.00325,
+          0.0
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.00175,
+          1.0,
+          0.00025
+        ],
+        "value": {
+          "hi": 0.2161344632577351,
+          "lo": 0.2161344632577351,
+          "median": 0.2161344632577351
+        }
+      },
+      "prevent_p95": {
+        "defense": {
+          "hi": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.0645,
+          "defense_support": 0.11275,
+          "either_support": 0.13075,
+          "offense_pure_best_response": 0.067,
+          "offense_support": 0.07225,
+          "support_or_best_response": 0.13075
+        },
+        "mean_matrix": [
+          [
+            0.21912276443035553,
+            0.12265809523683309,
+            0.13008371942379915,
+            0.13696197497563378
+          ],
+          [
+            0.3135914751369454,
+            0.21426243594631664,
+            0.2077664591515764,
+            0.213109265604584
+          ],
+          [
+            0.29827308802986746,
+            0.29053749322840006,
+            0.25730088626455705,
+            0.2782233248132922
+          ],
+          [
+            0.2564467150126346,
+            0.18977132661715115,
+            0.19349794099166165,
+            0.20860888270252656
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.5173482396132931,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.3679521526604465,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pure_best_response_defense": 2,
+          "pure_best_response_offense": 2,
+          "value": 0.25730088626455705
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.004530025866857707,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0028574044100512066,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.0055,
+          0.0005,
+          0.9355,
+          0.0585
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.05825,
+          0.933,
+          0.00875
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.006,
+          0.02775,
+          0.93875,
+          0.0805
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.064,
+          0.97975,
+          0.00925
+        ],
+        "value": {
+          "hi": 0.2836066755990147,
+          "lo": 0.23277199807840893,
+          "median": 0.25698178598288096
+        }
+      }
+    },
+    "third_and_10": {
+      "baseline": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.8790375712600601,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.547,
+          "defense_support": 0.7255,
+          "either_support": 0.771,
+          "offense_pure_best_response": 0.32925,
+          "offense_support": 0.50425,
+          "support_or_best_response": 0.771
+        },
+        "mean_matrix": [
+          [
+            0.15813811308894804,
+            0.1278691664614292,
+            0.12807275438485097,
+            0.12336918105724608
+          ],
+          [
+            0.23975391739902854,
+            0.2230588172258852,
+            0.2124547783013836,
+            0.20096345612466912
+          ],
+          [
+            0.269890351405241,
+            0.2910488796933212,
+            0.2699030341183817,
+            0.2639353651038427
+          ],
+          [
+            0.2822730456517095,
+            0.2831659367323038,
+            0.2854414302545486,
+            0.28713098950977484
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            0.9934775820565169
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 3,
+          "value": 0.2822730456517095
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.042693750895867175,
+          "lo": 0.0,
+          "median": 0.007930283271395971
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.015362654979883919,
+          "lo": 0.0,
+          "median": 2.042108348090932e-05
+        },
+        "pure_best_response_probability_defense": [
+          0.453,
+          0.26025,
+          0.2,
+          0.08675
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.04025,
+          0.289,
+          0.67075
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.49775,
+          0.25775,
+          0.33925,
+          0.36025
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.015,
+          0.49325,
+          0.94675
+        ],
+        "value": {
+          "hi": 0.2893086016897492,
+          "lo": 0.2536434659043497,
+          "median": 0.27635607009732577
+        }
+      },
+      "deattenuated_bound": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.6265671051609943,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.14297592457035052,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.547,
+          "defense_support": 0.80325,
+          "either_support": 0.846,
+          "offense_pure_best_response": 0.47975,
+          "offense_support": 0.6365,
+          "support_or_best_response": 0.846
+        },
+        "mean_matrix": [
+          [
+            0.17917986262926622,
+            0.12212269673840669,
+            0.12250646132932598,
+            0.11364019429547469
+          ],
+          [
+            0.25807017016744566,
+            0.22659979520310788,
+            0.20661111124017212,
+            0.1849498924402416
+          ],
+          [
+            0.2665237363671034,
+            0.3064077030407869,
+            0.266547643365802,
+            0.25529854754709447
+          ],
+          [
+            0.2802996534845177,
+            0.2819827591153448,
+            0.2862720795525543,
+            0.2894569099959183
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.18143079552696936,
+            0.9846320632371781,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.08719385681843972,
+            0.8678324294375124
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 3,
+          "value": 0.2802996534845177
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.0874452615114318,
+          "lo": 0.0,
+          "median": 0.020662422016403087
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.03016791584348435,
+          "lo": 0.0,
+          "median": 0.002504256251672582
+        },
+        "pure_best_response_probability_defense": [
+          0.453,
+          0.26025,
+          0.2,
+          0.08675
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.2135,
+          0.26625,
+          0.52025
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.51775,
+          0.265,
+          0.37175,
+          0.45075
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.08525,
+          0.579,
+          0.941
+        ],
+        "value": {
+          "hi": 0.28512207623167385,
+          "lo": 0.23854735134215552,
+          "median": 0.2704490368791576
+        }
+      },
+      "no_prevent": {
+        "defense": {
+          "hi": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.10620091979645233,
+            0.04346730325630099
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.65875,
+          "defense_support": 0.855,
+          "either_support": 0.855,
+          "offense_pure_best_response": 0.49675,
+          "offense_support": 0.5135,
+          "support_or_best_response": 0.93975
+        },
+        "mean_matrix": [
+          [
+            0.1278691664614292,
+            0.12807275438485097,
+            0.12336918105724608
+          ],
+          [
+            0.2230588172258852,
+            0.2124547783013836,
+            0.20096345612466912
+          ],
+          [
+            0.2910488796933212,
+            0.2699030341183817,
+            0.2639353651038427
+          ],
+          [
+            0.2831659367323038,
+            0.2854414302545486,
+            0.28713098950977484
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            0.5384558447846385,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.46154415521536146
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.6634290239209639,
+            0.3365709760790361,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.09715471488640777,
+            0.9028452851135922
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 2,
+          "value": 0.2839318018081472
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.016425446561388713,
+          "lo": 0.0004680581637401066,
+          "median": 0.005634768354392555
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0045032281955622215,
+          "lo": 9.755137727585906e-05,
+          "median": 0.0012582539011393723
+        },
+        "pure_best_response_probability_defense": [
+          0.34125,
+          0.40375,
+          0.255
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          0.50325,
+          0.49675
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": true
+        },
+        "support_probability_defense": [
+          0.45925,
+          0.51,
+          0.51725
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.0,
+          0.496,
+          0.9905
+        ],
+        "value": {
+          "hi": 0.29163082445282507,
+          "lo": 0.26986539573213214,
+          "median": 0.28071586658097275
+        }
+      },
+      "prevent_p05": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lo": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.0,
+          "defense_support": 0.0,
+          "either_support": 0.0,
+          "offense_pure_best_response": 0.0,
+          "offense_support": 0.0,
+          "support_or_best_response": 0.0
+        },
+        "mean_matrix": [
+          [
+            0.12844958056496147,
+            0.1278691664614292,
+            0.12807275438485097,
+            0.12336918105724608
+          ],
+          [
+            0.19428749992516947,
+            0.2230588172258852,
+            0.2124547783013836,
+            0.20096345612466912
+          ],
+          [
+            0.23506983890840064,
+            0.2910488796933212,
+            0.2699030341183817,
+            0.2639353651038427
+          ],
+          [
+            0.2459778680877489,
+            0.2831659367323038,
+            0.2854414302545486,
+            0.28713098950977484
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 3,
+          "value": 0.2459778680877489
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "value": {
+          "hi": 0.24597786808776967,
+          "lo": 0.24597786808776967,
+          "median": 0.24597786808776967
+        }
+      },
+      "prevent_p95": {
+        "defense": {
+          "hi": [
+            0.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.10620091979645238,
+            0.04346730325630102
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.65875,
+          "defense_support": 0.855,
+          "either_support": 0.855,
+          "offense_pure_best_response": 0.49675,
+          "offense_support": 0.5135,
+          "support_or_best_response": 0.93975
+        },
+        "mean_matrix": [
+          [
+            0.19525028477870168,
+            0.1278691664614292,
+            0.12807275438485097,
+            0.12336918105724608
+          ],
+          [
+            0.2912988016833906,
+            0.2230588172258852,
+            0.2124547783013836,
+            0.20096345612466912
+          ],
+          [
+            0.3079333225212173,
+            0.2910488796933212,
+            0.2699030341183817,
+            0.2639353651038427
+          ],
+          [
+            0.3203164005723512,
+            0.2831659367323038,
+            0.2854414302545486,
+            0.28713098950977484
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            0.5384558447846383,
+            1.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.46154415521536163
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            0.6634290239209648,
+            0.33657097607903513,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            0.0971547148864077,
+            0.9028452851135923
+          ],
+          "pure_best_response_defense": 1,
+          "pure_best_response_offense": 2,
+          "value": 0.28393180180814725
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.01642544656138877,
+          "lo": 0.0004680581637401565,
+          "median": 0.005634768354392555
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.004503228195562166,
+          "lo": 9.755137727575358e-05,
+          "median": 0.0012582539011394
+        },
+        "pure_best_response_probability_defense": [
+          0.0,
+          0.34125,
+          0.40375,
+          0.255
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          0.50325,
+          0.49675
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": true
+        },
+        "support_probability_defense": [
+          0.0,
+          0.45925,
+          0.51,
+          0.51725
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.0,
+          0.496,
+          0.9905
+        ],
+        "value": {
+          "hi": 0.29163082445282507,
+          "lo": 0.26986539573213214,
+          "median": 0.28071586658097275
+        }
+      }
+    },
+    "third_and_5": {
+      "baseline": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.7031295317764553,
+            0.0,
+            0.2860071251669811,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.382,
+          "defense_support": 0.6375,
+          "either_support": 0.63875,
+          "offense_pure_best_response": 0.349,
+          "offense_support": 0.257,
+          "support_or_best_response": 0.63875
+        },
+        "mean_matrix": [
+          [
+            0.445125648900446,
+            0.3548074081425198,
+            0.3780108412995863,
+            0.3975345988528575
+          ],
+          [
+            0.49970581967969935,
+            0.45812503518577513,
+            0.464557502441872,
+            0.48180177806083335
+          ],
+          [
+            0.5141063173915702,
+            0.5484842290811942,
+            0.5216822163270746,
+            0.5691027054365273
+          ],
+          [
+            0.3987805440107211,
+            0.38467436589583276,
+            0.4020515534474674,
+            0.43877463315971493
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.5055031685546298,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.49449683144537016,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 2,
+          "value": 0.5141063173915702
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.051486498648850694,
+          "lo": 0.0,
+          "median": 0.0059278588225594175
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.014227932326869079,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.618,
+          0.0,
+          0.382,
+          0.0
+        ],
+        "pure_best_response_probability_offense": [
+          0.01,
+          0.339,
+          0.651,
+          0.0
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.618,
+          0.03425,
+          0.60325,
+          0.00025
+        ],
+        "support_probability_offense": [
+          0.006,
+          0.251,
+          0.99875,
+          0.0
+        ],
+        "value": {
+          "hi": 0.5301175920374329,
+          "lo": 0.4807373967827361,
+          "median": 0.5119109093542883
+        }
+      },
+      "deattenuated_bound": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.20852488134191813,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            0.4000836586105067,
+            0.0,
+            0.5993764929295581,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.49925,
+          "defense_support": 0.59675,
+          "either_support": 0.65925,
+          "offense_pure_best_response": 0.52175,
+          "offense_support": 0.5585,
+          "support_or_best_response": 0.827
+        },
+        "mean_matrix": [
+          [
+            0.49048757188016595,
+            0.3202370868100787,
+            0.3639757127745703,
+            0.40077812573059574
+          ],
+          [
+            0.5206435601373657,
+            0.4422635045663198,
+            0.4543887481644868,
+            0.4868943225000091
+          ],
+          [
+            0.4926559245883587,
+            0.5574585169743447,
+            0.5069365445139485,
+            0.5963244821597148
+          ],
+          [
+            0.3923290843293871,
+            0.36573884467911133,
+            0.3984949588925068,
+            0.46771820861273444
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.11328079118089347,
+            0.7125446713297289,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            0.28163399999633876,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            0.9626723985449603,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.652480468667616,
+            0.0,
+            0.34751953133238406,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.17732095785608315,
+            0.8226790421439168,
+            0.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 1,
+          "value": 0.49761871893203563
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.06859818511914494,
+          "lo": 0.0009267161335660163,
+          "median": 0.016284663444164044
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.030995351996988777,
+          "lo": 0.0007904402330826621,
+          "median": 0.00847449086493493
+        },
+        "pure_best_response_probability_defense": [
+          0.50075,
+          0.00075,
+          0.4985,
+          0.0
+        ],
+        "pure_best_response_probability_offense": [
+          0.02275,
+          0.47825,
+          0.499,
+          0.0
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": true
+        },
+        "support_probability_defense": [
+          0.6195,
+          0.114,
+          0.789,
+          0.001
+        ],
+        "support_probability_offense": [
+          0.0755,
+          0.4575,
+          0.98925,
+          0.00125
+        ],
+        "value": {
+          "hi": 0.5157838856486329,
+          "lo": 0.45696126757869837,
+          "median": 0.493095253088422
+        }
+      },
+      "no_prevent": {
+        "defense": {
+          "hi": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.00225,
+          "defense_support": 0.00325,
+          "either_support": 0.00325,
+          "offense_pure_best_response": 0.001,
+          "offense_support": 0.001,
+          "support_or_best_response": 0.00325
+        },
+        "mean_matrix": [
+          [
+            0.3548074081425198,
+            0.3780108412995863,
+            0.3975345988528575
+          ],
+          [
+            0.45812503518577513,
+            0.464557502441872,
+            0.48180177806083335
+          ],
+          [
+            0.5484842290811942,
+            0.5216822163270746,
+            0.5691027054365273
+          ],
+          [
+            0.38467436589583276,
+            0.4020515534474674,
+            0.43877463315971493
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pure_best_response_defense": 1,
+          "pure_best_response_offense": 2,
+          "value": 0.5216822163270746
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.00225,
+          0.99775,
+          0.0
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.001,
+          0.999,
+          0.0
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.00325,
+          0.99775,
+          0.0
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.001,
+          1.0,
+          0.0
+        ],
+        "value": {
+          "hi": 0.5356216206994006,
+          "lo": 0.5074507187574021,
+          "median": 0.521648499942105
+        }
+      },
+      "prevent_p05": {
+        "defense": {
+          "hi": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lo": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.0,
+          "defense_support": 0.0,
+          "either_support": 0.0,
+          "offense_pure_best_response": 0.0,
+          "offense_support": 0.0,
+          "support_or_best_response": 0.0
+        },
+        "mean_matrix": [
+          [
+            0.3891351009169037,
+            0.3548074081425198,
+            0.3780108412995863,
+            0.3975345988528575
+          ],
+          [
+            0.4387626481546418,
+            0.45812503518577513,
+            0.464557502441872,
+            0.48180177806083335
+          ],
+          [
+            0.47367541057520945,
+            0.5484842290811942,
+            0.5216822163270746,
+            0.5691027054365273
+          ],
+          [
+            0.3571449206772085,
+            0.38467436589583276,
+            0.4020515534474674,
+            0.43877463315971493
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pure_best_response_defense": 0,
+          "pure_best_response_offense": 2,
+          "value": 0.47367541057520945
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "reference_support_changed": {
+          "defense": false,
+          "offense": false
+        },
+        "support_probability_defense": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "value": {
+          "hi": 0.47367541057523704,
+          "lo": 0.47367541057523704,
+          "median": 0.47367541057523704
+        }
+      },
+      "prevent_p95": {
+        "defense": {
+          "hi": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "flip_rate": {
+          "defense_pure_best_response": 0.00225,
+          "defense_support": 0.00325,
+          "either_support": 0.00325,
+          "offense_pure_best_response": 0.001,
+          "offense_support": 0.001,
+          "support_or_best_response": 0.00325
+        },
+        "mean_matrix": [
+          [
+            0.5082542683624067,
+            0.3548074081425198,
+            0.3780108412995863,
+            0.3975345988528575
+          ],
+          [
+            0.5642759383315793,
+            0.45812503518577513,
+            0.464557502441872,
+            0.48180177806083335
+          ],
+          [
+            0.5546316440045197,
+            0.5484842290811942,
+            0.5216822163270746,
+            0.5691027054365273
+          ],
+          [
+            0.43996993123055783,
+            0.38467436589583276,
+            0.4020515534474674,
+            0.43877463315971493
+          ]
+        ],
+        "offense": {
+          "hi": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "lo": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "median": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "posterior_mean_equilibrium": {
+          "defense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "offense": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "pure_best_response_defense": 2,
+          "pure_best_response_offense": 2,
+          "value": 0.5216822163270746
+        },
+        "posterior_mean_strategy_regret_defense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "posterior_mean_strategy_regret_offense": {
+          "hi": 0.0,
+          "lo": 0.0,
+          "median": 0.0
+        },
+        "pure_best_response_probability_defense": [
+          0.0,
+          0.00225,
+          0.99775,
+          0.0
+        ],
+        "pure_best_response_probability_offense": [
+          0.0,
+          0.001,
+          0.999,
+          0.0
+        ],
+        "reference_support_changed": {
+          "defense": true,
+          "offense": false
+        },
+        "support_probability_defense": [
+          0.0,
+          0.00325,
+          0.99775,
+          0.0
+        ],
+        "support_probability_offense": [
+          0.0,
+          0.001,
+          1.0,
+          0.0
+        ],
+        "value": {
+          "hi": 0.5356216206994006,
+          "lo": 0.5074507187574021,
+          "median": 0.521648499942105
+        }
+      }
+    }
+  },
+  "support_tolerance": 1e-07,
+  "third_and_5_report_max_rounded_difference": 0.0
+}
