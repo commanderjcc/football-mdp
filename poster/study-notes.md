@@ -1,0 +1,416 @@
+# Study notes: the transition-function poster
+
+These notes go with [`poster.tex`](poster.tex). Read sections 1–3 the night before. Use
+section 4 for drilling Q&A, and use section 7 if someone asks "where does that number come from?"
+
+Numbers are from committed reports. The section 7 source map gives the file for each one.
+
+---
+
+## 1. The pitch
+
+### 30 seconds
+
+> A game-theory project needs to know what happens on a football play for every pair of
+> offensive and defensive calls, because it solves for the best calls at the end of each half.
+> I built that transition function from five seasons of NFL data. Most of it (kicks, penalties,
+> the clock, the rules) is well-observed and validates well. The hard part is yards gained, because
+> the play calls themselves are never recorded. I fit a Bayesian model on *soft*, probabilistic
+> call labels. It predicts held-out seasons well on average. But it can only weakly separate the
+> defensive calls, and the least certain one, Prevent, is exactly what the end-of-half study needs.
+> So I quantify that: identifiability analysis, posterior draws, and a check of whether the
+> uncertainty actually changes the recommended call.
+
+### Two minutes, one sentence per block (point at the poster as you go)
+
+1. **Problem.** The downstream solver needs P(next state, clock | state, offense call, defense
+   call). It must answer counterfactual call pairs, get the tails right, get the clock exact, and
+   be honest about uncertainty, because an optimiser exploits confident mistakes.
+2. **Design choice.** The learned part sees only the two calls and field position. Down, distance,
+   score and clock act through *which calls get chosen* (the solver's job) and through the
+   deterministic rules.
+3. **Data.** nflverse play-by-play for 2021–25 (about 173k clean scrimmage snaps). FTN charting,
+   Big Data Bowl tracking and NGS give partial call labels. Train on 2021–23 (kernel: 2022–23),
+   validate on 2024, test on 2025.
+4. **Decomposition.** The step is: pre-snap foul? → scrimmage kernel → live foul → rules engine →
+   between-play clock. Special teams is a separate branch.
+5. **Easy parts.** These are low-dimensional, scoreboard-observed, and mostly fixed by the rulebook.
+   Each was validated on a held-out season. Extra features rarely helped, so the simple models were kept.
+6. **Feature engineering.** The calls are never recorded, so each snap gets soft labels. Every
+   candidate feature (team strength, weather, stadium) was tested against the same control.
+   Only field position earned a place.
+7. **Hard part.** A hierarchical Bayesian ANOVA over (offense call, defense call, field band),
+   with goal lines treated as censoring, fit by NUTS. It is calibrated on held-out seasons. The
+   defense call adds only 0.004–0.005 nats/snap.
+8. **Prevent.** It is rare, subjective, under-charted by the providers, and confounded with the
+   end-of-half situation.
+9. **Identifiability.** Soft labels mix the cells, so defense effects are attenuated by 20–50%.
+   The Fisher rank shows what is and isn't identified.
+10. **Uncertainty quantification.** Posterior draws flow into the solver. The key question is
+    whether the uncertainty changes the decision. TBD-C
+11. **Validation and take-aways.** Simulate the next three possessions after real 2025 kickoffs.
+    It is close on average, with known structural gaps (the between-possession clock runs 15–17 s fast).
+
+---
+
+## 2. The model in plain words
+
+### What "transition function" means here
+
+An MDP state is (down, distance, yard line, score, clock, timeouts, possession). An action is a
+pair of calls: the offense picks from {run, screen, short pass, deep pass}, and the defense picks from
+{Prevent, aggressive, balanced man, balanced zone}. There are also special actions: punt, FG,
+kneel, spike, timeout and tempo. The transition function is the probability distribution of the
+next state *and* the seconds that run off the clock.
+
+The poster's whole architecture rests on one idea: **split it into a learned part and a rules part.**
+
+* **Learned (the "kernel")**: given only (offense call, defense call, field band), what physically
+  happens on the play? That covers the mechanism (play / incomplete / sack / interception / lost
+  fumble), yards gained, out of bounds, live-play seconds, and the return yards on a turnover.
+* **Rules (deterministic)**: turn that physical outcome into the next down, distance, score,
+  possession and clock state. This is the NFL rulebook in code (`core.rules`).
+
+**Why keep down, distance, clock and score out of the kernel?** The question "what happens if we
+call deep against Prevent on 3rd and 10?" has to be answerable for *any* call in *any* state.
+If down and distance were inputs, the model would learn things like "on 3rd and long, deep passes
+gain more", but that pattern comes from *who chooses* deep on 3rd and long, not from physics. Leaving
+situation out keeps the kernel causal-ish in the calls: the state's influence runs through the
+calls the solver picks and through the rules. Field position *is* an input, because the field
+physically truncates gains (you can't gain 30 from the 10) and defenses compress near the goal.
+
+### The easy parts, one line each
+
+| Part | What it is | Why it's easy | Validation number |
+|---|---|---|---|
+| Rules engine | down/distance/score/possession/Rule 4 clock | it's the rulebook | next state matches the real next snap 99.5% of 101,855 times |
+| Kneel / spike | −1 yd, 0.75 s; spike 0.567 s | nearly deterministic | medians of 1,007 / 168 timed plays |
+| Field goal | monotone distance curve + weather + kicker shrinkage | one dominant input (distance) | 2024 log loss 0.378 vs 0.379 distance-only; 84.1% predicted vs 84.2% observed |
+| Punt | donor (nearest-neighbour) law on field position, weather, punter | plenty of data, low-dimensional | 2024 joint log loss 2.61; extras didn't help |
+| Kickoff | rule-era endpoint law (2024 dynamic kickoff; 2025 touchback at the 35, PR #104) | rule-driven | late-2025 starts biased 1.1–1.4 yd |
+| Tries | XP / two-point success counts | binary, plentiful | 2025 XP 95.8% observed vs 94.8% predicted; 2-pt 46.2% vs 48.2% |
+| Penalties | pre-snap stage + live stage, multinomial logistic on down, distance, field position, home, call; accept/decline logic | lots of data; enforcement is rules | 2025 log loss beats context-free by 0.0038 (pre-snap) and 0.0162 (live) nats, CIs exclude 0 |
+| Live-play time | NGS snap and end-of-play timestamps | measured directly | 90–94% coverage on runs/passes; scoreboard ≈ +0.25 s |
+| Between-play clock | empirical runoff by restart type × tempo (hurry/normal/drain), timeouts, 2-minute warning | big samples per cell | CRPS 2.9 s vs 6.0 s for a flat 30 s rule; 4.5 s in the final 3:00 |
+
+"Easy" is relative. It means **the inputs are on the scoreboard and the rulebook fixes most of the
+outcome**. It doesn't mean trivial. The kickoff rules changed twice in two years, for example, and
+the clock model needed its own report.
+
+### The hard part: yards gained
+
+Why it's hard:
+
+1. **The inputs aren't observed.** Nobody records "the offense called a deep pass; the defense
+   called balanced man". We infer calls from charting, tracking and play-by-play, so each snap carries
+   *probabilities* over calls (soft labels), not a label.
+2. **The output is a whole distribution with heavy tails.** Most plays gain 0–9 yards, but TDs,
+   60-yard plays, sacks and interceptions decide close games.
+3. **16 call pairs × 7 field bands = 112 cells**, and some cells (Prevent, red-zone screens) have
+   few or zero snaps.
+4. **Goal lines truncate the distribution.** From the 5, every gain ≥ 5 is a touchdown.
+
+How the model handles each:
+
+* **Bayesian ANOVA (Gelman 2005).** The logit of each outcome category = global mean + offense
+  effect + defense effect + offense×defense interaction + offense×field interaction + field
+  effect. Each block gets its own scale with a half-normal prior. So *the data decide how much each
+  factor matters*, and sparse cells shrink toward the main effects instead of being fit from
+  a handful of snaps. Field-band effects are a random walk, so neighbouring bands share strength.
+* **Mechanism first, then yards.** A 5-way softmax picks play / incomplete / sack / INT /
+  lost fumble. Then a 17-bin yardage law applies (finer bins near 0, where the mass is). Sack
+  depth has its own 5-bin law.
+* **Goal lines as censoring.** At yard line *y*, TD = the event "gain ≥ y", and safety = "gain ≤
+  y − 100". TD probability therefore comes out of the same yardage law and changes smoothly yard by
+  yard. A separate "TD" category per band could not do that.
+* **Conjugate pieces.** Out-of-bounds (Beta-Bernoulli), log live seconds
+  (Normal-Inverse-Gamma), and turnover return yards (Dirichlet-categorical) mostly depend on the
+  realized outcome, not the calls, so they get cheap closed-form posteriors with partial pooling.
+* **Soft-label likelihood.** Each snap contributes Σ_{o,d} w_o·w_d·log p(y | o, d, f). Every
+  component is exponential-family, so this needs only *weighted counts*, and NUTS runs on a few
+  small tensors instead of 104k × 16 rows.
+* **NUTS.** 4 chains × 1,000 draws, no divergences, R̂ ≤ 1.009 except the two goal-line bands
+  (up to 1.07). Those are exactly the non-identified directions, see §3.
+
+**Held-out result.** Field position alone scores −2.613 nats/snap on 2024. Adding the offense call
+improves that by +0.293, and adding the defense call by another +0.004. On 2025: +0.259 and +0.005.
+Event rates on 2025 are close (incomplete 0.187 predicted vs 0.179 observed; sack 0.037/0.037;
+INT 0.012/0.011; TD 0.042/0.040).
+
+**Caveat you must volunteer before someone else does.** The offense-call gain is inflated by
+construction. The short/deep label uses the realized first-read air yards, and the sack/scramble
+label uses time to the QB event. So "+0.29 nats" means "the call labels are informative", not
+"knowing the pre-snap call predicts this much".
+
+### Feature engineering, in one breath
+
+* **Offense labels.** Designed run → run (RPOs count as runs). FTN's screen flag, else an imputed
+  screen probability. Short vs deep comes from a latent model of the *designed* depth of the first
+  read, with a 15-yard cut. Sacks and scrambles have no throw, so time to the QB event < 2.5 s → short,
+  else deep. That rule was chosen from data because the owner had no more time for film.
+* **Defense labels.** PFF coverage chart + tracking in 2022 (Big Data Bowl). Everywhere else, a
+  boosted-tree imputer on pre-snap personnel, box count and NGS coverage. Its held-out log loss is
+  0.353 vs 0.958 for the base rate (85.8% accuracy). Prevent comes from its own rule-based detector.
+* **Features tested and rejected**, all on the same control, the 2024 holdout, with game-bootstrap CIs:
+  * Field position: −0.131 nats/snap [−0.136, −0.125] → **kept**.
+  * Team strength: yards-per-play ridge was best, at −0.0015 vs league average. Betting lines, EPA and
+    rare-event rates didn't beat it. The gain is ~0.06% of the baseline, so it was left out of the base kernel.
+  * Stadium: +0.0019 [+0.0010, +0.0028] → **hurts**.
+  * Snap-time weather (airport wind, rain): +0.0017 [+0.0007, +0.0027] → **hurts**.
+  * Down, distance, clock and score: excluded by design.
+  * Post-snap inputs (routes, pressure, coverage after the snap): excluded, because they aren't known when the call is made.
+* **Short and deep stay separate.** The owner requires it, because it matters downstream.
+
+---
+
+## 3. Identifiability and uncertainty quantification (expect the most questions here)
+
+Keep three ideas apart. Examiners often conflate them.
+
+| Kind | Question | Our answer |
+|---|---|---|
+| **Structural** | Could *infinite* data pin down these parameters? | 800 of 1,200 ANOVA parameters are identifiable; the rest are gauge freedoms only the prior pins down. Fisher rank is **779**. The 21 missing directions are long-gain bins in the two goal-line bands, where every such gain is a TD, so only their *sum* is identified. |
+| **Practical** | With *our* data, how much did the posterior learn? | Posterior SD is 0.05–13% of prior SD at midfield. Prevent and screen cells contract least. |
+| **Label** | Are we even estimating the right cells, given that calls are soft-labelled? | No, not quite. Soft labels *mix* cells, which attenuates defense effects by 20–50%. |
+
+### The mixing matrix M (the key derivation; know it cold)
+
+Suppose the weights w_ic are calibrated probabilities that snap *i* had call *c*, and the outcome is
+independent of the evidence behind the weights given the true call. Then the saturated weighted estimate of
+cell *c* has expectation
+
+  E[θ̂_c] = Σ_c′ M[c, c′] θ_c′, with M[c, c′] = Σ_i w_ic w_ic′ / Σ_i w_ic.
+
+The diagonal M[c, c] is the share of cell *c*'s evidence that truly belongs to *c*. If M = I, there is no
+bias. If M is invertible, you could undo the bias with M⁻¹, but that amplifies noise by cond(M).
+
+* Charted defense (2022 BDB): cond(M) = 1.6; diagonals 0.78–1.00.
+* Imputed defense: cond(M) = 9.4. Imputed balanced-man cells keep only 0.20 (screen) to 0.48 (short) of their own evidence.
+
+**Simulation-based recovery.** Draw each training snap's call from its weights, simulate its outcome
+from the fitted model, then refit with the true calls and with the soft weights. Slopes of recovered vs true
+defense contrasts:
+
+| | true calls | soft labels | predicted by M |
+|---|---|---|---|
+| P(incomplete) | 1.01 | 0.53 | 0.56 |
+| P(sack) | 0.93 | 0.75 | 0.80 |
+| P(INT) | 0.99 | 0.74 | 0.74 |
+| P(gain ≥ 10) | 1.01 | 0.76 | 0.81 |
+
+Read it as: the model recovers defense effects when calls are known, and the shrinkage with our
+labels matches what M predicts. **So the fitted defense effects are conservative (biased toward zero).**
+
+**The honest limit (issue #77).** The simulation *assumes* the independence condition, so it can't
+detect bias from labels built using outcomes. That condition is reasonable for defense labels (pre-snap
+personnel, coverage charts) and **not** for offense depth labels (realized air yards), which is why the
+attenuation analysis is only applied to defense contrasts. Rank 779 is a property of the parameterization and
+the censoring. It does not mean the latent calls are identified; rank would be full even with uniform weights.
+
+### Fisher information and "sloppiness"
+
+The Fisher information at the MAP has eigenvalues spanning 7.2 decades before the cliff at 779. Many
+directions are barely constrained, a "sloppy" model. That is typical of multi-level models and fine
+for prediction. It matters only if you interpret individual parameters. The solver uses *cell
+probabilities*, which are well-determined combinations.
+
+### Uncertainty quantification, as it flows into the solver
+
+* `ScrimmageKernel.draw(i)` fixes one joint posterior draw (NUTS cells + conjugate draws). A
+  solver can re-solve per draw to get a *distribution over policies*. That's the right way to use it.
+* **Drive level.** Between-draw TD-rate spread is 0.009 and within-draw Monte Carlo spread is 0.008, at 3,038 drives
+  per draw. At drive level, parameter uncertainty is indistinguishable from simulation noise.
+* **Three-possession benchmark.** The observed-vs-simulated gaps (e.g. clock 15–17 s fast) are about 10× both
+  variance sources, so they are **structural** (model misspecification), not posterior uncertainty.
+* **What the credible intervals omit (say this proactively).** Label uncertainty (the weights are treated as fixed),
+  model misspecification, and the Student-t vs Normal approximation for log duration.
+* **Decision-level analysis** (PR TBD-C): TBD-C
+
+---
+
+## 4. Anticipated questions and answers
+
+**Q: Why not just use down and distance as features? Surely 3rd-and-1 plays differ.**
+A: They do, but mostly because teams *call* different plays on 3rd-and-1, and the solver chooses the calls.
+If the kernel saw down and distance, it would bake historical play-calling into the physics, and a
+counterfactual like "deep pass on 3rd-and-1" would inherit the selection bias. The drive simulation
+shows that the call-only kernel plus a situational policy reproduces real drive outcomes (2024 TD rate 0.252
+real vs 0.251 simulated).
+
+**Q: What exactly is the defense-call effect worth?**
+A: +0.004–0.005 nats/snap held out, small but with CIs excluding zero in both seasons. It's small for two reasons.
+Real defense calls change the outcome distribution modestly, and our labels attenuate the effect by 20–50%.
+The true spread across defense calls is probably wider than the fitted one.
+
+**Q: How do you know the soft labels are calibrated?**
+A: The defense imputer was scored on held-out BDB weeks 7–9 (log loss 0.353 vs 0.958 base rate) with
+a pre-registered decision rule. There is an open concern (#41) that the offensive imputer is overconfident
+in its mid-to-high probability bins. Calibration is assumed by the M derivation, so miscalibration
+would change the attenuation estimate.
+
+**Q: Why Bayesian? Why not a gradient-boosted model?**
+A: Three reasons. (1) The solver needs *uncertainty*, especially for sparse cells, and a posterior gives that
+directly. (2) Hierarchical shrinkage handles the sparse Prevent and red-zone cells sensibly. (3) With soft
+labels and exponential-family components, the likelihood reduces to weighted counts, so full NUTS is cheap.
+An earlier tree model in the project (the parked PR #9 families) scored worse joint NLL and gave no posterior.
+
+**Q: Why seven field bands instead of continuous yard line?**
+A: Bands with a random-walk prior are a cheap smooth. The goal-line censoring then gives yard-by-yard
+TD probabilities, so the TD probability is continuous even with banded parameters.
+
+**Q: Why exclude 2021?**
+A: It has no FTN charting and no live-time labels, so its screen, depth and sack/scramble labels are
+imputed differently. Dropping it improved the 2024 log score by 0.0099 nats/snap [0.0089, 0.0108],
+twice the whole defense-call effect.
+
+**Q: Your offense-call improvement is +0.29 nats. Isn't that leakage?**
+A: Partly, yes, and we say so. Short/deep labels use realized air yards of the first read, and
+sack/scramble labels use timing. Read the gain as "the labels are informative". It is *not* an estimate
+of pre-snap predictive power. It's also why identifiability analysis is restricted to defense contrasts.
+
+**Q: What is Prevent, precisely?**
+A: A late-half shell that concedes short gains to stop big plays and run clock. It has six or more DBs, two safeties
+~20–25 yards deep, and a light rush (3, sometimes 4 to contain) with a light box. A drop-8 coverage alone is *not* Prevent.
+The detector requires the situation (last 120 s of Q2 with the offense 35+ yards out, or last 120 s
+of Q4 with the defense leading and the offense 25+ out) *and* the alignment (tracking: ≤4 defenders near the
+ball, dime/light box or deep safeties; elsewhere: 7+ DBs, or 6+ DBs with a box ≤ 4).
+
+**Q: Why is Prevent so hard?**
+A: Five reasons:
+1. It's rare: 0.5–0.9% of snaps, 579 weighted snaps in the training years (0.83%). 14 of its 28 offense × field-band
+   cells have **zero** data (everything inside the opponent's 20, plus run and screen at the two field extremes). Those
+   cells are pure pooling, decided by the prior's shrinkage toward main effects, not by data.
+2. The definition is subjective.
+3. The providers disagree. Detector precision is 82% [58, 100] against owner film (optimistic, since film tuned it),
+   23% [16, 30] against NGS 2021, and 16% [10, 23] against PFF 2022. PFF tagged only 5 of 11 film-confirmed Prevent
+   plays, so charting under-records Prevent and those precisions are lower bounds.
+4. It's *confounded with the situation*. It's only labelled in the last two minutes, so its cells
+   absorb end-of-half offense too (hurry-up, sideline throws). Measured on short passes in 2022–23 at
+   matched field position: the last two minutes alone (no Prevent) add +6.0 pp out-of-bounds
+   [3.9, 8.0]. Within that window, Prevent-labelled snaps show 8.1 pp *fewer* out-of-bounds [4.0, 12.0]
+   and 8.2 pp *more* incompletions [3.0, 13.6]. The incompletion gap is +2.3 pp [−5.1, 10.2] in 2024 and
+   +11.0 pp [1.9, 20.0] in 2025, so it isn't even stable. These are associations conditional on
+   the labels. They cannot separate "the coverage did it" from "offenses facing Prevent play differently".
+5. Runs against Prevent rest on a donor assumption: tracking-settled zone with a light box.
+
+**Q: Then why include Prevent at all?**
+A: The downstream study is about end-of-half decisions, where Prevent is *the* defensive decision.
+Dropping it would answer a different question. The safer approach: keep it, pool it, report its uncertainty,
+restrict the solver to the situations where it was observed, and check whether decisions flip across its
+posterior. TBD-C
+
+**Q: How uncertain are the Prevent cells, concretely?**
+A: At midfield, P(incomplete | short pass vs Prevent) has a 90% interval 8.3 pp wide, against 1.6 pp for short pass vs
+balanced zone. That is conditional on the model and the labels, so the true uncertainty is larger.
+
+**Q: How did you validate the Prevent detector?**
+A: Against 40 owner-judged film plays: 82.4% precision, 73.7% recall. That's optimistic, because the film informed
+the thresholds. Against NGS 2021, which was untouched during tuning: 22.9% precision, 71.1% recall. NGS
+under-records Prevent, so that precision is a lower bound.
+
+**Q: Is the model calibrated at the end of halves specifically?**
+A: Mostly, with one consistent miss. We scored every held-out snap one step ahead, using its own soft
+labels and field position, so no policy is involved. In the last 2:00 the kernel **under-predicts incompletions** by 2–4 pp in
+both seasons (Q2: +1.9 pp [0.2, 3.5] in 2024, +2.7 pp [1.1, 4.3] in 2025; Q4: +2.2 and +3.6 pp). Everywhere else it slightly
+over-predicts them (−1.4 pp). Out-of-bounds is under-predicted in the Q2 final 2:00 (+3.0 pp [1.3, 4.8] in 2024; +1.6 pp
+[−0.5, 3.6] in 2025). Both are clock-stopping outcomes, so the solver would see slightly too few clock stops in exactly the
+window it studies. Issue #89 (clock-aware out-of-bounds) is the planned fix. Live-play seconds are 0.1–0.2 s too long in
+Q2, and the 90% intervals still cover 90–92%. The log score is actually *better* in the last 2:00 (−2.16 vs −2.34) because
+those plays are more predictable (more incompletions, shorter gains).
+
+**Q: What would you do with more time or data?**
+A: (1) A clock-aware out-of-bounds rate (#89), since sideline throws stop the clock. (2) Propagate label
+uncertainty by resampling labels inside the fit, not just parameters. (3) Charted Prevent data, or tracking
+for more seasons. (4) Overtime (#79). (5) Re-solve the controller with Prevent cells at the ends of their
+posterior (#36).
+
+**Q: Why does the between-possession clock run 15–17 s fast?**
+A: The gap is largest for Q1/Q3 seeds and smallest for Q2/Q4. Parameter uncertainty (~1.9 s between-draw SD)
+can't explain it, so it's structural. The likeliest causes are the empirical play-calling policy, which has no
+clock or score inputs, and drives that are slightly too short.
+The between-play clock itself scores CRPS 2.9 s per snap and is calibrated (50% / 90% interval coverage of 0.50 / 0.90).
+
+**Q: How do you combine the penalty model with the kernel?**
+A: As stages. A pre-snap foul replaces the play, with zero live seconds. A live foul is drawn after the kernel's
+outcome, then accepted or declined by a rule: the non-offending team takes the better result
+by score, possession, first down, then yards. The kernel itself is fit on penalty-free plays.
+
+**Q: Why game-clustered bootstrap?**
+A: Plays within a game share teams, weather and game script, so they aren't independent. Resampling whole
+games gives honest intervals.
+
+**Q: What is CRPS?**
+A: The continuous ranked probability score: the expected absolute error of the predictive distribution
+minus half its spread. It's in the units of the target (seconds), and for a point forecast it reduces to the absolute error.
+
+**Q: Why NUTS rather than variational inference?**
+A: The model is small after weighting (a few tensors), so NUTS is affordable and gives exact-in-the-limit
+posteriors and convergence diagnostics (R̂, ESS, divergences). The posterior predictive matched MAP on
+held-out log score to within ±0.0006 nats.
+
+**Q: What's a "gauge freedom"?**
+A: A direction in parameter space that doesn't change the likelihood. For example, add a constant to every
+offense effect and subtract it from the intercept. Only the prior pins it down. It doesn't matter for
+predictions, because predictions depend only on the cell logits.
+
+**Q: How does this differ from EPA / win-probability models?**
+A: Those predict *values* of states (expected points, win probability) from situation. This predicts the
+*transition* between states as a function of the *calls*, which is what a game solver needs. Values come out
+afterwards by solving the MDP.
+
+---
+
+## 5. Weak spots, said first
+
+* Defense effects are weak and attenuated. The solver will see less difference between defenses than really exists.
+* Prevent cells are the least certain and are confounded with the end-of-half situation.
+* The offense-call labels partly use the outcome.
+* Credible intervals omit label uncertainty and misspecification (#77).
+* The between-possession clock runs fast. The play-calling policy in the benchmark ignores clock and score.
+* Not modelled: overtime, penalties on kicks and tries, blocked-kick returns.
+
+Framing that works: "Each of these is quantified on the poster, and the take-away tells the solver
+how to use the model safely: plan with posterior draws and restrict Prevent to where it was observed."
+
+---
+
+## 6. Glossary
+
+* **Soft label**: a probability vector over calls for one snap, instead of one hard label.
+* **Kernel**: the learned conditional distribution of the play outcome given the calls and field band.
+* **Rules engine**: deterministic code mapping a play outcome to the next game state.
+* **Bayesian ANOVA**: a regression on categorical factors and their interactions, with a learned
+  variance per block, so each block's importance is estimated from the data.
+* **Censoring at the goal line**: gains beyond the goal line are observed only as "TD"; the model
+  treats TD as the tail event of the yardage distribution.
+* **Fisher information**: the curvature of the log-likelihood. Its rank counts the directions the data can identify.
+* **Posterior contraction**: posterior SD / prior SD; small means the data were informative.
+* **Attenuation**: an estimated effect shrunk toward zero (here by label mixing).
+* **NUTS**: No-U-Turn Sampler, an adaptive Hamiltonian Monte Carlo method.
+* **R̂ / ESS**: convergence diagnostic (≈1 is good) / effective sample size.
+* **PIT**: probability integral transform; uniform if forecasts are calibrated.
+* **Nats**: log-score units using natural log. Here +0.01 nats/snap is about a 1% higher average probability on the observed outcome.
+
+---
+
+## 7. Source map
+
+| Claim | Source |
+|---|---|
+| Dataset snap/game counts, label-source composition | `reports/dataset/summary.md` |
+| Split, 2021 exclusion (+0.0099) | `docs/kernel.md` (Fitting) |
+| Kernel model, log scores, event rates, NUTS diagnostics | `docs/kernel.md`; `reports/kernel/*.json` |
+| Mixing matrix, recovery slopes, Fisher rank, contraction | `docs/kernel.md` (Identifiability); `reports/kernel/identifiability.json` |
+| Payoff matrix (3rd & 5) | `docs/kernel.md`; `reports/kernel/figures/payoff_third_and_5.png` |
+| Drive validation (2024) | `docs/kernel.md`; `reports/transition/drive_validation.json` |
+| Three-possession benchmark | `reports/regulation-benchmark/README.md` |
+| Feature studies | `docs/features.md`; `reports/{field-position,team-strength-strategies,stadium,weather}/` |
+| Label pipeline | `docs/core.md`; `docs/pass-depth.md`; `reports/playcall-imputation/results.md` |
+| Prevent definition, detector accuracy | `docs/prevent-definition.md`; `reports/prevent-detection/film-results.md`; issue #36 |
+| Field goals, punts, kickoffs | `src/football_transition/kicking/README.md`, `PUNT.md`; PR #104 |
+| Penalties | `src/football_transition/penalty/README.md`; `reports/penalty/` |
+| Clock | `reports/between-play-clock/results.md`; `reports/live-play-timing/results.md` |
+| Kneel/spike | `src/football_transition/transition/step.py` (PR #103) |
+| End-of-half calibration | `reports/end-of-half-calibration/` (PR #107) |
+| Prevent difficulty | `reports/prevent-difficulty/` (PR #106) |
+| Decision uncertainty | `reports/decision-uncertainty/` (TBD-C) |

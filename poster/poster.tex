@@ -1,0 +1,279 @@
+% Academic poster: the transition-function modeling behind an end-of-half NFL game-theory study.
+%
+% Build from this directory:
+%   tectonic poster.tex            (or: latexmk -xelatex poster.tex)
+% Poster figures:  uv sync --locked --group bayes && uv run python poster/figures/make_figures.py
+% Analysis figures come straight from reports/, so the poster cannot drift from the reports.
+% study-notes.md maps every number to its source.
+\documentclass[25pt, a0paper, landscape, margin=0mm, innermargin=16mm,
+  blockverticalspace=13mm, colspace=15mm, subcolspace=8mm]{tikzposter}
+
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, array, tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\setlist{leftmargin=1.05em, itemsep=0.25em, topsep=0.3em, parsep=0pt}
+\setlist[itemize]{label=\textcolor{turf}{\large$\blacktriangleright$}}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+\graphicspath{{figures/}{../reports/end-of-half-calibration/figures/}{../reports/end-of-half-calibration/}%
+  {../reports/prevent-difficulty/figures/}{../reports/prevent-difficulty/}%
+  {../reports/decision-uncertainty/figures/}{../reports/decision-uncertainty/}{../reports/kernel/figures/}}
+
+% ---------------- football-field palette ----------------
+\definecolor{ink}{HTML}{1B1F24}
+\definecolor{grassA}{HTML}{3F8A3A}   % mown stripe, light
+\definecolor{grassB}{HTML}{357A31}   % mown stripe, dark
+\definecolor{endzone}{HTML}{1C4A1E}  % title bar, block headers
+\definecolor{turf}{HTML}{2E6B30}
+\definecolor{chalk}{HTML}{FFFFFF}
+\definecolor{leather}{HTML}{7A4A2A}  % football brown, for call-outs
+\definecolor{lace}{HTML}{F4EDE4}
+\definecolor{easy}{HTML}{0072B2}
+\definecolor{hard}{HTML}{D55E00}
+\definecolor{prev}{HTML}{CC79A7}
+\definecolor{good}{HTML}{009E73}
+
+\definebackgroundstyle{Field}{
+  % mown stripes (the sheet is 24 stripes wide) with a chalk yard line on each stripe edge
+  \foreach \i in {0,...,23} {
+    \pgfmathsetmacro{\x}{\i/24}
+    \pgfmathsetmacro{\xx}{(\i+1)/24}
+    \ifodd\i \def\stripe{grassB}\else\def\stripe{grassA}\fi
+    \fill[\stripe] ($(bottomleft)!\x!(bottomleft-|topright)$) rectangle ($(topright)!1-\xx!(topright-|bottomleft)$);
+    \draw[chalk, opacity=0.45, line width=2.2mm] ($(bottomleft)!\x!(bottomleft-|topright)$) -- ($(topright)!1-\x!(topright-|bottomleft)$);
+  }
+}
+\definecolorstyle{Field}{
+  \colorlet{colorOne}{endzone}\colorlet{colorTwo}{white}\colorlet{colorThree}{leather}
+}{
+  \colorlet{backgroundcolor}{grassA}\colorlet{framecolor}{endzone}
+  \colorlet{titlefgcolor}{white}\colorlet{titlebgcolor}{endzone}
+  \colorlet{blocktitlebgcolor}{endzone}\colorlet{blocktitlefgcolor}{white}
+  \colorlet{blockbodybgcolor}{white}\colorlet{blockbodyfgcolor}{ink}
+  \colorlet{innerblocktitlebgcolor}{white}\colorlet{innerblocktitlefgcolor}{endzone}
+  \colorlet{innerblockbodybgcolor}{white}\colorlet{innerblockbodyfgcolor}{ink}
+  \colorlet{notefgcolor}{ink}\colorlet{notebgcolor}{white}\colorlet{noteframecolor}{leather}
+}
+\usetheme{Simple}
+\usecolorstyle{Field}
+\usebackgroundstyle{Field}
+\useblockstyle[titleleft, roundedcorners=6, linewidth=0pt, titleinnersep=9mm, bodyinnersep=10mm,
+  bodyverticalshift=3mm]{Default}
+\usetitlestyle[roundedcorners=0, linewidth=0pt, titletotopverticalspace=0mm,
+  titletoblockverticalspace=13mm, innersep=10mm]{Filled}
+
+% ---------------- helpers ----------------
+\newcommand{\hl}[1]{\textcolor{hard}{\textbf{#1}}}
+\newcommand{\ez}[1]{\textcolor{easy}{\textbf{#1}}}
+\newcommand{\pv}[1]{\textcolor{prev}{\textbf{#1}}}
+\newcommand{\gd}[1]{\textcolor{good}{\textbf{#1}}}
+\newcommand{\TBD}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\placeholder}[2]{\par\noindent\fcolorbox{red}{red!5}{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering\color{red}\textbf{#2}}}\par}
+\newcommand{\fig}[2][1]{\par\smallskip\noindent\includegraphics[width=#1\linewidth]{#2}\par\smallskip}
+\newcommand{\callout}[1]{\par\medskip\noindent\colorbox{lace}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+  \vspace{2mm}\leftskip=2mm\rightskip=2mm #1\vspace{2mm}}}\par\medskip}
+\newcommand{\bignum}[2]{\begin{minipage}[t]{0.32\linewidth}\centering
+  {\fontsize{64}{64}\selectfont\bfseries\color{hard}#1}\\[2mm]{\small #2}\end{minipage}}
+\renewcommand{\arraystretch}{1.12}
+
+% ---------------- title ----------------
+\title{\parbox{0.9\paperwidth}{\centering\fontsize{92}{104}\selectfont\bfseries
+  Learning the Play-by-Play Transition Function\\ for End-of-Half NFL Decisions}}
+\author{AUTHOR NAME \enspace\textbullet\enspace Course / Department \enspace\textbullet\enspace Institution}
+\institute{}
+\makeatletter
+\settitle{\centering\vbox{\vspace{8mm}{\color{white}\@title}\par\vspace{9mm}
+  {\LARGE\color{white!80!endzone}\@author}\par\vspace{6mm}
+  {\Large\color{lace}\faFootballBall\enspace What happens on the next snap if the offense calls $X$ and the defense calls $Y$?\enspace\faFootballBall}
+  \par\vspace{5mm}}}
+\makeatother
+
+\begin{document}
+\maketitle[width=\paperwidth, linewidth=0pt]
+
+\begin{columns}
+% =====================================================================================
+\column{0.2}
+% =====================================================================================
+\block{\faFlag\enspace The problem}{
+A Game Theory project solves for the best calls at the \textbf{end of Q2 and Q4}. It needs the MDP's
+transition function:
+\[
+  P\bigl(s_{t+1},\Delta t \,\big|\, s_t,\underbrace{o}_{\text{offense}},\underbrace{d}_{\text{defense}}\bigr)
+\]
+\vspace{-0.6em}
+\begin{itemize}
+  \item $o$: run, screen, short, deep
+  \item $d$: \pv{Prevent}, aggressive, man, zone
+  \item plus punt, FG, kneel, spike, timeout, tempo
+\end{itemize}
+\textbf{The solver needs}
+\begin{itemize}
+  \item every $(o,d)$ pair, even rare ones
+  \item calibrated tails: TDs, turnovers
+  \item the clock to the second
+  \item honest uncertainty, since optimisers exploit confident errors
+\end{itemize}
+\callout{\textbf{Design choice.} The learned part sees \emph{only} the calls and field position.
+Down, distance, score and clock act through \emph{which} calls are chosen and through the rules.}
+}
+
+\block{\faDatabase\enspace Data}{
+\begin{itemize}
+  \item \textbf{nflverse} 2021--25: \textbf{172{,}696} snaps, 1{,}424 games
+  \item \textbf{FTN} charts 2022--24; \textbf{Big Data Bowl} 2022 tracking + PFF
+  \item \textbf{NGS} coverage; owner \textbf{film} review (40 plays)
+\end{itemize}
+\textbf{Calls are never recorded.} Label sources:
+\fig{label_sources}
+Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
+}
+
+% =====================================================================================
+\column{0.2}
+% =====================================================================================
+\block{\faProjectDiagram\enspace One snap, decomposed}{
+\centering
+\begin{tikzpicture}[font=\small, node distance=9mm and 7mm,
+  box/.style={rounded corners=5pt, draw=#1, line width=2pt, fill=#1!9, align=center,
+              text width=0.40\linewidth, inner sep=4pt, minimum height=21mm},
+  arr/.style={-{Latex[length=5mm]}, line width=2pt, draw=ink!70}]
+  \node[box=endzone] (s) {\textbf{state} $s_t$\\calls $(o,d)$};
+  \node[box=easy, right=of s] (pre) {pre-snap\\foul?};
+  \node[box=hard, below=of pre] (k) {\textbf{scrimmage}\\\textbf{kernel}};
+  \node[box=easy, left=of k] (live) {live foul:\\accept/decline};
+  \node[box=easy, below=of live] (rules) {\textbf{rules engine}\\down, score};
+  \node[box=easy, right=of rules] (clk) {between-play\\clock};
+  \node[box=endzone, below=9mm of $(rules.south)!0.5!(clk.south)$, text width=0.86\linewidth, minimum height=14mm] (s1) {next state $s_{t+1}$ and runoff $\Delta t$};
+  \draw[arr] (s) -- (pre); \draw[arr] (pre) -- (k); \draw[arr] (k) -- (live);
+  \draw[arr] (live) -- (rules); \draw[arr] (rules) -- (clk); \draw[arr] (clk) -- (clk|-s1.north);
+\end{tikzpicture}
+\par\smallskip\raggedright
+\ez{Blue = ``easy''}: rules, or simple fits to lots of data.\\
+\hl{Orange = hard}: yards, given two unobserved calls.\\
+Kicks, tries, kneels and spikes replace the kernel.
+}
+
+\block{\faCheckCircle\enspace The ``easy'' parts work}{
+\textbf{Predicted (\textbullet) vs observed (\textopenbullet)}, held-out:
+\fig{easy_scorecard}
+\textbf{Between-play clock} runoff, CRPS (s):
+\fig{clock_crps}
+\begin{itemize}
+  \item Rules engine reproduces the next snap \textbf{99.5\%} of the time
+\end{itemize}
+}
+
+% =====================================================================================
+\column{0.2}
+% =====================================================================================
+\block{\faFilter\enspace Feature engineering}{
+\begin{itemize}
+  \item \textbf{Short/deep}: latent \emph{designed} depth of the first read
+  \item \textbf{Sacks}: QB event $<2.5$\,s $\Rightarrow$ short
+  \item \textbf{Defense}: PFF charts, else a pre-snap imputer (log loss 0.35 vs 0.96)
+\end{itemize}
+\textbf{Each candidate, same holdout:}
+\fig{feature_forest}
+\callout{Offense labels use realized depth, so its gain is partly \emph{by construction}.}
+}
+
+\block{\faFootballBall\enspace The hard part: yards}{
+\textbf{Hierarchical (Bayesian) ANOVA} on the logits of 5 mechanisms and 17 yardage bins:
+\[
+\eta_{odf}=\beta+A_o+B_d+(AB)_{od}+(AF)_{of}+C_f
+\]
+\vspace{-0.8em}
+\begin{itemize}
+  \item each block's spread is \emph{learned}: $A_o\!\sim\!\mathcal N(0,\sigma_A^2)$, $\sigma_A\!\sim\!\mathcal{HN}(1)$
+  \item \textbf{goal line = censoring}: $P(\text{TD})=P(\text{gain}\ge y)$
+  \item soft-label likelihood $\sum w_o w_d \log p$
+  \item NUTS: 4{,}000 draws, no divergences
+\end{itemize}
+\fig{goal_line_censoring}
+}
+
+\block{\faStopwatch\enspace End-of-half check}{
+The clock-free kernel, one snap ahead:
+\fig{end_of_half}
+\begin{itemize}
+  \item Last 2:00: \hl{2--4 pp too few incompletions}, both seasons
+  \item Q2 OOB under-predicted by 3 pp, so clock stops are missed (\#89)
+\end{itemize}
+}
+
+% =====================================================================================
+\column{0.2}
+% =====================================================================================
+\block{\faBalanceScale\enspace Bayes as conjecture \& criticism}{
+Priors and imputations are \textbf{guesses we expose to tests}, not beliefs we report.
+\par\smallskip
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\toprule
+\textbf{Conjecture} & \textbf{Test that could refute it} \\
+\midrule
+Calls + field position suffice & 2024 and 2025 holdouts; simulate real drives \\
+Effects shrink to main effects ($\mathcal{HN}(1)$) & prior predictive; refit $\sigma\in[0.25,2.5]$ \\
+TD = gain past the goal line & TD rate: 4.2\% pred.\ vs 4.0\% obs. \\
+Soft labels are calibrated & held-out charted weeks \\
+Imputation doesn't drive results & hard / charted-only / multiple imputation \\
+\bottomrule
+\end{tabularx}}
+\placeholder{95mm}{prior-sensitivity figure:\\data- vs prior- vs label-dominated}
+}
+
+\block{\faSearch\enspace Identifiability}{
+\textbf{Soft labels blur defense cells.} Simulated recovery of known effects:
+\fig{recovery_slopes}
+\begin{center}
+\bignum{779}{of 800 Fisher\\directions}\hfill
+\bignum{9.4}{cond.\ of label\\mixing $M$}\hfill
+\bignum{$\sim$30\%}{defense effects\\lost}
+\end{center}
+\begin{itemize}
+  \item 21 unidentified directions: long gains at the goal line, which are always TDs
+\end{itemize}
+}
+
+% =====================================================================================
+\column{0.2}
+% =====================================================================================
+\block{\faUserSecret\enspace Why \textcolor{prev}{Prevent} is hard}{
+\textbf{Rare.} Only 579 training snaps (0.8\%); \textbf{14 of 28} cells are empty:
+\fig{prevent_support}
+\textbf{Subjective.} Detector precision / recall:
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+film (40 plays) & \textbf{82\%} & \textbf{74\%}\\
+NGS 2021 & 23\% & 71\%\\
+PFF 2022 & 16\% & 63\%\\
+\end{tabular}
+\end{center}
+\textbf{Confounded.} Short passes, same field position:
+\fig{prevent_confounding}
+\begin{itemize}
+  \item Late-half offense alone adds \textbf{+6 pp} OOB
+  \item ``Prevent'' then shows \textbf{8 pp fewer} OOB and \textbf{8 pp more} incompletions. Coverage or offense? \emph{Not identifiable.}
+\end{itemize}
+}
+
+\block{\faChessKnight\enspace Uncertainty $\to$ decisions}{
+\placeholder{120mm}{decision-uncertainty figure}
+\TBD{headline}
+}
+
+\block{\faTrophy\enspace Take-aways}{
+\begin{itemize}
+  \item \ez{Rules + simple fits} cover most of the transition
+  \item Yards: \gd{calibrated}, but defense effects are \hl{weak}
+  \item Plan with \textbf{posterior draws}; keep \pv{Prevent} to its observed situations
+\end{itemize}
+}
+\end{columns}
+\end{document}
