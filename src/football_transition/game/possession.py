@@ -43,18 +43,7 @@ TEMPOS = ("hurry", "normal", "drain")
 NY, ND, NT = 99, 4, 4  # yardlines, downs, timeout counts 0..3
 AB = NT * NT
 GAME_TOLERANCE = 1e-6  # payoffs are float32 win probabilities; ties closer than this are ties
-KNEEL_RUNOFF = 40.0  # game-clock seconds the runoff after a kneel drains, conservatively
-
-
-def kneel_out_seconds(defense_timeouts, down: int = 1, at_dead_ball: bool = False) -> np.ndarray:
-    """Clock a team with the ball can surely run out by kneeling, given the defense's timeouts.
-
-    From a snap on ``down`` there are ``5 - down`` kneels with a runoff between each pair; at
-    the dead ball after a kneel, the runoff about to happen counts too. Each kneel takes
-    ``KNEEL_SECONDS``; each runoff drains ``KNEEL_RUNOFF`` seconds unless a timeout stops it.
-    """
-    runoffs = 4 - down + int(at_dead_ball)
-    return (5 - down) * KNEEL_SECONDS + KNEEL_RUNOFF * np.maximum(0, runoffs - np.asarray(defense_timeouts))
+KNEEL_SAFE_YARDLINE = 95  # four kneels of a yard each from here stay out of the end zone
 
 
 class Continuation:
@@ -66,9 +55,10 @@ class Continuation:
     Kick-return and kick-coverage scores (well under 1% of kicks) are scored by the
     leaf at a typical next start instead of by recursion.
 
-    A new possession that can be knelt out (``kneel_out_seconds``) is worth at least the
-    end-of-half value to the team with the ball. The leaf never reaches 0 or 1, so without
-    this floor a turnover on downs to a leader who can kneel looked better than playing on.
+    A new possession is worth at least what four kneels guarantee the team with the ball:
+    the chance they run out the clock times the end-of-half value (``kneel_out``). The leaf
+    never reaches 0 or 1, so without this floor a turnover on downs to a leader who can
+    kneel looked better than playing on.
     """
 
     def __init__(self, laws: PlanningLaws, leaf: Leaf, receives_second_half: bool):
@@ -77,9 +67,9 @@ class Continuation:
         self.t = np.arange(laws.horizon + 1)
         self._a = np.arange(NT)[:, None]
         self._b = np.arange(NT)[None, :]
-        # (t, A, B): the team with the ball can kneel out the half against the other's timeouts.
-        self._o_kneels = self.t[:, None, None] <= kneel_out_seconds(self._b)
-        self._opp_kneels = self.t[:, None, None] <= kneel_out_seconds(self._a)
+        kneel = self.kneel_out()  # (t, defense timeouts)
+        self._o_kneels = kneel[:, None, :]  # (t, A, B): O has the ball, B defends
+        self._opp_kneels = kneel[:, :, None]  # the opponent has the ball, A defends
         self.end = cache(self._end)
         self.opp_ball = cache(self._opp_ball)
         self.own_ball = cache(self._own_ball)
@@ -90,6 +80,26 @@ class Continuation:
         self.defense_touchdown = cache(self._defense_touchdown)
         self.ball_at = cache(self._ball_at)
         self.kick_choice = cache(self._kick_choice)
+
+    def kneel_out(self) -> np.ndarray:
+        """(t, defense timeouts): probability that four kneels from 1st down run out the clock.
+
+        The defense stops the first runoffs with its timeouts, called at once. The others
+        are drain-tempo runoffs from the planning laws. Each kneel takes ``KNEEL_SECONDS``.
+        """
+        T = len(self.t)
+        drained = np.zeros((T, 4))  # P(the unstopped runoffs drain at least s seconds)
+        reach = np.zeros((4, T))  # reach[n, s]: n runoffs drain >= s
+        reach[0, 0] = 1.0
+        for n in range(1, 4):
+            for s in range(T):
+                pmf = self.laws.runoff[("drain", clock_zone(self.q, s))]
+                r = np.arange(pmf.size)
+                reach[n, s] = pmf @ np.where(s - r <= 0, 1.0, reach[n - 1, np.clip(s - r, 0, T - 1)])
+        need = np.maximum(np.ceil(self.t - 4 * KNEEL_SECONDS), 0).astype(int)
+        for d in range(NT):
+            drained[:, d] = reach[max(0, 3 - d), need]
+        return drained
 
     # ------------------------------------------------------------ leaf states
 
@@ -112,7 +122,8 @@ class Continuation:
         t = self.t[:, None, None, None]
         wp = self.leaf(-margin, self.q, t, y, 1, np.minimum(10, y), self._b[None, None], self._a[None, None],
                        not self.receives)
-        value = np.minimum(1 - wp, np.where(self._opp_kneels[:, None], self.end(margin), 1.0))
+        floor = self._opp_kneels[:, None] * (1 - self.end(margin)) * (y <= KNEEL_SAFE_YARDLINE)
+        value = np.minimum(1 - wp, 1 - floor)
         value[0] = self.end(margin)
         return value
 
@@ -122,7 +133,7 @@ class Continuation:
         t = self.t[:, None, None, None]
         value = self.leaf(margin, self.q, t, y, 1, np.minimum(10, y), self._a[None, None], self._b[None, None],
                           self.receives)
-        value = np.maximum(value, np.where(self._o_kneels[:, None], self.end(margin), 0.0))
+        value = np.maximum(value, self._o_kneels[:, None] * self.end(margin) * (y <= KNEEL_SAFE_YARDLINE))
         value[0] = self.end(margin)
         return value
 
@@ -158,11 +169,11 @@ class Continuation:
         t = self.t[:, None, None]
         if own:
             value = self.leaf(margin, self.q, t, yardline, 1, 10, self._a[None], self._b[None], self.receives)
-            value = np.maximum(value, np.where(self._o_kneels, self.end(margin), 0.0))
+            value = np.maximum(value, self._o_kneels * self.end(margin) * (yardline <= KNEEL_SAFE_YARDLINE))
         else:
             value = 1 - self.leaf(-margin, self.q, t, yardline, 1, 10, self._b[None], self._a[None],
                                   not self.receives)
-            value = np.minimum(value, np.where(self._opp_kneels, self.end(margin), 1.0))
+            value = np.minimum(value, 1 - self._opp_kneels * (1 - self.end(margin)) * (yardline <= KNEEL_SAFE_YARDLINE))
         value = np.array(value, dtype=float)
         value[0] = self.end(margin)
         return value

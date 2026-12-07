@@ -30,26 +30,33 @@ from football_transition.core.rules import GameState
 from football_transition.kernel.sampler import KernelParameters
 from football_transition.transition.clock import TEMPOS, EmpiricalClockPolicy
 from football_transition.transition.empirical_policy import EmpiricalPolicy
-from football_transition.transition.step import Models
+from football_transition.transition.step import KNEEL_SECONDS, Models
 
 from .laws import PlanningLaws
 from .play import HalfContext, Side
-from .possession import ACTIONS, PossessionGame, Tables, kneel_out_seconds
+from .possession import ACTIONS, KNEEL_SAFE_YARDLINE, PossessionGame, Tables
 from .value import Leaf
 
 KINDS = ("lindsey", "possession")
+KNEEL_RUNOFF = 40.0  # game-clock seconds the runoff after a kneel drains, roughly
 
 
 def kneel_out(state: GameState, at_dead_ball: bool = False) -> bool:
     """The leading offense can run out the clock with kneels despite the defense's timeouts.
 
-    See ``kneel_out_seconds``. In Q2, a team that is not trailing also kneels in its own
-    territory with 30 s or less.
+    At a snap on ``down`` there are ``5 - down`` kneels with a runoff between each pair; at the
+    dead ball after a kneel, the runoff about to happen counts too. Each kneel takes
+    ``KNEEL_SECONDS`` and each runoff the defense cannot stop drains ``KNEEL_RUNOFF``. No team
+    kneels where the kneels could reach its own end zone. In Q2, a team that is not trailing
+    also kneels in its own territory with 30 s or less.
     """
     if state.quarter not in (2, 4):
         return False
     margin = state.offense_score - state.defense_score
-    drainable = kneel_out_seconds(state.defense_timeouts, state.down, at_dead_ball)
+    if state.yardline_100 > KNEEL_SAFE_YARDLINE:
+        return False
+    runoffs = 4 - state.down + int(at_dead_ball)
+    drainable = (5 - state.down) * KNEEL_SECONDS + KNEEL_RUNOFF * max(0, runoffs - state.defense_timeouts)
     if margin > 0 and state.seconds_remaining <= drainable:
         return True
     return state.quarter == 2 and margin >= 0 and state.seconds_remaining <= 30 and state.yardline_100 >= 60

@@ -137,10 +137,15 @@ def test_an_extra_down_never_hurts(solved):
 def test_a_leader_who_can_kneel_out_ends_the_half(planner):
     cont = planner.game(4, 0, False).cont
     # O trails by 3 with no timeouts: the opponent's ball is a loss, not the leaf's few percent.
-    assert (cont.opp_ball(-3)[1:, :, 0, :] == 0).all()
-    assert (cont.own_ball(3)[1:, :, :, 0] == 1).all()
+    assert cont.opp_ball(-3)[1:, :95, 0, :].max() < 1e-6
+    assert cont.own_ball(3)[1:, :95, :, 0].min() > 1 - 1e-6
     # Against three timeouts, kneels cannot outlast the clock and the leaf decides.
-    assert 0 < cont.opp_ball(-3)[HORIZON, 50, 3, 0] < 1
+    assert 0.01 < cont.opp_ball(-3)[HORIZON, 50, 3, 0] < 0.99
+    # Kneeling from the 1-yard line concedes a safety, so it is no floor there.
+    assert cont.own_ball(1)[4, 98, 0, 0] < 0.99
+    # Drain runoffs can fall short of the play clock: from 2:00, kneels are not a sure thing.
+    assert 0.5 < Planner(planner.params, planner.models, leaf, horizon=120).game(4, 0, False).cont.kneel_out()[
+        120, 0] < 1
 
 
 def test_leading_offense_kneels_out_the_clock(solved):
@@ -196,6 +201,8 @@ def test_kneel_rule():
     assert coach.clock(HalfContext(4), after, "offense", np.random.default_rng(0)) == ("drain", False)
     assert not kneel_out(GameState("A", "B", 70, down=1, offense_score=7, defense_score=3, quarter=4,
                                    seconds_remaining=100, defense_timeouts=3))
+    assert not kneel_out(GameState("A", "B", 98, down=1, yards_to_go=10, offense_score=7, defense_score=3,
+                                   quarter=4, seconds_remaining=4, defense_timeouts=0))  # a safety
 
 
 @pytest.mark.parametrize("margin", [-3, 0, 3])
