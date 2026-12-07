@@ -228,6 +228,84 @@ probabilities*, which are well-determined combinations.
 
 ---
 
+## 3b. Defending the Bayesian choices to a Popper / Deutsch critic
+
+Expect this line: *knowledge grows by conjecture and criticism, not by updating credences, so why are you
+"Bayesian", and what licenses your priors and imputations?*
+
+### Your stance, in one breath
+
+> "I'm not using Bayes as a theory of knowledge. The *explanation* is the structure: the rules engine, the goal
+> line as a cut-off on the yardage distribution, and the split into calls × field position. Those were conjectured from
+> how football works, not induced from data. Bayes is the bookkeeping I use to estimate the numbers inside that
+> explanation and to carry their uncertainty into the solver. Every prior and every imputation is an explicit
+> conjecture, and I tried to refute each one. Where the data are silent, I say so and mark those results as
+> prior-driven."
+
+### Why the structure is "hard to vary"
+
+* **TD = gain ≥ yards to the goal.** This follows from the rulebook. You can't tweak it to fit any data set. It also makes
+  a risky, checkable prediction: TD probability must rise smoothly, yard by yard, as the ball nears the goal line. The
+  2025 TD rate was 4.2% predicted vs 4.0% observed.
+* **The rules engine** is the NFL rulebook. It reproduces the next snap's state 99.5% of the time; the failures are
+  identifiable data issues, such as quarter rollovers.
+* **Calls × field position, and nothing else.** This is a strong, refutable claim: down, distance and clock add nothing
+  once the calls are known. It was exposed to criticism (drive simulations, the three-possession benchmark, the
+  end-of-half calibration) and it partly failed: end-of-half incompletions are under-predicted by 2–4 pp. That is
+  reported, not hidden.
+
+### Each prior as a conjecture, its content, and how it was criticised
+
+| Prior | What it actually claims | How it was tested |
+|---|---|---|
+| Block scales σ ~ HalfNormal(1) on the logit scale | One factor (e.g. the defense call) rarely multiplies the odds of an outcome by more than ~e² ≈ 7× | Prior predictive check; refits with σ ∈ {0.25, 0.5, 2.5}; TBD-D |
+| Base logits ~ Normal(0, 2.5) | Only that outcome rates are not absurd (standard weakly informative choice, Gelman et al. 2008) | Base Normal(0, 10) refit; TBD-D |
+| Random walk over field bands | Adjacent field bands behave alike (physical continuity) | Field position earns −0.131 nats held out; banding vs neighbours is visible in the cell intervals |
+| Conjugate pseudo-counts 20–30 | A cell needs ~20 snaps before its own data outweigh the league average | Refit at ×0.25 and ×4; TBD-D |
+| Soft call labels | A snap's call is a probability, from pre-snap evidence | Held-out charted games: log loss 0.35 vs 0.96; recovery simulation; hard / charted-only / multiple-imputation refits (TBD-D) |
+
+### Lines to have ready
+
+* **"Your priors are arbitrary."** Any estimator for an empty cell must import an assumption. Plugging in the
+  league average is also a prior, just a hidden one (complete pooling). Mine is stated, has a meaning ("factors rarely
+  move odds more than ~7×"), and I report what changes when I vary it.
+* **"Where the data are silent, your answer is just your prior."** Yes, and I mark exactly where: the 14 empty Prevent
+  cells, the 21 goal-line directions the Fisher analysis shows are unidentified, and the gauge freedoms of the ANOVA. A good
+  explanation says where it's ignorant. The take-away tells the solver not to exploit those cells.
+* **"Imputation invents data."** It doesn't invent outcomes. It assigns a probability to *which call* was made, using
+  only pre-snap evidence for the defense. The imputer is itself a conjecture, tested on held-out charted games under a
+  decision rule fixed in advance. Its downstream effect was also tested: it shrinks defense effects 20–50% (recovery
+  simulation), and the refits under alternative labelings show which results move (TBD-D).
+* **"Prediction isn't explanation."** Agreed. Held-out prediction is how I *criticise* the model, not what justifies
+  it. Where the poster would need a causal explanation (does Prevent *cause* fewer out-of-bounds?), I show it is *not
+  identifiable* from these data. The end-of-half offense and the coverage are confounded.
+* **"Isn't shrinkage just smoothing your bias in?"** The amount of shrinkage is estimated, not chosen: each block's scale
+  is a parameter. With known calls, the method recovers true effects (slope 0.93–1.01), which is a test it could have failed.
+* **"Credible intervals presuppose your prior."** The posterior intervals do. The held-out comparisons don't: those are
+  game-clustered bootstrap confidence intervals, with no prior involved. I use each for its own job.
+* **"What would refute your model?"** Concrete things, and some happened:
+  * drive outcomes outside posterior bands (they weren't, except turnover on downs, which is a policy issue);
+  * clock between possessions (it fails: 15–17 s fast);
+  * end-of-half incompletions (they fail: 2–4 pp low);
+  * Prevent's defensive effect (unidentifiable).
+* **"So how does your knowledge grow?"** By error correction, and the repo history shows it:
+  * 2021 was dropped once its labels proved inconsistent.
+  * The Prevent detector was rewritten after film showed 4-man rushes count.
+  * The benchmark's mislabelled punt returns were caught by review and fixed.
+  * The kickoff rules were updated for 2025.
+
+### Bayes vocabulary, plainly
+
+* **Prior**: the assumption about a parameter before seeing this data set; here, how large effects can plausibly be.
+* **Likelihood**: how probable the observed plays are under given parameters. Here it's the soft-label weighted log probability.
+* **Posterior**: the parameters consistent with both. NUTS draws 4,000 samples from it.
+* **Posterior predictive**: the distribution of new plays, averaging over parameter uncertainty. That's what the
+  held-out log score evaluates.
+* **Partial pooling**: each cell's estimate is a data-weighted compromise between its own data and the main effects. Cells with
+  lots of data barely move, and empty cells fall back entirely on the main effects.
+
+---
+
 ## 4. Anticipated questions and answers
 
 **Q: Why not just use down and distance as features? Surely 3rd-and-1 plays differ.**

@@ -12,14 +12,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
@@ -307,7 +306,7 @@ def payoff_heatmap() -> None:
     cells = load("reports/kernel/evaluation.json")["third_and_5_conversion"]
     med = np.array([[cells[f"{o}/{d}"][1] for d in DEFENSE] for o in OFFENSE])
     fig, ax = plt.subplots(figsize=(COL_W * 0.85, 4.4))
-    im = ax.imshow(med, cmap="Greens", vmin=0.30, vmax=0.60)
+    ax.imshow(med, cmap="Greens", vmin=0.30, vmax=0.60)
     for i, o in enumerate(OFFENSE):
         for j, d in enumerate(DEFENSE):
             lo, m, hi = cells[f"{o}/{d}"]
