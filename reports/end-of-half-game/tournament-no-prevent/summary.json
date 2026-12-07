@@ -1,0 +1,44 @@
+{
+ "season": 2024,
+ "scenarios_per_quarter": 150,
+ "reps": 2,
+ "solver_defense_calls": "no Prevent",
+ "seed": 2026,
+ "scenario_pool": {
+  "2": 240,
+  "4": 193
+ },
+ "status": {
+  "complete": 1200
+ },
+ "results": [
+  {
+   "pair": "possession|empirical",
+   "x": "possession",
+   "y": "empirical",
+   "quarter": 2,
+   "scenarios": 150,
+   "games": 600,
+   "x_score": 0.5418209292326137,
+   "ci95": [
+    0.5325300681335212,
+    0.5513691051631021
+   ],
+   "dropped_games": 0
+  },
+  {
+   "pair": "possession|empirical",
+   "x": "possession",
+   "y": "empirical",
+   "quarter": 4,
+   "scenarios": 150,
+   "games": 600,
+   "x_score": 0.595,
+   "ci95": [
+    0.5683125,
+    0.6233541666666665
+   ],
+   "dropped_games": 0
+  }
+ ]
+}

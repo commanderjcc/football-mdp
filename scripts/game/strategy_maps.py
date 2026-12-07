@@ -93,20 +93,21 @@ def kneel_map(planner: Planner, margin: int, receives: bool, a: int, b: int) -> 
 def try_map(planner: Planner, margins: range) -> dict:
     cont = planner.game(4, 0, False).cont
     clocks = list(range(0, 121, 5))
-    two = []
+    gain = []
     for m in margins:
         v = cont.try_values(m)
-        two.append([bool(v["two_point"][t, 2, 2] > v["extra_point"][t, 2, 2] + 1e-9) for t in clocks])
-    return {"margin_before_touchdown": list(margins), "clock": clocks, "timeouts": [2, 2], "two_point": two,
-            "rates": planner.models.try_probabilities}
+        gain.append([round(float(v["two_point"][t, 2, 2] - v["extra_point"][t, 2, 2]), 5) for t in clocks])
+    return {"margin_before_touchdown": list(margins), "clock": clocks, "timeouts": [2, 2],
+            "two_point_gain": gain, "rates": planner.models.try_probabilities}
 
 
 def onside_map(planner: Planner, margins: range) -> dict:
     cont = planner.game(4, 0, False).cont
     clocks = list(range(5, 121, 5))
-    choice = [[bool(cont.kick_choice(m)[t, a, 3]) for t in clocks] for m in margins for a in (0, 3)]
+    gain = [[round(float(cont._kick_value(m, "onside")[t, a, 3] - cont._kick_value(m, "standard")[t, a, 3]), 5)
+             for t in clocks] for m in margins for a in (0, 3)]
     return {"margin": list(margins), "kicking_timeouts": [0, 3], "receiving_timeouts": 3, "clock": clocks,
-            "onside": choice}
+            "onside_gain": gain}
 
 
 def behaviour(games: Path) -> dict:

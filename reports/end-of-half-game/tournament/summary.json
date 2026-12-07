@@ -1,0 +1,100 @@
+{
+ "season": 2024,
+ "scenarios_per_quarter": 100,
+ "reps": 4,
+ "solver_defense_calls": "all four",
+ "seed": 2026,
+ "scenario_pool": {
+  "2": 240,
+  "4": 193
+ },
+ "status": {
+  "complete": 4800
+ },
+ "results": [
+  {
+   "pair": "lindsey|empirical",
+   "x": "lindsey",
+   "y": "empirical",
+   "quarter": 2,
+   "scenarios": 100,
+   "games": 800,
+   "x_score": 0.5198572085119062,
+   "ci95": [
+    0.512721690670715,
+    0.5269875289908306
+   ],
+   "dropped_games": 0
+  },
+  {
+   "pair": "lindsey|empirical",
+   "x": "lindsey",
+   "y": "empirical",
+   "quarter": 4,
+   "scenarios": 100,
+   "games": 800,
+   "x_score": 0.55375,
+   "ci95": [
+    0.531875,
+    0.575
+   ],
+   "dropped_games": 0
+  },
+  {
+   "pair": "possession|empirical",
+   "x": "possession",
+   "y": "empirical",
+   "quarter": 2,
+   "scenarios": 100,
+   "games": 800,
+   "x_score": 0.5404905347107313,
+   "ci95": [
+    0.5330693325268391,
+    0.5487488069237547
+   ],
+   "dropped_games": 0
+  },
+  {
+   "pair": "possession|empirical",
+   "x": "possession",
+   "y": "empirical",
+   "quarter": 4,
+   "scenarios": 100,
+   "games": 800,
+   "x_score": 0.565625,
+   "ci95": [
+    0.5449843750000001,
+    0.5875
+   ],
+   "dropped_games": 0
+  },
+  {
+   "pair": "possession|lindsey",
+   "x": "possession",
+   "y": "lindsey",
+   "quarter": 2,
+   "scenarios": 100,
+   "games": 800,
+   "x_score": 0.5167604098504848,
+   "ci95": [
+    0.5092716398845697,
+    0.5240173773160094
+   ],
+   "dropped_games": 0
+  },
+  {
+   "pair": "possession|lindsey",
+   "x": "possession",
+   "y": "lindsey",
+   "quarter": 4,
+   "scenarios": 100,
+   "games": 800,
+   "x_score": 0.50625,
+   "ci95": [
+    0.486875,
+    0.52625
+   ],
+   "dropped_games": 0
+  }
+ ]
+}
