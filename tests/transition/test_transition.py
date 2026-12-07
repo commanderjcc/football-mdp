@@ -218,11 +218,87 @@ def test_kneel_at_own_goal_line_is_safety(start, models):
 def test_kneel_spike_and_clock(models):
     rng = np.random.default_rng(5)
     kneel = step(scrimmage(70.0), "kneel", "balanced_zone", rng, kernel=None, models=models)
-    assert kneel.state.yardline_100 == 71.0 and kneel.state.clock_restart == "running"
+    assert (kneel.state.offense, kneel.state.down, kneel.state.yards_to_go) == ("A", 2, 11.0)
+    assert (kneel.state.yardline_100, kneel.state.clock_restart) == (71.0, "running")
+    assert kneel.elapsed_seconds == 0.75 and kneel.state.seconds_remaining == 899.25
     spike = step(scrimmage(70.0), "spike", "balanced_zone", rng, kernel=None, models=models)
-    assert spike.state.down == 2 and spike.state.clock_restart == "snap" and spike.elapsed_seconds == 1.0
+    assert (spike.state.offense, spike.state.down, spike.state.yards_to_go) == ("A", 2, 10.0)
+    assert (spike.state.yardline_100, spike.state.clock_restart) == (70.0, "snap")
+    assert spike.elapsed_seconds == 0.567 and spike.state.seconds_remaining == pytest.approx(899.433)
     ran = models.clock.advance(replace(kneel.state, seconds_remaining=20.0), ClockDecision("drain"), rng)
     assert ran.state.phase == "period_end" and ran.state.resume_phase == "scrimmage"
+
+
+@pytest.mark.parametrize(("action", "receiver_yardline"), [("kneel", 29.0), ("spike", 30.0)])
+def test_kneel_and_spike_turn_over_on_fourth_down(models, action, receiver_yardline):
+    state = scrimmage(70.0, down=4, seconds_remaining=0.5)
+    result = step(state, action, "", np.random.default_rng(1), kernel=None, models=models)
+    assert result.elapsed_seconds == 0.5 and result.state.seconds_remaining == 0.0
+    assert (result.state.phase, result.state.resume_phase, result.state.clock_restart) == (
+        "period_end", "scrimmage", "snap",
+    )
+    assert (result.state.offense, result.state.down, result.state.yardline_100) == ("B", 1, receiver_yardline)
+
+
+@pytest.mark.parametrize("down", [1, 2, 3])
+@pytest.mark.parametrize("made", [True, False])
+def test_early_field_goal(models, monkeypatch, down, made):
+    def predict(model, distance, *, quarter, quarter_seconds_remaining, game_date):
+        assert (distance, quarter, quarter_seconds_remaining, game_date) == (48.0, 2, 10.0, models.game_date)
+        return float(made)
+
+    monkeypatch.setattr(type(models.field_goal), "predict_proba", predict)
+    state = scrimmage(30.0, down=down, quarter=2, seconds_remaining=10.0)
+    result = step(state, "field_goal", "", np.random.default_rng(1), kernel=None, models=models)
+    assert result.elapsed_seconds == 4.0 and result.state.seconds_remaining == 6.0
+    assert (result.state.down, result.state.clock_restart) == (1, "snap")
+    if made:
+        assert (result.state.offense, result.state.phase, result.state.offense_score) == ("A", "kickoff", 3)
+    else:
+        assert (result.state.offense, result.state.phase, result.state.yardline_100) == ("B", "scrimmage", 63.0)
+
+
+@pytest.mark.parametrize(("caller", "offense_left", "defense_left"), [("offense", 1, 2), ("defense", 2, 1)])
+@pytest.mark.parametrize(("restart", "elapsed"), [("running", 2.0), ("ready", 2.0), ("snap", 0.0)])
+def test_explicit_timeout(models, monkeypatch, caller, offense_left, defense_left, restart, elapsed):
+    monkeypatch.setattr(BetweenPlayClock, "delay_table", lambda *_: np.full(100, 2.0))
+    state = scrimmage(35.0, down=3, yards_to_go=4.0, quarter=4, seconds_remaining=30.0,
+                      clock_restart=restart, offense_timeouts=2, defense_timeouts=2)
+    result = step(state, f"timeout_{caller}", "", np.random.default_rng(1), kernel=None, models=models)
+    assert result.info["event"] == "timeout" and result.info["timeout"] == caller
+    assert result.elapsed_seconds == 0.0 and result.info["runoff_seconds"] == elapsed
+    assert result.state == replace(state, clock_restart="snap", seconds_remaining=30.0 - elapsed,
+                                   offense_timeouts=offense_left, defense_timeouts=defense_left)
+
+
+def test_explicit_timeout_requires_an_available_timeout(models):
+    state = scrimmage(offense_timeouts=0)
+    with pytest.raises(ValueError, match="offense has no timeouts left"):
+        step(state, "timeout_offense", "", np.random.default_rng(1), kernel=None, models=models)
+
+
+def test_drive_directs_timeout_choices_to_clock_policy(models):
+    with pytest.raises(ValueError, match="Choose drive timeouts through clock_policy"):
+        simulate_drive(scrimmage(), lambda *_: ("timeout_defense", ""), np.random.default_rng(1),
+                       kernel=None, models=models)
+
+
+@pytest.mark.parametrize("rules", ["traditional", "dynamic_2024"])
+@pytest.mark.parametrize(("possession", "team", "yardline"), [("kicking", "A", 54), ("receiving", "B", 46)])
+def test_onside_kick(models, monkeypatch, rules, possession, team, yardline):
+    def sample(*, rng, quarter_seconds_remaining, kick_type, rules, kick_from_own_yard, game_date):
+        assert (kick_type, rules, kick_from_own_yard, game_date) == ("onside", expected_rules, 35.0, models.game_date)
+        assert quarter_seconds_remaining == 15
+        return KickoffTransition(KickoffEndpoint("possession", possession, yardline), 3, 12, False)
+
+    expected_rules = rules
+    monkeypatch.setattr(models.kickoff, "sample_transition", sample)
+    state = GameState("A", "B", 65.0, phase="kickoff", quarter=4, seconds_remaining=15.0, defense_score=7)
+    result = step(state, "onside_kick", "", np.random.default_rng(1),
+                  kernel=None, models=replace(models, kickoff_rules=rules))
+    assert (result.state.phase, result.state.offense, result.state.down) == ("scrimmage", team, 1)
+    assert result.state.yardline_100 == yardline and result.state.clock_restart == "snap"
+    assert result.elapsed_seconds == 3 and result.state.seconds_remaining == 12
 
 
 @needs_data

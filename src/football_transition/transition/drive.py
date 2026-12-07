@@ -11,7 +11,7 @@ from football_transition.core.rules import GameState, advance_period
 
 from .clock import ClockDecision, EmpiricalClockPolicy
 from .kernel import ScrimmageKernel
-from .step import Models, step
+from .step import TIMEOUT_ACTIONS, Models, step
 
 # Mean call allocations (p_*) over data/dataset/scrimmage.parquet, 2021–2025.
 OFFENSE_CALL_FREQUENCY = {"run": 0.403, "screen": 0.045, "short": 0.361, "deep": 0.191}
@@ -100,6 +100,8 @@ def simulate_drive(
     live = runoff_total = 0.0
     for plays in range(1, max_plays + 1):
         action, defense_call = policy(state, rng)
+        if action in TIMEOUT_ACTIONS:
+            raise ValueError("Choose drive timeouts through clock_policy")
         result = step(state, action, defense_call, rng, kernel=kernel, models=models)
         after = result.state
         live += result.elapsed_seconds

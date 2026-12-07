@@ -1,8 +1,8 @@
 """One composed transition: action + defensive call + state -> next dead-ball state.
 
 ``step`` returns the next ``GameState`` after the play's *live* game-clock
-time. Time between the dead ball and the next snap belongs to the separate
-clock model, ``clock.BetweenPlayClock`` (``Models.clock``).
+time. An explicit timeout action delegates between-play time to
+``clock.BetweenPlayClock`` (``Models.clock``).
 
 Composition notes and known approximations:
 
@@ -33,7 +33,7 @@ from football_transition.kicking import FieldGoalModel, KickoffModel, PuntModel
 from football_transition.mdp_optimized.weather.nflverse_game_weather import GameWeather
 from football_transition.penalty import PenaltyModel, PresnapFoul, resolve_snap
 
-from .clock import BetweenPlayClock
+from .clock import BetweenPlayClock, Caller, ClockDecision
 from .kernel import ScrimmageKernel, legal_outcome
 from .special_teams import (
     KICK_TIMING_FALLBACK_SECONDS,
@@ -46,13 +46,17 @@ from .tries import TryModel
 
 PLAY_CALLS = ("run", "screen", "short", "deep")
 SCRIMMAGE_ACTIONS = (*PLAY_CALLS, "punt", "field_goal", "kneel", "spike")
+TIMEOUT_ACTIONS: dict[str, Caller] = {"timeout_offense": "offense", "timeout_defense": "defense"}
 TRY_ACTIONS = ("extra_point", "two_point")
 KICKOFF_ACTIONS = ("kickoff", "onside_kick")
 PENALTY_CALL = {"run": "run", "screen": "screen", "short": "short_pass", "deep": "long_pass"}
 RULES_ACTION = {"run": "run", "screen": "dropback", "short": "dropback", "deep": "dropback",
                 "two_point": "two_point_pass", "onside_kick": "kickoff"}
-KNEEL_SECONDS = 1.0  # snap to dead ball; the clock keeps running afterwards
-SPIKE_SECONDS = 1.0  # snap to dead ball; incomplete stops the clock
+# Modal clean kneel gain in 2021–24 regular-season regulation PBP (1,417 of 1,643).
+KNEEL_GAIN = -1.0
+# Median clean snap-to-dead-ball timestamps from 2022–24 (2021 lacks end timestamps).
+KNEEL_SECONDS = 0.75  # 1,007 timed kneels
+SPIKE_SECONDS = 0.567  # 168 timed spikes
 
 
 @dataclass
@@ -142,8 +146,21 @@ def step(
     models: Models,
     offense_is_home: bool | None = None,
 ) -> StepResult:
-    """Sample one transition. ``defense_call`` only matters for scrimmage play calls."""
+    """Sample a play or explicitly call ``timeout_offense`` or ``timeout_defense``.
+
+    Choose a timeout from a scrimmage dead-ball state before advancing to the
+    next snap. It uses no down or live time. ``info['runoff_seconds']`` gives
+    the clock time before the timeout, and ``info['timeout']`` names its caller.
+    The state tracks the counts per half. Tracking prior timeouts in the same
+    dead-ball interval belongs to the caller.
+    """
     if state.phase == "scrimmage":
+        if action in TIMEOUT_ACTIONS:
+            clock = models.clock.advance(state, ClockDecision(timeout=TIMEOUT_ACTIONS[action]), rng)
+            return StepResult(clock.state, 0.0, {
+                "event": clock.info["clock_event"], "foul": None,
+                "timeout": clock.info["timeout"], "runoff_seconds": clock.runoff_seconds,
+            })
         if action in PLAY_CALLS:
             return _scrimmage_play(state, action, defense_call, rng, kernel, models, offense_is_home)
         if action == "punt":
@@ -160,7 +177,7 @@ def step(
             outcome, seconds = field_goal_outcome(state, bool(rng.random() < p))
             return _apply(state, action, outcome, seconds, make_probability=p)
         if action == "kneel":
-            return _apply(state, action, legal_outcome(state, "normal", -1.0),
+            return _apply(state, action, legal_outcome(state, "normal", KNEEL_GAIN),
                           min(KNEEL_SECONDS, state.seconds_remaining))
         if action == "spike":
             return _apply(state, action, TransitionOutcome("incomplete", 0.0),
