@@ -40,7 +40,9 @@ def empirical_drives(raw_root: Path, season: int) -> pd.DataFrame:
     pbp = pd.read_parquet(raw_root / f"play_by_play_{season}.parquet")
     # nflverse splits a possession when the kicking team recovers a muff or
     # return fumble. Join those segments to match simulate_drive's boundary.
-    snaps = pbp[pbp.posteam.notna() & pbp.play_type.isin(SNAPS)].sort_values(["game_id", "order_sequence"])
+    # Tries have no down and must not end a drive (as in possession_paths).
+    snaps = pbp[pbp.posteam.notna() & pbp.play_type.isin(SNAPS) & pbp.down.isin([1, 2, 3, 4])]
+    snaps = snaps.sort_values(["game_id", "order_sequence"])
     groups = snaps.groupby(["game_id", "fixed_drive"], sort=False)
     starts, ends = groups.head(1), groups.tail(1)
     segments = starts.set_index(["game_id", "fixed_drive"])[["posteam", "drive_start_transition",

@@ -26,6 +26,9 @@ def test_empirical_drives_join_kicking_team_recovery(monkeypatch):
                   "drive_start_transition": "KICKOFF", "fixed_drive_result": "Punt", "drive_play_count": 1},
         common | {"fixed_drive": 4, "order_sequence": 6, "posteam": "B", "play_type": "punt",
                   "drive_start_transition": "MUFFED_PUNT", "fixed_drive_result": "Touchdown", "drive_play_count": 1},
+        # nflverse can file the try after a punt-return score under the punting drive.
+        common | {"fixed_drive": 4, "order_sequence": 7, "posteam": "A", "play_type": "pass", "down": None,
+                  "drive_start_transition": "MUFFED_PUNT", "fixed_drive_result": "Touchdown", "drive_play_count": 1},
     ]
     monkeypatch.setattr(pd, "read_parquet", lambda _: pd.DataFrame(rows))
     drives = module.empirical_drives(Path("unused"), 2024)
