@@ -1,5 +1,6 @@
 from collections import Counter
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -121,6 +122,19 @@ def test_kickoff_adapter_round_trips(models):
                           kickoff_outcome(GameState("A", "B", 65.0, phase="kickoff"), touchback)[0],
                           elapsed_seconds=0)
     assert (after.offense, after.yardline_100, after.phase) == ("B", 70, "scrimmage")
+
+
+def test_step_selects_kickoff_rules_by_game_date(models, monkeypatch):
+    def sample_transition(*, rules, **kwargs):
+        spot = {"dynamic_2024": 70, "dynamic_2025": 65}[rules]
+        return KickoffTransition(KickoffEndpoint("touchback", "receiving", spot), 0, 900, False)
+
+    monkeypatch.setattr(models.kickoff, "sample_transition", sample_transition)
+    state = GameState("A", "B", 65.0, phase="kickoff")
+    rng = np.random.default_rng(0)
+    for day, spot in ((date(2025, 2, 9), 70), (date(2025, 9, 4), 65)):
+        result = step(state, "kickoff", None, rng, kernel=None, models=replace(models, game_date=day))
+        assert (result.state.offense, result.state.yardline_100) == ("B", spot)
 
 
 @pytest.mark.parametrize(("yardline", "receiver_yardline"), [(30.0, 63.0), (10.0, 80.0), (13.0, 80.0), (14.0, 79.0)])

@@ -10,6 +10,7 @@ import json
 import multiprocessing as mp
 from collections import Counter
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +22,7 @@ from validate_drives import start_state
 from football_transition.core.dataset import DEFENSE, OFFENSE
 from football_transition.kernel.sampler import ScrimmageKernel
 from football_transition.kicking.kickoff import support
-from football_transition.kicking.train_kickoff import evaluate, fit, prepare_kickoffs
+from football_transition.kicking.train_kickoff import CALIBRATION_LAST_WEEK, evaluate, fit, prepare_kickoffs
 from football_transition.transition import Models, step
 from football_transition.transition.empirical_policy import FOURTH, EmpiricalPolicy, _dist, _field
 from football_transition.transition.tries import TryModel, count_tries
@@ -235,7 +236,10 @@ def _simulate_job(job):
     rng = np.random.default_rng([w["seed"], 2, draw, batch])
     flags, out = Counter(), []
     for seed in w["seeds"]:
-        path, f = simulate_path(seed["state"], seed["observed"].receiver, w["policy"], kernel, w["models"], rng,
+        models = w["models"]
+        if w["game_dates"]:
+            models = replace(models, game_date=w["game_dates"][seed["game_id"]])
+        path, f = simulate_path(seed["state"], seed["observed"].receiver, w["policy"], kernel, models, rng,
                                 seed_after_kickoff=seed["after_kickoff"])
         flags.update(f)
         out.append(features(path))
@@ -252,7 +256,7 @@ def main():
     parser.add_argument("--fit-seasons", type=int, nargs="+", default=[2021, 2022, 2023],
                         help="seasons for the policy and try refits (must precede --season)")
     parser.add_argument("--seed-mode", choices=("kickoff", "first_snap"), default="kickoff",
-                        help="simulate the kick (2021-24 kickoff rules) or start at the receiving team's first snap")
+                        help="simulate the kick (2025 uses weeks 10–18) or start at the receiving team's first snap")
     parser.add_argument("--draws", type=int, default=8)
     parser.add_argument("--batches", type=int, default=3)
     parser.add_argument("--workers", type=int, default=4)
@@ -264,14 +268,31 @@ def main():
     if max(fit_seasons) >= args.season:
         parser.error("fit seasons must precede the evaluation season")
     seasons = (*fit_seasons, args.season)
-    raw = {s: pd.read_parquet(args.raw_root / f"play_by_play_{s}.parquet") for s in seasons}
-    evaluation = raw[args.season]
+    evaluation = pd.read_parquet(args.raw_root / f"play_by_play_{args.season}.parquet")
+    calibrated_2025 = args.season == 2025 and args.seed_mode == "kickoff"
+    kickoff_calibration = Path("src/football_transition/kicking/kickoff_2025_model.json")
+    game_dates = {}
+    # Previous runs used a post-fit prediction date with explicit 2024 rules.
+    models = Models.load(kickoff_rules=None if calibrated_2025 else "dynamic_2024")
+    if calibrated_2025:
+        evaluation = evaluation[evaluation.season_type.eq("REG") & evaluation.week.gt(CALIBRATION_LAST_WEEK)]
+        game_dates = {r.game_id: date.fromisoformat(str(r.game_date)[:10])
+                      for r in evaluation[["game_id", "game_date"]].drop_duplicates().itertuples(index=False)}
+        calibration = json.loads(kickoff_calibration.read_text())
+        if not game_dates or min(game_dates.values()) <= date.fromisoformat(calibration["fit_through"]):
+            parser.error("2025 kickoff evaluation must follow the packaged kickoff calibration")
 
-    if args.season > 2024 and args.seed_mode == "kickoff":
-        parser.error("the kickoff model supports 2021-24 rules only; use --seed-mode first_snap")
-    if args.season <= 2024:
+    if args.season > 2025 and args.seed_mode == "kickoff":
+        parser.error("this benchmark supports kickoff seeding through the 2025 season")
+    if calibrated_2025:
+        test, _ = prepare_kickoffs(evaluation)
+        kickoff_result = {key: calibration[key] for key in ("fit_weeks", "fit_through", "fit_games")}
+        kickoff_result["evaluation"] = evaluate(models.kickoff, test)
+    elif args.season <= 2024:
         # Kickoff endpoint model: developmental split already used in the kickoff study.
-        frames = [prepare_kickoffs(raw[s])[0] for s in seasons]
+        frames = [prepare_kickoffs(pd.read_parquet(args.raw_root / f"play_by_play_{s}.parquet"))[0]
+                  for s in fit_seasons]
+        frames.append(prepare_kickoffs(evaluation)[0])
         kickoff = pd.concat(frames, ignore_index=True)
         train = kickoff[(kickoff.season < args.season) | (kickoff.week <= 9)]
         test = kickoff[(kickoff.season == args.season) & (kickoff.week >= 10)]
@@ -282,6 +303,7 @@ def main():
                           "events": {kind: {"n": len(g), "events": dict(Counter(support(r.rules)[r.label].event
                                      for r in g.itertuples()))} for kind, g in test.groupby("kind")}}
     else:
+        # Keep the published first-snap baseline's metadata. This mode uses the pre-2025 kickoff model.
         kickoff_result = {"skipped": "2025 kickoff rules (touchback at the 35) are outside the kickoff model's support"}
 
     counts = count_tries(args.raw_root, fit_seasons)
@@ -295,7 +317,6 @@ def main():
 
     policy = EmpiricalPolicy.from_files(args.dataset, args.raw_root, fit_seasons)
     kernel = ScrimmageKernel.load(args.kernel_dir)
-    models = Models.load()
     models.tries = tries
     models.try_probabilities = tries.probabilities()
     draw_ids = [int(i) for i in np.random.default_rng(args.seed).choice(kernel.n_draws, size=args.draws, replace=False)]
@@ -304,7 +325,7 @@ def main():
     seeds, excluded = kickoff_cohort(evaluation, args.seed_mode)
     if not seeds:
         raise SystemExit("no eligible kickoff seeds; the path comparison cannot run")
-    _WORKER.update(kernel=kernel, policy=policy, models=models, seeds=seeds, seed=args.seed)
+    _WORKER.update(kernel=kernel, policy=policy, models=models, seeds=seeds, seed=args.seed, game_dates=game_dates)
     jobs = [(d, b) for d in draw_ids for b in range(args.batches)]
     with mp.get_context("fork").Pool(args.workers) as pool:
         finished = sorted(pool.map(_simulate_job, jobs), key=lambda x: (draw_ids.index(x[0]), x[1]))
@@ -337,6 +358,9 @@ def main():
                   args.dataset, args.kernel_dir / "cells.npz", args.kernel_dir / "conjugate.npz",
                   *(Path("src/football_transition") / p for p in ["penalty/penalty_model.json", "kicking/punt_model.json",
                     "kicking/kickoff_model.json", "kicking/model.json", "transition/between_play_clock.json"]) ]}}
+    if calibrated_2025:
+        output["evaluation_weeks"] = sorted(int(week) for week in evaluation.week.unique())
+        output["inputs_sha256"][kickoff_calibration.name] = sha(kickoff_calibration)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, indent=2, default=float) + "\n")
     print(f"Wrote {args.output}; {len(seeds)} kickoff seeds; {len(jobs)} simulated batches")
