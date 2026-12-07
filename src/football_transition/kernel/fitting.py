@@ -17,9 +17,11 @@ from .model import model
 jax.config.update("jax_enable_x64", True)
 
 
-def map_fit(counts: dict[str, jnp.ndarray], variant: str = "full", seed: int = 0, maxiter: int = 5000):
+def map_fit(counts: dict[str, jnp.ndarray], variant: str = "full", seed: int = 0, maxiter: int = 5000,
+            *, block_scale: float = 1.0, base_scale: float = 2.5):
     """Posterior mode in the unconstrained space. Returns (constrained sites dict, info)."""
-    info = initialize_model(jax.random.PRNGKey(seed), model, model_args=(counts, variant))
+    info = initialize_model(jax.random.PRNGKey(seed), model, model_args=(counts, variant),
+                            model_kwargs={"block_scale": block_scale, "base_scale": base_scale})
     flat0, unravel = jax.flatten_util.ravel_pytree(info.param_info.z)
     potential = jax.jit(lambda x: info.potential_fn(unravel(x)))
     grad = jax.jit(jax.grad(lambda x: info.potential_fn(unravel(x))))
