@@ -105,7 +105,7 @@
 \useblockstyle[titleleft, roundedcorners=6, linewidth=0pt, titleinnersep=9mm, bodyinnersep=10mm,
   bodyverticalshift=3mm]{Default}
 \usetitlestyle[roundedcorners=0, linewidth=0pt, titletotopverticalspace=0mm,
-  titletoblockverticalspace=32mm, innersep=10mm]{Filled}
+  titletoblockverticalspace=13mm, innersep=10mm]{Filled}
 
 % ---------------- helpers ----------------
 \newcommand{\hl}[1]{\textcolor{hard}{\textbf{#1}}}
@@ -125,7 +125,7 @@
 % ---------------- title ----------------
 \title{\parbox{0.96\paperwidth}{\centering\fontsize{80}{92}\selectfont\bfseries
   Learning the Play-by-Play Transition Function for End-of-Half NFL Decisions}}
-\author{AUTHOR NAME \quad Course / Department \quad Institution \quad \repourl}
+\author{Josh Christensen \quad CS 580 \quad \repourl}
 \institute{}
 \makeatletter
 \settitle{\centering\vbox{\vspace{5mm}{\color{white}\@title}\par\vspace{6mm}
@@ -137,13 +137,6 @@
 \tikzposterlatexaffectionproofoff
 \begin{document}
 \maketitle[width=\paperwidth, linewidth=0pt]
-% section labels chalked on the field above the columns (x in mm from the left edge, y in mm from the top)
-\begin{scope}[shift={(bottomleft |- topright)}, x=1mm, y=-1mm]
-  \foreach \name/\from/\to in {Introduction/31/250.6, Methods/265.4/485, Results/499.8/1188.2} {
-    \node[anchor=base, text=chalk, font=\Huge\bfseries] at ({(\from+\to)/2}, 113) {\name};
-    \draw[chalk, line width=1.6mm] (\from, 117.5) -- (\to, 117.5);
-  }
-\end{scope}
 % code link: QR code in the title bar's top-right corner
 \node[anchor=north east, inner sep=0pt] at ($(topright)+(-14mm,-7mm)$) {%
   \setlength{\fboxsep}{2.5mm}\colorbox{white}{\qrcode[height=64mm]{https://\repourl}}};
