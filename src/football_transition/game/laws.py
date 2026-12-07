@@ -32,6 +32,7 @@ from football_transition.kernel.data import (
     turnover_zone,
 )
 from football_transition.kernel.sampler import MIN_LIVE_SECONDS, KernelParameters, integer_pmf
+from football_transition.kicking.kickoff import rules_for_date
 from football_transition.transition.clock import CALLERS, LEVELS, TEMPOS, ZONES, BetweenPlayClock, survival
 from football_transition.transition.special_teams import (
     FIELD_GOAL_DISTANCE_ADD,
@@ -217,7 +218,8 @@ def _punt_atoms(models: Models, yardline: int) -> KickAtoms:
 
 def _kickoff_atoms(models: Models, kind: str, kick_from: float) -> KickAtoms:
     law = models.kickoff.transition_probabilities(
-        quarter_seconds_remaining=900, kick_type=kind, rules=models.kickoff_rules, kick_from_own_yard=kick_from,
+        quarter_seconds_remaining=900, kick_type=kind, kick_from_own_yard=kick_from,
+        rules=models.kickoff_rules if models.kickoff_rules is not None else rules_for_date(models.game_date),
         **models.context())
     rows = []
     for kick, p in law.items():
