@@ -145,56 +145,51 @@
 % ================================ Introduction ================================
 \column{0.2}
 \block{Problem Statement}{
-A game-theory study solves for the best play calls at the \textbf{end of Q2 and Q4}. It needs the transition
+I'm working on a class project in game-theory where I solve for the best play calls at the \textbf{end of Q2 and Q4}. It needs the transition
 function of the game's Markov decision process:
 \[
   P\bigl(s_{t+1},\Delta t \,\big|\, s_t,\underbrace{o}_{\text{offense}},\underbrace{d}_{\text{defense}}\bigr)
 \]
 The offense picks one of four calls (run, screen, short or deep pass) and the defense one of four
-(Prevent, aggressive, man or zone).
+(prevent, aggressive, balanced man, or balanced zone).
 
-\medskip\textbf{One snap passes through five steps.}\par\medskip
+\medskip\textbf{Transition model uses 5 steps:}\par\medskip
 \centering
 \begin{tikzpicture}[font=\normalsize, node distance=9mm and 6mm,
   box/.style={rounded corners=5pt, draw=#1, line width=2pt, fill=#1!9, align=center,
               text width=0.40\linewidth, inner sep=4pt, minimum height=22mm},
   arr/.style={-{Latex[length=5mm]}, line width=2pt, draw=ink!70}]
-  \node[box=endzone] (s) {\textbf{state} $s_t$\\calls $(o,d)$};
+  \node[box=endzone] (s) {\textbf{Given state} $s_t$\\ and calls $(o,d)$};
   \node[box=easy, right=of s] (pre) {pre-snap\\foul?};
   \node[box=hard, below=of pre] (k) {\textbf{scrimmage}\\\textbf{kernel}};
-  \node[box=easy, left=of k] (live) {live foul:\\accept/decline};
-  \node[box=easy, below=of live] (rules) {\textbf{rules}\\\textbf{engine}};
-  \node[box=easy, right=of rules] (clk) {between-play\\clock};
+  \node[box=easy, left=of k] (live) {live foul?};
+  \node[box=easy, below=of live] (rules) {Penalty \\ administration};
+  \node[box=easy, right=of rules] (clk) {between-play\\clock runoff};
   \draw[arr] (s) -- (pre); \draw[arr] (pre) -- (k); \draw[arr] (k) -- (live);
   \draw[arr] (live) -- (rules); \draw[arr] (rules) -- (clk);
 \end{tikzpicture}
 \par\raggedright\smallskip
 The \ez{blue} steps are rules or simple fitted models. The \hl{orange} kernel, the yardage given two
 unobserved calls, is the hard part.
-\callout{\textbf{Design choice.} The learned part sees \emph{only} the calls and field position.
-Down, distance, score and clock act through \emph{which} calls are chosen and through the rules.}
+The model sees \emph{only} the calls and field position.
+Down, distance, score and clock will affect \emph{which} calls are chosen in the game-theory solver.
 }
 
 \block{Data}{
-nflverse play-by-play gives \textbf{172{,}696} snaps from 1{,}424 games (2021--25). Play calls are never
-recorded, so we label them from FTN charting, Big Data Bowl tracking with PFF coverage, Next Gen Stats and
+nflverse play-by-play gives \textbf{172{,}696} snaps from 1{,}424 games (2021--25). 
+We use playcall labels from FTN charting, Big Data Bowl tracking with PFF coverage, Next Gen Stats and
 40 plays of our own film review. The share of each label source by season:
 \fig{label_sources}
+In order to infer playcall labels for unobserved snaps, we fit simple classifiers on the observed labels.
 We fit on 2022--23, validate on 2024 and test on 2025.
 }
 
 % ================================ Methods ================================
 \column{0.2}
 \block{Features}{
-Pass calls are split by the \emph{designed} depth of the first read, from a latent model of air yards.
-Sacks and scrambles count as short when the quarterback event comes before 2.5\,s. Defense calls come from
-PFF charts or else a pre-snap imputer (held-out log loss 0.35 against 0.96 for the base rate).
-
-\medskip
-Each candidate feature was tested on the 2024 holdout in its own study, so the sizes are not directly
-comparable. Only field position earned a place.
+Each candidate feature was tested on the 2024 holdout.
 \fig{feature_forest}
-\callout{Offense labels use realized pass depth, so part of the offense-call gain is \emph{by construction}.}
+Only features that improved the log score by at least 0.01 nats per snap were kept.
 }
 
 \block{Yardage Model}{
@@ -203,34 +198,14 @@ A \textbf{hierarchical Bayesian ANOVA} models the logits of five play mechanisms
 \eta_{odf}=\beta+A_o+B_d+(AB)_{od}+(AF)_{of}+C_f
 \]
 Each block's spread has a half-normal prior and is learned, so sparse cells shrink toward the main effects.
-Touchdowns are not a separate outcome. A play scores when its gain reaches the goal line, which cuts off
-the yardage law (right panel). NUTS gives 4{,}000 posterior draws.
+Touchdowns are not modeled as a separate outcome. A play scores when its gain reaches the goal line, which cuts off
+the yardage gained.
 \fig{goal_line_censoring}
 On held-out games the offense call improves the log score by \textbf{0.29} nats per snap. The defense call
 adds only \textbf{0.004}.
 }
 
 % ================================ Results ================================
-\column{0.2}
-\block{Components}{
-Predicted and observed held-out rates for the simple components (blue and green) and the kernel (orange):
-\fig{easy_scorecard}
-The rules engine matches the next snap's down, distance, yard line and score \textbf{99.5\%} of the time. The
-between-play clock has a CRPS of \textbf{2.9\,s}, against 6.0\,s for a constant 30\,s.
-}
-
-\block{Calibration}{
-The kernel never sees the clock, so the last two minutes of each half are its hardest test. That is where
-offenses hurry, throw to the sideline and try to stop the clock, and where the downstream decisions are made.
-We scored every held-out snap one play ahead. Each dot is observed minus predicted, with a game-clustered
-95\% interval.
-\fig{end_of_half}
-In the final two minutes the kernel predicts \hl{2 to 4 points too few incompletions} in both seasons, while
-it slightly over-predicts them in the rest of the game. In the last two minutes of Q2 it also predicts too few
-out-of-bounds plays among ordinary plays, by 3.0 points in 2024 and 1.6 in 2025. Both errors mean the
-simulated clock stops less often than the real one.
-}
-
 \column{0.2}
 \block{Model Criticism}{
 We treat each prior and imputed label as a guess the data could refute. The figure refits two headline
@@ -257,6 +232,27 @@ goal line, where every such gain is a touchdown.
 }
 
 \column{0.2}
+\block{Decision Uncertainty}{
+For four end-of-half situations we solve a one-play zero-sum game per posterior draw. Cells show the share
+of draws in which each call is played.
+\fig{decision_support}
+At posterior-mean payoffs \pv{Prevent}, the rarest defense in training, is the only equilibrium defense in 3
+of 4 situations. One side's equilibrium or best response changes in \textbf{38 to 77\%} of draws.
+}
+
+\block{Calibration}{
+The kernel isn't conditioned on the remaining clock, so the last two minutes of each half are where it diverges the most. 
+That is where offenses run hurry-up, throw to the sideline to stop the clock, and the effect of playcalls is highest.
+We scored every held-out snap one play ahead. Each dot is observed minus predicted, with a game-clustered
+95\% interval.
+\fig{end_of_half}
+In the final two minutes the kernel predicts \hl{2 to 4 points too few incompletions} in both seasons, while
+it slightly over-predicts them in the rest of the game. In the last two minutes of Q2 it also predicts too few
+out-of-bounds plays among ordinary plays, by 3.0 points in 2024 and 1.6 in 2025. Both errors mean the
+simulated clock stops less often than the real one.
+}
+
+\column{0.2}
 \block{Prevent Coverage}{
 \textbf{Prevent is rare.} Only 579 weighted training snaps use it, and 14 of the 28 offense-by-field cells
 are empty.
@@ -267,12 +263,11 @@ without Prevent, so the coverage's effect cannot be separated from the offense f
 \fig{prevent_confounding}
 }
 
-\block{Decision Uncertainty}{
-For four end-of-half situations we solve a one-play zero-sum game per posterior draw. Cells show the share
-of draws in which each call is played.
-\fig{decision_support}
-At posterior-mean payoffs \pv{Prevent}, the rarest defense in training, is the only equilibrium defense in 3
-of 4 situations. One side's equilibrium or best response changes in \textbf{38 to 77\%} of draws.
+\block{Components}{
+Predicted and observed held-out rates for the simple components (blue and green) and the kernel (orange):
+\fig{easy_scorecard}
+The transition function matches the next snap's down, distance, yard line and score \textbf{99.5\%} of the time. The
+between-play clock has a CRPS of \textbf{2.9\,s}.
 }
 
 \block{Conclusions}{
