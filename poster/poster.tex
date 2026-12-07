@@ -192,7 +192,7 @@ I fit on 2022--23, validated on 2024 and tested on 2025.
 \block{Features}{
 Each candidate feature was tested on the 2024 holdout.
 \fig{feature_forest}
-Only features that improved the log score by at least 0.01 nats per snap were kept.
+Only features that improved the log score by at least 0.02 nats per snap were kept.
 }
 
 \block{Yardage Model}{
@@ -223,17 +223,19 @@ the offense call raises it by \textbf{0.29} and the defense call by only \textbf
 % ================================ Results ================================
 \column{0.2}
 \block{Model Criticism}{
-I treated each prior and imputed label as a guess the data could refute. The figure refits two headline
-claims under other priors and other ways of assigning the unobserved calls.
+Before fitting, I made two kinds of choices: the \textbf{priors} (how large effects are expected to be) and how
+the \textbf{unrecorded play calls} are filled in. A result that only appears under one set of choices comes from
+my assumptions, not the data. So I refit the model with other priors and other ways of labelling the calls,
+and checked whether a headline result survives.
 \fig{prior_sensitivity}
-\textbf{The prior failed one test.} Before seeing data, 7.7\% of midfield draw$\times$cell pairs give over
-90\% interceptions, so the prior is not a model of football. As a regularizer it holds up. Changing it moved
-the held-out score by under 0.0003 nats per snap.
+Each row is one refit. The dot is the median and the bar is the 90\% credible interval for how much more
+often a deep pass than a short pass gains 10+ yards against Prevent at midfield. Every interval stays well
+above zero, so \textbf{deep beats short} no matter which choices I make.
 
 \medskip
-\textbf{Labels matter more than priors.} Deep beats short for 10+ yard gains under every alternative. Runs
-doing better against Prevent than against zone did not survive. Multiple imputation widens intervals by
-about 6\% but leaves out Prevent-detector errors.
+Not every claim held up. An apparent edge for runs against Prevent on 3rd \& 5 has a 90\% interval that
+includes zero even in the shipped model, so I don't claim it. Changing the priors barely moved any result. Changing the labels moved
+them more, so the labels are the assumption that matters.
 }
 
 \block{Identifiability}{
@@ -241,22 +243,21 @@ Each snap has a probability distribution for each defensive call. A snap that is
 man counts toward both. The mixing matrix $M$ measures how much evidence stays in its own cell. I simulated
 known defense effects and refit with the true calls and with my soft labels.
 \fig{recovery_slopes}
-Soft labels keep only 53 to 76\% of each, as $M$ predicts (condition
-number 9.4). The Fisher information has rank 779 of 800. The missing directions are long gains near the
+Soft labels keep only 53 to 76\% of the effects, as $M$ predicts ($\kappa(M) = 9.4$). The Fisher information of $M$ has rank 779 of 800. The missing directions are long gains near the
 goal line, where every such gain is a touchdown.
 }
 
 \column{0.2}
 \block{Decision Uncertainty}{
-Each situation is a one-play zero-sum game in which the offense maximizes its chance of success and the
-defense minimizes it. I tested 3rd \& 5 at the offense's 35 and 3rd \& 10 at midfield (success is a first down
-or touchdown), 2nd \& goal at the 8 (a touchdown) and a two-minute chunk play from the 25 (15+ yards). A cell
-is the share of the 4{,}000 posterior draws in which that call is played at all.
+Each snap is a zero-sum simultaneous game. I tested various situations to see what playcalls are used in an equilibrium strategy. A cell
+is the share of the 4{,}000 posterior draws in which that call has a non-zero probability, given my model.
 \fig{decision_support}
-At the posterior mean the offense throws short on 3rd \& 5 and 2nd \& goal and deep otherwise. That plan is
-robust, costing at most 1.6 points of success probability in 95\% of draws. The defense's plan is not. Prevent, the rarest defense in training, is its only equilibrium call in 3 of 4 situations, and
-one side's equilibrium or best response changes in \textbf{38 to 77\%} of draws. Dropping Prevent moves the
-game's value by under 1 point.
+The offense's strategy throws short on 3rd \& 5 and 2nd \& goal and deep otherwise. That plan is
+robust, costing at most 1.6 points of success probability in 95\% of draws. 
+
+\medskip
+The defense's plan is not. Prevent, the rarest defense in training, is favored in 3 of 4 situations. However, dropping Prevent moves the
+game's value by under 1 point. This informed the decision to limit the use of Prevent in the solver to where it was observed in the data.
 }
 
 \block{Calibration}{
