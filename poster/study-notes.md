@@ -37,14 +37,15 @@ Numbers are from committed reports. The section 7 source map gives the file for 
 5. **Easy parts.** These are low-dimensional, scoreboard-observed, and mostly fixed by the rulebook.
    Each was validated on a held-out season. Extra features rarely helped, so the simple models were kept.
 6. **Feature engineering.** The calls are never recorded, so each snap gets soft labels. Every
-   candidate feature (team strength, weather, stadium) was tested against the same control.
+   candidate feature (team strength, weather, stadium) was tested on the 2024 holdout. Each was a
+   separate study with its own control model and target, so the effect sizes are not strictly comparable.
    Only field position earned a place.
 7. **Hard part.** A hierarchical Bayesian ANOVA over (offense call, defense call, field band),
    with goal lines treated as censoring, fit by NUTS. It is calibrated on held-out seasons. The
    defense call adds only 0.004–0.005 nats/snap.
 8. **Prevent.** It is rare, subjective, under-charted by the providers, and confounded with the
    end-of-half situation.
-9. **Identifiability.** Soft labels mix the cells, so defense effects are attenuated by 20–50%.
+9. **Identifiability.** Soft labels mix the cells, so in the recovery simulation defense effects are attenuated by 20–50%.
    The Fisher rank shows what is and isn't identified.
 10. **Uncertainty quantification.** Posterior draws flow into the solver. The key question is
     whether the uncertainty changes the decision. It does for the *defense*: in 3 of 4 test states the defense's
@@ -77,8 +78,9 @@ The poster's whole architecture rests on one idea: **split it into a learned par
 call deep against Prevent on 3rd and 10?" has to be answerable for *any* call in *any* state.
 If down and distance were inputs, the model would learn things like "on 3rd and long, deep passes
 gain more", but that pattern comes from *who chooses* deep on 3rd and long, not from physics. Leaving
-situation out keeps the kernel causal-ish in the calls: the state's influence runs through the
-calls the solver picks and through the rules. Field position *is* an input, because the field
+situation out keeps that selection pattern from being baked into the kernel, so the state's influence runs
+through the calls the solver picks and through the rules. This is a modelling choice, not a causal identification:
+the call effects are still associations under retrospective labels. Field position *is* an input, because the field
 physically truncates gains (you can't gain 30 from the 10) and defenses compress near the goal.
 
 ### The easy parts, one line each
@@ -123,8 +125,9 @@ How the model handles each:
   lost fumble. Then a 17-bin yardage law applies (finer bins near 0, where the mass is). Sack
   depth has its own 5-bin law.
 * **Goal lines as censoring.** At yard line *y*, TD = the event "gain ≥ y", and safety = "gain ≤
-  y − 100". TD probability therefore comes out of the same yardage law and changes smoothly yard by
-  yard. A separate "TD" category per band could not do that.
+  y − 100". TD probability therefore comes out of the same yardage law, yard by yard within each band.
+  A separate "TD" category per band could not do that. It is *not* continuous across band edges: for short vs zone
+  it is 3.97% at the opponent 20 (band 11–20) and 4.59% at the 21 (band 21–50).
 * **Conjugate pieces.** Out-of-bounds (Beta-Bernoulli), log live seconds
   (Normal-Inverse-Gamma), and turnover return yards (Dirichlet-categorical) mostly depend on the
   realized outcome, not the calls, so they get cheap closed-form posteriors with partial pooling.
@@ -153,7 +156,8 @@ label uses time to the QB event. So "+0.29 nats" means "the call labels are info
 * **Defense labels.** PFF coverage chart + tracking in 2022 (Big Data Bowl). Everywhere else, a
   boosted-tree imputer on pre-snap personnel, box count and NGS coverage. Its held-out log loss is
   0.353 vs 0.958 for the base rate (85.8% accuracy). Prevent comes from its own rule-based detector.
-* **Features tested and rejected**, all on the same control, the 2024 holdout, with game-bootstrap CIs:
+* **Features tested and rejected** on the 2024 holdout with game-bootstrap CIs. These were separate studies with
+  their own controls, cohorts and targets, so compare signs and orders of magnitude, not exact sizes:
   * Field position: −0.131 nats/snap [−0.136, −0.125] → **kept**.
   * Team strength: yards-per-play ridge was best, at −0.0015 vs league average. Betting lines, EPA and
     rare-event rates didn't beat it. The gain is ~0.06% of the baseline, so it was left out of the base kernel.
@@ -173,7 +177,7 @@ Keep three ideas apart. Examiners often conflate them.
 |---|---|---|
 | **Structural** | Could *infinite* data pin down these parameters? | 800 of 1,200 ANOVA parameters are identifiable; the rest are gauge freedoms only the prior pins down. Fisher rank is **779**. The 21 missing directions are long-gain bins in the two goal-line bands, where every such gain is a TD, so only their *sum* is identified. |
 | **Practical** | With *our* data, how much did the posterior learn? | Posterior SD is 0.05–13% of prior SD at midfield. Prevent and screen cells contract least. |
-| **Label** | Are we even estimating the right cells, given that calls are soft-labelled? | No, not quite. Soft labels *mix* cells, which attenuates defense effects by 20–50%. |
+| **Label** | Are we even estimating the right cells, given that calls are soft-labelled? | No, not quite. Soft labels *mix* cells, which in simulation attenuates defense effects by 20–50%. |
 
 ### The mixing matrix M (the key derivation; know it cold)
 
@@ -201,7 +205,9 @@ defense contrasts:
 | P(gain ≥ 10) | 1.01 | 0.76 | 0.81 |
 
 Read it as: the model recovers defense effects when calls are known, and the shrinkage with our
-labels matches what M predicts. **So the fitted defense effects are conservative (biased toward zero).**
+labels matches what M predicts. **So, under the simulation's assumptions, soft labels attenuate defense effects toward
+zero.** Whether the real fitted effects are biased that way, and what the causal effects are, stays unidentified (the
+prior-sensitivity report, PR #109, explicitly declines that inference).
 
 **The honest limit (issue #77).** The simulation *assumes* the independence condition, so it can't
 detect bias from labels built using outcomes. That condition is reasonable for defense labels (pre-snap
@@ -263,8 +269,9 @@ Expect this line: *knowledge grows by conjecture and criticism, not by updating 
 ### Why the structure is "hard to vary"
 
 * **TD = gain ≥ yards to the goal.** This follows from the rulebook. You can't tweak it to fit any data set. It also makes
-  a risky, checkable prediction: TD probability must rise smoothly, yard by yard, as the ball nears the goal line. The
-  2025 TD rate was 4.2% predicted vs 4.0% observed.
+  a checkable prediction: the overall TD rate must come out right without a TD parameter. The 2025 TD rate was 4.2%
+  predicted vs 4.0% observed. (Within a band TD probability is yard-specific; across band edges it can jump, e.g.
+  short vs zone 3.97% at the opponent 20 vs 4.59% at the 21. That is a known banding artefact.)
 * **The rules engine** is the NFL rulebook. It reproduces the next snap's state 99.5% of the time; the failures are
   identifiable data issues, such as quarter rollovers.
 * **Calls × field position, and nothing else.** This is a strong, refutable claim: down, distance and clock add nothing
@@ -288,7 +295,7 @@ The refits used 14 alternative fits. Each trained on 2022–23, used 2024 for va
 
 * **Rule fixed in advance:** a claim *survives* only if its 90% CrI excludes zero under **every** alternative prior
   and labelling.
-* **Survives:** deep beats short on P(gain ≥ 10 | completed play) against every defense: about +17 to +25 pp in all
+* **Survives:** deep beats short on P(gain ≥ 10 | ordinary play), i.e. given no incompletion, sack or turnover, against every defense: about +17 to +25 pp in all
   alternatives. This is still conditional on labels partly built from realized air yards.
 * **Not forced:** "running into Prevent converts 3rd & 5 more often than running into zone." The shipped estimate is
   +4.2 pp [−0.7, +10.7]. Every alternative's interval touches or crosses zero.
@@ -321,7 +328,7 @@ The refits used 14 alternative fits. Each trained on 2022–23, used 2024 for va
   only pre-snap evidence for the defense. The imputer is itself a conjecture, tested on held-out charted games under a
   decision rule fixed in advance. Its downstream effect was also tested: it shrinks defense effects 20–50% (recovery
   simulation), and the refits under alternative labelings show which results move. Under hard labels, charted-only data and 8
-  multiple imputations, deep-beats-short on 10+ yard gains survives every time. Run-vs-Prevent beating run-vs-zone on
+  multiple imputations, deep-beats-short on 10+ yard gains *given an ordinary play* survives every time. Run-vs-Prevent beating run-vs-zone on
   3rd & 5 never clears zero: +4.2 pp, 90% CrI [−0.7, +10.7] shipped. Imputation widens intervals ~6% at the median.
 * **"Prediction isn't explanation."** Agreed. Held-out prediction is how I *criticise* the model, not what justifies
   it. Where the poster would need a causal explanation (does Prevent *cause* fewer out-of-bounds?), I show it is *not
@@ -329,7 +336,9 @@ The refits used 14 alternative fits. Each trained on 2022–23, used 2024 for va
 * **"Isn't shrinkage just smoothing your bias in?"** The amount of shrinkage is estimated, not chosen: each block's scale
   is a parameter. With known calls, the method recovers true effects (slope 0.93–1.01), which is a test it could have failed.
 * **"Credible intervals presuppose your prior."** The posterior intervals do. The held-out comparisons don't: those are
-  game-clustered bootstrap confidence intervals, with no prior involved. I use each for its own job.
+  game-clustered bootstrap intervals: sampling uncertainty over held-out games, *conditional on the fitted models*.
+  The fitted predictions still depend on the priors, and the bootstrap doesn't remove that. They answer a different
+  question from posterior credible intervals, and I use each for its own job.
 * **"What would refute your model?"** Concrete things, and some happened:
   * drive outcomes outside posterior bands (they weren't, except turnover on downs, which is a policy issue);
   * clock between possessions (it fails: 15–17 s fast);
@@ -364,7 +373,7 @@ real vs 0.251 simulated).
 
 **Q: What exactly is the defense-call effect worth?**
 A: +0.004–0.005 nats/snap held out, small but with CIs excluding zero in both seasons. It's small for two reasons.
-Real defense calls change the outcome distribution modestly, and our labels attenuate the effect by 20–50%.
+Real defense calls change the outcome distribution modestly, and in the recovery simulation our labels attenuate such effects by 20–50%.
 The true spread across defense calls is probably wider than the fitted one.
 
 **Q: How do you know the soft labels are calibrated?**
@@ -380,8 +389,9 @@ labels and exponential-family components, the likelihood reduces to weighted cou
 An earlier tree model in the project (the parked PR #9 families) scored worse joint NLL and gave no posterior.
 
 **Q: Why seven field bands instead of continuous yard line?**
-A: Bands with a random-walk prior are a cheap smooth. The goal-line censoring then gives yard-by-yard
-TD probabilities, so the TD probability is continuous even with banded parameters.
+A: Bands with a random-walk prior are a cheap smooth. The goal-line censoring then gives yard-specific
+TD probabilities within each band. It does not make them continuous across band edges: short vs zone is 3.97%
+at the opponent 20 and 4.59% at the 21. A continuous yard-line effect would fix that, at more cost.
 
 **Q: Why exclude 2021?**
 A: It has no FTN charting and no live-time labels, so its screen, depth and sack/scramble labels are
@@ -416,7 +426,8 @@ A: Five reasons:
    and 8.2 pp *more* incompletions [3.0, 13.6]. The incompletion gap is +2.3 pp [−5.1, 10.2] in 2024 and
    +11.0 pp [1.9, 20.0] in 2025, so it isn't even stable. These are associations conditional on
    the labels. They cannot separate "the coverage did it" from "offenses facing Prevent play differently".
-5. Runs against Prevent rest on a donor assumption: tracking-settled zone with a light box.
+5. Runs against Prevent rest on extrapolation: only 36 weighted training runs, filled in by the ANOVA's cross-cell
+   pooling. (The light-box zone donor from #20 was the original, legacy estimator; the shipped kernel doesn't use it.)
 
 **Q: Then why include Prevent at all?**
 A: The downstream study is about end-of-half decisions, where Prevent is *the* defensive decision.
@@ -509,7 +520,8 @@ harder conjecture to defend. The labels, not the priors, are what move results, 
 
 ## 5. Weak spots, said first
 
-* Defense effects are weak and attenuated. The solver will see less difference between defenses than really exists.
+* Defense effects are weak, and soft labels attenuate them in simulation. If that carries over to real calls, the solver
+  sees less difference between defenses than really exists; the real bias is not identified.
 * Prevent cells are the least certain and are confounded with the end-of-half situation.
 * The offense-call labels partly use the outcome.
 * Credible intervals omit misspecification and most label uncertainty (#77). Multiple imputation (PR #109) widens them

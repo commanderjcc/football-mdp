@@ -159,7 +159,7 @@ Kicks, tries, penalties, kneels, clock: \textbf{predicted (\textbullet) vs obser
   \item \textbf{Sacks}: QB event $<2.5$\,s $\Rightarrow$ short
   \item \textbf{Defense}: PFF charts, else a pre-snap imputer (log loss 0.35 vs 0.96)
 \end{itemize}
-\textbf{Each candidate on the same holdout:}
+\textbf{2024 holdout} (separate studies, own controls):
 \fig{feature_forest}
 \callout{Offense labels use realized depth, so the offense gain is partly \emph{by construction}.}
 }
@@ -174,7 +174,7 @@ Kicks, tries, penalties, kneels, clock: \textbf{predicted (\textbullet) vs obser
 \vspace{-0.8em}
 \begin{itemize}
   \item each block's spread is \emph{learned} (half-normal prior), so sparse cells shrink to main effects
-  \item \textbf{goal line = censoring}: TD $=$ gain $\ge$ yards to go
+  \item \textbf{goal line = censoring}: TD $=$ gain $\ge$ yards to the goal line
   \item soft-label likelihood; NUTS, 4{,}000 draws
 \end{itemize}
 \fig{goal_line_censoring}
@@ -186,7 +186,7 @@ The clock-free kernel, scored one snap ahead:
 \fig{end_of_half}
 \begin{itemize}
   \item Last 2:00: \hl{2--4 pp too few incompletions}, both seasons
-  \item Q2 OOB under-predicted by $\sim$3 pp $\Rightarrow$ missed clock stops (\#89)
+  \item Q2 OOB given a play: +3.0 pp (2024), +1.6 pp (2025) $\Rightarrow$ missed clock stops (\#89)
 \end{itemize}
 }
 
@@ -209,7 +209,7 @@ Imputation is harmless & hard / charted / multiple imputation \\
 \end{tabularx}}
 \fig{prior_sensitivity}
 \begin{itemize}
-\item \textbf{Refuted:} prior as a football simulator (7.7\% of midfield draws give \textgreater 90\% INTs). Kept as a regulariser: held-out score moves \textless\,0.0003 nats.
+\item \textbf{Refuted:} prior as a football simulator (7.7\% of midfield draw$\times$cell combinations give \textgreater 90\% INTs). Kept as a regulariser: held-out score moves \textless\,0.0003 nats.
 \item 8 imputations widen intervals only $\sim$6\%; Prevent detector error not propagated.
 \end{itemize}
 }
@@ -220,7 +220,7 @@ Imputation is harmless & hard / charted / multiple imputation \\
 \begin{center}
 \bignum{779}{of 800 Fisher\\directions}\hfill
 \bignum{9.4}{cond.\ of label\\mixing $M$}\hfill
-\bignum{$\sim$30\%}{defense effects\\lost}
+\bignum{$\sim$30\%}{defense effect\\lost in sim.}
 \end{center}
 }
 

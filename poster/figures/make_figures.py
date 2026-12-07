@@ -113,7 +113,7 @@ def easy_scorecard() -> None:
         ("FG make ’24", 84.12, 84.21, "kick"),  # kicking/README.md: full model, 1,165 attempts
         ("Extra point", 94.8, 95.8, "kick"),  # regulation-benchmark/README.md, n = 1,324
         ("Two-point try", 48.2, 46.2, "kick"),  # regulation-benchmark/README.md, n = 130
-        ("Pre-snap flag", 2.27, 2.60, "pen"),  # penalty/README.md
+        ("Pre-snap flag, home", 2.27, 2.60, "pen"),  # penalty/README.md: home offenses
         ("Live flag, short", 6.08, 6.80, "pen"),  # penalty/README.md
         ("Live flag, run", 3.83, 4.01, "pen"),  # issue #86
     ]
@@ -383,7 +383,7 @@ def end_of_half() -> None:
     seasons = load("reports/end-of-half-calibration/results.json")["seasons"]
     strata = [("Q2 final 2:00", "Q2, last 2:00"), ("Q4 final 2:00", "Q4, last 2:00"),
               ("Everything else", "rest of game")]
-    metrics = [("Incomplete", "Incomplete"), ("OOB | observed play/gain", "Out of bounds")]
+    metrics = [("Incomplete", "Incomplete"), ("OOB | observed play/gain", "OOB | play")]
     fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.1), sharey=True)
     for ax, (m, title) in zip(axes, metrics):
         for k, (season, colour, dy) in enumerate([("2024", GREY, 0.14), ("2025", EASY, -0.14)]):
@@ -440,8 +440,8 @@ def prior_sensitivity() -> None:
     rows = [("shipped", "Shipped"), ("sigma025", "σ = 0.25"), ("sigma05", "σ = 0.5"),
             ("sigma25", "σ = 2.5"), ("base10", "Base N(0,10)"), ("hard", "Hard labels"),
             ("charted", "Charted only"), ("multiple_imputation", "Mult. imput.")]
-    panels = [("run_prevent_minus_zone_conversion", None, "3rd & 5 run:\nPrevent − Zone", "✗ not forced", GREY),
-              ("deep_minus_short_explosive_by_defense", 0, "10+ yd vs Prevent:\ndeep − short", "✓ survives all", GOOD)]
+    panels = [("run_prevent_minus_zone_conversion", None, "3rd & 5 run:\nPrev. − Zone", "✗ not forced", GREY),
+              ("deep_minus_short_explosive_by_defense", 0, "10+ yd | play, Prev.:\ndeep − short", "✓ survives all", GOOD)]
     fig, axes = plt.subplots(1, 2, figsize=(COL_W, 4.3), sharey=True)
     for ax, (key, pick, title, verdict, tone) in zip(axes, panels, strict=True):
         for i, (name, _) in enumerate(rows):
