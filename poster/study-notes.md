@@ -374,7 +374,8 @@ real vs 0.251 simulated).
 **Q: What exactly is the defense-call effect worth?**
 A: +0.004–0.005 nats/snap held out, small but with CIs excluding zero in both seasons. It's small for two reasons.
 Real defense calls change the outcome distribution modestly, and in the recovery simulation our labels attenuate such effects by 20–50%.
-The true spread across defense calls is probably wider than the fitted one.
+If the simulation's assumptions carry over to real calls, the true spread across defense calls is wider than the
+fitted one; whether they do, and so the direction of the real bias, is not identified.
 
 **Q: How do you know the soft labels are calibrated?**
 A: The defense imputer was scored on held-out BDB weeks 7–9 (log loss 0.353 vs 0.958 base rate) with
