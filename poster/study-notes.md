@@ -45,7 +45,8 @@ Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Unce
 5. **Yardage Model.** A hierarchical Bayesian ANOVA over (offense call, defense call, field band),
    with goal lines treated as censoring, fit by NUTS. The defense call adds only 0.004–0.005 nats/snap.
 6. **Calibration.** Scored one snap ahead in the last two minutes, the kernel predicts 2–4 pp too few
-   incompletions and too few Q2 out-of-bounds plays, so it under-predicts clock stops.
+   incompletions, and in the Q2 last two minutes it under-predicts out-of-bounds on observed ordinary plays
+   (3.0 pp in 2024, 1.6 pp in 2025).
 7. **Model Criticism.** Priors and label imputations are conjectures, each paired with a test that could refute
    it. The prior failed as a football simulator but survived as a regulariser; labels move results more than priors.
 8. **Identifiability.** Soft labels mix the cells, so in the recovery simulation defense effects are attenuated by 20–50%.
@@ -54,8 +55,8 @@ Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Unce
    end-of-half situation.
 10. **Decision Uncertainty.** Posterior draws flow into the solver. The key question is
     whether the uncertainty changes the decision. It does for the *defense*: in the game solved at the posterior mean,
-    Prevent, the least-supported call, is the defense's equilibrium call in 3 of 4 test states, and the equilibrium support or
-    a best response differs from that reference in 38–77% of posterior draws. The
+    Prevent, the rarest defense in training, is the pure equilibrium defense in 3 of 4 test states, and in 38–77% of
+    posterior draws at least one side's equilibrium support or best response changes. The
     offense's plan is robust: sticking with the posterior-mean plan costs at most 1.6 pp at the 95th percentile.
 11. **Conclusions.** Rules and simple fits handle most components; yardage is calibrated but defense effects are
     weak; plan over posterior draws and restrict Prevent to observed situations. (Off-poster, if asked: simulating the
