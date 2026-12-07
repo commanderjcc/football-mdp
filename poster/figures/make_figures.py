@@ -210,7 +210,7 @@ def goal_line_censoring(kernel_dir: Path) -> None:
 
     k = ScrimmageKernel.load(kernel_dir)
     o, d = OFFENSE.index("short"), DEFENSE.index("balanced_zone")
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 4.0), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.6), sharey=True)
     for ax, y in zip(axes, [50, 8]):
         pmf = k._play_pmf[o, d, int(band_of(y))]
         g = np.asarray(GAIN_GRID)
@@ -337,7 +337,7 @@ def prevent_support() -> None:
     r = load("reports/prevent-difficulty/results.json")
     cells = np.array(r["train_support"]["cells"])[:, DEFENSE.index("prevent"), :]  # [offense, defense, band]
     bands = r["bands_yards_to_goal"]
-    fig, ax = plt.subplots(figsize=(COL_W, 2.5))
+    fig, ax = plt.subplots(figsize=(COL_W, 2.3))
     shown = np.log10(cells + 1)
     ax.imshow(shown, cmap="RdPu", vmin=0, vmax=2.6, aspect="auto")
     for i in range(cells.shape[0]):
@@ -364,7 +364,7 @@ def prevent_confounding() -> None:
     rows = [("inside_minus_outside", "last 2:00 vs rest\n(no Prevent)", GREY),
             ("Prevent_minus_inside", "Prevent vs rest\nof last 2:00", PREVENT)]
     metrics = [("incomplete", "Incomplete"), ("oob", "Out of bounds")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 2.5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 2.3), sharey=True)
     for ax, (m, title) in zip(axes, metrics):
         for yi, (key, _, colour) in zip([1, 0], rows):
             v = c[key][m]
@@ -416,7 +416,7 @@ def decision_support() -> None:
     states = load("reports/decision-uncertainty/results.json")["states"]
     order = [("third_and_5", "3rd & 5\nown 35"), ("third_and_10", "3rd & 10\nmidfield"),
              ("goal_from_8", "2nd & goal\nopp. 8"), ("chunk_play", "2-min chunk\nown 25")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.1), sharey=True)
     fig.get_layout_engine().set(wspace=0.02)
     for ax, side, labels, cmap in [(axes[0], "offense", ["Run", "Scr", "Shrt", "Deep"], "Oranges"),
                                    (axes[1], "defense", ["Prev", "Aggr", "Man", "Zone"], "RdPu")]:

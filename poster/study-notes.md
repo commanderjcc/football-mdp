@@ -23,9 +23,10 @@ Numbers are from committed reports. The section 7 source map gives the file for 
 
 ### Two minutes, one sentence per block (point at the poster as you go)
 
-The block headings, in reading order (problem → data → methods → results → conclusions): Problem Statement, Data |
-Features, Yardage Model | Components, Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision
-Uncertainty, Conclusions. The code QR sits in the title bar's top-right corner.
+The poster has three sections chalked above the columns. **Introduction** (column 1): Problem Statement, Data.
+**Methods** (column 2): Features, Yardage Model. **Results** (columns 3–5): Components, Calibration, Model
+Criticism, Identifiability, Prevent Coverage, Decision Uncertainty, then Conclusions. The code QR code sits in
+the title bar's top-right corner.
 
 1. **Problem Statement.** The downstream solver needs P(next state, clock | state, offense call, defense
    call). It must answer counterfactual call pairs, get the tails right, get the clock exact, and
