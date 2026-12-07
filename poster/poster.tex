@@ -6,7 +6,7 @@
 % Analysis figures come straight from reports/, so the poster cannot drift from the reports.
 % study-notes.md maps every number to its source.
 \documentclass[25pt, a0paper, landscape, margin=0mm, innermargin=16mm,
-  blockverticalspace=10mm, colspace=15mm, subcolspace=8mm]{tikzposter}
+  blockverticalspace=8mm, colspace=15mm, subcolspace=8mm]{tikzposter}
 
 \usepackage[T1]{fontenc}
 \usepackage[default]{sourcesanspro}
@@ -40,15 +40,51 @@
 \definecolor{prev}{HTML}{CC79A7}
 \definecolor{good}{HTML}{009E73}
 
+\definecolor{grassEZ}{HTML}{2C6629}  % end zones
+% Regulation field geometry: the sheet is 120 yards wide (two 10-yard end zones and 100 yards of field),
+% so every stripe is 5 yards. The near sideline runs along the bottom edge; the yard numbers sit in a
+% sideline band kept clear of the blocks, split by their yard line, with arrows toward the nearer goal.
+\newcommand{\yardnumber}[2]{% #1 = yard line (0-100 from the left goal line), #2 = number shown
+  \pgfmathtruncatemacro{\tens}{#2/10}
+  \node[anchor=base east, inner sep=0pt, text=chalk, opacity=0.8, font=\fieldnum] at (#1+10-0.25, \numbase) {\tens};
+  \node[anchor=base west, inner sep=0pt, text=chalk, opacity=0.8, font=\fieldnum] at (#1+10+0.25, \numbase) {0};
+}
+\newcommand{\fieldnum}{\fontsize{104}{104}\selectfont\bfseries}
 \definebackgroundstyle{Field}{
-  % mown stripes (the sheet is 24 stripes wide) with a chalk yard line on each stripe edge
-  \foreach \i in {0,...,23} {
-    \pgfmathsetmacro{\x}{\i/24}
-    \pgfmathsetmacro{\xx}{(\i+1)/24}
-    \ifodd\i \def\stripe{grassB}\else\def\stripe{grassA}\fi
-    \fill[\stripe] ($(bottomleft)!\x!(bottomleft-|topright)$) rectangle ($(topright)!1-\xx!(topright-|bottomleft)$);
-    \draw[chalk, opacity=0.45, line width=2.2mm] ($(bottomleft)!\x!(bottomleft-|topright)$) -- ($(topright)!1-\x!(topright-|bottomleft)$);
-  }
+  \begin{scope}[shift={(bottomleft)}, x=\paperwidth/120, y=1mm]
+    \pgfmathsetmacro{\top}{\paperheight/1mm}
+    \def\numbase{17}   % baseline of the yard numbers, mm above the bottom sideline
+    % turf: end zones, then 5-yard mown stripes
+    \fill[grassEZ] (0,0) rectangle (10,\top);
+    \fill[grassEZ] (110,0) rectangle (120,\top);
+    \foreach \i in {0,...,19} {
+      \ifodd\i \def\stripe{grassB}\else\def\stripe{grassA}\fi
+      \fill[\stripe] (10+5*\i,0) rectangle (15+5*\i,\top);
+    }
+    % yard lines every 5 yards; goal lines heavier
+    \foreach \yd in {15,20,...,105} \draw[chalk, opacity=0.45, line width=2.2mm] (\yd,0) -- (\yd,\top);
+    \foreach \yd in {10,110} \draw[chalk, opacity=0.75, line width=4mm] (\yd,0) -- (\yd,\top);
+    % near sideline, 1-yard ticks along it, and the two rows of inbound hash marks
+    \draw[chalk, opacity=0.75, line width=4mm] (0,2) -- (120,2);
+    \foreach \yd in {11,...,109} {
+      \pgfmathtruncatemacro{\r}{mod(\yd,5)}
+      \ifnum\r=0\else
+        \draw[chalk, opacity=0.45, line width=1.2mm] (\yd,4) -- (\yd,10);
+        \draw[chalk, opacity=0.45, line width=1.2mm] (\yd,0.442*\top-3) -- (\yd,0.442*\top+3);
+        \draw[chalk, opacity=0.45, line width=1.2mm] (\yd,0.558*\top-3) -- (\yd,0.558*\top+3);
+      \fi
+    }
+    % yard numbers 10 ... 50 ... 10 with direction arrows toward the nearer goal line
+    \foreach \yl/\n in {10/10, 20/20, 30/30, 40/40, 50/50, 60/40, 70/30, 80/20, 90/10} {
+      \yardnumber{\yl}{\n}
+      \ifnum\yl<50
+        \fill[chalk, opacity=0.8] (\yl+10-4.2, \numbase+14) -- ++(0.9,5) -- ++(0,-10) -- cycle;
+      \fi
+      \ifnum\yl>50
+        \fill[chalk, opacity=0.8] (\yl+10+4.2, \numbase+14) -- ++(-0.9,5) -- ++(0,-10) -- cycle;
+      \fi
+    }
+  \end{scope}
 }
 \definecolorstyle{Field}{
   \colorlet{colorOne}{endzone}\colorlet{colorTwo}{white}\colorlet{colorThree}{leather}
@@ -84,8 +120,8 @@
 \renewcommand{\arraystretch}{1.12}
 
 % ---------------- title ----------------
-\title{\parbox{0.9\paperwidth}{\centering\fontsize{92}{104}\selectfont\bfseries
-  Learning the Play-by-Play Transition Function\\ for End-of-Half NFL Decisions}}
+\title{\parbox{0.96\paperwidth}{\centering\fontsize{80}{92}\selectfont\bfseries
+  Learning the Play-by-Play Transition Function for End-of-Half NFL Decisions}}
 \author{AUTHOR NAME \enspace\textbullet\enspace Course / Department \enspace\textbullet\enspace Institution}
 \institute{}
 \makeatletter
