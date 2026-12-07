@@ -91,7 +91,9 @@ class ConjugatePosterior:
         }
 
 
-def fit(df: pd.DataFrame) -> ConjugatePosterior:
+def fit(df: pd.DataFrame, *, pseudo_multiplier: float = 1.0) -> ConjugatePosterior:
+    if not np.isfinite(pseudo_multiplier) or pseudo_multiplier <= 0:
+        raise ValueError("pseudo_multiplier must be finite and positive")
     w = offense_weights(df)
     mech = df["mechanism"].astype(str).to_numpy()
     event = df["event"].astype(str).to_numpy()
@@ -105,8 +107,8 @@ def fit(df: pd.DataFrame) -> ConjugatePosterior:
     n = np.stack([np.bincount(gb[play], w[play, o], N_BINS) for o in range(4)])
     k = np.stack([np.bincount(gb[play], (w[:, o] * oob)[play], N_BINS) for o in range(4)])
     pooled = (k.sum(0) + 1) / (n.sum(0) + 2)
-    oob_a = OOB_PSEUDO * pooled + k
-    oob_b = OOB_PSEUDO * (1 - pooled) + (n - k)
+    oob_a = (OOB_PSEUDO * pseudo_multiplier) * pooled + k
+    oob_b = (OOB_PSEUDO * pseudo_multiplier) * (1 - pooled) + (n - k)
 
     # Live seconds on log scale, 2022+ labelled snaps.
     ok = (df["live_label_status"].astype(str).to_numpy() == "ok") & np.isfinite(df["live_seconds"].to_numpy(float))
@@ -126,12 +128,12 @@ def fit(df: pd.DataFrame) -> ConjugatePosterior:
         nw = np.bincount(g, wt[:, o], G)
         mean = np.bincount(g, wt[:, o] * t, G) / np.maximum(nw, 1e-12)
         ss = np.bincount(g, wt[:, o] * (t - mean[g]) ** 2, G)
-        a0 = TIME_NU / 2
+        a0 = (TIME_NU * pseudo_multiplier) / 2
         b0 = a0 * pooled_var
-        kappa[o] = TIME_KAPPA + nw
-        mu[o] = (TIME_KAPPA * pooled_mu + nw * mean) / kappa[o]
+        kappa[o] = (TIME_KAPPA * pseudo_multiplier) + nw
+        mu[o] = ((TIME_KAPPA * pseudo_multiplier) * pooled_mu + nw * mean) / kappa[o]
         alpha[o] = a0 + nw / 2
-        beta[o] = b0 + ss / 2 + TIME_KAPPA * nw * (mean - pooled_mu) ** 2 / (2 * kappa[o])
+        beta[o] = b0 + ss / 2 + (TIME_KAPPA * pseudo_multiplier) * nw * (mean - pooled_mu) ** 2 / (2 * kappa[o])
 
     # Turnovers by field zone: defensive-TD probability, and the non-TD net gain law.
     zone = turnover_zone(y)
@@ -149,7 +151,7 @@ def fit(df: pd.DataFrame) -> ConjugatePosterior:
             pooled_law /= pooled_law.sum()
             pooled_td = (td.sum() + 0.5) / (sel.sum() + 1.0)
             for o in range(4):
-                turnover_alpha[m, z, o] = TURNOVER_ALPHA * pooled_law + np.bincount(tb, w[ret, o], N_TURNOVER_BINS)
-                td_a[m, z, o] = TURNOVER_TD_PSEUDO * pooled_td + w[td, o].sum()
-                td_b[m, z, o] = TURNOVER_TD_PSEUDO * (1 - pooled_td) + w[ret, o].sum()
+                turnover_alpha[m, z, o] = (TURNOVER_ALPHA * pseudo_multiplier) * pooled_law + np.bincount(tb, w[ret, o], N_TURNOVER_BINS)
+                td_a[m, z, o] = (TURNOVER_TD_PSEUDO * pseudo_multiplier) * pooled_td + w[td, o].sum()
+                td_b[m, z, o] = (TURNOVER_TD_PSEUDO * pseudo_multiplier) * (1 - pooled_td) + w[ret, o].sum()
     return ConjugatePosterior(oob_a, oob_b, mu, kappa, alpha, beta, turnover_alpha, td_a, td_b)

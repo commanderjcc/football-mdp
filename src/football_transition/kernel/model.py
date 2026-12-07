@@ -34,13 +34,13 @@ EPS = 1e-12
 
 
 def anova_logits(name: str, k: int, *, offense: bool = True, defense: bool = True,
-                 interaction: bool = True, offense_band: bool = True) -> jnp.ndarray:
+                 interaction: bool = True, offense_band: bool = True, block_scale: float = 1.0, base_scale: float = 2.5) -> jnp.ndarray:
     """(4, 4, bands, k) free logits for one categorical law."""
-    base = numpyro.sample(f"{name}_base", dist.Normal(0.0, 2.5).expand([k]).to_event(1))
+    base = numpyro.sample(f"{name}_base", dist.Normal(0.0, base_scale).expand([k]).to_event(1))
     eta = jnp.broadcast_to(base, (4, 4, N_BANDS, k))
 
     def block(tag: str, shape: tuple[int, ...]) -> jnp.ndarray:
-        scale = numpyro.sample(f"{name}_sd_{tag}", dist.HalfNormal(1.0).expand([k]).to_event(1))
+        scale = numpyro.sample(f"{name}_sd_{tag}", dist.HalfNormal(block_scale).expand([k]).to_event(1))
         z = numpyro.sample(f"{name}_z_{tag}", dist.Normal(0.0, 1.0).expand([*shape, k]).to_event(len(shape) + 1))
         return numpyro.deterministic(f"{name}_{tag}", z * scale)
 
@@ -95,14 +95,16 @@ VARIANTS = {
 }
 
 
-def model(c: dict[str, jnp.ndarray], variant: str = "full") -> None:
+def model(c: dict[str, jnp.ndarray], variant: str = "full", *,
+          block_scale: float = 1.0, base_scale: float = 2.5) -> None:
     kw = VARIANTS[variant]
+    prior_kw = {"block_scale": block_scale, "base_scale": base_scale}
     # Mechanism
-    mech = with_reference(anova_logits("mech", len(MECHANISMS) - 1, **kw), 0)
+    mech = with_reference(anova_logits("mech", len(MECHANISMS) - 1, **kw, **prior_kw), 0)
     numpyro.factor("mech_ll", jnp.sum(c["mechanism"] * jax.nn.log_softmax(mech, -1)))
 
     # Ball-carrier gain with goal-line censoring
-    play = jax.nn.log_softmax(with_reference(anova_logits("gain", N_BINS - 1, **kw), PLAY_REF_BIN), -1)
+    play = jax.nn.log_softmax(with_reference(anova_logits("gain", N_BINS - 1, **kw, **prior_kw), PLAY_REF_BIN), -1)
     log_td, log_safety = tail_logprobs(integer_pmf(play, N_BINS))
     numpyro.factor("gain_ll", jnp.sum(c["play_bins"] * play)
                    + jnp.sum(c["play_td"][:, :, 1:] * log_td)
@@ -110,7 +112,7 @@ def model(c: dict[str, jnp.ndarray], variant: str = "full") -> None:
 
     # Sack depth by offense call and field band
     sack = jax.nn.log_softmax(with_reference(
-        anova_logits("sack", SACK_BINS - 1, **(SACK_KW | {k: False for k in kw})),
+        anova_logits("sack", SACK_BINS - 1, **(SACK_KW | {k: False for k in kw}), **prior_kw),
         SACK_REF_BIN), -1)
     _, log_sack_safety = tail_logprobs(integer_pmf(sack, SACK_BINS))
     numpyro.factor("sack_ll", jnp.sum(c["sack_bins"] * sack) + jnp.sum(c["sack_safety"][:, :, 1:] * log_sack_safety))
