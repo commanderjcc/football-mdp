@@ -222,20 +222,14 @@ the offense call raises it by \textbf{0.29} and the defense call by only \textbf
 
 % ================================ Results ================================
 \column{0.2}
-\block{Model Criticism}{
-Before fitting, I made two kinds of choices: the \textbf{priors} (how large effects are expected to be) and how
-the \textbf{unrecorded play calls} are filled in. A result that only appears under one set of choices comes from
-my assumptions, not the data. So I refit the model with other priors and other ways of labelling the calls,
-and checked whether a headline result survives.
+\block{Model Priors}{
+Before fitting, I made two kinds of choices: the \textbf{priors} and how
+the \textbf{unrecorded play calls} are filled in. I refit the model with other priors and other ways of labelling the calls.
 \fig{prior_sensitivity}
-Each row is one refit. The dot is the median and the bar is the 90\% credible interval for how much more
-often a deep pass than a short pass gains 10+ yards against Prevent at midfield. Every interval stays well
-above zero, so \textbf{deep beats short} no matter which choices I make.
-
-\medskip
-Not every claim held up. An apparent edge for runs against Prevent on 3rd \& 5 has a 90\% interval that
-includes zero even in the shipped model, so I don't claim it. Changing the priors barely moved any result. Changing the labels moved
-them more, so the labels are the assumption that matters.
+The dot is the median and the bar is the 90\% interval. On the right, how much more often a deep pass than a
+short pass gains 10+ yards against Prevent at midfield stays well above zero, so \textbf{deep beats short} no
+matter which choices I make. On the left, the apparent edge for runs against Prevent over zone on 3rd \& 5
+always includes zero, so I don't claim it.
 }
 
 \block{Identifiability}{
@@ -248,7 +242,7 @@ goal line, where every such gain is a touchdown.
 }
 
 \column{0.2}
-\block{Decision Uncertainty}{
+\block{Downstream Application}{
 Each snap is a zero-sum simultaneous game. I tested various situations to see what playcalls are used in an equilibrium strategy. A cell
 is the share of the 4{,}000 posterior draws in which that call has a non-zero probability, given my model.
 \fig{decision_support}

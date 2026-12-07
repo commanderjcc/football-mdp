@@ -442,28 +442,32 @@ def decision_support() -> None:
 
 # ---------------------------------------------------------------------------------------------
 def prior_sensitivity() -> None:
-    """Deep minus short chance of a 10+ yard gain against Prevent, refit under every prior and label choice."""
+    """Two headline claims refit under every prior and label choice (dot = median, bar = 90% CrI)."""
     claims = load("reports/prior-sensitivity/results.json")["poster_claims"]["alternatives"]
     rows = [("shipped", "Shipped model"), ("sigma025", "Prior scale 0.25"), ("sigma05", "Prior scale 0.5"),
             ("sigma25", "Prior scale 2.5"), ("base10", "Wider baseline"), ("hard", "Yes/no labels"),
             ("charted", "Charted calls only"), ("multiple_imputation", "Resampled labels")]
-    fig, ax = plt.subplots(figsize=(COL_W, 3.6))
-    ax.axhspan(-0.5, 2.5, color="#EEF3EA", zorder=-2)
-    for i, (name, _) in enumerate(rows):
-        lo, mid, hi = 100 * np.array(claims[name]["deep_minus_short_explosive_by_defense"][0])
-        y = len(rows) - 1 - i
-        ax.plot([lo, hi], [y, y], color=GOOD, lw=6, solid_capstyle="round")
-        ax.plot(mid, y, "o", color=GOOD, ms=12, mec="white", mew=1.5)
-    ax.axvline(0, color=HARD, lw=2, ls="--")
-    ax.text(0.6, 7.1, "no difference", color=HARD, fontsize=16, va="center")
-    ax.text(0.8, 1, "label\nchoices", color="#5B7A4D", fontsize=16, va="center", style="italic")
-    ax.text(0.8, 4.5, "prior\nchoices", color="#5B7A4D", fontsize=16, va="center", style="italic")
-    ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([label for _, label in reversed(rows)], fontsize=17)
-    ax.set_xlim(-1, 34)
-    ax.set_ylim(-0.6, 7.6)
-    ax.set_xlabel("deep − short, percentage points", fontsize=17)
-    ax.grid(axis="x", color="#E3E3E3", lw=1)
+    panels = [("run_prevent_minus_zone_conversion", None, "Run, 3rd & 5\nPrevent − zone", (-3, 14)),
+              ("deep_minus_short_explosive_by_defense", 0, "Deep − short\n10+ yd vs Prevent", (-2, 34))]
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 4.0), sharey=True, width_ratios=(1, 1.3))
+    for ax, (key, pick, title, xlim) in zip(axes, panels, strict=True):
+        ax.axhspan(-0.5, 2.5, color="#EEF3EA", zorder=-2)
+        for i, (name, _) in enumerate(rows):
+            lo, mid, hi = 100 * np.array(claims[name][key] if pick is None else claims[name][key][pick])
+            colour = GOOD if lo > 0 else GREY
+            y = len(rows) - 1 - i
+            ax.plot([lo, hi], [y, y], color=colour, lw=6, solid_capstyle="round")
+            ax.plot(mid, y, "o", color=colour, ms=12, mec="white", mew=1.5)
+        ax.axvline(0, color=HARD, lw=2, ls="--")
+        ax.set_title(title, fontsize=17, fontweight="bold")
+        ax.set_xlim(*xlim)
+        ax.set_ylim(-0.6, 7.6)
+        ax.grid(axis="x", color="#E3E3E3", lw=1)
+    axes[1].text(0.8, 4.5, "prior\nchoices", color="#5B7A4D", fontsize=16, va="center", style="italic")
+    axes[1].text(0.8, 1, "label\nchoices", color="#5B7A4D", fontsize=16, va="center", style="italic")
+    axes[0].set_yticks(range(len(rows)))
+    axes[0].set_yticklabels([label for _, label in reversed(rows)], fontsize=17)
+    fig.supxlabel("difference, percentage points", fontsize=17)
     save(fig, "prior_sensitivity")
 
 
