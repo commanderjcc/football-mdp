@@ -525,9 +525,7 @@ class PossessionGame:
         available = int(t - boundary)
         timeouts = []
         for caller in ("offense", "defense"):
-            pmf = self.laws.delay[(caller, zone)]
-            top = max(available - 1, 0)
-            pmf = np.r_[pmf[:top], pmf[top:].sum()] if pmf.size > top else pmf
+            pmf = self.laws.delay_pmf(caller, zone, available)
             v = sum(p * at(t - d) for d, p in enumerate(pmf) if p > 0)
             shifted = np.full_like(v, -np.inf if caller == "offense" else np.inf)
             if caller == "offense":

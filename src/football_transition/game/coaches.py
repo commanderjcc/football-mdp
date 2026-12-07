@@ -69,6 +69,8 @@ class EmpiricalCoach:
         return offense if side == "offense" else defense
 
     def clock(self, context, state, side, rng) -> tuple[str, bool]:
+        if side == "offense" and kneel_out(state):
+            return "drain", False
         mix, calls = self.clock_policy.probabilities(state)
         tempo = TEMPOS[int(rng.choice(len(TEMPOS), p=mix / mix.sum()))]
         return tempo, bool(rng.random() < calls[side])

@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from football_transition.core.rules import GameState
-from football_transition.game.coaches import Planner, SolverCoach, kneel_out
+from football_transition.game.coaches import EmpiricalCoach, Planner, SolverCoach, kneel_out
 from football_transition.game.laws import N_TIME_GROUPS, split_mass, table_pmf
 from football_transition.game.matrix import _lp, solve_game, solve_games
 from football_transition.game.play import HalfContext, play_half
@@ -92,6 +92,18 @@ def test_split_mass_preserves_the_mean_and_minimum():
     assert split_mass(np.array([0.3, 0.7]), minimum=1)[0] == 0
 
 
+def test_timeout_delay_is_conditioned_below_the_boundary(planner):
+    laws = planner.laws(4)
+    table = laws.delay[("offense", "final_minute")]
+    rng = np.random.default_rng(3)
+    from football_transition.transition.clock import _sample
+    for available in (2, 5, 20):
+        pmf = laws.delay_pmf("offense", "final_minute", available)
+        assert pmf.size == available and pmf.sum() == pytest.approx(1)
+        simulated = np.mean([_sample(table, rng, below=available) for _ in range(20000)])
+        assert np.arange(available) @ pmf == pytest.approx(simulated, abs=0.25)
+
+
 def test_table_pmf_matches_quantile_mean():
     table = np.linspace(2.0, 40.0, LEVELS.size)
     pmf = table_pmf(table)
@@ -132,7 +144,8 @@ def test_clock_choices_follow_the_score(solved):
     trailing = solved[-2][0].clock_options(solved[-2][1], HORIZON, 50, 2, 5, 2, 2)
     leading = solved[1][0].clock_options(solved[1][1], HORIZON, 50, 2, 5, 2, 2)
     assert trailing.offense_calls_timeout or trailing.best_tempo == "hurry"
-    assert not leading.offense_calls_timeout and leading.defense_calls_timeout
+    assert not trailing.defense_calls_timeout  # the leading defense lets the clock run
+    assert not leading.offense_calls_timeout
 
 
 def test_strategies_are_distributions(planner, solved):
@@ -159,6 +172,9 @@ def test_kneel_rule():
     state = GameState("A", "B", 70, down=1, offense_score=7, defense_score=3, quarter=4, seconds_remaining=100,
                       defense_timeouts=0)
     assert kneel_out(state)
+    coach = EmpiricalCoach(None, None)  # a kneel-out never consults the fitted policies
+    assert coach.snap(HalfContext(4), state, "offense", np.random.default_rng(0)) == "kneel"
+    assert coach.clock(HalfContext(4), state, "offense", np.random.default_rng(0)) == ("drain", False)
     assert not kneel_out(GameState("A", "B", 70, down=1, offense_score=7, defense_score=3, quarter=4,
                                    seconds_remaining=100, defense_timeouts=3))
 

@@ -32,7 +32,7 @@ from football_transition.kernel.data import (
     turnover_zone,
 )
 from football_transition.kernel.sampler import MIN_LIVE_SECONDS, KernelParameters, integer_pmf
-from football_transition.transition.clock import CALLERS, TEMPOS, ZONES, BetweenPlayClock
+from football_transition.transition.clock import CALLERS, LEVELS, TEMPOS, ZONES, BetweenPlayClock, survival
 from football_transition.transition.special_teams import (
     FIELD_GOAL_DISTANCE_ADD,
     FIELD_GOAL_SECONDS,
@@ -127,7 +127,7 @@ class PlanningLaws:
     turnover: np.ndarray  # (2, 4, 99, 99)
     turnover_td: np.ndarray  # (2, 4, 99)
     runoff: dict[tuple[str, str], np.ndarray]  # (tempo, zone) -> pmf over integer seconds
-    delay: dict[tuple[str, str], np.ndarray]  # (caller, zone) -> pmf
+    delay: dict[tuple[str, str], np.ndarray]  # (caller, zone) -> quantile table at clock.LEVELS
     field_goal: np.ndarray  # (horizon + 1, 99) make probability by snap clock and yardline
     punts: dict[int, KickAtoms]
     kickoffs: dict[str, KickAtoms]  # standard, onside, safety (free kick from the 20)
@@ -135,6 +135,22 @@ class PlanningLaws:
     kneel_seconds: int = 1
     spike_seconds: int = 1
     field_goal_seconds: int = int(FIELD_GOAL_SECONDS)
+
+    def delay_pmf(self, caller: str, zone: str, available: int) -> np.ndarray:
+        """Timeout delay pmf conditional on the timeout coming before ``available`` seconds pass.
+
+        As in ``BetweenPlayClock.advance``: draw from the table's quantile function below the
+        boundary, or call the timeout at once when the table has no mass there. Integer splitting
+        never reaches the boundary itself, so the timeout still leaves time on the clock.
+        """
+        table = self.delay[(caller, zone)]
+        top = float(1 - survival(table, available))
+        if top <= 0 or available <= 1:
+            return np.array([1.0])
+        u = (np.arange(QUANTILE_DRAWS) + 0.5) / QUANTILE_DRAWS * top
+        pmf = split_mass(np.maximum(np.interp(u, LEVELS, table), 0.0), size=available + 1)
+        pmf[available - 1] += pmf[available:].sum()
+        return pmf[:available]
 
     @classmethod
     def build(cls, params: KernelParameters, models: Models, quarter: int, horizon: int) -> PlanningLaws:
@@ -154,7 +170,7 @@ class PlanningLaws:
         law, td = turnover_law(params)
         clock: BetweenPlayClock = models.clock
         runoff = {(t, z): table_pmf(clock.runoff_table("running", t, z)) for t in TEMPOS for z in ZONES}
-        delay = {(c, z): table_pmf(clock.delay_table("running", c, z)) for c in CALLERS for z in ZONES}
+        delay = {(c, z): np.asarray(clock.delay_table("running", c, z), float) for c in CALLERS for z in ZONES}
         context = models.context()
         field_goal = np.zeros((horizon + 1, 99))
         for y in range(1, FG_MAX_YARDLINE + 1):
