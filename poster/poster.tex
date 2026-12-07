@@ -55,7 +55,7 @@
 \definebackgroundstyle{Field}{
   \begin{scope}[shift={(bottomleft)}, x=\paperwidth/120, y=1mm]
     \pgfmathsetmacro{\top}{\paperheight/1mm}
-    \def\numbase{12}   % baseline of the yard numbers, mm above the bottom sideline
+    \def\numbase{24}   % baseline of the yard numbers, mm above the bottom sideline
     % turf: end zones, then 5-yard mown stripes
     \fill[grassEZ] (0,0) rectangle (10,\top);
     \fill[grassEZ] (110,0) rectangle (120,\top);
@@ -237,11 +237,11 @@ about 6\% but leaves out Prevent-detector errors.
 }
 
 \block{Identifiability}{
-Each snap carries a probability for each call, so soft labels blend cells. A snap that is 60\% zone and 40\%
+Each snap has a probability distribution for each defensive call. A snap that is 60\% zone and 40\%
 man counts toward both. The mixing matrix $M$ measures how much evidence stays in its own cell. I simulated
 known defense effects and refit with the true calls and with my soft labels.
 \fig{recovery_slopes}
-True calls recover the effects. Soft labels keep only 53 to 76\% of each, as $M$ predicts (condition
+Soft labels keep only 53 to 76\% of each, as $M$ predicts (condition
 number 9.4). The Fisher information has rank 779 of 800. The missing directions are long gains near the
 goal line, where every such gain is a touchdown.
 }
