@@ -40,7 +40,9 @@ def empirical_drives(raw_root: Path, season: int) -> pd.DataFrame:
     pbp = pd.read_parquet(raw_root / f"play_by_play_{season}.parquet")
     # nflverse splits a possession when the kicking team recovers a muff or
     # return fumble. Join those segments to match simulate_drive's boundary.
-    snaps = pbp[pbp.posteam.notna() & pbp.play_type.isin(SNAPS)].sort_values(["game_id", "order_sequence"])
+    # Tries have no down and must not end a drive (as in possession_paths).
+    snaps = pbp[pbp.posteam.notna() & pbp.play_type.isin(SNAPS) & pbp.down.isin([1, 2, 3, 4])]
+    snaps = snaps.sort_values(["game_id", "order_sequence"])
     groups = snaps.groupby(["game_id", "fixed_drive"], sort=False)
     starts, ends = groups.head(1), groups.tail(1)
     segments = starts.set_index(["game_id", "fixed_drive"])[["posteam", "drive_start_transition",
@@ -53,13 +55,17 @@ def empirical_drives(raw_root: Path, season: int) -> pd.DataFrame:
                 and segments.at[previous, "posteam"] == segments.at[(game_id, drive), "posteam"]):
             segments.at[previous, "fixed_drive_result"] = segments.at[(game_id, drive), "fixed_drive_result"]
             segments.at[previous, "drive_play_count"] += segments.at[(game_id, drive), "drive_play_count"]
+            end_types[previous] = end_types[(game_id, drive)]
     pbp = pbp[(pbp.drive_start_transition == "KICKOFF") & pbp.drive_quarter_start.isin([1, 3])
               & pbp.posteam.notna() & pbp.play_type.isin(SNAPS) & (pbp.down == 1)]
     first = pbp.sort_values(["game_id", "order_sequence"]).groupby(["game_id", "fixed_drive"]).head(1)
     first = first[first.qtr.isin([1, 3]) & first.yardline_100.between(1, 99)]
     first = first.drop(columns=["fixed_drive_result", "drive_play_count"]).join(
         segments[["fixed_drive_result", "drive_play_count"]], on=["game_id", "fixed_drive"])
-    return first.assign(result=first.fixed_drive_result.map(NFLVERSE_RESULT).fillna("other"))
+    # simulate_drive labels any drive ending in a punt "punt", even one that scores.
+    ended_in_punt = end_types.reindex(pd.MultiIndex.from_frame(first[["game_id", "fixed_drive"]])).eq("punt")
+    result = first.fixed_drive_result.map(NFLVERSE_RESULT).fillna("other")
+    return first.assign(result=result.where(~ended_in_punt.to_numpy(), "punt"))
 
 
 def start_state(row) -> GameState:
