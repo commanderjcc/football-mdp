@@ -34,26 +34,22 @@ from football_transition.transition.step import Models
 
 from .laws import PlanningLaws
 from .play import HalfContext, Side
-from .possession import ACTIONS, PossessionGame, Tables
+from .possession import ACTIONS, PossessionGame, Tables, kneel_out_seconds
 from .value import Leaf
 
 KINDS = ("lindsey", "possession")
-KNEEL_RUNOFF = 40.0  # game-clock seconds a kneel plus the following runoff uses, conservatively
 
 
 def kneel_out(state: GameState, at_dead_ball: bool = False) -> bool:
     """The leading offense can run out the clock with kneels despite the defense's timeouts.
 
-    At a snap, each later kneel (and the runoff after it) drains ``KNEEL_RUNOFF`` seconds
-    unless the defense stops the clock. At the dead ball after a kneel, the runoff about to
-    happen counts too. In Q2, a team that is not trailing also kneels in its own territory
-    with 30 s or less.
+    See ``kneel_out_seconds``. In Q2, a team that is not trailing also kneels in its own
+    territory with 30 s or less.
     """
     if state.quarter not in (2, 4):
         return False
     margin = state.offense_score - state.defense_score
-    runoffs = 4 - state.down + int(at_dead_ball)
-    drainable = KNEEL_RUNOFF * max(0, runoffs - state.defense_timeouts) + 1.0
+    drainable = kneel_out_seconds(state.defense_timeouts, state.down, at_dead_ball)
     if margin > 0 and state.seconds_remaining <= drainable:
         return True
     return state.quarter == 2 and margin >= 0 and state.seconds_remaining <= 30 and state.yardline_100 >= 60
@@ -116,7 +112,7 @@ class Planner:
             self.cache_dir = Path(cache_dir) / fingerprint(params, models, leaf_path, horizon, self.calls)
             self.cache_dir.mkdir(parents=True, exist_ok=True)
         self._laws: dict[int, PlanningLaws] = {}
-        self._games: dict[tuple, PossessionGame] = {}
+        self._games: OrderedDict[tuple, PossessionGame] = OrderedDict()
         self._tables: OrderedDict[tuple, Tables] = OrderedDict()
 
     def laws(self, quarter: int) -> PlanningLaws:
@@ -136,9 +132,13 @@ class Planner:
 
     def game(self, quarter: int, margin: int, receives: bool) -> PossessionGame:
         key = self.key(quarter, margin, receives)
-        if key not in self._games:
+        if key in self._games:
+            self._games.move_to_end(key)
+        else:
             self._games[key] = PossessionGame(self.laws(quarter), self.leaf, key[1], key[2],
                                               defense_calls=self.calls)
+            while len(self._games) > 2 * self.keep + 2:  # each game holds tens of MB of continuation arrays
+                self._games.popitem(last=False)
         return self._games[key]
 
     def tables(self, kind: str, quarter: int, margin: int, receives: bool) -> tuple[PossessionGame, Tables]:

@@ -126,6 +126,23 @@ def test_values_are_probabilities_and_monotone_in_timeouts(solved):
         assert (np.diff(snap, axis=3) <= 1e-5).all()
 
 
+def test_an_extra_down_never_hurts(solved):
+    # Holds exactly while every new possession for the opponent is a kneel-out (O has at most
+    # two timeouts here); otherwise it rests on the leaf scoring the opponent's ball fairly.
+    for game, tables in solved.values():
+        snap = tables.snap.reshape(tables.snap.shape[0], -1, 4, game.k, NT, NT)[..., :3, :]
+        assert (np.diff(snap, axis=2) <= 1e-5).all()
+
+
+def test_a_leader_who_can_kneel_out_ends_the_half(planner):
+    cont = planner.game(4, 0, False).cont
+    # O trails by 3 with no timeouts: the opponent's ball is a loss, not the leaf's few percent.
+    assert (cont.opp_ball(-3)[1:, :, 0, :] == 0).all()
+    assert (cont.own_ball(3)[1:, :, :, 0] == 1).all()
+    # Against three timeouts, kneels cannot outlast the clock and the leaf decides.
+    assert 0 < cont.opp_ball(-3)[HORIZON, 50, 3, 0] < 1
+
+
 def test_leading_offense_kneels_out_the_clock(solved):
     game, tables = solved[1]
     decision = game.snap_decision(tables, 10, 70, 1, 10, 3, 0)

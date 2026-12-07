@@ -31,6 +31,7 @@ from scipy import sparse
 from football_transition.core.dataset import DEFENSE, OFFENSE
 from football_transition.kernel.data import BIN_OF_GAIN, GAIN_MIN, band_of
 from football_transition.transition.clock import WARNING_SECONDS, clock_zone
+from football_transition.transition.step import KNEEL_SECONDS
 
 from .laws import FG_MAX_YARDLINE, INCOMPLETE, PUNT_MIN_YARDLINE, SACK, TURNOVER, PlanningLaws
 from .matrix import solve_games
@@ -42,6 +43,18 @@ TEMPOS = ("hurry", "normal", "drain")
 NY, ND, NT = 99, 4, 4  # yardlines, downs, timeout counts 0..3
 AB = NT * NT
 GAME_TOLERANCE = 1e-6  # payoffs are float32 win probabilities; ties closer than this are ties
+KNEEL_RUNOFF = 40.0  # game-clock seconds the runoff after a kneel drains, conservatively
+
+
+def kneel_out_seconds(defense_timeouts, down: int = 1, at_dead_ball: bool = False) -> np.ndarray:
+    """Clock a team with the ball can surely run out by kneeling, given the defense's timeouts.
+
+    From a snap on ``down`` there are ``5 - down`` kneels with a runoff between each pair; at
+    the dead ball after a kneel, the runoff about to happen counts too. Each kneel takes
+    ``KNEEL_SECONDS``; each runoff drains ``KNEEL_RUNOFF`` seconds unless a timeout stops it.
+    """
+    runoffs = 4 - down + int(at_dead_ball)
+    return (5 - down) * KNEEL_SECONDS + KNEEL_RUNOFF * np.maximum(0, runoffs - np.asarray(defense_timeouts))
 
 
 class Continuation:
@@ -52,6 +65,10 @@ class Continuation:
     the scoring team's try, and the kicking team's onside or regular kickoff.
     Kick-return and kick-coverage scores (well under 1% of kicks) are scored by the
     leaf at a typical next start instead of by recursion.
+
+    A new possession that can be knelt out (``kneel_out_seconds``) is worth at least the
+    end-of-half value to the team with the ball. The leaf never reaches 0 or 1, so without
+    this floor a turnover on downs to a leader who can kneel looked better than playing on.
     """
 
     def __init__(self, laws: PlanningLaws, leaf: Leaf, receives_second_half: bool):
@@ -60,6 +77,9 @@ class Continuation:
         self.t = np.arange(laws.horizon + 1)
         self._a = np.arange(NT)[:, None]
         self._b = np.arange(NT)[None, :]
+        # (t, A, B): the team with the ball can kneel out the half against the other's timeouts.
+        self._o_kneels = self.t[:, None, None] <= kneel_out_seconds(self._b)
+        self._opp_kneels = self.t[:, None, None] <= kneel_out_seconds(self._a)
         self.end = cache(self._end)
         self.opp_ball = cache(self._opp_ball)
         self.own_ball = cache(self._own_ball)
@@ -92,7 +112,7 @@ class Continuation:
         t = self.t[:, None, None, None]
         wp = self.leaf(-margin, self.q, t, y, 1, np.minimum(10, y), self._b[None, None], self._a[None, None],
                        not self.receives)
-        value = 1 - wp
+        value = np.minimum(1 - wp, np.where(self._opp_kneels[:, None], self.end(margin), 1.0))
         value[0] = self.end(margin)
         return value
 
@@ -101,7 +121,8 @@ class Continuation:
         y = np.arange(1, NY + 1)[None, :, None, None]
         t = self.t[:, None, None, None]
         value = self.leaf(margin, self.q, t, y, 1, np.minimum(10, y), self._a[None, None], self._b[None, None],
-                          self.receives).copy()
+                          self.receives)
+        value = np.maximum(value, np.where(self._o_kneels[:, None], self.end(margin), 0.0))
         value[0] = self.end(margin)
         return value
 
@@ -137,9 +158,11 @@ class Continuation:
         t = self.t[:, None, None]
         if own:
             value = self.leaf(margin, self.q, t, yardline, 1, 10, self._a[None], self._b[None], self.receives)
+            value = np.maximum(value, np.where(self._o_kneels, self.end(margin), 0.0))
         else:
             value = 1 - self.leaf(-margin, self.q, t, yardline, 1, 10, self._b[None], self._a[None],
                                   not self.receives)
+            value = np.minimum(value, np.where(self._opp_kneels, self.end(margin), 1.0))
         value = np.array(value, dtype=float)
         value[0] = self.end(margin)
         return value

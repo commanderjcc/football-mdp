@@ -67,7 +67,7 @@ def _init(args: dict) -> None:
     leaf = WinProbability.load(args["leaf"])
     calls = tuple(c for c in DEFENSE if not (args["no_prevent"] and c == "prevent"))
     planner = Planner(kernel.params, models, leaf, horizon=120, cache_dir=args["cache_dir"], leaf_path=args["leaf"],
-                      defense_calls=calls)
+                      defense_calls=calls, keep=2)
     policy = EmpiricalPolicy.from_files(args["dataset"], args["raw_root"], tuple(range(2021, args["season"])))
     coaches = {"empirical": EmpiricalCoach(policy, EmpiricalClockPolicy(models.clock)),
                "lindsey": SolverCoach(planner, "lindsey"), "possession": SolverCoach(planner, "possession")}

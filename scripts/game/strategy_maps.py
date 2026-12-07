@@ -109,6 +109,22 @@ def onside_map(planner: Planner, margins: range) -> dict:
             "onside": choice}
 
 
+def behaviour(games: Path) -> dict:
+    """Decisions per half by coach and quarter in the tournament (offense actions, tempo, timeouts, tries, kicks)."""
+    import pandas as pd
+
+    frame = pd.read_json(games, lines=True)
+    rows = [(r.a if side == "A" else r.b, r.quarter, action, n) for r in frame.itertuples()
+            for key, n in r.actions.items() for side, action in [key.split(":", 1)]]
+    counts = pd.DataFrame(rows, columns=["coach", "quarter", "action", "n"]).groupby(
+        ["quarter", "coach", "action"]).n.sum()
+    halves = pd.concat([frame[["a", "quarter"]].rename(columns={"a": "coach"}),
+                        frame[["b", "quarter"]].rename(columns={"b": "coach"})]).groupby(["quarter", "coach"]).size()
+    rates = (counts / halves.reindex(counts.droplevel("action").index).to_numpy()).round(3)
+    return {f"Q{q}": {coach: rates.loc[(q, coach)].to_dict() for coach in rates.loc[q].index.unique("coach")}
+            for q in rates.index.unique("quarter")}
+
+
 def plot(results: dict, out: Path) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -191,6 +207,7 @@ def main() -> None:
     parser.add_argument("--leaf", type=Path, default=DEFAULT_PATH)
     parser.add_argument("--cache-dir", type=Path, default=Path("data/game/tables"))
     parser.add_argument("--output", type=Path, default=Path("reports/end-of-half-game"))
+    parser.add_argument("--games", type=Path, default=Path("reports/end-of-half-game/tournament/games.jsonl"))
     args = parser.parse_args()
     kernel, models, leaf = ScrimmageKernel.load(args.kernel_dir), Models.load(), WinProbability.load(args.leaf)
 
@@ -209,6 +226,7 @@ def main() -> None:
         "clock": clock_map(full, 4, range(-8, 9), 50, 2, 2),
         "try": try_map(full, range(-14, 15)),
         "onside": onside_map(full, range(-16, 1)),
+        "behaviour_per_half": behaviour(args.games),
     }
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "strategy_maps.json").write_text(json.dumps(results) + "\n")
