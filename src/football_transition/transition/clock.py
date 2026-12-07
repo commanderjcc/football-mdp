@@ -10,6 +10,8 @@ offense's tempo and an optional timeout, and applies NFL Rule 4 administration:
   from the empirical distribution for the tempo:
   ``hurry`` (no huddle), ``normal`` (huddle) or ``drain`` (snap with 3 s or less on
   the 40 s play clock).
+- Ready-for-play restarts following a penalty use their own empirical runoff
+  tables. The game clock stays stopped during administration.
 - A timeout stops a running clock after an empirical delay and charges the
   caller. The clock then starts on the snap.
 - The two-minute warning stops a running clock at 2:00 in Q2 and Q4. A timeout
@@ -48,6 +50,8 @@ from sklearn.linear_model import LogisticRegression
 from football_transition.core.chronology import order_plays
 from football_transition.core.live_time import live_time_labels
 from football_transition.core.rules import ClockRestart, GameState
+
+from .penalty_clock import PLAY_CLOCK_LIMITS, fit_penalty_timing
 
 Tempo = Literal["hurry", "normal", "drain"]
 Caller = Literal["offense", "defense"]
@@ -207,6 +211,7 @@ class BetweenPlayClock:
     delay: dict[str, np.ndarray]  # "restart|caller|zone" (or "any") -> quantiles at LEVELS
     tempo: Choice  # classes TEMPOS
     timeout: dict[str, Choice]  # caller -> P(timeout | caller holds one)
+    penalty_runoff: dict[str, np.ndarray] = field(default_factory=dict, kw_only=True)
 
     # ---------------------------------------------------------------- lookup
 
@@ -231,25 +236,35 @@ class BetweenPlayClock:
         restart: ClockRestart = state.clock_restart
         dead = state.seconds_remaining
         zone = clock_zone(state.quarter, dead)
+        penalty_kind = state.clock_context or ""
+        limit = PLAY_CLOCK_LIMITS.get(penalty_kind, np.inf) if restart == "ready" else np.inf
         if restart == "snap":
             elapsed = 0.0
         elif caller is not None:
             # Observed timeouts all came before the warning or the period end, so the
             # delay is drawn conditional on that: a chosen timeout is charged.
             boundary = WARNING_SECONDS if state.quarter in {2, 4} and dead > WARNING_SECONDS else 0.0
-            elapsed = max(_sample(self.delay_table(restart, caller, zone), rng, below=dead - boundary), 0.0)
+            available = min(dead - boundary, limit)
+            elapsed = max(_sample(self.delay_table(restart, caller, zone), rng, below=available), 0.0)
         else:
-            elapsed = max(_sample(self.runoff_table(restart, decision.tempo, zone), rng), 0.0)
+            table = self.penalty_runoff.get(f"{penalty_kind}|{decision.tempo}") if limit != np.inf else None
+            if table is None and limit != np.inf:
+                table = self.penalty_runoff.get(penalty_kind)
+            if table is None:
+                table = self.runoff_table(restart, decision.tempo, zone)
+            elapsed = min(max(_sample(table, rng), 0.0), limit)
         stop = dead - elapsed
         info: dict[str, Any] = {"clock_restart": restart, "tempo": decision.tempo, "timeout": None}
         if state.quarter in {2, 4} and dead > WARNING_SECONDS >= stop:
-            after = replace(state, seconds_remaining=WARNING_SECONDS, clock_restart="snap")
+            after = replace(state, seconds_remaining=WARNING_SECONDS, clock_restart="snap", clock_context=None)
             return ClockResult(after, dead - WARNING_SECONDS, info | {"clock_event": "two_minute_warning"})
         if stop <= 0:
             after = replace(state, seconds_remaining=0.0, phase="period_end", resume_phase="scrimmage",
-                            clock_restart="snap")
+                            clock_restart="snap", clock_context=None)
             return ClockResult(after, dead, info | {"clock_event": "period_end"})
-        after = replace(state, seconds_remaining=stop, clock_restart="snap")
+        running = caller is None and (restart != "snap" or state.clock_context == "running_at_snap")
+        after = replace(state, seconds_remaining=stop, clock_restart="snap",
+                        clock_context="running_at_snap" if running else None)
         if caller is not None:
             after = _charge(after, caller)
             info["timeout"] = caller
@@ -260,10 +275,13 @@ class BetweenPlayClock:
     def to_json(self) -> dict[str, Any]:
         rnd = lambda a, d=2: [round(float(v), d) for v in np.ravel(a)]
         choice = lambda c: {"coef": [rnd(row, 5) for row in c.coef], "intercept": rnd(c.intercept, 5)}
-        return {"levels": rnd(LEVELS), "n_features": N_FEATURES,
+        artifact = {"levels": rnd(LEVELS), "n_features": N_FEATURES,
                 "runoff": {k: rnd(v) for k, v in self.runoff.items()},
                 "delay": {k: rnd(v) for k, v in self.delay.items()},
                 "tempo": choice(self.tempo), "timeout": {k: choice(c) for k, c in self.timeout.items()}}
+        if self.penalty_runoff:
+            artifact["penalty_timing"] = {"ready_runoff": {k: rnd(v) for k, v in self.penalty_runoff.items()}}
+        return artifact
 
     @classmethod
     def from_json(cls, artifact: dict[str, Any]) -> BetweenPlayClock:
@@ -273,7 +291,9 @@ class BetweenPlayClock:
         choice = lambda c: Choice(arr(c["coef"]), arr(c["intercept"]))
         return cls({k: arr(v) for k, v in artifact["runoff"].items()},
                    {k: arr(v) for k, v in artifact["delay"].items()},
-                   choice(artifact["tempo"]), {k: choice(c) for k, c in artifact["timeout"].items()})
+                   choice(artifact["tempo"]), {k: choice(c) for k, c in artifact["timeout"].items()},
+                   penalty_runoff={k: arr(v) for k, v in
+                                   artifact.get("penalty_timing", {}).get("ready_runoff", {}).items()})
 
     @classmethod
     def load(cls, path: Path | None = None) -> BetweenPlayClock:
@@ -507,13 +527,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-root", type=Path, default=Path("data/raw"))
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("between_play_clock.json"))
+    parser.add_argument("--penalty-only", action="store_true", help="Refit only the penalty tables in --output")
     args = parser.parse_args()
-    events = load_events(args.raw_root, TRAIN_SEASONS)
-    model = BetweenPlayClock.fit(events)
-    artifact = {"source": "nflverse play_by_play (REG + POST)", "seasons": list(TRAIN_SEASONS),
-                "events": events.kind.value_counts().to_dict(), **model.to_json()}
+    if args.penalty_only:
+        artifact = json.loads(args.output.read_text(encoding="utf-8"))
+    else:
+        events = load_events(args.raw_root, TRAIN_SEASONS)
+        model = BetweenPlayClock.fit(events)
+        artifact = {"source": "nflverse play_by_play (REG + POST)", "seasons": list(TRAIN_SEASONS),
+                    "events": events.kind.value_counts().to_dict(), **model.to_json()}
+    artifact["penalty_timing"] = fit_penalty_timing(args.raw_root, TRAIN_SEASONS, LEVELS)
     args.output.write_text(json.dumps(artifact, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(artifact["events"]))
+    print(json.dumps(artifact["penalty_timing"]["measured"], indent=1))
 
 
 if __name__ == "__main__":

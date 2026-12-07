@@ -35,6 +35,7 @@ from football_transition.penalty import PenaltyModel, PresnapFoul, resolve_snap
 
 from .clock import BetweenPlayClock, Caller, ClockDecision
 from .kernel import ScrimmageKernel, legal_outcome
+from .penalty_clock import after_foul
 from .special_teams import (
     KICK_TIMING_FALLBACK_SECONDS,
     field_goal_distance,
@@ -107,7 +108,8 @@ def _kicking_team_safety(state: GameState, seconds: float) -> StepResult:
                     offense_score=state.defense_score, defense_score=state.offense_score + 2,
                     offense_timeouts=state.defense_timeouts, defense_timeouts=state.offense_timeouts,
                     seconds_remaining=state.seconds_remaining - seconds, phase="free_kick",
-                    yardline_100=80.0, down=1, yards_to_go=10.0, clock_restart="snap", resume_phase=None)
+                    yardline_100=80.0, down=1, yards_to_go=10.0, clock_restart="snap", resume_phase=None,
+                    clock_context=None)
     if after.seconds_remaining == 0:
         after = replace(after, phase="period_end", resume_phase="free_kick")
     return StepResult(after, seconds, {"event": "safety", "foul": None, "rules_gap": "kicking_team_safety"})
@@ -118,7 +120,8 @@ def _scrimmage_play(state, action, defense_call, rng, kernel, models, offense_is
     foul = models.penalty.sample(state, rng=rng, offense_is_home=offense_is_home)
     if foul is not None:
         assert isinstance(foul, PresnapFoul)
-        return StepResult(resolve_snap(state, call, None, 0, foul), 0.0,
+        resolved = resolve_snap(state, call, None, 0, foul)
+        return StepResult(after_foul(state, resolved, None, foul), 0.0,
                           {"event": "penalty", "foul": foul.family, "foul_stage": "presnap", "accepted": True})
     outcome, seconds = kernel.sample(state, action, defense_call, rng)
     seconds = min(float(seconds), state.seconds_remaining)
@@ -131,7 +134,7 @@ def _scrimmage_play(state, action, defense_call, rng, kernel, models, offense_is
         return replace(clean, info=clean.info | {"foul_unadministered": foul.family})
     resolved = resolve_snap(state, call, clean.state, seconds, foul)
     accepted = resolved is not clean.state
-    return StepResult(resolved, seconds, clean.info | {
+    return StepResult(after_foul(state, resolved, clean.state, foul), seconds, clean.info | {
         "event": "penalty" if accepted else outcome.event, "sampled_event": outcome.event,
         "foul": foul.family, "foul_stage": "live", "accepted": accepted})
 

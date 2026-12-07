@@ -370,3 +370,58 @@ def test_last_second_flag_leaves_sampled_event_standing(family):
     assert result.info["foul_unadministered"] == family
     assert result.info["event"] == "interception"
     assert result.state.offense == "B"
+
+
+@pytest.mark.parametrize(("quarter", "seconds", "event", "family", "accepted", "restart"), [
+    (1, 500, "normal", "offense_holding_10", True, "ready"),
+    (1, 500, "incomplete", "offense_holding_10", True, "snap"),
+    (1, 500, "normal", "defense_holding_5", False, "ready"),
+    (4, 250, "normal", "offense_holding_10", True, "snap"),
+    (2, 123, "normal", "offense_holding_10", True, "snap"),
+])
+def test_live_flag_restart(quarter, seconds, event, family, accepted, restart):
+    from types import SimpleNamespace
+
+    from football_transition.core.rules import TransitionOutcome
+    from football_transition.penalty.rules import LIVE_FOULS
+
+    rng = np.random.default_rng(0)
+    state = scrimmage(60, quarter=quarter, seconds_remaining=seconds)
+    outcome = TransitionOutcome(event, 15 if event == "normal" else 0)
+    kernel = SimpleNamespace(sample=lambda *_: (outcome, 4.0))
+    penalty = SimpleNamespace(sample=lambda _, call=None, **kw: LIVE_FOULS[family] if call else None)
+    clock = BetweenPlayClock.load()
+    result = step(state, "short", "balanced_zone", rng, kernel=kernel, models=SimpleNamespace(penalty=penalty))
+    assert result.info["accepted"] is accepted
+    assert result.state.clock_restart == restart
+    assert result.elapsed_seconds == 4 and result.state.seconds_remaining == seconds - 4
+    advanced = clock.advance(result.state, ClockDecision(), rng)
+    assert advanced.state.clock_restart == "snap"
+    if restart == "ready":
+        assert 0 < advanced.runoff_seconds <= (25 if accepted else 40)
+    else:
+        assert advanced.runoff_seconds == 0
+
+
+@pytest.mark.parametrize(("quarter", "seconds", "prior_restart", "side", "expected"), [
+    (1, 600, "running", "offense", "ready"),
+    (1, 600, "snap", "offense", "snap"),
+    (4, 600, "running", "offense", "snap"),
+    (2, 110, "running", "defense", "ready"),
+    (4, 110, "running", "defense", "ready"),
+    (4, 110, "snap", "defense", "snap"),
+    (4, 270, "running", "defense", "snap"),
+])
+def test_presnap_whistle_restart(quarter, seconds, prior_restart, side, expected):
+    from types import SimpleNamespace
+
+    from football_transition.penalty.rules import PRESNAP_FOULS
+
+    rng = np.random.default_rng(0)
+    clock = BetweenPlayClock.load()
+    dead = scrimmage(60, quarter=quarter, seconds_remaining=seconds, clock_restart=prior_restart)
+    before = clock.advance(dead, ClockDecision(), rng).state
+    penalty = SimpleNamespace(sample=lambda *a, **kw: PRESNAP_FOULS[f"{side}_presnap_5"])
+    result = step(before, "run", "balanced_zone", rng, kernel=None, models=SimpleNamespace(penalty=penalty))
+    assert result.elapsed_seconds == 0 and result.state.seconds_remaining == before.seconds_remaining
+    assert result.state.clock_restart == expected
