@@ -51,11 +51,11 @@
   \node[anchor=base east, inner sep=0pt, text=chalk, opacity=0.8, font=\fieldnum] at (#1+10-0.25, \numbase) {\tens};
   \node[anchor=base west, inner sep=0pt, text=chalk, opacity=0.8, font=\fieldnum] at (#1+10+0.25, \numbase) {0};
 }
-\newcommand{\fieldnum}{\fontsize{90}{90}\selectfont\bfseries}
+\newcommand{\fieldnum}{\fontsize{150}{150}\selectfont\bfseries}
 \definebackgroundstyle{Field}{
   \begin{scope}[shift={(bottomleft)}, x=\paperwidth/120, y=1mm]
     \pgfmathsetmacro{\top}{\paperheight/1mm}
-    \def\numbase{14}   % baseline of the yard numbers, mm above the bottom sideline
+    \def\numbase{12}   % baseline of the yard numbers, mm above the bottom sideline
     % turf: end zones, then 5-yard mown stripes
     \fill[grassEZ] (0,0) rectangle (10,\top);
     \fill[grassEZ] (110,0) rectangle (120,\top);
@@ -80,10 +80,10 @@
     \foreach \yl/\n in {10/10, 20/20, 30/30, 40/40, 50/50, 60/40, 70/30, 80/20, 90/10} {
       \yardnumber{\yl}{\n}
       \ifnum\yl<50
-        \fill[chalk, opacity=0.8] (\yl+10-4.2, \numbase+12) -- ++(0.9,4.5) -- ++(0,-9) -- cycle;
+        \fill[chalk, opacity=0.8] (\yl+10-4.8, \numbase+19) -- ++(1.3,6.5) -- ++(0,-13) -- cycle;
       \fi
       \ifnum\yl>50
-        \fill[chalk, opacity=0.8] (\yl+10+4.2, \numbase+12) -- ++(-0.9,4.5) -- ++(0,-9) -- cycle;
+        \fill[chalk, opacity=0.8] (\yl+10+4.8, \numbase+19) -- ++(-1.3,6.5) -- ++(0,-13) -- cycle;
       \fi
     }
   \end{scope}
@@ -177,11 +177,14 @@ Down, distance, score and clock will affect \emph{which} calls are chosen in the
 
 \block{Data}{
 nflverse play-by-play gives \textbf{172{,}696} snaps from 1{,}424 games (2021--25). 
-We use playcall labels from FTN charting, Big Data Bowl tracking with PFF coverage, Next Gen Stats and
-40 plays of our own film review. The share of each label source by season:
+I used playcall labels from FTN charting, Big Data Bowl tracking with PFF coverage, Next Gen Stats and
+40 plays of my own film review. The share of each label source by season:
 \fig{label_sources}
-In order to infer playcall labels for unobserved snaps, we fit simple classifiers on the observed labels.
-We fit on 2022--23, validate on 2024 and test on 2025.
+In order to infer playcall labels for unobserved snaps, I fit simple classifiers on the observed labels.
+I fit on 2022--23, validated on 2024 and tested on 2025.
+
+\medskip
+\textbf{Offense calls} are easy to detect, but \textbf{defense calls} are not. The defensive coverage model produces much softer labels which causes issues later on.
 }
 
 % ================================ Methods ================================
@@ -199,16 +202,19 @@ Ordinary plays then gain yards in one of 17 bins. Both stages share one log-odds
 \[
 \eta_{odf}=\beta+A_o+B_d+(AB)_{od}+(AF)_{of}+C_f
 \]
-Here $o$ is the offense call, $d$ the defense call and $f$ one of seven field bands. $\beta$ is the league
+Where $o$ and $d$ are the playcalls and $f$ one of seven distance bands. 
+$\beta$ is the league
 baseline, $A_o$ and $B_d$ are each call's main effect, $(AB)_{od}$ is the call-pair interaction, $(AF)_{of}$
-lets an offense call change with field position, and $C_f$ is the field-position effect. A softmax turns
-log-odds into probabilities.
+lets an offense call change with field position, and $C_f$ is the field-position effect.
 
 \medskip
-Each block's spread has a half-normal prior and is learned, so sparse cells (like Prevent near the goal line)
-shrink toward the main effects. Touchdowns are not modeled as a separate outcome. A play scores when its gain
+Each block's spread has a half-normal prior and is learned, so sparse cells
+shrink toward the main effects. 
+
+\medskip
+Touchdowns are not modeled as a separate outcome. A play scores when its gain
 reaches the goal line, which cuts off the yardage distribution (right panel). Snaps are weighted by their label
-probabilities, and NUTS (a Hamiltonian Monte Carlo sampler) gives 4{,}000 posterior draws.
+probabilities with 4{,}000 posterior draws.
 \fig{goal_line_censoring}
 The \emph{log score} is the average log-probability of what actually happened, in nats per snap. Held out,
 the offense call raises it by \textbf{0.29} and the defense call by only \textbf{0.004}.
@@ -217,7 +223,7 @@ the offense call raises it by \textbf{0.29} and the defense call by only \textbf
 % ================================ Results ================================
 \column{0.2}
 \block{Model Criticism}{
-We treat each prior and imputed label as a guess the data could refute. The figure refits two headline
+I treated each prior and imputed label as a guess the data could refute. The figure refits two headline
 claims under other priors and other ways of assigning the unobserved calls.
 \fig{prior_sensitivity}
 \textbf{The prior failed one test.} Before seeing data, 7.7\% of midfield draw$\times$cell pairs give over
@@ -232,8 +238,8 @@ about 6\% but leaves out Prevent-detector errors.
 
 \block{Identifiability}{
 Each snap carries a probability for each call, so soft labels blend cells. A snap that is 60\% zone and 40\%
-man counts toward both. The mixing matrix $M$ measures how much evidence stays in its own cell. We simulated
-known defense effects and refit with the true calls and with our soft labels.
+man counts toward both. The mixing matrix $M$ measures how much evidence stays in its own cell. I simulated
+known defense effects and refit with the true calls and with my soft labels.
 \fig{recovery_slopes}
 True calls recover the effects. Soft labels keep only 53 to 76\% of each, as $M$ predicts (condition
 number 9.4). The Fisher information has rank 779 of 800. The missing directions are long gains near the
@@ -243,12 +249,12 @@ goal line, where every such gain is a touchdown.
 \column{0.2}
 \block{Decision Uncertainty}{
 Each situation is a one-play zero-sum game in which the offense maximizes its chance of success and the
-defense minimizes it. We test 3rd \& 5 at the offense's 35 and 3rd \& 10 at midfield (success is a first down
+defense minimizes it. I tested 3rd \& 5 at the offense's 35 and 3rd \& 10 at midfield (success is a first down
 or touchdown), 2nd \& goal at the 8 (a touchdown) and a two-minute chunk play from the 25 (15+ yards). A cell
 is the share of the 4{,}000 posterior draws in which that call is played at all.
 \fig{decision_support}
 At the posterior mean the offense throws short on 3rd \& 5 and 2nd \& goal and deep otherwise. That plan is
-robust, costing at most 1.6 points of success probability in 95\% of draws. The defense's plan is not. \pv{Prevent}, the rarest defense in training, is its only equilibrium call in 3 of 4 situations, and
+robust, costing at most 1.6 points of success probability in 95\% of draws. The defense's plan is not. Prevent, the rarest defense in training, is its only equilibrium call in 3 of 4 situations, and
 one side's equilibrium or best response changes in \textbf{38 to 77\%} of draws. Dropping Prevent moves the
 game's value by under 1 point.
 }
@@ -256,23 +262,22 @@ game's value by under 1 point.
 \block{Calibration}{
 The kernel isn't conditioned on the remaining clock, so the last two minutes of each half are where it diverges the most. 
 That is where offenses run hurry-up, throw to the sideline to stop the clock, and the effect of playcalls is highest.
-We scored every held-out snap one play ahead. Each dot is observed minus predicted, with a game-clustered
-95\% interval.
+I predicted forwards for each held-out snap and compared to the observed outcome with a 95\% confidence interval. 
 \fig{end_of_half}
-In the final two minutes the kernel predicts \hl{2 to 4 points too few incompletions} in both seasons, while
-it slightly over-predicts them in the rest of the game. In the last two minutes of Q2 it also predicts too few
-out-of-bounds plays among ordinary plays, by 3.0 points in 2024 and 1.6 in 2025. Both errors mean the
-simulated clock stops less often than the real one.
+The kernel predicts 2 to 4 points too few incompletions and out-of-bounds plays under 2 minutes, while
+it slightly over-predicts them in the rest of the game. Both errors mean the
+simulated clock stops less often.
 }
 
 \column{0.2}
 \block{Prevent Coverage}{
-\textbf{Prevent is rare.} Only 579 weighted training snaps use it, and 14 of the 28 offense-by-field cells
-are empty.
+\textbf{Prevent is rare.} Only 579 weighted training snaps use it.
 \fig{prevent_support}
-\textbf{It is subjective.} When our detector flags Prevent, film agrees 82\% of the time and NGS only 23\%.
-\textbf{It is confounded} with late-half offense. On short passes the last two minutes shift outcomes even
-without Prevent, so the coverage's effect cannot be separated from the offense facing it.
+\textbf{It is subjective.} When my detector flags Prevent, film agrees 82\% of the time and NGS agrees 23\% of the time.
+
+\medskip
+\textbf{It is confounded} with late-half offense. The last two minutes shift outcomes even
+without Prevent, so the coverage's effect cannot be easily separated from the offense facing it.
 \fig{prevent_confounding}
 }
 
@@ -285,7 +290,7 @@ between-play clock has a CRPS of \textbf{2.9\,s}.
 
 \block{Conclusions}{
 Rules and simple fitted models handle most of the transition. Yardage is calibrated overall, but defense
-effects are \hl{weak} and \pv{Prevent} is barely identified. A solver should plan over \textbf{posterior
+effects are \hl{weak} and Prevent is barely identified. A solver should plan over \textbf{posterior
 draws} and only call Prevent where it was observed.
 }
 

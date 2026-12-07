@@ -122,7 +122,7 @@ the clock model needed its own report.
 Why it's hard:
 
 1. **The inputs aren't observed.** Nobody records "the offense called a deep pass; the defense
-   called balanced man". We infer calls from charting, tracking and play-by-play, so each snap carries
+   called balanced man". I infer calls from charting, tracking and play-by-play, so each snap carries
    *probabilities* over calls (soft labels), not a label.
 2. **The output is a whole distribution with heavy tails.** Most plays gain 0–9 yards, but TDs,
    60-yard plays, sacks and interceptions decide close games.
@@ -189,11 +189,11 @@ label uses time to the QB event. So "+0.29 nats" means "the call labels are info
 
 Keep three ideas apart. Examiners often conflate them.
 
-| Kind | Question | Our answer |
+| Kind | Question | My answer |
 |---|---|---|
 | **Structural** | Could *infinite* data pin down these parameters? | 800 of 1,200 ANOVA parameters are identifiable; the rest are gauge freedoms only the prior pins down. Fisher rank is **779**. The 21 missing directions are long-gain bins in the two goal-line bands, where every such gain is a TD, so only their *sum* is identified. |
-| **Practical** | With *our* data, how much did the posterior learn? | Posterior SD is 0.05–13% of prior SD at midfield. Prevent and screen cells contract least. |
-| **Label** | Are we even estimating the right cells, given that calls are soft-labelled? | No, not quite. Soft labels *mix* cells, which in simulation attenuates defense effects by 20–50%. |
+| **Practical** | With *my* data, how much did the posterior learn? | Posterior SD is 0.05–13% of prior SD at midfield. Prevent and screen cells contract least. |
+| **Label** | Am I even estimating the right cells, given that calls are soft-labelled? | No, not quite. Soft labels *mix* cells, which in simulation attenuates defense effects by 20–50%. |
 
 ### The mixing matrix M (the key derivation; know it cold)
 
@@ -220,7 +220,7 @@ defense contrasts:
 | P(INT) | 0.99 | 0.74 | 0.74 |
 | P(gain ≥ 10) | 1.01 | 0.76 | 0.81 |
 
-Read it as: the model recovers defense effects when calls are known, and the shrinkage with our
+Read it as: the model recovers defense effects when calls are known, and the shrinkage with my
 labels matches what M predicts. **So, under the simulation's assumptions, soft labels attenuate defense effects toward
 zero.** Whether the real fitted effects are biased that way, and what the causal effects are, stays unidentified (the
 prior-sensitivity report, PR #109, explicitly declines that inference).
@@ -262,7 +262,7 @@ probabilities*, which are well-determined combinations.
     * Pinning Prevent cells to their 5th / 95th percentiles swings the defense between Prevent and man.
     * The de-attenuation bound (defense contrasts scaled by 1/0.53) adds a little screen to the offense's mix (18% on 3rd & 5).
   * **How to say it:** "Parameter uncertainty mostly moves the *defense's* best call, and it pushes the defense toward
-    the call we know least about. That is exactly the exploitation risk the requirements warned about, which is why the
+    the call I know least about. That is exactly the exploitation risk the requirements warned about, which is why the
     Conclusions block says to plan over posterior draws and restrict Prevent to the situations where it was observed." This is a
     one-play illustration, not the MDP solution: no future downs, timeouts or score.
 
@@ -389,7 +389,7 @@ real vs 0.251 simulated).
 
 **Q: What exactly is the defense-call effect worth?**
 A: +0.004–0.005 nats/snap held out, small but with CIs excluding zero in both seasons. It's small for two reasons.
-Real defense calls change the outcome distribution modestly, and in the recovery simulation our labels attenuate such effects by 20–50%.
+Real defense calls change the outcome distribution modestly, and in the recovery simulation my labels attenuate such effects by 20–50%.
 If the simulation's assumptions carry over to real calls, the true spread across defense calls is wider than the
 fitted one; whether they do, and so the direction of the real bias, is not identified.
 
@@ -416,7 +416,7 @@ imputed differently. Dropping it improved the 2024 log score by 0.0099 nats/snap
 twice the whole defense-call effect.
 
 **Q: Your offense-call improvement is +0.29 nats. Isn't that leakage?**
-A: Partly, yes, and we say so. Short/deep labels use realized air yards of the first read, and
+A: Partly, yes, and I say so. Short/deep labels use realized air yards of the first read, and
 sack/scramble labels use timing. Read the gain as "the labels are informative". It is *not* an estimate
 of pre-snap predictive power. It's also why identifiability analysis is restricted to defense contrasts.
 
@@ -450,7 +450,7 @@ A: Five reasons:
 A: The downstream study is about end-of-half decisions, where Prevent is *the* defensive decision.
 Dropping it would answer a different question. The safer approach: keep it, pool it, report its uncertainty,
 restrict the solver to the situations where it was observed, and check whether decisions flip across its
-posterior. We did the one-play version (PR #108). With Prevent removed, the offense's equilibrium call barely changes (only 3rd & 10
+posterior. I did the one-play version (PR #108). With Prevent removed, the offense's equilibrium call barely changes (only 3rd & 10
 picks up ~10% short), and the game value moves by ≤ 1 pp. With Prevent available, it becomes the defense's favourite in 3 of 4
 states. That's the case for fencing it in.
 
@@ -464,7 +464,7 @@ the thresholds. Against NGS 2021, which was untouched during tuning: 22.9% preci
 under-records Prevent, so that precision is a lower bound.
 
 **Q: Is the model calibrated at the end of halves specifically?**
-A: Mostly, with one consistent miss. We scored every held-out snap one step ahead, using its own soft
+A: Mostly, with one consistent miss. I scored every held-out snap one step ahead, using its own soft
 labels and field position, so no policy is involved. In the last 2:00 the kernel **under-predicts incompletions** by 2–4 pp in
 both seasons (Q2: +1.9 pp [0.2, 3.5] in 2024, +2.7 pp [1.1, 4.3] in 2025; Q4: +2.2 and +3.6 pp). Everywhere else it slightly
 over-predicts them (−1.4 pp). Out-of-bounds is under-predicted in the Q2 final 2:00 (+3.0 pp [1.3, 4.8] in 2024; +1.6 pp
