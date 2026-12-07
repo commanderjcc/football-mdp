@@ -74,6 +74,20 @@ def _init(args: dict) -> None:
     _W.update(kernel=kernel, models=models, planner=planner, coaches=coaches)
 
 
+def _solve(key: tuple) -> tuple:
+    started = time.time()
+    _W["planner"].tables(*key)
+    return key, time.time() - started
+
+
+def planning_keys(kinds: set[str], margin_cap: dict[int, int]) -> list[tuple]:
+    """Every (kind, quarter, margin, receives) a solver coach can query; margins beyond the cap are clamped."""
+    keys = [(k, 4, m, False) for m in range(-margin_cap[4], margin_cap[4] + 1) for k in sorted(kinds)]
+    keys += [(k, 2, m, r) for m in range(-margin_cap[2], margin_cap[2] + 1) for r in (False, True)
+             for k in sorted(kinds)]
+    return sorted(keys, key=lambda key: (abs(key[2]), key))
+
+
 def _play(task: dict) -> dict:
     w = _W
     row = pd.Series(task["scenario"])
@@ -151,7 +165,12 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     started = time.time()
     records = []
+    kinds = {name for pair in args.pairs.split(",") for name in pair.split("|")} - {"empirical"}
     with mp.get_context("fork").Pool(args.workers, initializer=_init, initargs=(init,)) as workers:
+        # Solve every planning key once, spread across workers, before any game needs it.
+        keys = planning_keys(kinds, Planner.MARGIN_CAP)
+        for i, (key, seconds) in enumerate(workers.imap_unordered(_solve, keys), 1):
+            print(f"solved {i}/{len(keys)} {key} in {seconds:.0f}s", flush=True)
         for i, record in enumerate(workers.imap(_play, tasks, chunksize=8), 1):
             records.append(record)
             if i % 200 == 0:

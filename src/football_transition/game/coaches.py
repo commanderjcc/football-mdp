@@ -21,6 +21,7 @@ import pickle
 from collections import OrderedDict
 from importlib.resources import files
 from pathlib import Path
+from typing import ClassVar
 
 import numpy as np
 
@@ -97,12 +98,14 @@ def fingerprint(params: KernelParameters, models: Models, leaf_path: Path | None
 class Planner:
     """Planning laws, possession games and solved tables, cached by key."""
 
+    MARGIN_CAP: ClassVar[dict[int, int]] = {2: 14, 4: 16}  # larger margins are planned at the cap
+
     def __init__(self, params: KernelParameters, models: Models, leaf: Leaf, *, horizon: int = 120,
                  defense_calls: tuple[str, ...] = DEFENSE, cache_dir: Path | None = None,
                  leaf_path: Path | None = None, keep: int = 4, margin_cap: dict[int, int] | None = None):
         self.params, self.models, self.leaf = params, models, leaf
         self.horizon, self.calls, self.keep = horizon, tuple(defense_calls), keep
-        self.margin_cap = margin_cap or {2: 14, 4: 16}
+        self.margin_cap = margin_cap or self.MARGIN_CAP
         self.cache_dir = None
         if cache_dir is not None:
             self.cache_dir = Path(cache_dir) / fingerprint(params, models, leaf_path, horizon, self.calls)

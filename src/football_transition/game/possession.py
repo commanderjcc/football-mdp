@@ -269,7 +269,7 @@ class ClockOptions:
 @dataclass
 class Tables:
     snap: np.ndarray  # (T + 1, NP, 4, 4) value at the snap
-    dead: np.ndarray  # (T + 1, NP, 4, 4) value at a dead ball with the clock running
+    dead: np.ndarray | None  # (T + 1, NP, 4, 4) running-clock dead-ball values; None: computed on query
     rows: np.ndarray | None  # (T + 1, R, 16) frontier rows; only kept while solving
     solved: bool  # True: backward induction; False: Lindsey (leaf at the next snap)
 
@@ -422,11 +422,17 @@ class PossessionGame:
         crossed = self.q in (2, 4) and t > WARNING_SECONDS >= after
         if tables.rows is not None and not crossed:
             return tables.rows[after][index]
-        # A play that ran through the two-minute warning stops the clock: running rows use the snap.
-        dead = tables.snap[after] if crossed else tables.dead[after]
         out = np.empty((index.size, AB), dtype=np.float32)
-        blocks = ((self.RUN, self.STOP, dead.reshape(self.np, AB)),
-                  (self.STOP, self.TD, tables.snap[after].reshape(self.np, AB)),
+        run = (index >= self.RUN) & (index < self.STOP)
+        if run.any():
+            states = index[run] - self.RUN
+            if crossed:  # a play that ran through the two-minute warning stops the clock
+                out[run] = tables.snap[after][states].reshape(-1, AB)
+            elif tables.dead is not None:
+                out[run] = tables.dead[after][states].reshape(-1, AB)
+            else:  # tables loaded from disk keep only snap values; rebuild just these dead balls
+                out[run] = self._dead_value(tables.snap, after, states).reshape(-1, AB)
+        blocks = ((self.STOP, self.TD, tables.snap[after].reshape(self.np, AB)),
                   (self.TD, self.SAF, self.td[after][None]), (self.SAF, self.TOD, self.saf[after][None]),
                   (self.TOD, self.INT, self.tod[after]),
                   (self.INT, self.FUM, self.turnovers[0, :, after].reshape(4 * NY, AB)),
@@ -531,8 +537,10 @@ class PossessionGame:
             timeouts.append(shifted)
         return np.stack(tempo), timeouts[0], timeouts[1]
 
-    def _dead_value(self, snap: np.ndarray, t: int) -> np.ndarray:
-        tempo, o_to, d_to = self._dead(snap, t)
+    def _dead_value(self, snap: np.ndarray, t: int, states: np.ndarray | None = None) -> np.ndarray:
+        if t == 0:
+            return snap[0] if states is None else snap[0][states]
+        tempo, o_to, d_to = self._dead(snap, t, states)
         return np.maximum(o_to, np.minimum(d_to, tempo.max(axis=0)))
 
     def _game_values(self, cells: np.ndarray, specials: np.ndarray, hint: np.ndarray | None = None):
@@ -575,12 +583,8 @@ class PossessionGame:
         return self.from_snap(snap, solved=False)
 
     def from_snap(self, snap: np.ndarray, solved: bool) -> Tables:
-        """Rebuild the running-clock dead-ball values from snap values (e.g. tables loaded from disk)."""
-        snap = np.asarray(snap, dtype=np.float32)
-        dead = snap.copy()
-        for s in range(1, len(snap)):
-            dead[s] = self._dead_value(snap, s)
-        return Tables(snap, dead, None, solved=solved)
+        """Tables from snap values alone (e.g. loaded from disk); dead balls are evaluated when queried."""
+        return Tables(np.asarray(snap, dtype=np.float32), None, None, solved=solved)
 
     # ------------------------------------------------------------ decisions
 

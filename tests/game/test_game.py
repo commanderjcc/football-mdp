@@ -144,10 +144,13 @@ def test_strategies_are_distributions(planner, solved):
         assert decision.payoff.shape == (4, len(game.calls))
 
 
-def test_dead_values_rebuild_from_snap(solved):
+def test_tables_from_snap_values_give_the_same_decisions(solved):
     game, tables = solved[-2]
     rebuilt = game.from_snap(tables.snap, solved=True)
-    np.testing.assert_allclose(rebuilt.dead, tables.dead, atol=1e-6)
+    for args in ((HORIZON, 40, 2, 7, 1, 2), (6, 20, 3, 4, 0, 3)):
+        a, b = game.snap_decision(tables, *args), game.snap_decision(rebuilt, *args)
+        np.testing.assert_allclose(a.payoff, b.payoff, atol=1e-6)
+        np.testing.assert_allclose(a.special, b.special, atol=1e-6)
 
 
 # ------------------------------------------------------------------ game loop
