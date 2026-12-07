@@ -69,6 +69,15 @@ def table_pmf(table: np.ndarray) -> np.ndarray:
     return split_mass(np.maximum(np.asarray(table, float), 0.0))
 
 
+def lower_table_pmf(table: np.ndarray) -> np.ndarray:
+    """Integer pmf no draw from ``clock._sample(table)`` falls below: each stretch of the
+    interpolated quantile function is moved down to its lower end, then to whole seconds."""
+    table = np.maximum(np.asarray(table, float), 0.0)
+    mass = np.diff(np.concatenate([[0.0], LEVELS, [1.0]]))
+    at = np.floor(np.concatenate([table[:1], table])).astype(int)
+    return np.bincount(at, weights=mass)
+
+
 def lognormal_pmf(mu: float, sigma: float, size: int) -> np.ndarray:
     u = (np.arange(QUANTILE_DRAWS) + 0.5) / QUANTILE_DRAWS
     seconds = np.clip(np.exp(mu + sigma * norm.ppf(u)), MIN_LIVE_SECONDS, MAX_LIVE_SECONDS)
@@ -135,6 +144,7 @@ class PlanningLaws:
     kneel_seconds: int = 1
     spike_seconds: int = 1
     field_goal_seconds: int = int(FIELD_GOAL_SECONDS)
+    drain_floor: dict[str, np.ndarray] | None = None  # zone -> pmf no drain runoff falls below
 
     def delay_pmf(self, caller: str, zone: str, available: int) -> np.ndarray:
         """Timeout delay pmf conditional on the timeout coming before ``available`` seconds pass.
@@ -185,7 +195,8 @@ class PlanningLaws:
         tries = dict(models.try_probabilities)
         return cls(quarter, horizon, mech, play, sack, params.oob, time, law, td, runoff, delay, field_goal,
                    punts, kickoffs, tries, kneel_seconds=max(1, round(KNEEL_SECONDS)),
-                   spike_seconds=max(1, round(SPIKE_SECONDS)))
+                   spike_seconds=max(1, round(SPIKE_SECONDS)),
+                   drain_floor={z: lower_table_pmf(clock.runoff_table("running", "drain", z)) for z in ZONES})
 
 
 def _punt_atoms(models: Models, yardline: int) -> KickAtoms:

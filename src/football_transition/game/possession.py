@@ -85,7 +85,9 @@ class Continuation:
         """(t, defense timeouts): probability that four kneels from 1st down run out the clock.
 
         The defense stops the first runoffs with its timeouts, called at once. The others
-        are drain-tempo runoffs from the planning laws. Each kneel takes ``KNEEL_SECONDS``.
+        are drain-tempo runoffs, drawn from a law that no simulator draw falls below
+        (``laws.drain_floor``), so the probability is a lower bound. Each kneel takes
+        ``KNEEL_SECONDS``.
         Above the two-minute warning (horizons beyond 120 s) the warning would stop a runoff,
         so no floor is claimed there.
         """
@@ -95,9 +97,9 @@ class Continuation:
         reach[0, 0] = 1.0
         for n in range(1, 4):
             for s in range(T):
-                pmf = self.laws.runoff[("drain", clock_zone(self.q, s))]
-                r = np.arange(pmf.size)
-                reach[n, s] = pmf @ np.where(s - r <= 0, 1.0, reach[n - 1, np.clip(s - r, 0, T - 1)])
+                pmf = self.laws.drain_floor[clock_zone(self.q, s)]
+                left = s - np.arange(pmf.size)
+                reach[n, s] = pmf @ np.where(left <= 0, 1.0, reach[n - 1, np.clip(left, 0, T - 1)])
         need = np.maximum(np.ceil(self.t - 4 * KNEEL_SECONDS), 0).astype(int)
         for d in range(NT):
             drained[:, d] = reach[max(0, 3 - d), need]

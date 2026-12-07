@@ -127,26 +127,44 @@ def test_values_are_probabilities_and_monotone_in_timeouts(solved):
 
 
 def test_an_extra_down_never_hurts(solved):
-    # Holds exactly while every new possession for the opponent is a kneel-out (O has at most
-    # two timeouts here); otherwise it rests on the leaf scoring the opponent's ball fairly.
+    # Holds up to the kneel-out floor's slack (a lower bound) while the opponent's new possessions
+    # can be knelt out (O has at most two timeouts here); otherwise it rests on the leaf.
     for game, tables in solved.values():
         snap = tables.snap.reshape(tables.snap.shape[0], -1, 4, game.k, NT, NT)[..., :3, :]
-        assert (np.diff(snap, axis=2) <= 1e-5).all()
+        assert (np.diff(snap, axis=2) <= 1e-3).all()
 
 
 def test_a_leader_who_can_kneel_out_ends_the_half(planner):
     cont = planner.game(4, 0, False).cont
     # O trails by 3 with no timeouts: the opponent's ball is a loss, not the leaf's few percent.
-    assert cont.opp_ball(-3)[1:, :95, 0, :].max() < 1e-6
-    assert cont.own_ball(3)[1:, :95, :, 0].min() > 1 - 1e-6
+    assert cont.opp_ball(-3)[1:, :95, 0, :].max() < 1e-5
+    assert cont.own_ball(3)[1:, :95, :, 0].min() > 1 - 1e-5
     # Against three timeouts, kneels cannot outlast the clock and the leaf decides.
     assert 0.01 < cont.opp_ball(-3)[HORIZON, 50, 3, 0] < 0.99
     # Kneeling from the 1-yard line concedes a safety, so it is no floor there.
     assert cont.own_ball(1)[4, 98, 0, 0] < 0.99
-    # Drain runoffs can fall short of the play clock: from 2:00, kneels are not a sure thing.
     kneel = Planner(planner.params, planner.models, leaf, horizon=180).game(4, 0, False).cont.kneel_out()
-    assert 0.5 < kneel[120, 0] < 1
     assert (kneel[121:] == 0).all()  # the two-minute warning would stop a runoff
+
+
+def test_kneel_out_probability_is_a_lower_bound_on_the_simulator(planner):
+    from football_transition.transition.clock import _sample, clock_zone
+    from football_transition.transition.step import KNEEL_SECONDS
+
+    kneel = Planner(planner.params, planner.models, leaf, horizon=120).game(4, 0, False).cont.kneel_out()
+    clock, rng, n = planner.models.clock, np.random.default_rng(4), 4000
+    for t, timeouts in ((120, 0), (90, 0), (70, 1), (45, 2)):
+        done = 0
+        for _ in range(n):  # four kneels; the defense stops the first runoffs with its timeouts
+            left = t
+            for i in range(4):
+                left -= KNEEL_SECONDS
+                if i < 3 and i >= timeouts and left > 0:
+                    left -= _sample(clock.runoff_table("running", "drain", clock_zone(4, left)), rng)
+            done += left <= 0
+        p = done / n
+        assert kneel[t, timeouts] <= p + 3 * np.sqrt(p * (1 - p) / n) + 1e-9
+    assert 0.5 < kneel[120, 0] < 1  # drain runoffs can fall short of the play clock
 
 
 def test_leading_offense_kneels_out_the_clock(solved):
