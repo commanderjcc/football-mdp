@@ -15,7 +15,15 @@ from football_transition.core.evaluation import paired_game_bootstrap
 from football_transition.mdp_optimized.weather.nflverse_game_weather import game_weather
 from football_transition.tracking import digest
 
-from .kickoff import CLOCK_GRID, KickoffEndpoint, KickoffModel, historical_rate, history_key, support
+from .kickoff import (
+    CLOCK_GRID,
+    KickoffEndpoint,
+    KickoffModel,
+    historical_rate,
+    history_key,
+    rules_for_date,
+    support,
+)
 from .model import WEATHER_TERMS, weather_terms
 from .train import PBP_RELEASE
 
@@ -27,6 +35,7 @@ COLUMNS = [
     "quarter_seconds_remaining", "replay_or_challenge", "aborted_play",
 ]
 FEATURES = ["kick_from_own_yard", *WEATHER_TERMS, "historical_rate"]
+CALIBRATION_LAST_WEEK = 9
 
 
 def prepare_kickoffs(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
@@ -59,7 +68,8 @@ def prepare_kickoffs(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         if reason:
             rejected[reason] += 1
             continue
-        rules = "dynamic_2024" if r.season == 2024 else "traditional"
+        day = date.fromisoformat(str(r.game_date)[:10])
+        rules = rules_for_date(day)
         kind = "onside" if "onside" in str(r.desc).lower() else "standard"
         # nflverse kickoff yardline_100 is from the receiving team's perspective:
         # it is the kicking team's OWN yard marker, not distance to its target goal.
@@ -103,7 +113,7 @@ def prepare_kickoffs(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         w = weather_terms(game_weather(roof=r.roof, temp=r.temp, wind=r.wind, weather=r.weather))
         rows.append({
             "game_id": r.game_id, "play_id": r.play_id, "season": int(r.season), "week": int(r.week),
-            "game_date": date.fromisoformat(str(r.game_date)[:10]), "kind": kind, "rules": rules,
+            "game_date": day, "kind": kind, "rules": rules,
             "kicker": "" if pd.isna(r.kicker_player_id) else str(r.kicker_player_id).strip(),
             "kick_from_own_yard": float(origin), **dict(zip(WEATHER_TERMS, w, strict=True)),
             "label": support(rules).index(endpoint), "clock_seconds": duration, "clock_status": clock_status,
@@ -142,11 +152,32 @@ def fit(frame: pd.DataFrame) -> tuple[KickoffModel, pd.DataFrame]:
             "features": part[FEATURES].round(6).to_numpy().tolist(), "labels": part.label.tolist(),
             "clock_seconds": [None if pd.isna(x) else int(x) for x in part.clock_seconds],
         }
+        if rules == "dynamic_2025":
+            groups[f"{kind}|{rules}"]["fit_through"] = part.game_date.max().isoformat()
+    if "dynamic_2025" in encoded.rules.values:
+        # A 2025-only fit needs the earlier law even when the 2025 artifact
+        # has not yet been generated. A supplied 2024 fit takes precedence.
+        prior = KickoffModel.load(Path(__file__).with_name("kickoff_model.json"))
+        for key, group in prior.groups.items():
+            if key.endswith("|dynamic_2024") and key not in groups:
+                groups[key] = group
+                histories.update({k: v for k, v in prior.histories.items() if k.startswith(f"{key}|")})
     return KickoffModel(encoded.game_date.max(), groups, histories), encoded
 
 
 def evaluate(model: KickoffModel, holdout: pd.DataFrame) -> dict:
+    dynamic = holdout[holdout.rules.eq("dynamic_2025")]
+    for kind, games in dynamic.groupby("kind"):
+        group = model.groups.get(f"{kind}|dynamic_2025")
+        if group is not None and games.game_date.min() <= date.fromisoformat(group["fit_through"]):
+            raise ValueError("2025 kickoff evaluation games must follow the calibration")
     encoded, _ = add_history(holdout, model.histories, update=False)
+    for kind, games in dynamic.groupby("kind"):
+        if f"{kind}|dynamic_2025" not in model.groups:
+            encoded.loc[games.index, "historical_rate"] = [
+                historical_rate(kind, model.histories.get(history_key(kind, "dynamic_2024", kicker), [0, 0]))
+                for kicker in games.kicker
+            ]
     scores, metrics = {}, {}
     names = {"action_rules": 0, "location": 1, "location_weather": 5, "location_weather_history": 6}
     for name, dimensions in names.items():
@@ -256,12 +287,30 @@ def train(raw_root: Path, output: Path) -> None:
     print(json.dumps({"fit_attempts": len(full), "attrition": attrition, "holdout": results}, indent=2))
 
 
+def train_2025(raw_root: Path, output: Path) -> None:
+    path = raw_root / "play_by_play_2025.parquet"
+    raw = pd.read_parquet(path, columns=[*COLUMNS, "season_type"])
+    training = raw[raw.season_type.eq("REG") & raw.week.between(1, CALIBRATION_LAST_WEEK)]
+    frame, attrition = prepare_kickoffs(training)
+    model, _ = fit(frame)
+    artifact = {
+        "source": {"season": 2025, "url": PBP_RELEASE + path.name, "sha256": digest(path)},
+        "fit_weeks": [1, CALIBRATION_LAST_WEEK], "fit_games": int(training.game_id.nunique()),
+        "fit_through": model.history_through.isoformat(), "attrition": attrition,
+        "groups": {k: v for k, v in model.groups.items() if k.endswith("|dynamic_2025")},
+        "histories": {k: v for k, v in model.histories.items() if "|dynamic_2025|" in k},
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(artifact, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--dynamic-2025", action="store_true", help="fit the separate 2025 calibration")
     args = parser.parse_args()
-    train(args.raw_root, args.output)
+    (train_2025 if args.dynamic_2025 else train)(args.raw_root, args.output)
 
 
 if __name__ == "__main__":

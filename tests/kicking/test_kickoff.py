@@ -5,8 +5,8 @@ import pandas as pd
 import pytest
 
 from football_transition.kicking import KickoffEndpoint, KickoffModel
-from football_transition.kicking.kickoff import historical_rate, history_key, support
-from football_transition.kicking.train_kickoff import COLUMNS, add_history, prepare_kickoffs
+from football_transition.kicking.kickoff import historical_rate, history_key, rules_for_date, support
+from football_transition.kicking.train_kickoff import COLUMNS, add_history, evaluate, fit, prepare_kickoffs
 from football_transition.mdp_optimized.weather.nflverse_game_weather import GameWeather
 
 
@@ -44,10 +44,23 @@ def test_dynamic_touchback_uses_actual_spot(spot):
     assert support("dynamic_2024")[frame.iloc[0].label] == KickoffEndpoint("touchback", "receiving", spot)
 
 
+@pytest.mark.parametrize("spot", [65, 80])
+def test_2025_touchback_uses_game_date_and_actual_spot(spot):
+    raw = raw_game(season=2025, game_date="2025-09-04", touchback=1, desc="kicks, Touchback")
+    raw.loc[raw.play_id == 20, ["posteam", "yardline_100"]] = ["R", spot]
+    frame, _ = prepare_kickoffs(raw)
+    row = frame.iloc[0]
+    assert row.rules == "dynamic_2025"
+    assert support(row.rules)[row.label] == KickoffEndpoint("touchback", "receiving", spot)
+    assert rules_for_date(date(2024, 2, 11)) == "traditional"
+    assert rules_for_date(date(2025, 2, 9)) == "dynamic_2024"
+    assert rules_for_date(date(2026, 1, 4)) == "dynamic_2025"
+
+
 def test_scoring_and_safety_kick_touchback():
     frame, _ = prepare_kickoffs(raw_game(touchdown=1, td_team="R"))
     assert support("dynamic_2024")[frame.iloc[0].label] == KickoffEndpoint("touchdown", None, None, -6)
-    raw = raw_game(season=2023, touchback=1, yardline_100=20)
+    raw = raw_game(season=2023, game_date="2023-09-10", touchback=1, yardline_100=20)
     raw.loc[raw.play_id == 20, ["posteam", "yardline_100"]] = ["R", 80]
     frame, _ = prepare_kickoffs(raw)
     assert support("traditional")[frame.iloc[0].label].yardline_100 == 80
@@ -112,10 +125,48 @@ def test_packaged_law_sampling_and_input_guards():
     onside = model.probabilities(**{**kwargs, "kick_type": "onside"})
     assert sum(p for e, p in onside.items() if e.possession == "kicking") > sum(
         p for e, p in probabilities.items() if e.possession == "kicking")
-    for change in ({"kick_type": "fake"}, {"rules": "dynamic_2025"}, {"kick_from_own_yard": np.nan},
+    for change in ({"kick_type": "fake"}, {"rules": "unsupported"}, {"kick_from_own_yard": np.nan},
                    {"game_date": model.history_through}):
         with pytest.raises(ValueError):
             model.probabilities(**{**kwargs, **change})
+
+
+def test_2025_fit_is_only_used_after_its_cutoff():
+    model = KickoffModel.load()
+    cutoff = date.fromisoformat(model.groups["standard|dynamic_2025"]["fit_through"])
+    ctx = {"kick_type": "standard", "kick_from_own_yard": 35, "game_date": cutoff}
+    early = model.probabilities(**ctx, rules="dynamic_2025")
+    prior = model.probabilities(**ctx, rules="dynamic_2024")
+    touchback = KickoffEndpoint("touchback", "receiving", 65)
+    deep_2024 = KickoffEndpoint("touchback", "receiving", 70)
+    assert early == {
+        touchback if endpoint == deep_2024 else endpoint: p for endpoint, p in prior.items()
+    }
+    assert model.clock_probabilities(touchback, **ctx, rules="dynamic_2025") == model.clock_probabilities(
+        deep_2024, **ctx, rules="dynamic_2024"
+    )
+    later = model.probabilities(**{**ctx, "game_date": date(2025, 11, 6)}, rules="dynamic_2025")
+    assert sum(later.values()) == pytest.approx(1)
+    assert later[touchback] != early[touchback]
+
+
+def test_2025_only_fit_can_predict_and_rejects_overlapping_evaluation():
+    frame, _ = prepare_kickoffs(raw_game(season=2025, game_date="2025-09-04", desc="kicks 65 yards"))
+    model, _ = fit(frame)
+    law = model.probabilities(kick_type="standard", rules="dynamic_2025", kick_from_own_yard=35,
+                              game_date=date(2025, 9, 5))
+    assert sum(law.values()) == pytest.approx(1)
+    with pytest.raises(ValueError, match="must follow the calibration"):
+        evaluate(model, frame)
+
+    onside, _ = prepare_kickoffs(raw_game(season=2025, game_date="2025-09-05"))
+    row = onside.iloc[0]
+    model.histories[history_key("onside", "dynamic_2024", row.kicker)] = [20, 10]
+    law = model.probabilities(kick_type="onside", rules=row.rules, kick_from_own_yard=35,
+                              game_date=row.game_date, weather=GameWeather("sheltered"),
+                              intended_kicker_id=row.kicker)
+    scores = evaluate(model, onside)["scores"]["location_weather_history"]
+    assert scores["joint_log_loss"] == pytest.approx(-np.log(law[support(row.rules)[row.label]]))
 
 
 def test_archived_chicago_green_bay_corrected_sequence():

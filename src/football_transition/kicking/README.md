@@ -93,15 +93,18 @@ administer the subsequent try/kickoff; the endpoint does not award a new first
 down after a score. `probabilities` and `sample` retain the endpoint-only
 interface; the clock APIs below return the coupled endpoint/clock law.
 
-**Rules are explicit rather than inferred from the prediction date.** Traditional
-supports receiving touchbacks at the 25 (and 20 after a safety); dynamic-2024
-supports the 30 and the 20. A future date with `dynamic_2024` simulates those
-rules, not the rules actually in force in that future season. The snapshot is
-not validated for 2025/2026 kickoff changes. Unsupported rule names fail clearly.
+The kickoff API takes explicit rules. The composed transition defaults to the
+rules in effect on the game date. Traditional supports receiving touchbacks at
+the 25 (and 20 after a safety). Dynamic-2024 supports the 30 and the 20.
+Dynamic-2025 moves the deep touchback to the 35 and keeps the 20 on a kick that
+lands in the landing zone and goes into the end zone for a touchback.
 No weather supplied uses the reference encoding described above for field goals.
 The kick-line input allows 1–99; observations are predominantly at 35, so unusual
-locations are extrapolations. Kicker histories are frozen through February 9,
-2025, separated by action and rules; missing/unknown IDs use the population prior.
+locations are extrapolations. Traditional and dynamic-2024 histories are frozen
+through February 9, 2025. The 2025 calibration uses weeks 1–9, through November 3,
+with a 2024 prior that moves the deep touchback to the 35. For dates before the
+calibration is available, the model uses the remapped 2024 law. Histories are
+separate by action and rules. Missing or unknown IDs use the population prior.
 
 The model smooths matched action/rule endpoint counts with a Gaussian similarity
 kernel over location, weather and strictly earlier-date kicker results, then

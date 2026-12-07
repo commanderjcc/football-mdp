@@ -2,12 +2,14 @@
 
 Can the composed transition (scrimmage kernel, penalties, punts, field goals, tries, kickoffs, between-play clock and an empirical play-calling policy) keep playing football after a drive ends? This benchmark seeds the simulator from every eligible real kickoff and compares the **next three possessions** with what actually happened in that game. It never resets simulated state to real data.
 
-Two runs are committed:
+The two committed runs are the full-season baselines. The 2025 kickoff-start
+comparison below uses a separate chronological split.
 
 | File | Evaluation | Fit data | Seed | Independence |
 | --- | --- | --- | --- | --- |
-| `holdout_2025.json` | 2025 regular season, 272 games | every component ≤ 2024 (policy and tries refit on 2021–24) | receiving team's first snap after the real kick | **clean, game-disjoint holdout**, except that later kickoffs use 2024 kickoff rules (see below) |
+| `holdout_2025.json` | 2025 regular season, 272 games | every component ≤ 2024 (policy and tries refit on 2021–24) | receiving team's first snap after the real kick | **clean, game-disjoint holdout** with 2024 rules for later kickoffs |
 | `developmental_2024.json` | 2024 regular season, 272 games | policy and tries refit on 2021–23 | the kickoff itself (kick simulated) | developmental: penalty, punt, kickoff and field-goal models include 2024; kernel and clock were selected on 2024 |
+| 2025 kickoff-start comparison (#101) | 2025 regular-season weeks 10–18 | kickoff calibration on weeks 1–9, with a 2024 prior. Other components use the same inputs as the full-season holdout | the kickoff itself (kick simulated) | game-disjoint evaluation within 2025 |
 
 ## Reproduce
 
@@ -23,6 +25,12 @@ uv run python scripts/transition/benchmark_76.py --raw-root data/raw \
   --dataset data/dataset/scrimmage.parquet --kernel-dir data/kernel \
   --season 2024 --fit-seasons 2021 2022 2023 --seed-mode kickoff \
   --draws 10 --batches 4 --output reports/regulation-benchmark/developmental_2024.json  # ~16 min
+uv run python -m football_transition.kicking.train_kickoff --raw-root data/raw \
+  --dynamic-2025 --output src/football_transition/kicking/kickoff_2025_model.json
+uv run python scripts/transition/benchmark_76.py --raw-root data/raw \
+  --dataset data/dataset/scrimmage.parquet --kernel-dir data/kernel \
+  --season 2025 --fit-seasons 2021 2022 2023 2024 --seed-mode kickoff \
+  --draws 10 --batches 4 --output /tmp/kickoff-2025-weeks-10-18.json
 ```
 
 Seeds are deterministic: two identical invocations produce byte-identical JSON. The comparison is not optional. The script exits with an error if the observed cohort is empty or the simulations do not align with it.
@@ -99,10 +107,44 @@ Seed-matched categorical scores beat the pooled simulated distribution (e.g. sec
 4. **Kickoffs.**
    * In 2024, the second start after a kickoff averages 70.3 yards in simulation versus 69.8 observed, with 74% coverage.
    * The standalone kickoff study in `developmental_2024.json` still shows the action/rules baseline (joint log loss 2.062) beating the full endpoint model (2.099).
-   * In 2025 the simulator cannot represent the new touchback at the 35. Second starts after a kickoff are off by 1.4 yards with 25% coverage, and those rows are reported separately (`*_after_kickoff`). Adding a 2025 kickoff rule era is required before the 2025 holdout can cover kickoffs.
+   * The full-season 2025 first-snap baseline uses 2024 rules for later kickoffs. Its second possession starts after a kickoff were off by 1.4 yards with 25% coverage. The separate split below evaluates the 2025 rule era.
 5. **Tries** (2025): extra points 95.8% observed vs 94.8% predicted (n = 1,324); two-point tries 46.2% vs 48.2% (n = 130). Try counts include the postseason.
 
 **Variance.** At this benchmark size, the 2025 first-to-second elapsed time has within-draw variance of 3.71 s² and a parameter component of 0.89 s². The standard deviation across draw means is 1.35 s, much smaller than the remaining 11.75 s shortfall.
+
+### 2025 kickoff-start comparison (#101)
+
+The kickoff fit uses 1,218 clean, resolved kicks from 135 regular-season games
+in weeks 1–9, through November 3. Each kick type gets the equivalent of 20
+kicks from the 2024 endpoint distribution, with the deep touchback moved from
+the receiving 30 to the 35. A kick that first lands between the goal line and
+the 20 and then goes into the end zone for a touchback still comes out to the
+20. Short and out-of-bounds kick penalties remain outside the clean-kick fit.
+Before the calibration is available for a game date, the model uses the
+remapped 2024 distribution.
+
+The simulator selects kickoff rules from the actual game date in weeks 10–18.
+The policy and tries are fitted on 2021–24, and the other model artifacts are
+the same as in the full-season baseline, including the penalty clock from
+#105. The within-season split measures
+kickoff performance on games that supplied no kickoff calibration data.
+
+The run used 1,224 kickoff seeds from 137 games and 40 simulations per seed.
+Field position is yards to the opponent's goal line. Coverage is the share of
+observations inside their seed's central 80% simulated interval, scored where
+at least five simulated paths reach the corresponding start. Gaps use the
+unrounded means.
+
+| Possession start | Observed starts | Observed mean | Simulated mean | Gap (sim. − obs.) | 80% interval coverage |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First start from kickoff seed (`start0_yardline`) | 1,220 | 68.49 | 69.60 | +1.11 | 83.8% |
+| Second start after a kickoff (`start1_yardline_after_kickoff`) | 467 | 68.44 | 69.77 | +1.34 | 71.8% |
+| Third start after a kickoff (`start2_yardline_after_kickoff`) | 415 | 68.71 | 69.82 | +1.11 | 71.2% |
+
+Simulated starts are still 1.1–1.3 yards farther from the goal line on average.
+The two later-start rows have coverage below 80%. The full-season baseline and
+this run use different games and seed states, so their coverage estimates are
+descriptive of each run.
 
 ### Drive length and elapsed time
 
@@ -184,13 +226,16 @@ Observed / simulated percentages of all paths at each drive position.
 | Penalty | `penalty/penalty_model.json` | 2021–24 | 2024 | no |
 | Punt | `kicking/punt_model.json` | 2021–24 | — | no |
 | Field goal | `kicking/model.json` | 2018–24 | — | no |
-| Kickoff | `kicking/kickoff_model.json` | 2021–24 | — | no; 2025 rules unsupported (`dynamic_2024` era used) |
+| Kickoff | `kicking/kickoff_model.json` | 2021–24 | — | no; baseline uses `dynamic_2024` |
 | Between-play clock and policy | `transition/between_play_clock.json` | 2022–23 | 2024 | no |
 | Play-calling / 4th-down policy | `EmpiricalPolicy`, refit in-script | 2021–24 | — | no |
 | Tries | `TryModel`, refit in-script (packaged counts include 2025 and are replaced) | 2021–24 | — | no |
 | FG/kick timing constants | `transition/special_teams.py` | measured on 2021–25 | — | constants are unchanged on 2021–24 (made/blocked medians 4 s / 6 s) |
 
-`Models.game_date` defaults to 2025-09-07, which is used only to check that a date falls after the models' history cutoff of 2025-02-09.
+The full-season baseline uses the fixed prediction date 2025-09-07 to satisfy
+the pre-2025 history cutoffs. The separate kickoff-start comparison uses the
+games' actual dates and additionally loads the weeks 1–9 kickoff calibration
+from `kicking/kickoff_2025_model.json`.
 
 ## Limits
 

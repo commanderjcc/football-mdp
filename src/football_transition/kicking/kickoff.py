@@ -15,7 +15,9 @@ from football_transition.mdp_optimized.weather.nflverse_game_weather import Game
 from .model import UNKNOWN_WEATHER, weather_terms
 
 KickType = Literal["standard", "onside"]
-RuleSet = Literal["traditional", "dynamic_2024"]
+RuleSet = Literal["traditional", "dynamic_2024", "dynamic_2025"]
+TOUCHBACKS = {"traditional": (75, 80), "dynamic_2024": (70, 80), "dynamic_2025": (65, 80)}
+PRIOR_KICKS = 20
 BANDWIDTH = np.array([10., 1., 2., 2., 1., .2])
 CLOCK_GRID = np.arange(901)
 CLOCK_PRIOR = np.exp(-CLOCK_GRID / 5.)
@@ -59,10 +61,22 @@ def validate_clock(remaining: int) -> None:
         raise ValueError("Period clock must be integer seconds in [1, 900]")
 
 
+def rules_for_date(game_date: date) -> RuleSet:
+    """Switch at each era's preseason debut, including the following winter."""
+    if game_date >= date(2025, 7, 31):
+        return "dynamic_2025"
+    if game_date >= date(2024, 8, 1):
+        return "dynamic_2024"
+    return "traditional"
+
+
 def support(rules: RuleSet) -> tuple[KickoffEndpoint, ...]:
-    if rules not in ("traditional", "dynamic_2024"):
-        raise ValueError("Supported rules are traditional (2021–2023) and dynamic_2024")
-    touchbacks = [75, 80] if rules == "traditional" else [70, 80]
+    if rules not in TOUCHBACKS:
+        raise ValueError("Supported rules are traditional (2021–2023), dynamic_2024 and dynamic_2025")
+    # The deep end-zone touchback moved to the 35 in 2025. A kick that
+    # first lands in the landing zone (goal line to the 20) still gets the 20
+    # if it goes into the end zone for a touchback.
+    touchbacks = TOUCHBACKS[rules]
     return tuple(
         [KickoffEndpoint("touchback", "receiving", y) for y in touchbacks]
         + [KickoffEndpoint("possession", side, y) for side in ("receiving", "kicking") for y in range(1, 100)]
@@ -88,10 +102,15 @@ class KickoffModel:
 
     @classmethod
     def load(cls, path: Path | None = None) -> KickoffModel:
-        source = files(__package__).joinpath("kickoff_model.json") if path is None else path
+        package = files(__package__)
+        source = package.joinpath("kickoff_model.json") if path is None else path
         artifact = json.loads(source.read_text(encoding="utf-8"))
         if artifact["schema_version"] not in (1, 2):
             raise ValueError("Unsupported kickoff artifact version")
+        if path is None:
+            calibration = json.loads(package.joinpath("kickoff_2025_model.json").read_text(encoding="utf-8"))
+            artifact["groups"].update(calibration["groups"])
+            artifact["histories"].update(calibration["histories"])
         return cls(date.fromisoformat(artifact["history_through"]), artifact["groups"], artifact["histories"])
 
     def probabilities(
@@ -102,11 +121,11 @@ class KickoffModel:
         """Return a normalized joint endpoint law for a clean, counted kickoff.
 
         `kick_from_own_yard=35` is the usual kick line; a safety kick is typically
-        from 20. Rules must be explicitly chosen; 2025+ rule sets are unsupported.
+        from 20. Rules must be explicitly chosen.
         """
         query = self._query(kick_type=kick_type, rules=rules, kick_from_own_yard=kick_from_own_yard,
                             game_date=game_date, weather=weather, intended_kicker_id=intended_kicker_id)
-        probs = self._predict(kick_type, rules, query, dimensions=6)
+        probs = self._predict(kick_type, rules, query, dimensions=6, game_date=game_date)
         return dict(zip(support(rules), probs.tolist(), strict=True))
 
     def _query(
@@ -121,18 +140,36 @@ class KickoffModel:
         support(rules)
         if not np.isfinite(kick_from_own_yard) or not 1 <= kick_from_own_yard <= 99:
             raise ValueError("Kick origin must be an own-field coordinate in [1, 99]")
-        key = history_key(kick_type, rules, intended_kicker_id or "")
+        history_rules = "dynamic_2024" if self._use_prior(kick_type, rules, game_date) else rules
+        key = history_key(kick_type, history_rules, intended_kicker_id or "")
         rate = historical_rate(kick_type, self.histories.get(key, [0, 0]))
         return np.array([kick_from_own_yard, *weather_terms(weather), rate])
 
-    def _predict(self, kind: str, rules: str, query: np.ndarray, dimensions: int) -> np.ndarray:
+    def _use_prior(self, kind: str, rules: str, game_date: date | None) -> bool:
+        if rules != "dynamic_2025":
+            return False
+        group = self.groups.get(f"{kind}|{rules}")
+        return group is None or (game_date is not None and game_date <= date.fromisoformat(group["fit_through"]))
+
+    def _predict(
+        self, kind: str, rules: str, query: np.ndarray, dimensions: int, *, game_date: date | None = None,
+    ) -> np.ndarray:
+        # Endpoint order aligns across the dynamic eras: the first bin moves
+        # from the 30 to the 35 and all other bins keep their meaning.
+        if self._use_prior(kind, rules, game_date):
+            return self._predict(kind, "dynamic_2024", query, dimensions)
         group = self.groups[f"{kind}|{rules}"]
-        features = np.asarray(group["features"], dtype=float)
         labels = np.asarray(group["labels"], dtype=int)
         size = len(support(rules))
-        base = (np.bincount(labels, minlength=size) + 1 / size) / (len(labels) + 1)
+        counts = np.bincount(labels, minlength=size)
+        if rules == "dynamic_2025":
+            prior = self._predict(kind, "dynamic_2024", query, dimensions=0)
+            base = (counts + PRIOR_KICKS * prior) / (len(labels) + PRIOR_KICKS)
+        else:
+            base = (counts + 1 / size) / (len(labels) + 1)
         if dimensions == 0:
             return base
+        features = np.asarray(group["features"], dtype=float)
         delta = (features[:, :dimensions] - query[:dimensions]) / BANDWIDTH[:dimensions]
         weights = np.exp(-.5 * (delta ** 2).sum(axis=1))
         local = (np.bincount(labels, weights=weights, minlength=size) + base) / (weights.sum() + 1)
@@ -145,8 +182,11 @@ class KickoffModel:
 
     def _clock_pmf(
         self, endpoint: KickoffEndpoint, kind: str, rules: str, query: np.ndarray,
-        *, conditional: bool = True,
+        *, conditional: bool = True, game_date: date | None = None,
     ) -> np.ndarray | None:
+        if self._use_prior(kind, rules, game_date):
+            prior_endpoint = support("dynamic_2024")[support(rules).index(endpoint)]
+            return self._clock_pmf(prior_endpoint, kind, "dynamic_2024", query, conditional=conditional)
         group = self.groups[f"{kind}|{rules}"]
         # Version-1 endpoint-only artifacts remain loadable and explicitly untimed.
         if "clock_seconds" not in group:
@@ -160,6 +200,9 @@ class KickoffModel:
             matches = np.array([(e.event, e.possession, e.kicking_points) == identity for e in endpoints])
             valid &= matches[labels]
         if not valid.any():
+            if rules == "dynamic_2025":
+                prior_endpoint = support("dynamic_2024")[endpoints.index(endpoint)]
+                return self._clock_pmf(prior_endpoint, kind, "dynamic_2024", query, conditional=conditional)
             return None
         values = seconds[valid].astype(int)
         counts = np.bincount(values, minlength=901)
@@ -186,7 +229,7 @@ class KickoffModel:
         query = self._query(**kwargs)
         if endpoint not in support(kwargs["rules"]):
             raise ValueError("Endpoint is outside the requested rules' support")
-        pmf = self._clock_pmf(endpoint, kwargs["kick_type"], kwargs["rules"], query)
+        pmf = self._clock_pmf(endpoint, kwargs["kick_type"], kwargs["rules"], query, game_date=kwargs["game_date"])
         return None if pmf is None else dict(enumerate(pmf.tolist()))
 
     def transition_probabilities(
@@ -203,7 +246,7 @@ class KickoffModel:
         endpoints = self.probabilities(**kwargs)
         result = {}
         for endpoint, probability in endpoints.items():
-            pmf = self._clock_pmf(endpoint, kwargs["kick_type"], kwargs["rules"], query)
+            pmf = self._clock_pmf(endpoint, kwargs["kick_type"], kwargs["rules"], query, game_date=kwargs["game_date"])
             if pmf is None:
                 result[clock_transition(endpoint, None, quarter_seconds_remaining)] = probability
                 continue
@@ -219,6 +262,6 @@ class KickoffModel:
         validate_clock(quarter_seconds_remaining)
         query = self._query(**kwargs)
         endpoint = self.sample(rng=rng, **kwargs)
-        pmf = self._clock_pmf(endpoint, kwargs["kick_type"], kwargs["rules"], query)
+        pmf = self._clock_pmf(endpoint, kwargs["kick_type"], kwargs["rules"], query, game_date=kwargs["game_date"])
         duration = None if pmf is None else int(rng.choice(CLOCK_GRID, p=pmf))
         return clock_transition(endpoint, duration, quarter_seconds_remaining)

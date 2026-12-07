@@ -33,6 +33,7 @@ from football_transition.kicking import FieldGoalModel, KickoffModel, PuntModel
 from football_transition.mdp_optimized.weather.nflverse_game_weather import GameWeather
 from football_transition.penalty import PenaltyModel, PresnapFoul, resolve_snap
 
+from ..kicking.kickoff import rules_for_date
 from .clock import BetweenPlayClock, Caller, ClockDecision
 from .kernel import ScrimmageKernel, legal_outcome
 from .penalty_clock import after_foul
@@ -71,7 +72,7 @@ class Models:
     try_probabilities: dict[str, float] = field(default_factory=dict)
     game_date: date = date(2025, 9, 7)  # must follow the kicking models' history cutoffs
     weather: GameWeather | None = None
-    kickoff_rules: str = "dynamic_2024"
+    kickoff_rules: str | None = None
     clock: BetweenPlayClock = field(default_factory=BetweenPlayClock.load)  # dead ball to next snap
 
     def __post_init__(self) -> None:
@@ -202,7 +203,8 @@ def step(
             raise ValueError(f"Action {action!r} is unavailable in phase {state.phase!r}")
         kick = models.kickoff.sample_transition(
             rng=rng, quarter_seconds_remaining=min(max(1, math.ceil(state.seconds_remaining)), 900),
-            kick_type="onside" if action == "onside_kick" else "standard", rules=models.kickoff_rules,
+            kick_type="onside" if action == "onside_kick" else "standard",
+            rules=models.kickoff_rules if models.kickoff_rules is not None else rules_for_date(models.game_date),
             kick_from_own_yard=100.0 - state.yardline_100, **models.context(),
         )
         if kick.endpoint.kicking_points == 2:
