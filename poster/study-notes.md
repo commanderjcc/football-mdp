@@ -23,8 +23,9 @@ Numbers are from committed reports. The section 7 source map gives the file for 
 
 ### Two minutes, one sentence per block (point at the poster as you go)
 
-The block headings, in reading order: Problem Statement, Data, Code | Components, Features | Yardage Model,
-Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Uncertainty, Conclusions.
+The block headings, in reading order (problem → data → methods → results → conclusions): Problem Statement, Data |
+Features, Yardage Model | Components, Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision
+Uncertainty, Conclusions. The code QR sits in the title bar's top-right corner.
 
 1. **Problem Statement.** The downstream solver needs P(next state, clock | state, offense call, defense
    call). It must answer counterfactual call pairs, get the tails right, get the clock exact, and
@@ -35,15 +36,15 @@ Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Unce
 2. **Data.** nflverse play-by-play for 2021–25 (about 173k clean scrimmage snaps). FTN charting,
    Big Data Bowl tracking and NGS give partial call labels. Train on 2021–23 (kernel: 2022–23),
    validate on 2024, test on 2025.
-3. **Components.** The rule-based and simple parts are low-dimensional, scoreboard-observed, and
-   mostly fixed by the rulebook. Each was validated on a held-out season. Extra features rarely helped, so the
-   simple models were kept.
-4. **Features.** The calls are never recorded, so each snap gets soft labels. Every
+3. **Features.** The calls are never recorded, so each snap gets soft labels. Every
    candidate feature (team strength, weather, stadium) was tested on the 2024 holdout. Each was a
    separate study with its own control model and target, so the effect sizes are not strictly comparable.
    Only field position earned a place.
-5. **Yardage Model.** A hierarchical Bayesian ANOVA over (offense call, defense call, field band),
+4. **Yardage Model.** A hierarchical Bayesian ANOVA over (offense call, defense call, field band),
    with goal lines treated as censoring, fit by NUTS. The defense call adds only 0.004–0.005 nats/snap.
+5. **Components.** The rule-based and simple parts are low-dimensional, scoreboard-observed, and
+   mostly fixed by the rulebook. Each was validated on a held-out season. Extra features rarely helped, so the
+   simple models were kept.
 6. **Calibration.** Scored one snap ahead in the last two minutes, the kernel predicts 2–4 pp too few
    incompletions, and in the Q2 last two minutes it under-predicts out-of-bounds on observed ordinary plays
    (3.0 pp in 2024, 1.6 pp in 2025).
@@ -62,7 +63,7 @@ Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Unce
     weak; plan over posterior draws and restrict Prevent to observed situations. (Off-poster, if asked: simulating the
     next three possessions after real 2025 kickoffs is close on average, with known gaps; the between-possession
     clock runs 15–17 s fast.)
-12. **Code.** Close on the QR code in column 1: the public repository (github.com/commanderjcc/football-mdp) holds the
+12. **Code.** Close on the QR code in the title bar's top-right corner: the public repository (github.com/commanderjcc/football-mdp) holds the
     source, tests, every report behind the poster, and a README with a reproduction guide.
 
 **Timing.** Practise the walkthrough against a timer: about 10 seconds per block keeps it near two minutes. If

@@ -127,7 +127,8 @@
 % ---------------- title ----------------
 \title{\parbox{0.96\paperwidth}{\centering\fontsize{80}{92}\selectfont\bfseries
   Learning the Play-by-Play Transition Function for End-of-Half NFL Decisions}}
-\author{AUTHOR NAME \enspace\textbullet\enspace Course / Department \enspace\textbullet\enspace Institution}
+\author{AUTHOR NAME \enspace\textbullet\enspace Course / Department \enspace\textbullet\enspace Institution
+  \enspace\textbullet\enspace \faGithub\ \repourl}
 \institute{}
 \makeatletter
 \settitle{\centering\vbox{\vspace{5mm}{\color{white}\@title}\par\vspace{6mm}
@@ -139,9 +140,13 @@
 \tikzposterlatexaffectionproofoff
 \begin{document}
 \maketitle[width=\paperwidth, linewidth=0pt]
+% code link: QR code in the title bar's top-right corner
+\node[anchor=north east, inner sep=0pt] at ($(topright)+(-14mm,-7mm)$) {%
+  \setlength{\fboxsep}{2.5mm}\colorbox{white}{\qrcode[height=64mm]{https://\repourl}}};
+\node[anchor=north, inner sep=0pt, text=lace, font=\normalsize\bfseries] at ($(topright)+(-48.5mm,-77mm)$) {CODE};
 
 \begin{columns}
-% ================================ 1. set-up ================================
+% ================================ 1. problem and data ================================
 \column{0.2}
 \block{\faFlag\enspace Problem Statement\secttag{problem}}{
 A game-theory study solves for optimal play calls at the \textbf{end of Q2 and Q4}. It needs the MDP
@@ -185,25 +190,8 @@ Down, distance, score and clock act through \emph{which} calls are chosen and th
 Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
 }
 
-\block{\faGithub\enspace Code}{
-\begin{minipage}[c]{0.30\linewidth}\qrcode[height=0.95\linewidth]{https://\repourl}\end{minipage}\hfill
-\begin{minipage}[c]{0.66\linewidth}\RaggedRight
-\textbf{github.com/commanderjcc/\\football-mdp}\par\smallskip
-Source, tests, every report behind this poster, and the figure script. The README has a reproduction guide.
-\end{minipage}
-}
-
-% ================================ 2. easy parts + features ================================
+% ================================ 2. methods ================================
 \column{0.2}
-\block{\faCheckCircle\enspace Components\secttag{results}}{
-\textbf{Held-out rates, predicted vs observed:}
-\fig{easy_scorecard}
-\begin{itemize}
-  \item Rules engine matches the next snap's down, distance, yard line and score \textbf{99.5\%} of the time
-  \item Between-play clock: CRPS \textbf{2.9\,s} vs 6.0\,s for a constant 30\,s
-\end{itemize}
-}
-
 \block{\faFilter\enspace Features\secttag{methods}}{
 \begin{itemize}
   \item \textbf{Short vs deep}: latent \emph{designed} depth of the first read
@@ -215,8 +203,6 @@ Source, tests, every report behind this poster, and the figure script. The READM
 \callout{Offense labels use realized pass depth, so part of the offense-call gain is \emph{by construction}.}
 }
 
-% ================================ 3. the kernel ================================
-\column{0.2}
 \block{\faFootballBall\enspace Yardage Model\secttag{methods}}{
 \textbf{Hierarchical Bayesian ANOVA} on the logits of 5 mechanisms and 17 yardage bins:
 \[
@@ -232,6 +218,17 @@ Source, tests, every report behind this poster, and the figure script. The READM
 \textbf{Held-out gain:} offense call \textbf{+0.29} nats/snap; defense call \textbf{+0.004}.
 }
 
+% ================================ 3. results: components and calibration ================================
+\column{0.2}
+\block{\faCheckCircle\enspace Components\secttag{results}}{
+\textbf{Held-out rates, predicted vs observed:}
+\fig{easy_scorecard}
+\begin{itemize}
+  \item Rules engine matches the next snap's down, distance, yard line and score \textbf{99.5\%} of the time
+  \item Between-play clock: CRPS \textbf{2.9\,s} vs 6.0\,s for a constant 30\,s
+\end{itemize}
+}
+
 \block{\faStopwatch\enspace Calibration\secttag{results}}{
 \textbf{End of half.} The kernel has no clock input; scored one snap ahead:
 \fig{end_of_half}
@@ -241,7 +238,7 @@ Source, tests, every report behind this poster, and the figure script. The READM
 \end{itemize}
 }
 
-% ================================ 4. epistemics ================================
+% ================================ 4. results: model criticism ================================
 \column{0.2}
 \block{\faBalanceScale\enspace Model Criticism\secttag{results}}{
 Priors and imputations are \textbf{testable conjectures}, not beliefs.
@@ -275,7 +272,7 @@ Imputation is harmless & hard / charted / multiple imputation \\
 \end{center}
 }
 
-% ================================ 5. Prevent and decisions ================================
+% ================================ 5. results: Prevent and decisions; conclusions ================================
 \column{0.2}
 \block{\faUserSecret\enspace \textcolor{prev!60!white}{Prevent} Coverage\secttag{results}}{
 \textbf{Rare:} 579 weighted snaps; \textbf{14/28} cells empty
@@ -297,7 +294,9 @@ One-play zero-sum game per posterior draw. Cells: \% of draws with the call in t
   \item \ez{Rules and simple fits} handle most components
   \item Yardage is \gd{calibrated}; defense effects are \hl{weak}
   \item Plan over \textbf{posterior draws}; restrict \pv{Prevent} to observed situations
+  \item \textbf{Code}, tests and every report: \repourl
 \end{itemize}
 }
+
 \end{columns}
 \end{document}
