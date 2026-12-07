@@ -65,6 +65,35 @@ def test_runoff_follows_tempo_and_restart(clock, tempo, restart, expected):
     assert advance(clock, result.state, tempo).runoff_seconds == 0
 
 
+@pytest.mark.parametrize(("quarter", "seconds", "event", "runoff"), [
+    (1, 200.0, "snap", 20.0),
+    (2, 130.0, "two_minute_warning", 10.0),
+    (3, 12.0, "period_end", 12.0),
+])
+def test_penalty_runoff_uses_its_own_distribution_and_boundaries(clock, quarter, seconds, event, runoff):
+    clock = replace(clock, penalty_runoff={"accepted_live": flat(20.0)})
+    clock = BetweenPlayClock.from_json(clock.to_json())
+    state = dead_ball(quarter, seconds, "ready", clock_context="accepted_live")
+    result = advance(clock, state)
+    assert result.runoff_seconds == runoff
+    assert result.info["clock_event"] == event
+    assert result.state.clock_context != "accepted_live"
+
+
+def test_penalty_runoff_honors_tempo_and_declined_limit(clock):
+    clock = replace(clock, penalty_runoff={
+        "declined_live": flat(20.0), "declined_live|hurry": flat(12.0), "declined_live|drain": flat(38.0),
+    })
+    state = dead_ball(1, 200.0, "ready", clock_context="declined_live")
+    assert [advance(clock, state, t).runoff_seconds for t in ("hurry", "normal", "drain")] == [12, 20, 38]
+
+
+def test_legacy_clock_applies_enforcement_limit_without_a_penalty_table(clock):
+    clock = BetweenPlayClock.from_json(clock.to_json())
+    state = dead_ball(1, 200.0, "ready", clock_context="accepted_live")
+    assert advance(clock, state, "drain").runoff_seconds == 25
+
+
 @pytest.mark.parametrize("quarter", [2, 4])
 def test_two_minute_warning_stops_a_running_clock(clock, quarter):
     result = advance(clock, dead_ball(quarter, 140.0))

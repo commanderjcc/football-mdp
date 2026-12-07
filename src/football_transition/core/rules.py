@@ -9,11 +9,14 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from typing import Any, Literal
 
 Phase = Literal["scrimmage", "try", "kickoff", "free_kick", "period_end", "final"]
 ClockRestart = Literal["running", "ready", "snap"]
+ClockContext = Literal[
+    "running_at_snap", "accepted_presnap", "accepted_live", "declined_live", "late_defensive_presnap",
+]
 SCRIMMAGE_ACTIONS = frozenset({"run", "dropback", "kneel", "spike", "punt", "field_goal"})
 TRY_ACTIONS = frozenset({"extra_point", "two_point_run", "two_point_pass"})
 
@@ -46,6 +49,9 @@ class GameState:
     resume_phase: Phase | None = None
     offense_timeouts: int = 3
     defense_timeouts: int = 3
+    # Temporary context carried from clock advance to a possible pre-snap whistle,
+    # or from a ready-for-play penalty dead ball to the following clock advance.
+    clock_context: ClockContext | None = field(default=None, kw_only=True)
 
     def __post_init__(self) -> None:
         if not self.offense or not self.defense or self.offense == self.defense:
@@ -234,7 +240,8 @@ def apply_outcome(
         raise ValueError("NFL tries do not consume game-clock time")
     if state.seconds_remaining == 0 and state.phase != "try":
         raise UnsupportedTransitionError("The period has ended; call advance_period")
-    current = replace(state, seconds_remaining=state.seconds_remaining - elapsed_seconds, resume_phase=None)
+    current = replace(state, seconds_remaining=state.seconds_remaining - elapsed_seconds, resume_phase=None,
+                      clock_context=None)
     event = outcome.event
 
     if event == "penalty":
