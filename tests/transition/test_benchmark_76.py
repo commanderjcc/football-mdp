@@ -14,6 +14,8 @@ import benchmark_76 as benchmark
 import possession_paths as paths
 
 from football_transition.core.rules import GameState
+from football_transition.kicking import PuntTransition
+from football_transition.transition import Models
 
 
 def play(order, qtr, qsec, posteam, defteam, play_type, drive, result, transition="KICKOFF",
@@ -180,6 +182,24 @@ def test_simulated_conversion_excludes_safety_and_accepts_period_end_first_down(
     first_down = replace(before, phase="period_end", resume_phase="scrimmage", down=1, seconds_remaining=0)
     assert not benchmark.simulated_conversion(before, safety)
     assert benchmark.simulated_conversion(before, first_down)
+
+
+def test_simulated_muff_recovery_continues_the_possession(monkeypatch):
+    """A kicking-team muff recovery stays one possession, as on the observed side."""
+    models = Models.load()
+    monkeypatch.setattr(models.punt, "sample", lambda *a, **k: PuntTransition("muff", "kicking", 30))
+    calls = []
+
+    def policy(state, rng):
+        calls.append(state)
+        return ("punt" if len(calls) == 1 else "kneel"), "balanced_zone"
+
+    seed = GameState("A", "B", 70, down=4, yards_to_go=5, quarter=2, seconds_remaining=20)
+    path, _ = paths.simulate_path(seed, "A", policy, None, models, np.random.default_rng(0),
+                                  seed_after_kickoff=True)
+    assert (calls[1].offense, calls[1].down, calls[1].yardline_100) == ("A", 1, 30)
+    assert [p.team for p in path.starts] == ["A"]
+    assert (path.status, path.results) == ("half_end", ["other"])
 
 
 def test_punt_return_touchdown_is_a_punt_on_both_sides():

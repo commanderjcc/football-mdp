@@ -82,6 +82,7 @@ def test_punt_adapter_rare_cells():
     (PuntTransition("muff", "receiving", 70), "punt", 1, "B", "scrimmage"),
     (PuntTransition("blocked", "kicking", 78), "punt", 1, "B", "scrimmage"),
     (PuntTransition("return", "receiving", None, -6), "punt", 1, "B", "try"),
+    (PuntTransition("muff", "kicking", None, 6), "punt", 1, "A", "try"),
 ])
 def test_drive_punt_recovery(monkeypatch, models, punt, expected, plays, offense, phase):
     monkeypatch.setattr(models.punt, "sample", lambda *args, **kwargs: punt)
