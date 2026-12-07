@@ -22,7 +22,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
-COL_W = 7.7  # inches: the body width of one poster column (five columns on A0 landscape)
+COL_W = 7.1  # inches: the body width of one poster column (five columns on A0 landscape)
 
 INK = "#1B1F24"
 GRASS = "#2E6B30"
@@ -85,7 +85,7 @@ def label_sources() -> None:
         "Imputed (pre-snap model)": ["imputed_nonprevent"],
         "Prevent detector": ["situational_portable", "situational_tracking"],
     }
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 4.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.7), sharey=True)
     for ax, table, groups, title, colours in [(axes[0], off, groups_off, "Offense call", [GOOD, EASY, GREY]),
                                               (axes[1], de, groups_def, "Defense call", [EASY, GREY, PREVENT])]:
         totals = np.sum([table[k] for k in table], axis=0)
@@ -110,18 +110,18 @@ def easy_scorecard() -> None:
     k25 = load("reports/kernel/test-2025/evaluation.json")["calibration"]
     rows = [
         # (label, predicted %, observed %, group)  -- sources in comments
-        ("FG make (2024)", 84.12, 84.21, "kick"),  # kicking/README.md: full model, 1,165 attempts
-        ("Extra point (2025)", 94.8, 95.8, "kick"),  # regulation-benchmark/README.md, n = 1,324
-        ("Two-point try (2025)", 48.2, 46.2, "kick"),  # regulation-benchmark/README.md, n = 130
-        ("Pre-snap flag, home (2025)", 2.27, 2.60, "pen"),  # penalty/README.md
-        ("Live flag, short pass (2025)", 6.08, 6.80, "pen"),  # penalty/README.md
-        ("Live flag, run (2025)", 3.83, 4.01, "pen"),  # issue #86
+        ("FG make ’24", 84.12, 84.21, "kick"),  # kicking/README.md: full model, 1,165 attempts
+        ("Extra point", 94.8, 95.8, "kick"),  # regulation-benchmark/README.md, n = 1,324
+        ("Two-point try", 48.2, 46.2, "kick"),  # regulation-benchmark/README.md, n = 130
+        ("Pre-snap flag", 2.27, 2.60, "pen"),  # penalty/README.md
+        ("Live flag, short", 6.08, 6.80, "pen"),  # penalty/README.md
+        ("Live flag, run", 3.83, 4.01, "pen"),  # issue #86
     ]
     for key, label in [("incomplete", "Incomplete"), ("sack", "Sack"), ("interception", "Interception"),
                        ("offense TD", "Offense TD"), ("gain >= 10 or TD", "Gain ≥ 10 or TD")]:
-        rows.append((f"{label} (2025)", 100 * k25[key]["predicted"], 100 * k25[key]["observed"], "kernel"))
+        rows.append((label, 100 * k25[key]["predicted"], 100 * k25[key]["observed"], "kernel"))
     colour = {"kick": EASY, "pen": GOOD, "kernel": HARD}
-    fig, ax = plt.subplots(figsize=(COL_W, 5.6))
+    fig, ax = plt.subplots(figsize=(COL_W, 5.0))
     y = np.arange(len(rows))[::-1]
     for yi, (label, pred, obs, g) in zip(y, rows):
         ax.plot([obs, pred], [yi, yi], color=colour[g], lw=3, alpha=0.5)
@@ -134,7 +134,7 @@ def easy_scorecard() -> None:
     ax.set_yticks(y)
     ax.set_yticklabels([r[0] for r in rows], fontsize=17)
     ax.grid(axis="x", color="#DDDDDD", lw=1)
-    ax.set_xlabel("rate on held-out season (log scale)")
+    ax.set_xlabel("rate, 2025 holdout (FG: 2024), log scale")
     handles = [plt.Line2D([], [], marker="o", ls="", ms=13, mfc="white", mec=INK, mew=2),
                plt.Line2D([], [], marker="o", ls="", ms=13, color=EASY),
                plt.Line2D([], [], marker="o", ls="", ms=13, color=GOOD),
@@ -174,9 +174,9 @@ def feature_forest() -> None:
     rows = [  # label, mean, lo, hi (mnats/snap, positive = better), kept?
         ("Offense call", *(1000 * ev["offense call vs field only"][k] for k in ("mean", "lo", "hi")), True),
         ("Field position", 130.62, 125.41, 135.91, True),  # field-position/results.md (sign flipped from NLL)
-        ("Drop 2021 from training", 9.9, 8.9, 10.8, True),  # docs/kernel.md
+        ("Drop 2021", 9.9, 8.9, 10.8, True),  # docs/kernel.md
         ("Defense call", *(1000 * ev["+ defense call vs offense only"][k] for k in ("mean", "lo", "hi")), True),
-        ("Team strength (best)", 1.48, 0.64, 2.25, False),  # team-strength-strategies: yards ridge vs league
+        ("Team strength", 1.48, 0.64, 2.25, False),  # team-strength-strategies: yards ridge vs league
         ("Snap weather", -1.712, -2.700, -0.719, False),  # weather/results.md
         ("Stadium", -1.882, -2.785, -1.048, False),  # stadium/README.md
     ]
@@ -258,7 +258,7 @@ def recovery_slopes() -> None:
     fig, ax = plt.subplots(figsize=(COL_W, 3.6))
     x = np.arange(len(names))
     w = 0.26
-    series = [("one_hot_slope", "true calls", GREY), ("soft_slope", "soft labels (as fitted)", HARD),
+    series = [("one_hot_slope", "true calls", GREY), ("soft_slope", "soft labels", HARD),
               ("mixing_prediction_slope", "predicted by M", EASY)]
     for i, (key, label, colour) in enumerate(series):
         vals = [rec[n][key] for n, _ in names]
@@ -332,7 +332,7 @@ def prevent_support() -> None:
     r = load("reports/prevent-difficulty/results.json")
     cells = np.array(r["train_support"]["cells"])[:, DEFENSE.index("prevent"), :]  # [offense, defense, band]
     bands = r["bands_yards_to_goal"]
-    fig, ax = plt.subplots(figsize=(COL_W, 3.3))
+    fig, ax = plt.subplots(figsize=(COL_W, 2.8))
     shown = np.log10(cells + 1)
     ax.imshow(shown, cmap="RdPu", vmin=0, vmax=2.6, aspect="auto")
     for i in range(cells.shape[0]):
@@ -359,7 +359,7 @@ def prevent_confounding() -> None:
     rows = [("inside_minus_outside", "last 2:00 vs rest\n(no Prevent)", GREY),
             ("Prevent_minus_inside", "Prevent vs rest\nof last 2:00", PREVENT)]
     metrics = [("incomplete", "Incomplete"), ("oob", "Out of bounds")]
-    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.0), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 2.7), sharey=True)
     for ax, (m, title) in zip(axes, metrics):
         for yi, (key, _, colour) in zip([1, 0], rows):
             v = c[key][m]
@@ -404,6 +404,35 @@ def end_of_half() -> None:
     save(fig, "end_of_half")
 
 
+# ---------------------------------------------------------------------------------------------
+def decision_support() -> None:
+    """Share of posterior draws in which each call is in the one-play equilibrium support."""
+    states = load("reports/decision-uncertainty/results.json")["states"]
+    order = [("third_and_5", "3rd & 5"), ("third_and_10", "3rd & 10"),
+             ("goal_from_8", "2nd & goal"), ("chunk_play", "2-min chunk")]
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 3.2), sharey=True)
+    for ax, side, labels, cmap in [(axes[0], "offense", ["Run", "Scr.", "Short", "Deep"], "Oranges"),
+                                   (axes[1], "defense", ["Prev.", "Aggr.", "Man", "Zone"], "RdPu")]:
+        m = 100 * np.array([states[k]["baseline"][f"support_probability_{side}"] for k, _ in order])
+        ax.imshow(m, cmap=cmap, vmin=0, vmax=130, aspect="auto")
+        for i in range(m.shape[0]):
+            for j in range(m.shape[1]):
+                ax.text(j, i, f"{m[i, j]:.0f}", ha="center", va="center", fontsize=17,
+                        color="white" if m[i, j] > 70 else INK, fontweight="bold" if m[i, j] >= 20 else "normal")
+        ax.set_xticks(range(4))
+        ax.set_xticklabels(labels, fontsize=17)
+        ax.xaxis.tick_top()
+        ax.set_title(side, fontweight="bold", pad=34, fontsize=19)
+        ax.tick_params(length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+    axes[1].get_xticklabels()[0].set_color(PREVENT)
+    axes[1].get_xticklabels()[0].set_fontweight("bold")
+    axes[0].set_yticks(range(4))
+    axes[0].set_yticklabels([n for _, n in order], fontsize=17)
+    save(fig, "decision_support")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kernel-dir", type=Path, default=ROOT / "data/kernel")
@@ -420,6 +449,7 @@ def main() -> None:
     prevent_support()
     prevent_confounding()
     end_of_half()
+    decision_support()
 
 
 if __name__ == "__main__":

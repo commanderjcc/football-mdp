@@ -93,32 +93,41 @@
   \par\vspace{5mm}}}
 \makeatother
 
+\tikzposterlatexaffectionproofoff
 \begin{document}
 \maketitle[width=\paperwidth, linewidth=0pt]
 
 \begin{columns}
-% =====================================================================================
+% ================================ 1. set-up ================================
 \column{0.2}
-% =====================================================================================
 \block{\faFlag\enspace The problem}{
 A Game Theory project solves for the best calls at the \textbf{end of Q2 and Q4}. It needs the MDP's
 transition function:
 \[
   P\bigl(s_{t+1},\Delta t \,\big|\, s_t,\underbrace{o}_{\text{offense}},\underbrace{d}_{\text{defense}}\bigr)
 \]
-\vspace{-0.6em}
+\vspace{-0.4em}
 \begin{itemize}
   \item $o$: run, screen, short, deep
   \item $d$: \pv{Prevent}, aggressive, man, zone
-  \item plus punt, FG, kneel, spike, timeout, tempo
 \end{itemize}
-\textbf{The solver needs}
-\begin{itemize}
-  \item every $(o,d)$ pair, even rare ones
-  \item calibrated tails: TDs, turnovers
-  \item the clock to the second
-  \item honest uncertainty, since optimisers exploit confident errors
-\end{itemize}
+\textbf{One snap, decomposed:}\par\smallskip
+\centering
+\begin{tikzpicture}[font=\small, node distance=8mm and 6mm,
+  box/.style={rounded corners=5pt, draw=#1, line width=2pt, fill=#1!9, align=center,
+              text width=0.40\linewidth, inner sep=4pt, minimum height=19mm},
+  arr/.style={-{Latex[length=5mm]}, line width=2pt, draw=ink!70}]
+  \node[box=endzone] (s) {\textbf{state} $s_t$\\calls $(o,d)$};
+  \node[box=easy, right=of s] (pre) {pre-snap\\foul?};
+  \node[box=hard, below=of pre] (k) {\textbf{scrimmage}\\\textbf{kernel}};
+  \node[box=easy, left=of k] (live) {live foul:\\accept/decline};
+  \node[box=easy, below=of live] (rules) {\textbf{rules}\\\textbf{engine}};
+  \node[box=easy, right=of rules] (clk) {between-play\\clock};
+  \draw[arr] (s) -- (pre); \draw[arr] (pre) -- (k); \draw[arr] (k) -- (live);
+  \draw[arr] (live) -- (rules); \draw[arr] (rules) -- (clk);
+\end{tikzpicture}
+\par\raggedright\smallskip
+\ez{Blue: ``easy''}, rules or simple fits. \hl{Orange: hard}, yards given two unobserved calls.
 \callout{\textbf{Design choice.} The learned part sees \emph{only} the calls and field position.
 Down, distance, score and clock act through \emph{which} calls are chosen and through the rules.}
 }
@@ -126,106 +135,79 @@ Down, distance, score and clock act through \emph{which} calls are chosen and th
 \block{\faDatabase\enspace Data}{
 \begin{itemize}
   \item \textbf{nflverse} 2021--25: \textbf{172{,}696} snaps, 1{,}424 games
-  \item \textbf{FTN} charts 2022--24; \textbf{Big Data Bowl} 2022 tracking + PFF
-  \item \textbf{NGS} coverage; owner \textbf{film} review (40 plays)
+  \item \textbf{FTN} charts; \textbf{Big Data Bowl} tracking + PFF; \textbf{NGS}; owner \textbf{film} (40 plays)
 \end{itemize}
 \textbf{Calls are never recorded.} Label sources:
 \fig{label_sources}
 Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
 }
 
-% =====================================================================================
+% ================================ 2. easy parts + features ================================
 \column{0.2}
-% =====================================================================================
-\block{\faProjectDiagram\enspace One snap, decomposed}{
-\centering
-\begin{tikzpicture}[font=\small, node distance=9mm and 7mm,
-  box/.style={rounded corners=5pt, draw=#1, line width=2pt, fill=#1!9, align=center,
-              text width=0.40\linewidth, inner sep=4pt, minimum height=21mm},
-  arr/.style={-{Latex[length=5mm]}, line width=2pt, draw=ink!70}]
-  \node[box=endzone] (s) {\textbf{state} $s_t$\\calls $(o,d)$};
-  \node[box=easy, right=of s] (pre) {pre-snap\\foul?};
-  \node[box=hard, below=of pre] (k) {\textbf{scrimmage}\\\textbf{kernel}};
-  \node[box=easy, left=of k] (live) {live foul:\\accept/decline};
-  \node[box=easy, below=of live] (rules) {\textbf{rules engine}\\down, score};
-  \node[box=easy, right=of rules] (clk) {between-play\\clock};
-  \node[box=endzone, below=9mm of $(rules.south)!0.5!(clk.south)$, text width=0.86\linewidth, minimum height=14mm] (s1) {next state $s_{t+1}$ and runoff $\Delta t$};
-  \draw[arr] (s) -- (pre); \draw[arr] (pre) -- (k); \draw[arr] (k) -- (live);
-  \draw[arr] (live) -- (rules); \draw[arr] (rules) -- (clk); \draw[arr] (clk) -- (clk|-s1.north);
-\end{tikzpicture}
-\par\smallskip\raggedright
-\ez{Blue = ``easy''}: rules, or simple fits to lots of data.\\
-\hl{Orange = hard}: yards, given two unobserved calls.\\
-Kicks, tries, kneels and spikes replace the kernel.
-}
-
 \block{\faCheckCircle\enspace The ``easy'' parts work}{
-\textbf{Predicted (\textbullet) vs observed (\textopenbullet)}, held-out:
+Kicks, tries, penalties, kneels, clock: \textbf{predicted (\textbullet) vs observed (\textopenbullet)}
 \fig{easy_scorecard}
-\textbf{Between-play clock} runoff, CRPS (s):
-\fig{clock_crps}
 \begin{itemize}
   \item Rules engine reproduces the next snap \textbf{99.5\%} of the time
+  \item Between-play clock: CRPS \textbf{2.9 s} vs 6.0 s for a flat 30 s
 \end{itemize}
 }
 
-% =====================================================================================
-\column{0.2}
-% =====================================================================================
 \block{\faFilter\enspace Feature engineering}{
 \begin{itemize}
   \item \textbf{Short/deep}: latent \emph{designed} depth of the first read
   \item \textbf{Sacks}: QB event $<2.5$\,s $\Rightarrow$ short
   \item \textbf{Defense}: PFF charts, else a pre-snap imputer (log loss 0.35 vs 0.96)
 \end{itemize}
-\textbf{Each candidate, same holdout:}
+\textbf{Each candidate on the same holdout:}
 \fig{feature_forest}
-\callout{Offense labels use realized depth, so its gain is partly \emph{by construction}.}
+\callout{Offense labels use realized depth, so the offense gain is partly \emph{by construction}.}
 }
 
+% ================================ 3. the kernel ================================
+\column{0.2}
 \block{\faFootballBall\enspace The hard part: yards}{
-\textbf{Hierarchical (Bayesian) ANOVA} on the logits of 5 mechanisms and 17 yardage bins:
+\textbf{Hierarchical Bayesian ANOVA} on the logits of 5 mechanisms and 17 yardage bins:
 \[
 \eta_{odf}=\beta+A_o+B_d+(AB)_{od}+(AF)_{of}+C_f
 \]
 \vspace{-0.8em}
 \begin{itemize}
-  \item each block's spread is \emph{learned}: $A_o\!\sim\!\mathcal N(0,\sigma_A^2)$, $\sigma_A\!\sim\!\mathcal{HN}(1)$
-  \item \textbf{goal line = censoring}: $P(\text{TD})=P(\text{gain}\ge y)$
-  \item soft-label likelihood $\sum w_o w_d \log p$
-  \item NUTS: 4{,}000 draws, no divergences
+  \item each block's spread is \emph{learned} (half-normal prior), so sparse cells shrink to main effects
+  \item \textbf{goal line = censoring}: TD $=$ gain $\ge$ yards to go
+  \item soft-label likelihood; NUTS, 4{,}000 draws
 \end{itemize}
 \fig{goal_line_censoring}
+\textbf{Held out:} the offense call adds \textbf{+0.29} nats/snap, the defense call only \textbf{+0.004}.
 }
 
 \block{\faStopwatch\enspace End-of-half check}{
-The clock-free kernel, one snap ahead:
+The clock-free kernel, scored one snap ahead:
 \fig{end_of_half}
 \begin{itemize}
   \item Last 2:00: \hl{2--4 pp too few incompletions}, both seasons
-  \item Q2 OOB under-predicted by 3 pp, so clock stops are missed (\#89)
+  \item Q2 OOB under-predicted by $\sim$3 pp $\Rightarrow$ missed clock stops (\#89)
 \end{itemize}
 }
 
-% =====================================================================================
+% ================================ 4. epistemics ================================
 \column{0.2}
-% =====================================================================================
 \block{\faBalanceScale\enspace Bayes as conjecture \& criticism}{
-Priors and imputations are \textbf{guesses we expose to tests}, not beliefs we report.
+Priors and imputations are \textbf{guesses exposed to tests}, not beliefs.
 \par\smallskip
 {\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.47\linewidth}@{}}
 \toprule
 \textbf{Conjecture} & \textbf{Test that could refute it} \\
 \midrule
-Calls + field position suffice & 2024 and 2025 holdouts; simulate real drives \\
-Effects shrink to main effects ($\mathcal{HN}(1)$) & prior predictive; refit $\sigma\in[0.25,2.5]$ \\
-TD = gain past the goal line & TD rate: 4.2\% pred.\ vs 4.0\% obs. \\
-Soft labels are calibrated & held-out charted weeks \\
-Imputation doesn't drive results & hard / charted-only / multiple imputation \\
+Calls + field position suffice & 2 holdouts; drive sims; end-of-half \\
+Shrink to main effects, $\mathcal{HN}(1)$ & prior predictive; $\sigma\in[0.25,2.5]$ \\
+TD = gain past the goal line & TD rate 4.2\% vs 4.0\% \\
+Labels are calibrated & held-out charted games \\
+Imputation is harmless & hard / charted / multiple imputation \\
 \bottomrule
 \end{tabularx}}
-\placeholder{95mm}{prior-sensitivity figure:\\data- vs prior- vs label-dominated}
+\placeholder{95mm}{prior-sensitivity figure}
 }
 
 \block{\faSearch\enspace Identifiability}{
@@ -236,43 +218,30 @@ Imputation doesn't drive results & hard / charted-only / multiple imputation \\
 \bignum{9.4}{cond.\ of label\\mixing $M$}\hfill
 \bignum{$\sim$30\%}{defense effects\\lost}
 \end{center}
-\begin{itemize}
-  \item 21 unidentified directions: long gains at the goal line, which are always TDs
-\end{itemize}
 }
 
-% =====================================================================================
+% ================================ 5. Prevent and decisions ================================
 \column{0.2}
-% =====================================================================================
 \block{\faUserSecret\enspace Why \textcolor{prev}{Prevent} is hard}{
-\textbf{Rare.} Only 579 training snaps (0.8\%); \textbf{14 of 28} cells are empty:
+\textbf{Rare:} 579 training snaps; \textbf{14 of 28} cells empty
 \fig{prevent_support}
-\textbf{Subjective.} Detector precision / recall:
-\begin{center}\small
-\begin{tabular}{@{}lcc@{}}
-film (40 plays) & \textbf{82\%} & \textbf{74\%}\\
-NGS 2021 & 23\% & 71\%\\
-PFF 2022 & 16\% & 63\%\\
-\end{tabular}
-\end{center}
-\textbf{Confounded.} Short passes, same field position:
+\textbf{Subjective:} precision 82\% vs film, 23\% vs NGS\par\smallskip
+\textbf{Confounded} with late-half offense (short passes):
 \fig{prevent_confounding}
-\begin{itemize}
-  \item Late-half offense alone adds \textbf{+6 pp} OOB
-  \item ``Prevent'' then shows \textbf{8 pp fewer} OOB and \textbf{8 pp more} incompletions. Coverage or offense? \emph{Not identifiable.}
-\end{itemize}
+Coverage vs offense: \emph{not identifiable}.
 }
 
 \block{\faChessKnight\enspace Uncertainty $\to$ decisions}{
-\placeholder{120mm}{decision-uncertainty figure}
-\TBD{headline}
+One-play game, solved per posterior draw (3rd \& 5 own 35, 3rd \& 10 at 50, 2nd \& goal at 8, 2-min chunk play at 25). \% of draws with each call in equilibrium:
+\fig{decision_support}
+The defense's favourite is \pv{Prevent}, the \emph{least}-supported call. Equilibria shift in \textbf{38--77\%} of draws.
 }
 
 \block{\faTrophy\enspace Take-aways}{
 \begin{itemize}
   \item \ez{Rules + simple fits} cover most of the transition
   \item Yards: \gd{calibrated}, but defense effects are \hl{weak}
-  \item Plan with \textbf{posterior draws}; keep \pv{Prevent} to its observed situations
+  \item Plan with \textbf{posterior draws}; fence in \pv{Prevent}
 \end{itemize}
 }
 \end{columns}
