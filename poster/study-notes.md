@@ -276,11 +276,38 @@ Expect this line: *knowledge grows by conjecture and criticism, not by updating 
 
 | Prior | What it actually claims | How it was tested |
 |---|---|---|
-| Block scales σ ~ HalfNormal(1) on the logit scale | One factor (e.g. the defense call) rarely multiplies the odds of an outcome by more than ~e² ≈ 7× | Prior predictive check; refits with σ ∈ {0.25, 0.5, 2.5}; TBD-D |
-| Base logits ~ Normal(0, 2.5) | Only that outcome rates are not absurd (standard weakly informative choice, Gelman et al. 2008) | Base Normal(0, 10) refit; TBD-D |
+| Block scales σ ~ HalfNormal(1) on the logit scale | One factor (e.g. the defense call) rarely multiplies the odds of an outcome by more than ~e² ≈ 7× | **Prior predictive check: refuted as a football simulator.** 7.7% of midfield draw×cell combinations give > 90% interceptions; 28% of prior draws contain such a cell. **Refits with σ ∈ {0.25, 0.5, 2.5}: kept as a regulariser.** The 2024 held-out score moves at most −0.00022 nats/snap (σ = 2.5, 95% game CI [−0.00042, −0.00005]), and no cell is prior-sensitive |
+| Base logits ~ Normal(0, 2.5) | Only that outcome rates are not absurd (standard weakly informative choice, Gelman et al. 2008) | Base Normal(0, 10) refit: −0.00003 [−0.00008, +0.00001] nats/snap, so it changes nothing measurable |
 | Random walk over field bands | Adjacent field bands behave alike (physical continuity) | Field position earns −0.131 nats held out; banding vs neighbours is visible in the cell intervals |
-| Conjugate pseudo-counts 20–30 | A cell needs ~20 snaps before its own data outweigh the league average | Refit at ×0.25 and ×4; TBD-D |
-| Soft call labels | A snap's call is a probability, from pre-snap evidence | Held-out charted games: log loss 0.35 vs 0.96; recovery simulation; hard / charted-only / multiple-imputation refits (TBD-D) |
+| Conjugate pseudo-counts 20–30 | A cell needs ~20 snaps before its own data outweigh the league average | Refit at ×0.25 and ×4. OOB and live time barely move (CRPS 0.645–0.651 s). **Quarter-strength turnover pooling is refuted:** 0.038 [0.020, 0.059] nats/turnover worse in 2024, 0.042 [0.024, 0.064] in 2025. ×4 is indistinguishable (−0.005 [−0.020, +0.009]) |
+| Soft call labels | A snap's call is a probability, from pre-snap evidence | Held-out charted games: log loss 0.35 vs 0.96; recovery simulation. Hard / charted-only / 8× multiple-imputation refits: 3rd & 5 run-vs-Prevent conversion 0.440 → 0.447 / 0.473 / 0.448. Pooled intervals widen by a median 6% (range 2% narrower to 27% wider). Prevent weights are binary, so detector error is **not** propagated |
+
+### What the prior and imputation refits found (PR #109)
+
+The refits used 14 alternative fits. Each trained on 2022–23, used 2024 for validation, and treated 2025 as information only.
+
+* **Rule fixed in advance:** a claim *survives* only if its 90% CrI excludes zero under **every** alternative prior
+  and labelling.
+* **Survives:** deep beats short on P(gain ≥ 10 | completed play) against every defense: about +17 to +25 pp in all
+  alternatives. This is still conditional on labels partly built from realized air yards.
+* **Not forced:** "running into Prevent converts 3rd & 5 more often than running into zone." The shipped estimate is
+  +4.2 pp [−0.7, +10.7]. Every alternative's interval touches or crosses zero.
+* **Who decides each cell?** Count the 16 offense × defense cells for each quantity:
+  * prior-sensitive (median moves > 1 posterior SD): **0** for every quantity, largest shift 0.55 SD;
+  * label-sensitive: 3–7;
+  * charted-subset-sensitive: 9–13;
+  * data-dominated: 0–5.
+  * **The weak link is the labels, not the priors.** Say that first.
+* **Still prior-driven, by construction:**
+  * the 14 zero-support Prevent cells;
+  * the 21 censored goal-line directions;
+  * the individual ANOVA block decomposition.
+  No prior change can add information there. A narrow interval in those cells is not evidence.
+* **Honest limits:**
+  * Priors and labels were varied separately; their interactions were not tested.
+  * K = 8 imputations is exploratory.
+  * The refits are shorter NUTS runs (2 × 500 draws).
+  * A stable aggregate score does not imply a stable strategy.
 
 ### Lines to have ready
 
@@ -293,7 +320,9 @@ Expect this line: *knowledge grows by conjecture and criticism, not by updating 
 * **"Imputation invents data."** It doesn't invent outcomes. It assigns a probability to *which call* was made, using
   only pre-snap evidence for the defense. The imputer is itself a conjecture, tested on held-out charted games under a
   decision rule fixed in advance. Its downstream effect was also tested: it shrinks defense effects 20–50% (recovery
-  simulation), and the refits under alternative labelings show which results move (TBD-D).
+  simulation), and the refits under alternative labelings show which results move. Under hard labels, charted-only data and 8
+  multiple imputations, deep-beats-short on 10+ yard gains survives every time. Run-vs-Prevent beating run-vs-zone on
+  3rd & 5 never clears zero: +4.2 pp, 90% CrI [−0.7, +10.7] shipped. Imputation widens intervals ~6% at the median.
 * **"Prediction isn't explanation."** Agreed. Held-out prediction is how I *criticise* the model, not what justifies
   it. Where the poster would need a causal explanation (does Prevent *cause* fewer out-of-bounds?), I show it is *not
   identifiable* from these data. The end-of-half offense and the coverage are confounded.
@@ -463,6 +492,19 @@ A: Those predict *values* of states (expected points, win probability) from situ
 *transition* between states as a function of the *calls*, which is what a game solver needs. Values come out
 afterwards by solving the MDP.
 
+**Q: Did any of your priors fail a test?**
+A: Yes, two did.
+* The hierarchical prior fails as a *football simulator*. Drawn before any data, 7.7% of midfield cells imply more
+  than 90% interceptions. So I don't claim it encodes football knowledge; it is only a regulariser. That weaker claim
+  survived: changing σ by 10× moves the held-out score by less than 0.0003 nats per snap.
+* Weakening the turnover pooling to a quarter strength made held-out turnover predictions measurably worse in both
+  seasons. So the shrinkage there is doing real work, and the data said so.
+
+**Q: Then why not choose a prior that *is* realistic?**
+A: I could, but nothing on the poster depends on it. In the 80 checked cells (16 call pairs × 5 quantities, at
+midfield and on 3rd & 5), no prior moved a median by more than 0.55 posterior SD. A more "realistic" prior would add assumptions without changing the conclusions, and it would be a
+harder conjecture to defend. The labels, not the priors, are what move results, so that is where effort should go.
+
 ---
 
 ## 5. Weak spots, said first
@@ -470,7 +512,8 @@ afterwards by solving the MDP.
 * Defense effects are weak and attenuated. The solver will see less difference between defenses than really exists.
 * Prevent cells are the least certain and are confounded with the end-of-half situation.
 * The offense-call labels partly use the outcome.
-* Credible intervals omit label uncertainty and misspecification (#77).
+* Credible intervals omit misspecification and most label uncertainty (#77). Multiple imputation (PR #109) widens them
+  by only ~6%, and it never moves a snap into or out of Prevent, so the detector's error is still not propagated.
 * The between-possession clock runs fast. The play-calling policy in the benchmark ignores clock and score.
 * Not modelled: overtime, penalties on kicks and tries, blocked-kick returns.
 
@@ -519,3 +562,4 @@ how to use the model safely: plan with posterior draws and restrict Prevent to w
 | End-of-half calibration | `reports/end-of-half-calibration/` (PR #107) |
 | Prevent difficulty | `reports/prevent-difficulty/` (PR #106) |
 | Decision uncertainty | `reports/decision-uncertainty/` (PR #108) |
+| Prior predictive, prior/label refits, conjugate pooling | `reports/prior-sensitivity/README.md`, `results.json` (PR #109) |

@@ -433,6 +433,36 @@ def decision_support() -> None:
     save(fig, "decision_support")
 
 
+# ---------------------------------------------------------------------------------------------
+def prior_sensitivity() -> None:
+    """Two headline claims re-estimated under every prior and label alternative (90% CrI)."""
+    claims = load("reports/prior-sensitivity/results.json")["poster_claims"]["alternatives"]
+    rows = [("shipped", "Shipped"), ("sigma025", "σ = 0.25"), ("sigma05", "σ = 0.5"),
+            ("sigma25", "σ = 2.5"), ("base10", "Base N(0,10)"), ("hard", "Hard labels"),
+            ("charted", "Charted only"), ("multiple_imputation", "Mult. imput.")]
+    panels = [("run_prevent_minus_zone_conversion", None, "3rd & 5 run:\nPrevent − Zone", "✗ not forced", GREY),
+              ("deep_minus_short_explosive_by_defense", 0, "10+ yd vs Prevent:\ndeep − short", "✓ survives all", GOOD)]
+    fig, axes = plt.subplots(1, 2, figsize=(COL_W, 4.3), sharey=True)
+    for ax, (key, pick, title, verdict, tone) in zip(axes, panels, strict=True):
+        for i, (name, _) in enumerate(rows):
+            lo, mid, hi = 100 * np.array(claims[name][key] if pick is None else claims[name][key][pick])
+            colour = GOOD if lo > 0 else GREY
+            y = len(rows) - 1 - i
+            ax.plot([lo, hi], [y, y], color=colour, lw=5, solid_capstyle="round")
+            ax.plot(mid, y, "o", color=colour, ms=11, mec="white", mew=1.5)
+        ax.axvline(0, color=HARD, lw=2, ls="--")
+        ax.set_title(title, fontsize=19, fontweight="bold")
+        ax.set_xlabel(verdict, fontsize=19, fontweight="bold", color=tone)
+        ax.grid(axis="x", color="#E3E3E3", lw=1)
+    axes[0].set_yticks(range(len(rows)))
+    axes[0].set_yticklabels([label for _, label in reversed(rows)], fontsize=17)
+    fig.supxlabel("difference, percentage points (dot = median, bar = 90% CrI)", fontsize=16)
+    axes[0].axhspan(-0.5, 2.5, color="#EEF3EA", zorder=-2)
+    axes[1].axhspan(-0.5, 2.5, color="#EEF3EA", zorder=-2)
+    axes[1].set_xlim(left=-2)
+    save(fig, "prior_sensitivity")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kernel-dir", type=Path, default=ROOT / "data/kernel")
@@ -450,6 +480,7 @@ def main() -> None:
     prevent_confounding()
     end_of_half()
     decision_support()
+    prior_sensitivity()
 
 
 if __name__ == "__main__":
