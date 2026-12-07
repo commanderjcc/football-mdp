@@ -23,10 +23,10 @@ Numbers are from committed reports. The section 7 source map gives the file for 
 
 ### Two minutes, one sentence per block (point at the poster as you go)
 
-The block headings, in reading order: Motivation, Data | Component Validation, Features | Yardage Model,
+The block headings, in reading order: Problem Statement, Data, Code | Components, Features | Yardage Model,
 Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Uncertainty, Conclusions.
 
-1. **Motivation.** The downstream solver needs P(next state, clock | state, offense call, defense
+1. **Problem Statement.** The downstream solver needs P(next state, clock | state, offense call, defense
    call). It must answer counterfactual call pairs, get the tails right, get the clock exact, and
    be honest about uncertainty, because an optimiser exploits confident mistakes. The pipeline is:
    pre-snap foul? → scrimmage kernel → live foul → rules engine → between-play clock. Special teams is a
@@ -35,7 +35,7 @@ Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Unce
 2. **Data.** nflverse play-by-play for 2021–25 (about 173k clean scrimmage snaps). FTN charting,
    Big Data Bowl tracking and NGS give partial call labels. Train on 2021–23 (kernel: 2022–23),
    validate on 2024, test on 2025.
-3. **Component Validation.** The rule-based and simple parts are low-dimensional, scoreboard-observed, and
+3. **Components.** The rule-based and simple parts are low-dimensional, scoreboard-observed, and
    mostly fixed by the rulebook. Each was validated on a held-out season. Extra features rarely helped, so the
    simple models were kept.
 4. **Features.** The calls are never recorded, so each snap gets soft labels. Every
@@ -62,6 +62,11 @@ Calibration | Model Criticism, Identifiability | Prevent Coverage, Decision Unce
     weak; plan over posterior draws and restrict Prevent to observed situations. (Off-poster, if asked: simulating the
     next three possessions after real 2025 kickoffs is close on average, with known gaps; the between-possession
     clock runs 15–17 s fast.)
+12. **Code.** Close on the QR code in column 1: the public repository (github.com/commanderjcc/football-mdp) holds the
+    source, tests, every report behind the poster, and a README with a reproduction guide.
+
+**Timing.** Practise the walkthrough against a timer: about 10 seconds per block keeps it near two minutes. If
+time is short, cut to Problem Statement → Yardage Model → Calibration → Decision Uncertainty → Code.
 
 ---
 

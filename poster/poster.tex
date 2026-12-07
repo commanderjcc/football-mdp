@@ -6,7 +6,8 @@
 % Analysis figures come straight from reports/, so the poster cannot drift from the reports.
 % study-notes.md maps every number to its source.
 \documentclass[25pt, a0paper, landscape, margin=0mm, innermargin=16mm,
-  blockverticalspace=8mm, colspace=15mm, subcolspace=8mm]{tikzposter}
+  blockverticalspace=12mm, colspace=15mm, subcolspace=8mm]{tikzposter}
+\geometry{paperwidth=36in, paperheight=48in}  % course template size (36 x 48 in, landscape)
 
 \usepackage[T1]{fontenc}
 \usepackage[default]{sourcesanspro}
@@ -16,6 +17,7 @@
 \usepackage{xcolor}
 \usepackage{fontawesome5}
 \usepackage{enumitem}
+\usepackage{qrcode}
 \usepackage[document]{ragged2e}
 \hyphenpenalty=10000 \exhyphenpenalty=10000
 \setlist{leftmargin=1.05em, itemsep=0.25em, topsep=0.3em, parsep=0pt}
@@ -118,6 +120,9 @@
 \newcommand{\bignum}[2]{\begin{minipage}[t]{0.32\linewidth}\centering
   {\fontsize{64}{64}\selectfont\bfseries\color{hard}#1}\\[2mm]{\small #2\par}\end{minipage}}
 \renewcommand{\arraystretch}{1.12}
+% rubric tag on a block header: Problem / Methods / Results
+\newcommand{\secttag}[1]{\hfill{\small\bfseries\setlength{\fboxsep}{2.5mm}\colorbox{white!22!endzone}{\textcolor{lace}{\MakeUppercase{#1}}}}}
+\newcommand{\repourl}{github.com/commanderjcc/football-mdp}
 
 % ---------------- title ----------------
 \title{\parbox{0.96\paperwidth}{\centering\fontsize{80}{92}\selectfont\bfseries
@@ -138,7 +143,7 @@
 \begin{columns}
 % ================================ 1. set-up ================================
 \column{0.2}
-\block{\faFlag\enspace Motivation}{
+\block{\faFlag\enspace Problem Statement\secttag{problem}}{
 A game-theory study solves for optimal play calls at the \textbf{end of Q2 and Q4}. It needs the MDP
 transition function:
 \[
@@ -170,7 +175,7 @@ transition function:
 Down, distance, score and clock act through \emph{which} calls are chosen and through the rules.}
 }
 
-\block{\faDatabase\enspace Data}{
+\block{\faDatabase\enspace Data\secttag{methods}}{
 \begin{itemize}
   \item \textbf{nflverse} 2021--25: \textbf{172{,}696} snaps, 1{,}424 games
   \item \textbf{FTN} charts; \textbf{Big Data Bowl} tracking + PFF; \textbf{NGS}; manual \textbf{film} review (40 plays)
@@ -180,9 +185,17 @@ Down, distance, score and clock act through \emph{which} calls are chosen and th
 Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
 }
 
+\block{\faGithub\enspace Code}{
+\begin{minipage}[c]{0.30\linewidth}\qrcode[height=0.95\linewidth]{https://\repourl}\end{minipage}\hfill
+\begin{minipage}[c]{0.66\linewidth}\RaggedRight
+\textbf{github.com/commanderjcc/\\football-mdp}\par\smallskip
+Source, tests, every report behind this poster, and the figure script. The README has a reproduction guide.
+\end{minipage}
+}
+
 % ================================ 2. easy parts + features ================================
 \column{0.2}
-\block{\faCheckCircle\enspace Component Validation}{
+\block{\faCheckCircle\enspace Components\secttag{results}}{
 \textbf{Held-out rates, predicted vs observed:}
 \fig{easy_scorecard}
 \begin{itemize}
@@ -191,7 +204,7 @@ Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
 \end{itemize}
 }
 
-\block{\faFilter\enspace Features}{
+\block{\faFilter\enspace Features\secttag{methods}}{
 \begin{itemize}
   \item \textbf{Short vs deep}: latent \emph{designed} depth of the first read
   \item \textbf{Sacks, scrambles}: QB event before 2.5\,s $\Rightarrow$ short
@@ -204,7 +217,7 @@ Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
 
 % ================================ 3. the kernel ================================
 \column{0.2}
-\block{\faFootballBall\enspace Yardage Model}{
+\block{\faFootballBall\enspace Yardage Model\secttag{methods}}{
 \textbf{Hierarchical Bayesian ANOVA} on the logits of 5 mechanisms and 17 yardage bins:
 \[
 \eta_{odf}=\beta+A_o+B_d+(AB)_{od}+(AF)_{of}+C_f
@@ -219,7 +232,7 @@ Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
 \textbf{Held-out gain:} offense call \textbf{+0.29} nats/snap; defense call \textbf{+0.004}.
 }
 
-\block{\faStopwatch\enspace Calibration}{
+\block{\faStopwatch\enspace Calibration\secttag{results}}{
 \textbf{End of half.} The kernel has no clock input; scored one snap ahead:
 \fig{end_of_half}
 \begin{itemize}
@@ -230,7 +243,7 @@ Fit 2022--23 $\cdot$ \textbf{validate 2024} $\cdot$ \textbf{test 2025}
 
 % ================================ 4. epistemics ================================
 \column{0.2}
-\block{\faBalanceScale\enspace Model Criticism}{
+\block{\faBalanceScale\enspace Model Criticism\secttag{results}}{
 Priors and imputations are \textbf{testable conjectures}, not beliefs.
 \par\smallskip
 {\normalsize\renewcommand{\arraystretch}{1.05}
@@ -252,7 +265,7 @@ Imputation is harmless & hard / charted / multiple imputation \\
 \end{itemize}
 }
 
-\block{\faSearch\enspace Identifiability}{
+\block{\faSearch\enspace Identifiability\secttag{results}}{
 \textbf{Soft labels blur defense cells.} Recovery of known simulated effects ($M$: label-mixing matrix):
 \fig{recovery_slopes}
 \begin{center}
@@ -264,7 +277,7 @@ Imputation is harmless & hard / charted / multiple imputation \\
 
 % ================================ 5. Prevent and decisions ================================
 \column{0.2}
-\block{\faUserSecret\enspace \textcolor{prev!60!white}{Prevent} Coverage}{
+\block{\faUserSecret\enspace \textcolor{prev!60!white}{Prevent} Coverage\secttag{results}}{
 \textbf{Rare:} 579 weighted snaps; \textbf{14/28} cells empty
 \fig{prevent_support}
 \textbf{Subjective:} detector precision 82\% vs film, 23\% vs NGS\par\smallskip
@@ -273,7 +286,7 @@ Imputation is harmless & hard / charted / multiple imputation \\
 Coverage and offense effects are \emph{not separately identifiable}.
 }
 
-\block{\faChessKnight\enspace Decision Uncertainty}{
+\block{\faChessKnight\enspace Decision Uncertainty\secttag{results}}{
 One-play zero-sum game per posterior draw. Cells: \% of draws with the call in the support.
 \fig{decision_support}
 \pv{Prevent}, the rarest defense in training, is the pure equilibrium defense at posterior-mean payoffs in 3 of 4 states. In \textbf{38--77\%} of draws, either side's support or best response changes.
