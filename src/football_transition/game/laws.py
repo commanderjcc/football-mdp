@@ -78,6 +78,12 @@ def lower_table_pmf(table: np.ndarray) -> np.ndarray:
     return np.bincount(at, weights=mass)
 
 
+def drain_floor(clock: BetweenPlayClock) -> np.ndarray:
+    """A pmf no drain-tempo runoff inside the two-minute warning falls below, in either zone."""
+    tables = [clock.runoff_table("running", "drain", z) for z in ("final_2m", "final_minute")]
+    return lower_table_pmf(np.minimum.reduce(tables))
+
+
 def lognormal_pmf(mu: float, sigma: float, size: int) -> np.ndarray:
     u = (np.arange(QUANTILE_DRAWS) + 0.5) / QUANTILE_DRAWS
     seconds = np.clip(np.exp(mu + sigma * norm.ppf(u)), MIN_LIVE_SECONDS, MAX_LIVE_SECONDS)
@@ -144,7 +150,7 @@ class PlanningLaws:
     kneel_seconds: int = 1
     spike_seconds: int = 1
     field_goal_seconds: int = int(FIELD_GOAL_SECONDS)
-    drain_floor: dict[str, np.ndarray] | None = None  # zone -> pmf no drain runoff falls below
+    drain_floor: np.ndarray | None = None  # pmf no drain runoff inside the two-minute warning falls below
 
     def delay_pmf(self, caller: str, zone: str, available: int) -> np.ndarray:
         """Timeout delay pmf conditional on the timeout coming before ``available`` seconds pass.
@@ -196,7 +202,7 @@ class PlanningLaws:
         return cls(quarter, horizon, mech, play, sack, params.oob, time, law, td, runoff, delay, field_goal,
                    punts, kickoffs, tries, kneel_seconds=max(1, round(KNEEL_SECONDS)),
                    spike_seconds=max(1, round(SPIKE_SECONDS)),
-                   drain_floor={z: lower_table_pmf(clock.runoff_table("running", "drain", z)) for z in ZONES})
+                   drain_floor=drain_floor(clock))
 
 
 def _punt_atoms(models: Models, yardline: int) -> KickAtoms:

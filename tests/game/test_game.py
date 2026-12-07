@@ -167,6 +167,21 @@ def test_kneel_out_probability_is_a_lower_bound_on_the_simulator(planner):
     assert 0.5 < kneel[120, 0] < 1  # drain runoffs can fall short of the play clock
 
 
+def test_kneel_out_bound_holds_when_zone_runoffs_cross(planner):
+    from dataclasses import replace
+
+    from football_transition.game.laws import drain_floor
+    from football_transition.game.possession import Continuation
+
+    class Clock:  # 3 s runoffs before the final minute, 45 s inside it
+        def runoff_table(self, restart, tempo, zone):
+            return np.full(LEVELS.size, 45.0 if zone == "final_minute" else 3.0)
+
+    laws = replace(planner.laws(4), horizon=70, drain_floor=drain_floor(Clock()))
+    # From 66 s the simulator drains 3 + 3 + 45 s plus four kneels and leaves 12 s.
+    assert Continuation(laws, leaf, False).kneel_out()[66, 0] == 0
+
+
 def test_leading_offense_kneels_out_the_clock(solved):
     game, tables = solved[1]
     decision = game.snap_decision(tables, 10, 70, 1, 10, 3, 0)
