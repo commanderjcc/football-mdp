@@ -41,16 +41,19 @@ KINDS = ("lindsey", "possession")
 KNEEL_RUNOFF = 40.0  # game-clock seconds a kneel plus the following runoff uses, conservatively
 
 
-def kneel_out(state: GameState) -> bool:
+def kneel_out(state: GameState, at_dead_ball: bool = False) -> bool:
     """The leading offense can run out the clock with kneels despite the defense's timeouts.
 
-    In Q2, a team that is not trailing also kneels in its own territory with 30 s or less.
+    At a snap, each later kneel (and the runoff after it) drains ``KNEEL_RUNOFF`` seconds
+    unless the defense stops the clock. At the dead ball after a kneel, the runoff about to
+    happen counts too. In Q2, a team that is not trailing also kneels in its own territory
+    with 30 s or less.
     """
     if state.quarter not in (2, 4):
         return False
     margin = state.offense_score - state.defense_score
-    later_kneels = 4 - state.down
-    drainable = KNEEL_RUNOFF * max(0, later_kneels - state.defense_timeouts) + 1.0
+    runoffs = 4 - state.down + int(at_dead_ball)
+    drainable = KNEEL_RUNOFF * max(0, runoffs - state.defense_timeouts) + 1.0
     if margin > 0 and state.seconds_remaining <= drainable:
         return True
     return state.quarter == 2 and margin >= 0 and state.seconds_remaining <= 30 and state.yardline_100 >= 60
@@ -69,7 +72,7 @@ class EmpiricalCoach:
         return offense if side == "offense" else defense
 
     def clock(self, context, state, side, rng) -> tuple[str, bool]:
-        if side == "offense" and kneel_out(state):
+        if side == "offense" and kneel_out(state, at_dead_ball=True):
             return "drain", False
         mix, calls = self.clock_policy.probabilities(state)
         tempo = TEMPOS[int(rng.choice(len(TEMPOS), p=mix / mix.sum()))]

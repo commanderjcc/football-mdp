@@ -174,7 +174,9 @@ def test_kneel_rule():
     assert kneel_out(state)
     coach = EmpiricalCoach(None, None)  # a kneel-out never consults the fitted policies
     assert coach.snap(HalfContext(4), state, "offense", np.random.default_rng(0)) == "kneel"
-    assert coach.clock(HalfContext(4), state, "offense", np.random.default_rng(0)) == ("drain", False)
+    after = GameState("A", "B", 71, down=2, yards_to_go=11, offense_score=7, defense_score=3, quarter=4,
+                      seconds_remaining=99.25, clock_restart="running", defense_timeouts=0)  # after the kneel
+    assert coach.clock(HalfContext(4), after, "offense", np.random.default_rng(0)) == ("drain", False)
     assert not kneel_out(GameState("A", "B", 70, down=1, offense_score=7, defense_score=3, quarter=4,
                                    seconds_remaining=100, defense_timeouts=3))
 
