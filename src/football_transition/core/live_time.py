@@ -14,6 +14,7 @@ Outputs per play-by-play row (chronologically ordered):
 - ``clock_restart`` / ``clock_running_at_dead``: clock state at the dead ball
   from NFL Rule 4 as a function of the outcome, in ``rules.ClockRestart`` terms.
   ``ready`` stops the clock at the dead ball until the ready-for-play signal.
+- ``nullified_snap``: a no-play penalty row with evidence of a live snap.
 - ``timeout_before``: a charged team timeout between the previous snap's dead
   ball and this snap, carrying across dead-ball fouls and counting nullified snaps.
 """
@@ -172,6 +173,7 @@ def live_time_labels(raw: pd.DataFrame) -> pd.DataFrame:
     out['clock_stop_reason'] = reason
     out['clock_running_at_dead'] = pd.array(
         np.where(pd.isna(restart), None, restart == 'running'), dtype='boolean')
+    out['nullified_snap'] = nullified_snap
     out['timeout_before'] = hit
     out['timeout_before_team'] = timeout_team
     out['timeout_after_play'] = charged_after

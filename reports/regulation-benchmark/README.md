@@ -39,6 +39,11 @@ Seeds are deterministic: two identical invocations produce byte-identical JSON. 
     * randomized PIT, the observation's rank among itself and its simulations, which should be uniform with mean 0.5 if calibrated
     * coverage of the 80% interval
     * a categorical log score next to the pooled-simulation log score
+* **Drive length and timing** in `comparison.timing` uses physical snaps from scrimmage, including kneels, spikes, punts, field goals and live-ball penalties even when the result is nullified. Exclude pre-snap whistles, administration without a snap, tries and kickoffs. For nflverse `no_play` rows, use the live-time labeler's action text, penalty type and timestamps to identify evidence of a snap. Simulated steps use the sampled foul's stage. The original benchmark endpoints are preserved, so a pre-snap foul at a possession start can leave elapsed time before the first counted snap.
+  * Use every interval that contributes to the headline elapsed mean on each side, with the same censoring and weighting. For each side, elapsed seconds equal time before the first snap, plus gaps per possession × mean seconds per gap, plus the time from the last snap to the next start. If no snap was counted, assign the entire interval to the first component.
+  * Credit drive length at the mean of the two sides' seconds per gap, and credit the seconds-per-gap difference at their mean gaps per possession. Treat the gap after a flagged snap or containing a pre-snap/no-play penalty as penalty-associated. Then classify quarter boundaries separately and classify the remaining gaps by the preceding dead ball's restart (running, ready, snap or unknown). Restart contributions use seconds per **all** gaps so changes in both frequency and duration are counted. The JSON also reports seconds per gap within each restart category. The snap-to-snap intervals include the previous play's live time. The penalty row measures intervals associated with flags, which include any live time and do not identify a pure penalty runoff.
+  * The last-snap tail is separated into special teams and other. The special-teams interval starts at the terminating punt or field-goal snap, or at the first subsequent free kick. It ends at the next possession start, so it measures the kick transition interval. The other tail includes the elapsed time on a terminating ordinary snap and any game time before a subsequent free kick.
+* **Other endings** in `comparison.other_endings` splits the original Other category into missed field goal (including blocks), safety, half expiration and residual other. Half expiration includes the end of regulation. Field-goal range means a hypothetical attempt of 60 yards or less (the opponent's 42 or closer at the ending spot), using the simulated ending state and the observed final spot estimated from the last row's field position and gain or signed penalty yards on no-play rows and intentional grounding. Report missing or ambiguous spots separately. These are shares of all paths, matching the original drive-result denominator.
 * **Variance** (`variance_split`): for batch-level means, within-draw (Monte Carlo) variance versus variance of draw means; `parameter_component` = between − within/batches.
 * **Fourth down** (`fourth_down`):
   * Choice: observed go/punt/field-goal counts against the policy's exact expected counts in each distance × field-position stratum.
@@ -62,14 +67,14 @@ Seed-matched categorical scores beat the pooled simulated distribution (e.g. sec
 
 **Findings that need model work (adverse results are kept):**
 
-1. **Simulated paths reach later possessions sooner.** Game time between possession starts is 15–17 s shorter in simulation, about 6 s.e., and the result repeats in 2024 (11–17 s). The gap is largest for Q1/Q3 seeds (16–25 s in 2025) and smaller for Q2/Q4 seeds (3–12 s). The between-draw standard deviation of the batch means is about 1.9 s, so posterior parameter uncertainty does not explain it. This benchmark measures the path-level gap only; it does not separate the between-play clock from drive length or play mix. The 80% coverage (0.76) is below nominal, which the mean bias alone could produce.
+1. **Simulated paths reach later possessions sooner.** Game time between possession starts is 15–17 s shorter in simulation, about 6 s.e., and the result repeats in 2024 (11–17 s). The gap is largest for Q1/Q3 seeds (16–25 s in 2025) and smaller for Q2/Q4 seeds (3–12 s). The between-draw standard deviation of the batch means is about 1.9 s, so posterior parameter uncertainty does not explain it. After matching the snap count, shorter drives account for 7.41 s of the first gap and 3.53 s of the second. Differences in snap spacing account for 7.92 s and 10.51 s, including 4.83 s and 5.76 s from penalty-associated gaps. The kick-to-next-start intervals account for 1.12 s and 1.19 s. The spacing estimates combine prior live-play time, restart mix, and between-play runoff. The 80% coverage remains below nominal (0.76).
 2. **Fourth down: two separate gaps.**
    * Choice: 2025 teams went for it 860 times versus 765 expected from the 2021–24 policy, with the excess concentrated in short-yardage (≤3 yards) strata.
    * Turnover on downs is higher in real 2025 drives (7.3% vs 5.2%). The choice gap and the conversion gaps below both bear on it; this benchmark does not apportion the difference between them.
    * In 2024, policy fit on 2021–23 matched choices (752 observed vs 744 expected), and forced-go conversion matched within 2 points for ≤1, 2–3, 4–6 and 7–10 yards.
    * In 2025 the simulator overstates ≤1-yard conversion (72.6% vs 65.9%, n = 349). At 11+ yards, the simulator understates conversion in both years (2025: 17.7% vs 24.1%, n = 54; 2024: 19.1% vs 25.5%, n = 47).
    * The policy has no time or score inputs, so late-game behaviour is not modelled.
-3. **"Other" drive endings are too frequent in simulation** (missed field goals, end of half, safeties: 11.4% vs 7.4%), and field-goal drives are slightly too rare (13.9% vs 16.1%). The benchmark does not break "other" down by cause.
+3. **"Other" drive endings are too frequent in simulation.** First-drive Other is 11.38% simulated versus 7.40% observed. Drives expiring at the half account for 3.46 points of that 3.97-point excess, including 2.54 points from expiration in field-goal range. Missed or blocked field goals add 0.45 points and safeties add 0.05 points. Made field-goal drives remain less frequent in simulation (13.9% vs 16.1%).
 4. **Kickoffs.**
    * In 2024, simulated kickoff starts match (second start after a kickoff 70.3 vs 69.8, coverage 0.75).
    * The standalone kickoff study in `developmental_2024.json` still shows the action/rules baseline (joint log loss 2.062) beating the full endpoint model (2.099).
@@ -77,6 +82,67 @@ Seed-matched categorical scores beat the pooled simulated distribution (e.g. sec
 5. **Tries** (2025): extra points 95.8% observed vs 94.8% predicted (n = 1,324); two-point tries 46.2% vs 48.2% (n = 130). Try counts include the postseason.
 
 **Variance.** For every batch statistic, Monte Carlo variance at this size exceeds the parameter component. For example, elapsed time between starts has within-draw variance 4.0 s² against a parameter component of 2.4 s², and the touchdown rate has 1e-4 against 2e-5. The observed-vs-simulated gaps above are an order of magnitude larger than either, so they are structural rather than posterior uncertainty.
+
+### Drive length and elapsed time
+
+Observed / simulated means for intervals that reached the next possession start.
+
+| Season | Starts | Plays per possession | Seconds per snap gap | Last snap to next start (s) | Total elapsed (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 1st → 2nd | 7.05 / 6.79 | 29.45 / 28.11 | 9.06 / 7.75 | 187.27 / 170.63 |
+| 2025 | 2nd → 3rd | 6.89 / 6.76 | 30.13 / 28.33 | 9.03 / 7.81 | 186.35 / 171.10 |
+| 2024 | 1st → 2nd | 7.09 / 6.85 | 28.99 / 28.26 | 7.75 / 7.77 | 184.19 / 173.22 |
+| 2024 | 2nd → 3rd | 7.03 / 6.74 | 29.75 / 28.31 | 7.73 / 7.82 | 186.98 / 170.39 |
+
+Contributions below are simulated minus observed game seconds per possession-start interval. Values are rounded for display.
+
+| Season | Starts | Seed quarter | Drive length | Snap spacing | Before first snap | Kick-to-start tail | Other tail | Total gap |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 1st → 2nd | All | -7.41 | -7.92 | 0.00 | -1.12 | -0.19 | -16.64 |
+| 2025 | 1st → 2nd | 1 | -9.91 | -13.58 | 0.00 | -2.00 | +0.35 | -25.14 |
+| 2025 | 1st → 2nd | 2 | -6.22 | -4.85 | 0.00 | -1.17 | +0.12 | -12.12 |
+| 2025 | 1st → 2nd | 3 | -7.02 | -12.97 | 0.00 | -1.13 | -0.33 | -21.45 |
+| 2025 | 1st → 2nd | 4 | -6.08 | +3.54 | 0.00 | +0.20 | -1.07 | -3.41 |
+| 2025 | 2nd → 3rd | All | -3.53 | -10.51 | 0.00 | -1.19 | -0.03 | -15.26 |
+| 2025 | 2nd → 3rd | 1 | -8.12 | -14.97 | 0.00 | -1.68 | +0.12 | -24.65 |
+| 2025 | 2nd → 3rd | 2 | -4.28 | +0.46 | 0.00 | -1.04 | +0.18 | -4.68 |
+| 2025 | 2nd → 3rd | 3 | -0.96 | -13.90 | 0.00 | -1.34 | -0.07 | -16.27 |
+| 2025 | 2nd → 3rd | 4 | +0.88 | -6.40 | 0.00 | -0.11 | -0.47 | -6.10 |
+| 2024 | 1st → 2nd | All | -6.64 | -4.35 | 0.00 | +0.16 | -0.14 | -10.97 |
+| 2024 | 1st → 2nd | 1 | -1.83 | -13.63 | 0.00 | -0.32 | +0.21 | -15.56 |
+| 2024 | 1st → 2nd | 2 | -1.17 | +1.62 | 0.00 | -0.14 | +0.02 | +0.33 |
+| 2024 | 1st → 2nd | 3 | -9.49 | -8.14 | 0.00 | +0.12 | -0.12 | -17.64 |
+| 2024 | 1st → 2nd | 4 | -13.81 | +5.50 | 0.00 | +1.20 | -0.79 | -7.90 |
+| 2024 | 2nd → 3rd | All | -8.25 | -8.44 | 0.00 | -0.03 | +0.13 | -16.59 |
+| 2024 | 2nd → 3rd | 1 | -14.09 | -13.55 | 0.00 | -0.40 | +0.41 | -27.63 |
+| 2024 | 2nd → 3rd | 2 | -8.40 | +2.60 | 0.00 | +0.18 | +0.01 | -5.61 |
+| 2024 | 2nd → 3rd | 3 | -7.07 | -10.24 | 0.00 | -0.13 | +0.07 | -17.38 |
+| 2024 | 2nd → 3rd | 4 | -1.12 | -7.58 | 0.00 | +0.57 | -0.13 | -8.26 |
+
+The 2025 restart and penalty rows distinguish the observed / simulated seconds per gap in each category from its contribution to the total gap. Each contribution includes changes in frequency and duration.
+
+| Snap-gap category | 1st → 2nd s/gap | 1st → 2nd contribution (s) | 2nd → 3rd s/gap | 2nd → 3rd contribution (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Running | 36.81 / 36.56 | -1.56 | 37.24 / 36.95 | -3.95 |
+| Ready for play | 36.58 / 34.24 | -1.17 | 36.96 / 34.68 | -0.47 |
+| Stopped until snap | 5.12 / 4.77 | -0.08 | 5.15 / 4.77 | +0.28 |
+| Penalty associated | 21.70 / 14.24 | -4.83 | 22.49 / 14.28 | -5.76 |
+| Quarter boundary | 21.93 / 18.51 | -0.25 | 23.73 / 18.88 | -0.59 |
+| Unknown restart | 6.00 / — | -0.02 | 8.83 / — | -0.03 |
+
+### Other endings
+
+Observed / simulated percentages of all paths at each drive position.
+
+| Ending | 2025 1st drive | 2025 2nd drive | 2024 1st drive | 2024 2nd drive |
+| --- | ---: | ---: | ---: | ---: |
+| End of half, in FG range | 0.72% / 3.25% | 1.43% / 3.10% | 0.74% / 2.97% | 1.25% / 2.98% |
+| End of half, outside FG range | 4.08% / 5.01% | 5.38% / 4.34% | 4.64% / 5.34% | 5.34% / 4.23% |
+| End of half, range unknown | 0.00% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00% |
+| Missed or blocked FG | 2.61% / 3.06% | 2.48% / 2.71% | 3.47% / 2.86% | 2.42% / 2.54% |
+| Safety | 0.00% / 0.05% | 0.17% / 0.60% | 0.00% / 0.02% | 0.31% / 0.59% |
+| Residual other | 0.00% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00% | 0.00% / 0.00% |
+| Total Other | 7.40% / 11.38% | 9.47% / 10.75% | 8.85% / 11.19% | 9.32% / 10.34% |
 
 ## Component provenance for the 2025 holdout
 

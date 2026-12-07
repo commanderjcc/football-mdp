@@ -1003,6 +1003,1128 @@
           "seed_log_score": -0.7180413866555633,
           "pooled_simulated_log_score": -0.9059553645940501
         }
+      },
+      "timing": {
+        "elapsed_0_1": {
+          "observed": {
+            "n": 2352,
+            "plays_per_possession": 7.086309523809524,
+            "gaps_per_possession": 6.086309523809524,
+            "seconds_per_gap": 28.989521480964022,
+            "by_restart": {
+              "running": {
+                "gaps": 8859,
+                "seconds_per_gap": 36.457275087481655,
+                "seconds_per_all_gaps": 22.56199790429619
+              },
+              "ready": {
+                "gaps": 1223,
+                "seconds_per_gap": 35.641046606704826,
+                "seconds_per_all_gaps": 3.0449877750611245
+              },
+              "snap": {
+                "gaps": 2568,
+                "seconds_per_gap": 5.049065420560748,
+                "seconds_per_all_gaps": 0.905763185469787
+              },
+              "penalty": {
+                "gaps": 1475,
+                "seconds_per_gap": 21.164745762711863,
+                "seconds_per_all_gaps": 2.1807893817673767
+              },
+              "period_boundary": {
+                "gaps": 183,
+                "seconds_per_gap": 22.595628415300546,
+                "seconds_per_all_gaps": 0.2888578414250786
+              },
+              "unknown": {
+                "gaps": 7,
+                "seconds_per_gap": 14.571428571428571,
+                "seconds_per_all_gaps": 0.0071253929444638495
+              }
+            },
+            "before_first_snap": 0.0,
+            "special_teams": 5.026360544217687,
+            "other": 2.7210884353741496,
+            "elapsed": 184.18664965986395
+          },
+          "simulated": {
+            "n": 92876,
+            "plays_per_possession": 6.854246522244713,
+            "gaps_per_possession": 5.854246522244713,
+            "seconds_per_gap": 28.260371903720657,
+            "by_restart": {
+              "running": {
+                "gaps": 336891,
+                "seconds_per_gap": 36.73279336697569,
+                "seconds_per_all_gaps": 22.75982169134021
+              },
+              "ready": {
+                "gaps": 48518,
+                "seconds_per_gap": 34.32085331626122,
+                "seconds_per_all_gaps": 3.062573059242664
+              },
+              "snap": {
+                "gaps": 102482,
+                "seconds_per_gap": 4.761049412266692,
+                "seconds_per_all_gaps": 0.8973787303145836
+              },
+              "penalty": {
+                "gaps": 48078,
+                "seconds_per_gap": 14.3980887894162,
+                "seconds_per_all_gaps": 1.273141664752477
+              },
+              "period_boundary": {
+                "gaps": 7750,
+                "seconds_per_gap": 18.764041424703862,
+                "seconds_per_all_gaps": 0.2674567580707221
+              },
+              "unknown": {
+                "gaps": 0,
+                "seconds_per_gap": null,
+                "seconds_per_all_gaps": 0.0
+              }
+            },
+            "before_first_snap": 0.0,
+            "special_teams": 5.190648164299689,
+            "other": 2.584181571561673,
+            "elapsed": 173.21801367056023
+          },
+          "difference": -10.968635989303708,
+          "contributions": {
+            "drive_length": -6.642791049057656,
+            "running": 1.181063008220903,
+            "ready": 0.10498903567773059,
+            "snap": -0.050057528348166645,
+            "penalty": -5.418909217544794,
+            "period_boundary": -0.12777041761948613,
+            "unknown": -0.042540576901765007,
+            "before_first_snap": 0.0,
+            "special_teams": 0.16428762008200198,
+            "other": -0.13690686381247652
+          },
+          "by_seed_quarter": {
+            "1": {
+              "observed": {
+                "n": 644,
+                "plays_per_possession": 7.0729813664596275,
+                "gaps_per_possession": 6.0729813664596275,
+                "seconds_per_gap": 31.918179493735618,
+                "by_restart": {
+                  "running": {
+                    "gaps": 2548,
+                    "seconds_per_gap": 38.326530612244895,
+                    "seconds_per_all_gaps": 24.969572999232934
+                  },
+                  "ready": {
+                    "gaps": 387,
+                    "seconds_per_gap": 35.88113695090439,
+                    "seconds_per_all_gaps": 3.5504985937100484
+                  },
+                  "snap": {
+                    "gaps": 553,
+                    "seconds_per_gap": 4.877034358047016,
+                    "seconds_per_all_gaps": 0.6895934543594988
+                  },
+                  "penalty": {
+                    "gaps": 346,
+                    "seconds_per_gap": 25.647398843930635,
+                    "seconds_per_all_gaps": 2.2689849143441574
+                  },
+                  "period_boundary": {
+                    "gaps": 77,
+                    "seconds_per_gap": 22.324675324675326,
+                    "seconds_per_all_gaps": 0.4395295320889798
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.416149068322981,
+                "other": 2.3866459627329193,
+                "elapsed": 201.6413043478261
+              },
+              "simulated": {
+                "n": 25760,
+                "plays_per_possession": 7.013703416149069,
+                "gaps_per_possession": 6.013703416149069,
+                "seconds_per_gap": 29.663627485267764,
+                "by_restart": {
+                  "running": {
+                    "gaps": 95455,
+                    "seconds_per_gap": 38.43410150908267,
+                    "seconds_per_all_gaps": 23.682500239163183
+                  },
+                  "ready": {
+                    "gaps": 15331,
+                    "seconds_per_gap": 34.50881052595025,
+                    "seconds_per_all_gaps": 3.4151722203646133
+                  },
+                  "snap": {
+                    "gaps": 26820,
+                    "seconds_per_gap": 4.700791032606966,
+                    "seconds_per_all_gaps": 0.8138452905470736
+                  },
+                  "penalty": {
+                    "gaps": 13580,
+                    "seconds_per_gap": 14.995907393453624,
+                    "seconds_per_all_gaps": 1.3145728402593728
+                  },
+                  "period_boundary": {
+                    "gaps": 3727,
+                    "seconds_per_gap": 18.186249800063404,
+                    "seconds_per_all_gaps": 0.4375368949335195
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.098568056775925,
+                "other": 2.5993187731769645,
+                "elapsed": 186.08614477348104
+              },
+              "difference": -15.55515957434505,
+              "contributions": {
+                "drive_length": -1.825221647067899,
+                "running": -7.7782213716226,
+                "ready": -0.8178236086999469,
+                "snap": 0.750896388829774,
+                "penalty": -5.767838946089285,
+                "period_boundary": -0.01204218859208155,
+                "unknown": 0.0,
+                "before_first_snap": 0.0,
+                "special_teams": -0.3175810115470567,
+                "other": 0.21267281044404515
+              }
+            },
+            "2": {
+              "observed": {
+                "n": 514,
+                "plays_per_possession": 6.729571984435798,
+                "gaps_per_possession": 5.729571984435798,
+                "seconds_per_gap": 26.791171477079796,
+                "by_restart": {
+                  "running": {
+                    "gaps": 1766,
+                    "seconds_per_gap": 34.57361268403171,
+                    "seconds_per_all_gaps": 20.732427843803055
+                  },
+                  "ready": {
+                    "gaps": 224,
+                    "seconds_per_gap": 34.879464285714285,
+                    "seconds_per_all_gaps": 2.6529711375212224
+                  },
+                  "snap": {
+                    "gaps": 612,
+                    "seconds_per_gap": 5.189542483660131,
+                    "seconds_per_all_gaps": 1.0784380305602717
+                  },
+                  "penalty": {
+                    "gaps": 340,
+                    "seconds_per_gap": 20.05,
+                    "seconds_per_all_gaps": 2.3147707979626486
+                  },
+                  "period_boundary": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  },
+                  "unknown": {
+                    "gaps": 3,
+                    "seconds_per_gap": 12.333333333333334,
+                    "seconds_per_all_gaps": 0.012563667232597622
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.36964980544747,
+                "other": 2.575875486381323,
+                "elapsed": 161.44747081712063
+              },
+              "simulated": {
+                "n": 19501,
+                "plays_per_possession": 6.686221219424645,
+                "gaps_per_possession": 5.686221219424645,
+                "seconds_per_gap": 27.074483507476565,
+                "by_restart": {
+                  "running": {
+                    "gaps": 69276,
+                    "seconds_per_gap": 35.07042659728665,
+                    "seconds_per_all_gaps": 21.910042412127932
+                  },
+                  "ready": {
+                    "gaps": 9700,
+                    "seconds_per_gap": 34.123604731579796,
+                    "seconds_per_all_gaps": 2.9850114611841243
+                  },
+                  "snap": {
+                    "gaps": 22019,
+                    "seconds_per_gap": 4.784862629012865,
+                    "seconds_per_all_gaps": 0.9501374392691142
+                  },
+                  "penalty": {
+                    "gaps": 9892,
+                    "seconds_per_gap": 13.780077195245191,
+                    "seconds_per_all_gaps": 1.2292921948953928
+                  },
+                  "period_boundary": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.228501102507564,
+                "other": 2.598256938681071,
+                "elapsed": 161.77826066636445
+              },
+              "difference": 0.33078984924383587,
+              "contributions": {
+                "drive_length": -1.1675586757036664,
+                "running": 6.721702192925085,
+                "ready": 1.895251835139289,
+                "snap": -0.7323265090564355,
+                "penalty": -6.195799629915553,
+                "period_boundary": 0.0,
+                "unknown": -0.07171211350472605,
+                "before_first_snap": 0.0,
+                "special_teams": -0.14114870293990703,
+                "other": 0.02238145229974842
+              }
+            },
+            "3": {
+              "observed": {
+                "n": 708,
+                "plays_per_possession": 7.2641242937853105,
+                "gaps_per_possession": 6.2641242937853105,
+                "seconds_per_gap": 30.8662908680947,
+                "by_restart": {
+                  "running": {
+                    "gaps": 2738,
+                    "seconds_per_gap": 38.39335281227173,
+                    "seconds_per_all_gaps": 23.70259301014656
+                  },
+                  "ready": {
+                    "gaps": 426,
+                    "seconds_per_gap": 35.859154929577464,
+                    "seconds_per_all_gaps": 3.4444193912063135
+                  },
+                  "snap": {
+                    "gaps": 672,
+                    "seconds_per_gap": 5.004464285714286,
+                    "seconds_per_all_gaps": 0.7582863585118377
+                  },
+                  "penalty": {
+                    "gaps": 493,
+                    "seconds_per_gap": 21.73630831643002,
+                    "seconds_per_all_gaps": 2.4162344983089064
+                  },
+                  "period_boundary": {
+                    "gaps": 106,
+                    "seconds_per_gap": 22.79245283018868,
+                    "seconds_per_all_gaps": 0.5447576099210824
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.088983050847458,
+                "other": 2.676553672316384,
+                "elapsed": 201.11581920903956
+              },
+              "simulated": {
+                "n": 28320,
+                "plays_per_possession": 6.949823446327684,
+                "gaps_per_possession": 5.949823446327684,
+                "seconds_per_gap": 29.53291610580352,
+                "by_restart": {
+                  "running": {
+                    "gaps": 103942,
+                    "seconds_per_gap": 38.22508593734591,
+                    "seconds_per_all_gaps": 23.57991372352126
+                  },
+                  "ready": {
+                    "gaps": 16405,
+                    "seconds_per_gap": 34.4157611239451,
+                    "seconds_per_all_gaps": 3.350705708866637
+                  },
+                  "snap": {
+                    "gaps": 29175,
+                    "seconds_per_gap": 4.705918233303367,
+                    "seconds_per_all_gaps": 0.8148129333504991
+                  },
+                  "penalty": {
+                    "gaps": 14954,
+                    "seconds_per_gap": 14.949047390705845,
+                    "seconds_per_all_gaps": 1.326702560137539
+                  },
+                  "period_boundary": {
+                    "gaps": 4023,
+                    "seconds_per_gap": 19.299320913899738,
+                    "seconds_per_all_gaps": 0.46078117992758794
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.204608960626769,
+                "other": 2.5552177433206333,
+                "elapsed": 183.47546338868565
+              },
+              "difference": -17.640355820353893,
+              "contributions": {
+                "drive_length": -9.491760968832416,
+                "running": -0.7491991978179064,
+                "ready": -0.5723070093151787,
+                "snap": 0.3452063155034982,
+                "penalty": -6.653743077004552,
+                "period_boundary": -0.5128418636708988,
+                "unknown": 0.0,
+                "before_first_snap": 0.0,
+                "special_teams": 0.11562590977931149,
+                "other": -0.12133592899575098
+              }
+            },
+            "4": {
+              "observed": {
+                "n": 486,
+                "plays_per_possession": 7.222222222222222,
+                "gaps_per_possession": 6.222222222222222,
+                "seconds_per_gap": 24.59027777777778,
+                "by_restart": {
+                  "running": {
+                    "gaps": 1807,
+                    "seconds_per_gap": 32.728832318760375,
+                    "seconds_per_all_gaps": 19.557208994708994
+                  },
+                  "ready": {
+                    "gaps": 186,
+                    "seconds_per_gap": 35.55913978494624,
+                    "seconds_per_all_gaps": 2.187169312169312
+                  },
+                  "snap": {
+                    "gaps": 731,
+                    "seconds_per_gap": 5.102599179206567,
+                    "seconds_per_all_gaps": 1.2334656084656084
+                  },
+                  "penalty": {
+                    "gaps": 296,
+                    "seconds_per_gap": 16.25337837837838,
+                    "seconds_per_all_gaps": 1.5909391534391535
+                  },
+                  "period_boundary": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  },
+                  "unknown": {
+                    "gaps": 4,
+                    "seconds_per_gap": 16.25,
+                    "seconds_per_all_gaps": 0.021494708994708994
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 4.055555555555555,
+                "other": 3.382716049382716,
+                "elapsed": 160.44444444444446
+              },
+              "simulated": {
+                "n": 19295,
+                "plays_per_possession": 6.670899196683078,
+                "gaps_per_possession": 5.670899196683078,
+                "seconds_per_gap": 25.51585215580759,
+                "by_restart": {
+                  "running": {
+                    "gaps": 68218,
+                    "seconds_per_gap": 33.76659496307549,
+                    "seconds_per_all_gaps": 21.05181479794447
+                  },
+                  "ready": {
+                    "gaps": 7082,
+                    "seconds_per_gap": 33.964284085057216,
+                    "seconds_per_all_gaps": 2.198273258000139
+                  },
+                  "snap": {
+                    "gaps": 24468,
+                    "seconds_per_gap": 4.871407376513662,
+                    "seconds_per_all_gaps": 1.0893218395954696
+                  },
+                  "penalty": {
+                    "gaps": 9652,
+                    "seconds_per_gap": 13.336750115879733,
+                    "seconds_per_all_gaps": 1.1764422602675122
+                  },
+                  "period_boundary": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.254832858253433,
+                "other": 2.592258149326947,
+                "elapsed": 152.54491650063383
+              },
+              "difference": -7.899527943810601,
+              "contributions": {
+                "drive_length": -13.812331576520869,
+                "running": 8.887764145639995,
+                "ready": 0.06603028799748456,
+                "snap": -0.8571596724755919,
+                "penalty": -2.464830939124674,
+                "period_boundary": 0.0,
+                "unknown": -0.12781959196905499,
+                "before_first_snap": 0.0,
+                "special_teams": 1.199277302697878,
+                "other": -0.7904579000557689
+              }
+            }
+          }
+        },
+        "elapsed_1_2": {
+          "observed": {
+            "n": 2129,
+            "plays_per_possession": 7.026303428839831,
+            "gaps_per_possession": 6.026303428839831,
+            "seconds_per_gap": 29.7460639127046,
+            "by_restart": {
+              "running": {
+                "gaps": 8110,
+                "seconds_per_gap": 36.875585696670775,
+                "seconds_per_all_gaps": 23.309508963367108
+              },
+              "ready": {
+                "gaps": 1108,
+                "seconds_per_gap": 35.671480144404335,
+                "seconds_per_all_gaps": 3.080592361652377
+              },
+              "snap": {
+                "gaps": 2142,
+                "seconds_per_gap": 5.003734827264239,
+                "seconds_per_all_gaps": 0.835385814497272
+              },
+              "penalty": {
+                "gaps": 1271,
+                "seconds_per_gap": 21.656176239181747,
+                "seconds_per_all_gaps": 2.145362431800468
+              },
+              "period_boundary": {
+                "gaps": 195,
+                "seconds_per_gap": 24.446153846153845,
+                "seconds_per_all_gaps": 0.3715510522213562
+              },
+              "unknown": {
+                "gaps": 4,
+                "seconds_per_gap": 11.75,
+                "seconds_per_all_gaps": 0.003663289166017147
+              }
+            },
+            "before_first_snap": 0.0,
+            "special_teams": 5.246124941286989,
+            "other": 2.479098168154063,
+            "elapsed": 186.98403006106153
+          },
+          "simulated": {
+            "n": 84872,
+            "plays_per_possession": 6.742105759261005,
+            "gaps_per_possession": 5.742105759261005,
+            "seconds_per_gap": 28.312046937908192,
+            "by_restart": {
+              "running": {
+                "gaps": 301282,
+                "seconds_per_gap": 36.91420600100261,
+                "seconds_per_all_gaps": 22.820812018603014
+              },
+              "ready": {
+                "gaps": 42611,
+                "seconds_per_gap": 34.66344381895861,
+                "seconds_per_all_gaps": 3.0308037127155467
+              },
+              "snap": {
+                "gaps": 93053,
+                "seconds_per_gap": 4.769358238748116,
+                "seconds_per_all_gaps": 0.9106567274660783
+              },
+              "penalty": {
+                "gaps": 42817,
+                "seconds_per_gap": 14.324311469656722,
+                "seconds_per_all_gaps": 1.258503324543427
+              },
+              "period_boundary": {
+                "gaps": 7581,
+                "seconds_per_gap": 18.724343695778426,
+                "seconds_per_all_gaps": 0.29127115458012465
+              },
+              "unknown": {
+                "gaps": 0,
+                "seconds_per_gap": null,
+                "seconds_per_all_gaps": 0.0
+              }
+            },
+            "before_first_snap": 0.0,
+            "special_teams": 5.21438821419386,
+            "other": 2.6069641253799456,
+            "elapsed": 170.39212011820433
+          },
+          "difference": -16.591909942857203,
+          "contributions": {
+            "drive_length": -8.249989901946655,
+            "running": -2.875592807479282,
+            "ready": -0.2929665968056615,
+            "snap": 0.44290945188941877,
+            "penalty": -5.218460433197332,
+            "period_boundary": -0.4723833425104321,
+            "unknown": -0.02155554294001322,
+            "before_first_snap": 0.0,
+            "special_teams": -0.03173672709312943,
+            "other": 0.12786595722588284
+          },
+          "by_seed_quarter": {
+            "1": {
+              "observed": {
+                "n": 644,
+                "plays_per_possession": 7.354037267080745,
+                "gaps_per_possession": 6.354037267080745,
+                "seconds_per_gap": 32.047409579667644,
+                "by_restart": {
+                  "running": {
+                    "gaps": 2628,
+                    "seconds_per_gap": 38.68721461187214,
+                    "seconds_per_all_gaps": 24.846041055718477
+                  },
+                  "ready": {
+                    "gaps": 412,
+                    "seconds_per_gap": 35.62378640776699,
+                    "seconds_per_all_gaps": 3.5867546432062563
+                  },
+                  "snap": {
+                    "gaps": 568,
+                    "seconds_per_gap": 5.051056338028169,
+                    "seconds_per_all_gaps": 0.7011241446725318
+                  },
+                  "penalty": {
+                    "gaps": 399,
+                    "seconds_per_gap": 24.69924812030075,
+                    "seconds_per_all_gaps": 2.408357771260997
+                  },
+                  "period_boundary": {
+                    "gaps": 85,
+                    "seconds_per_gap": 24.31764705882353,
+                    "seconds_per_all_gaps": 0.5051319648093842
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.607142857142857,
+                "other": 2.150621118012422,
+                "elapsed": 211.38819875776397
+              },
+              "simulated": {
+                "n": 25760,
+                "plays_per_possession": 6.898680124223603,
+                "gaps_per_possession": 5.898680124223603,
+                "seconds_per_gap": 29.835281935912157,
+                "by_restart": {
+                  "running": {
+                    "gaps": 94278,
+                    "seconds_per_gap": 38.543827242824975,
+                    "seconds_per_all_gaps": 23.914675516940132
+                  },
+                  "ready": {
+                    "gaps": 14832,
+                    "seconds_per_gap": 34.70071293849376,
+                    "seconds_per_all_gaps": 3.3871732431967057
+                  },
+                  "snap": {
+                    "gaps": 26169,
+                    "seconds_per_gap": 4.702943757962063,
+                    "seconds_per_all_gaps": 0.8099462665489255
+                  },
+                  "penalty": {
+                    "gaps": 13215,
+                    "seconds_per_gap": 14.969503492273773,
+                    "seconds_per_all_gaps": 1.3018887045106806
+                  },
+                  "period_boundary": {
+                    "gaps": 3456,
+                    "seconds_per_gap": 18.53641412226629,
+                    "seconds_per_all_gaps": 0.42159820471571113
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.209731086859472,
+                "other": 2.564363570338469,
+                "elapsed": 183.76287921317046
+              },
+              "difference": -27.62531954459352,
+              "contributions": {
+                "drive_length": -14.089362800422187,
+                "running": -5.70587936732547,
+                "ready": -1.2227072454389454,
+                "snap": 0.6666833526367658,
+                "penalty": -6.7786263885559475,
+                "period_boundary": -0.5117577775303964,
+                "unknown": 0.0,
+                "before_first_snap": 0.0,
+                "special_teams": -0.39741177028338504,
+                "other": 0.4137424523260465
+              }
+            },
+            "2": {
+              "observed": {
+                "n": 410,
+                "plays_per_possession": 6.748780487804878,
+                "gaps_per_possession": 5.748780487804878,
+                "seconds_per_gap": 25.38481120067883,
+                "by_restart": {
+                  "running": {
+                    "gaps": 1417,
+                    "seconds_per_gap": 33.05998588567396,
+                    "seconds_per_all_gaps": 19.875265167585916
+                  },
+                  "ready": {
+                    "gaps": 160,
+                    "seconds_per_gap": 34.48125,
+                    "seconds_per_all_gaps": 2.34068731438269
+                  },
+                  "snap": {
+                    "gaps": 523,
+                    "seconds_per_gap": 5.072657743785851,
+                    "seconds_per_all_gaps": 1.1255833686890115
+                  },
+                  "penalty": {
+                    "gaps": 254,
+                    "seconds_per_gap": 18.866141732283463,
+                    "seconds_per_all_gaps": 2.033092914722104
+                  },
+                  "period_boundary": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  },
+                  "unknown": {
+                    "gaps": 3,
+                    "seconds_per_gap": 8.0,
+                    "seconds_per_all_gaps": 0.010182435299109036
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.078048780487805,
+                "other": 2.6365853658536587,
+                "elapsed": 153.64634146341464
+              },
+              "simulated": {
+                "n": 15381,
+                "plays_per_possession": 6.420778883037514,
+                "gaps_per_possession": 5.420778883037514,
+                "seconds_per_gap": 25.850802945801075,
+                "by_restart": {
+                  "running": {
+                    "gaps": 51588,
+                    "seconds_per_gap": 33.788926967633024,
+                    "seconds_per_all_gaps": 20.906283080540828
+                  },
+                  "ready": {
+                    "gaps": 6714,
+                    "seconds_per_gap": 34.015537318524444,
+                    "seconds_per_all_gaps": 2.739128507341031
+                  },
+                  "snap": {
+                    "gaps": 17711,
+                    "seconds_per_gap": 4.823745948784031,
+                    "seconds_per_all_gaps": 1.02466345033899
+                  },
+                  "penalty": {
+                    "gaps": 7364,
+                    "seconds_per_gap": 13.368488695045691,
+                    "seconds_per_all_gaps": 1.1807279075802257
+                  },
+                  "period_boundary": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.257720564332618,
+                "other": 2.6484269021097813,
+                "elapsed": 148.03763418460483
+              },
+              "difference": -5.608707278809816,
+              "contributions": {
+                "drive_length": -8.402681830643438,
+                "running": 5.758007895575959,
+                "ready": 2.22520628026873,
+                "snap": -0.5636155098555659,
+                "penalty": -4.760270776449857,
+                "period_boundary": 0.0,
+                "unknown": -0.056866657806579846,
+                "before_first_snap": 0.0,
+                "special_teams": 0.1796717838448133,
+                "other": 0.011841536256122628
+              }
+            },
+            "3": {
+              "observed": {
+                "n": 708,
+                "plays_per_possession": 7.177966101694915,
+                "gaps_per_possession": 6.177966101694915,
+                "seconds_per_gap": 31.38843164151806,
+                "by_restart": {
+                  "running": {
+                    "gaps": 2742,
+                    "seconds_per_gap": 38.74142961342086,
+                    "seconds_per_all_gaps": 24.2864654778235
+                  },
+                  "ready": {
+                    "gaps": 429,
+                    "seconds_per_gap": 35.72027972027972,
+                    "seconds_per_all_gaps": 3.5034293552812072
+                  },
+                  "snap": {
+                    "gaps": 648,
+                    "seconds_per_gap": 4.902777777777778,
+                    "seconds_per_all_gaps": 0.7263374485596708
+                  },
+                  "penalty": {
+                    "gaps": 445,
+                    "seconds_per_gap": 22.164044943820226,
+                    "seconds_per_all_gaps": 2.2549154092363968
+                  },
+                  "period_boundary": {
+                    "gaps": 110,
+                    "seconds_per_gap": 24.545454545454547,
+                    "seconds_per_all_gaps": 0.6172839506172839
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.306497175141243,
+                "other": 2.5282485875706215,
+                "elapsed": 201.75141242937852
+              },
+              "simulated": {
+                "n": 28320,
+                "plays_per_possession": 6.946539548022598,
+                "gaps_per_possession": 5.946539548022598,
+                "seconds_per_gap": 29.698795531564052,
+                "by_restart": {
+                  "running": {
+                    "gaps": 103705,
+                    "seconds_per_gap": 38.53461358298093,
+                    "seconds_per_all_gaps": 23.729748949699164
+                  },
+                  "ready": {
+                    "gaps": 16349,
+                    "seconds_per_gap": 34.71221084907006,
+                    "seconds_per_all_gaps": 3.3698914241264943
+                  },
+                  "snap": {
+                    "gaps": 29437,
+                    "seconds_per_gap": 4.701809296177723,
+                    "seconds_per_all_gaps": 0.8218659682646916
+                  },
+                  "penalty": {
+                    "gaps": 14790,
+                    "seconds_per_gap": 14.970842521390407,
+                    "seconds_per_all_gaps": 1.3147914022740528
+                  },
+                  "period_boundary": {
+                    "gaps": 4125,
+                    "seconds_per_gap": 18.88179450936823,
+                    "seconds_per_all_gaps": 0.4624977871996482
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.172841939179423,
+                "other": 2.5970606771926388,
+                "elapsed": 184.37496477345454
+              },
+              "difference": -17.37644765592399,
+              "contributions": {
+                "drive_length": -7.068603229032136,
+                "running": -3.3749563452673224,
+                "ready": -0.8095407003684509,
+                "snap": 0.5791180384363376,
+                "penalty": -5.699269416925005,
+                "period_boundary": -0.9383528564276117,
+                "unknown": 0.0,
+                "before_first_snap": 0.0,
+                "special_teams": -0.13365523596181975,
+                "other": 0.06881208962201718
+              }
+            },
+            "4": {
+              "observed": {
+                "n": 367,
+                "plays_per_possession": 6.46866485013624,
+                "gaps_per_possession": 5.46866485013624,
+                "seconds_per_gap": 26.59641255605381,
+                "by_restart": {
+                  "running": {
+                    "gaps": 1323,
+                    "seconds_per_gap": 33.49659863945578,
+                    "seconds_per_all_gaps": 22.080717488789237
+                  },
+                  "ready": {
+                    "gaps": 107,
+                    "seconds_per_gap": 37.4392523364486,
+                    "seconds_per_all_gaps": 1.9960139511709019
+                  },
+                  "snap": {
+                    "gaps": 403,
+                    "seconds_per_gap": 5.009925558312655,
+                    "seconds_per_all_gaps": 1.0059790732436473
+                  },
+                  "penalty": {
+                    "gaps": 173,
+                    "seconds_per_gap": 17.427745664739884,
+                    "seconds_per_all_gaps": 1.5022421524663676
+                  },
+                  "period_boundary": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  },
+                  "unknown": {
+                    "gaps": 1,
+                    "seconds_per_gap": 23.0,
+                    "seconds_per_all_gaps": 0.0114598903836572
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 4.683923705722071,
+                "other": 2.784741144414169,
+                "elapsed": 152.91553133514986
+              },
+              "simulated": {
+                "n": 15411,
+                "plays_per_possession": 6.425410421127766,
+                "gaps_per_possession": 5.425410421127766,
+                "seconds_per_gap": 25.205025119248013,
+                "by_restart": {
+                  "running": {
+                    "gaps": 51711,
+                    "seconds_per_gap": 33.81128969785392,
+                    "seconds_per_all_gaps": 20.911310731431563
+                  },
+                  "ready": {
+                    "gaps": 4716,
+                    "seconds_per_gap": 35.299571148830886,
+                    "seconds_per_all_gaps": 1.991039187880619
+                  },
+                  "snap": {
+                    "gaps": 19736,
+                    "seconds_per_gap": 4.9093652329561,
+                    "seconds_per_all_gaps": 1.158833553451359
+                  },
+                  "penalty": {
+                    "gaps": 7448,
+                    "seconds_per_gap": 12.84072823633369,
+                    "seconds_per_all_gaps": 1.1438416464844738
+                  },
+                  "period_boundary": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  },
+                  "unknown": {
+                    "gaps": 0,
+                    "seconds_per_gap": null,
+                    "seconds_per_all_gaps": 0.0
+                  }
+                },
+                "before_first_snap": 0.0,
+                "special_teams": 5.255272208163,
+                "other": 2.654989365899794,
+                "elapsed": 144.6578675208181
+              },
+              "difference": -8.257663814331785,
+              "contributions": {
+                "drive_length": -1.120320804231614,
+                "running": -6.369802618689643,
+                "ready": -0.02709772287053063,
+                "snap": 0.8326041064663734,
+                "penalty": -1.9522210447129291,
+                "period_boundary": 0.0,
+                "unknown": -0.06242245421999804,
+                "before_first_snap": 0.0,
+                "special_teams": 0.5713485024409296,
+                "other": -0.1297517785143747
+              }
+            }
+          }
+        }
+      },
+      "other_endings": {
+        "result0": {
+          "observed": {
+            "paths": 2564,
+            "other": 227,
+            "categories": {
+              "end_of_half_in_range": {
+                "count": 19,
+                "share_of_paths": 0.0074102964118564745
+              },
+              "end_of_half_out_of_range": {
+                "count": 119,
+                "share_of_paths": 0.046411856474258974
+              },
+              "end_of_half_unknown_range": {
+                "count": 0,
+                "share_of_paths": 0.0
+              },
+              "missed_field_goal": {
+                "count": 89,
+                "share_of_paths": 0.03471138845553822
+              },
+              "safety": {
+                "count": 0,
+                "share_of_paths": 0.0
+              },
+              "other": {
+                "count": 0,
+                "share_of_paths": 0.0
+              }
+            }
+          },
+          "simulated": {
+            "paths": 102560,
+            "other": 11474,
+            "categories": {
+              "end_of_half_in_range": {
+                "count": 3045,
+                "share_of_paths": 0.0296899375975039
+              },
+              "end_of_half_out_of_range": {
+                "count": 5474,
+                "share_of_paths": 0.05337363494539782
+              },
+              "end_of_half_unknown_range": {
+                "count": 0,
+                "share_of_paths": 0.0
+              },
+              "missed_field_goal": {
+                "count": 2936,
+                "share_of_paths": 0.028627145085803433
+              },
+              "safety": {
+                "count": 19,
+                "share_of_paths": 0.00018525741029641187
+              },
+              "other": {
+                "count": 0,
+                "share_of_paths": 0.0
+              }
+            }
+          }
+        },
+        "result1": {
+          "observed": {
+            "paths": 2564,
+            "other": 239,
+            "categories": {
+              "end_of_half_in_range": {
+                "count": 32,
+                "share_of_paths": 0.0124804992199688
+              },
+              "end_of_half_out_of_range": {
+                "count": 137,
+                "share_of_paths": 0.05343213728549142
+              },
+              "end_of_half_unknown_range": {
+                "count": 0,
+                "share_of_paths": 0.0
+              },
+              "missed_field_goal": {
+                "count": 62,
+                "share_of_paths": 0.02418096723868955
+              },
+              "safety": {
+                "count": 8,
+                "share_of_paths": 0.0031201248049922
+              },
+              "other": {
+                "count": 0,
+                "share_of_paths": 0.0
+              }
+            }
+          },
+          "simulated": {
+            "paths": 102560,
+            "other": 10609,
+            "categories": {
+              "end_of_half_in_range": {
+                "count": 3055,
+                "share_of_paths": 0.029787441497659908
+              },
+              "end_of_half_out_of_range": {
+                "count": 4338,
+                "share_of_paths": 0.04229719188767551
+              },
+              "end_of_half_unknown_range": {
+                "count": 0,
+                "share_of_paths": 0.0
+              },
+              "missed_field_goal": {
+                "count": 2610,
+                "share_of_paths": 0.02544851794071763
+              },
+              "safety": {
+                "count": 606,
+                "share_of_paths": 0.005908736349453978
+              },
+              "other": {
+                "count": 0,
+                "share_of_paths": 0.0
+              }
+            }
+          }
+        }
       }
     },
     "batch_statistics": [
