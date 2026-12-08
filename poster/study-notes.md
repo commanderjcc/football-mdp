@@ -1,7 +1,6 @@
 # Study notes: the transition-function poster
 
-These notes go with [`poster.tex`](poster.tex). Read sections 1–3 the night before. Use
-section 4 for drilling Q&A, and use section 7 if someone asks "where does that number come from?"
+These notes go with [`poster.tex`](poster.tex).
 
 Numbers are from committed reports. The section 7 source map gives the file for each one.
 

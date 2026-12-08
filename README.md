@@ -13,9 +13,7 @@
   <a href="poster/poster.pdf"><b>Poster (PDF)</b></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#reproduce-the-results">Reproduce</a> ·
-  <a href="#repository-layout">Layout</a> ·
-  <a href="reports/">Reports</a> ·
-  <a href="poster/study-notes.md">Study notes</a>
+  <a href="#repository-layout">Repo Layout</a>
 </p>
 
 ---
@@ -348,3 +346,7 @@ football-mdp/
 Raw data are not redistributed. nflverse data are downloaded by `scripts/download_data.py`. FTN charting and
 Big Data Bowl files must be obtained from their providers under their own terms. Committed reports contain
 only aggregates and the project's own film-review labels.
+
+## AI Usage
+
+I used AI heavily in the creation of this model, but I worked with it to carefully reason about what datasets we used, manually labeling data, deciding which features should be included, and how we could get more out of our data with Bayesian statistics. Since I used tools like Codex and Claude Code, there isn't an easy way I know to submit the prompts and responses used. I estimate that I spent roughly 25 hours of active hands-on time across the project: About ~2 hours ideating and discussing potential approaches with classmates, about ~10 hours prompting, reading outputs, and reviewing specifications, ~4 hours manually reviewing and labeling game film for Prevent-defense validation, ~3 hours reviewing and merging GitHub pull requests, and ~6 hours manually editing and verifying the poster.
