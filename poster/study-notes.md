@@ -138,49 +138,94 @@ The sensitivity study used 14 alternative fits. It varied priors and labels sepa
 
 The main posterior conditions on fixed labels and model structure. Multiple imputation leaves the Prevent flags fixed. Neither refitting priors nor changing the labels supplies direct evidence for the empty Prevent cells or separates censored goal-line bins.
 
-## Conjecture and criticism
+## Defending the Bayesian choices to a Popper / Deutsch critic
 
-### If knowledge grows by conjecture and criticism, where does Bayes fit?
+Expect this line: *knowledge grows by conjecture and criticism, not by updating credences, so why are you "Bayesian", and what licenses your priors and imputations?*
 
-> I conjecture the structure from football rules and how the game is played. Bayes estimates uncertain quantities inside that structure, like the chance of an incompletion for a given pair of calls. The posterior is conditional on the model, priors and labels. I criticise those choices with film, held-out predictions and alternative fits. When a check exposes a problem, I can revise the explanation, the measurement or the claim I make from it.
+### Your stance, in one breath
 
-### What makes the explanation hard to vary?
+> "I'm not using Bayes as a theory of knowledge. The *explanation* is the structure: the rules engine, the goal line as a cut-off on the yardage distribution, and the split into calls × field position. Those were conjectured from how football works, not induced from data. Bayes is the bookkeeping I use to estimate the numbers inside that explanation and to carry their uncertainty into the solver. Every prior and every imputation is an explicit conjecture, and I tried to refute each one. Where the data are silent, I say so and mark those results as prior-driven."
 
-The goal line gives me a constraint. An ordinary gain from five yards out scores when it reaches five yards. The same yardage distribution has to account for short gains and touchdowns, so I cannot freely adjust a touchdown rate to rescue the fit. The seven field bands are easier to vary. The jump in touchdown probability at a band edge comes from that modelling choice.
+### Why the structure is "hard to vary"
 
-### Aren't the priors arbitrary? Isn't shrinkage just putting your assumptions back in?
+- **TD = gain ≥ yards to the goal.** This follows from the rulebook. You can't tweak it to fit any data set. It also makes a checkable prediction: the overall TD rate must come out right without a TD parameter. The 2025 offensive TD rate was 4.2% predicted vs 4.0% observed. (Within a band TD probability is yard-specific; across band edges it can jump, e.g. short vs zone 3.97% at the opponent's 20 vs 4.59% at the 21. The seven bands are the easy-to-vary part.)
+- **The rules engine** is the NFL rulebook. It reproduces the next snap's state 99.5% of the time; the failures are identifiable data issues, such as quarter rollovers.
+- **Calls × field position, and nothing else.** This is a strong, refutable claim: down, distance and clock add nothing once the calls are known. It was exposed to criticism (drive simulations, the three-possession benchmark, the end-of-half calibration) and it partly failed: end-of-half incompletions are under-predicted by 2–4 pp. That is reported, not hidden.
 
-Any estimate for an empty cell relies on assumptions. My prior sets a starting distribution for how much effects can vary, and the data help estimate each block's scale. Before fitting, 7.7% of midfield draw–cell combinations implied over 90% interceptions, so the prior failed as a realistic football simulator. As a regulariser, it held up when I varied the scales and checked the fitted results. Sparse Prevent cells still depend on pooling, and the individual ANOVA effects can depend on the prior even when cell predictions barely move. [Prior and label refits](#which-conclusions-survive-the-refits)
+### Each prior as a conjecture, its content, and how it was criticised
 
-### Does imputation invent evidence?
+| Prior | What it actually claims | How it was tested |
+|---|---|---|
+| Block scales σ ~ HalfNormal(1) on the logit scale | One factor (e.g. the defense call) rarely multiplies the odds of an outcome by more than ~e² ≈ 7× | **Prior predictive check: refuted as a football simulator.** 7.7% of midfield draw × cell combinations give > 90% interceptions. **Refits with σ ∈ {0.25, 0.5, 2.5}: kept as a regulariser.** The 2024 held-out score moves at most −0.00022 nats/snap, and no checked cell median moves more than 0.55 posterior SD |
+| Base logits ~ Normal(0, 2.5) | Only that outcome rates are not absurd (standard weakly informative choice) | Normal(0, 10) refit changes the score by −0.00003 nats/snap, nothing measurable |
+| Random walk over field bands | Adjacent field bands behave alike (physical continuity) | Field position earns −0.131 nats held out |
+| Conjugate pseudo-counts 20–30 | A cell needs ~20 snaps before its own data outweigh the league average | Refit at ×0.25 and ×4. Out-of-bounds and live time barely move. **Quarter-strength turnover pooling is refuted:** worse held-out turnover predictions in both 2024 and 2025 |
+| Soft call labels | A snap's call is a probability, from pre-snap evidence | Held-out charted games: log loss 0.35 vs 0.96; recovery simulation; hard / charted-only / 8× multiple-imputation refits. Prevent weights are binary, so detector error is **not** propagated |
 
-The outcomes are observed. The inferred calls are conjectures about what produced those outcomes. I tested the defense imputer against held-out charting, then checked how hard assignments, the smaller charted cohort and repeated imputations changed the findings. The offense depth labels use realized air yards, and repeated imputation leaves Prevent flags fixed. Those checks leave both issues open.
+The refit results themselves are in [Which conclusions survive the refits?](#which-conclusions-survive-the-refits). The one-line summary: **the weak link is the labels, not the priors.** No cell was prior-sensitive; 3–7 of 16 were label-sensitive. Still prior-driven by construction: the 14 empty Prevent cells, the 21 censored goal-line directions and the individual ANOVA blocks. A narrow interval there is not evidence.
 
-### What do the intervals tell you if the model and prior are conjectures?
+### Lines to have ready
 
-A posterior credible interval answers how uncertain a fitted quantity is under the model, priors and labels. A game-bootstrap interval answers how much a held-out result would vary across resampled games with the fitted models fixed. Both inherit the fitted model's assumptions. A narrow interval for a Prevent cell with zero direct training support can reflect strong pooling.
+- **"Your priors are arbitrary."** Any estimator for an empty cell must import an assumption. Plugging in the league average is also a prior, just a hidden one (complete pooling). Mine is stated, has a meaning ("factors rarely move odds more than ~7×"), and I report what changes when I vary it.
+- **"Where the data are silent, your answer is just your prior."** Yes, and I mark exactly where: the 14 empty Prevent cells, the 21 goal-line directions the Fisher analysis shows are unidentified, and the gauge freedoms of the ANOVA. A good explanation says where it's ignorant. The Conclusions block tells the solver not to exploit those cells.
+- **"Imputation invents data."** It doesn't invent outcomes. It assigns a probability to *which call* was made, using only pre-snap evidence for the defense. The imputer is itself a conjecture, tested on held-out charted games under a decision rule fixed in advance. Its downstream effect was tested too: in simulation it shrinks defense effects 25–50%, and the alternative labelings show which results move. Deep-beats-short on 10+ yard gains survives every labeling; run-vs-Prevent beating run-vs-zone on 3rd & 5 never clears zero.
+- **"Prediction isn't explanation."** Agreed. Held-out prediction is how I *criticise* the model, not what justifies it. Where the poster would need a causal explanation (does Prevent *cause* fewer out-of-bounds?), I show it is *not identifiable* from these data. The end-of-half offense and the coverage are confounded.
+- **"Isn't shrinkage just smoothing your bias in?"** The amount of shrinkage is estimated, not chosen: each block's scale is a parameter. With known calls, the method recovers true effects (slope 0.93–1.01), which is a test it could have failed.
+- **"Credible intervals presuppose your prior."** The posterior intervals do. The held-out comparisons use game-clustered bootstrap intervals: sampling uncertainty over held-out games, *conditional on the fitted models*. They answer a different question, and I use each for its own job.
+- **"What would refute your model?"** Concrete things, and some happened:
+  - drive outcomes outside posterior bands (they weren't, except turnover on downs, which is a policy issue);
+  - the clock between possessions (it fails: about 12 s fast after the penalty-clock fit, 15–17 s before);
+  - end-of-half incompletions (they fail: 2–4 pp low);
+  - Prevent's defensive effect (unidentifiable).
+- **"So how does your knowledge grow?"** By error correction, and the repo history shows it:
+  - 2021 was dropped once its labels proved inconsistent.
+  - The Prevent detector was rewritten after film showed 4-man rushes count.
+  - The refits retired the claim that running into Prevent converts more often.
+  - The benchmark's mislabelled punt returns were caught by review and fixed.
+  - The kickoff rules were updated for 2025.
 
-### Can good predictions establish an explanation?
+### Did any of your priors fail a test?
 
-A successful prediction tells me the model survived a particular check. The causal claim about Prevent is stronger. Offenses change their behavior late in a half even against other defenses, and the detector uses that situation to define Prevent. Matching out-of-bounds rates would still leave open how much the coverage itself causes.
+Yes, two did. The hierarchical prior fails as a *football simulator*: drawn before any data, 7.7% of midfield cells imply more than 90% interceptions. So I don't claim it encodes football knowledge; it is only a regulariser, and that weaker claim survived. Weakening turnover pooling to quarter strength made held-out turnover predictions worse in both seasons, so the shrinkage there is doing real work, and the data said so.
 
-### What would count as a failed check?
+### Then why not choose a prior that *is* realistic?
 
-If the calls and field band captured all the outcome differences the solver needs, the model should predict clock-stopping outcomes in the final two minutes. It systematically predicts too few incompletions there. That failure narrows the claim I can make for a kernel that omits the clock. It gives me a concrete comparison for a revised model on held-out snaps.
+I could, but nothing on the poster depends on it. In the 80 checked cells, no prior moved a median by more than 0.55 posterior SD. A more "realistic" prior would add assumptions without changing the conclusions, and it would be a harder conjecture to defend. The labels move results, so that is where effort should go.
 
-### Where did criticism create knowledge in this project?
+### Bayes vocabulary, plainly
 
-Film showed that a four-man rush can still be Prevent when the secondary is deep and the box is light. I revised the definition so the detector could recognise those alignments. The refits narrowed what I could claim about running on 3rd & 5. The apparent edge against Prevent over zone did not clear zero under any tested fit. I could report the estimated edge and its uncertainty, so I dropped the claim that running against Prevent converts more often.
+- **Prior**: the assumption about a parameter before seeing this data set; here, how large effects can plausibly be.
+- **Likelihood**: how probable the observed plays are under given parameters; here the soft-label weighted log probability.
+- **Posterior**: the parameters consistent with both. NUTS draws 4,000 samples from it.
+- **Posterior predictive**: the distribution of new plays, averaging over parameter uncertainty. That's what the held-out log score evaluates.
+- **Partial pooling**: each cell's estimate is a data-weighted compromise between its own data and the main effects. Data-rich cells barely move; empty cells fall back entirely on the main effects.
+- **Gauge freedom**: a direction that doesn't change the likelihood (add a constant to every offense effect, subtract it from the intercept). Only the prior pins it down, and predictions don't depend on it.
 
 ## Practice questions
+
+### Why not use down and distance as features?
+
+Teams *call* different plays on 3rd & 1, and the solver chooses the calls. If the kernel saw down and distance, it would bake historical play-calling into the outcomes, and a counterfactual like "deep pass on 3rd & 1" would inherit that selection. The call-only kernel plus a situational policy reproduces 2024 drives (TD rate 0.252 real vs 0.251 simulated).
+
+### Why Bayesian rather than a gradient-boosted model?
+
+The solver needs uncertainty, especially in sparse cells, and a posterior gives it directly. Hierarchical shrinkage handles the sparse Prevent and red-zone cells. With soft labels the likelihood reduces to weighted counts, so full NUTS is cheap. The earlier tree models scored worse and gave no posterior.
+
+### Why include Prevent at all?
+
+The downstream study is about end-of-half decisions, where Prevent is *the* defensive decision; dropping it answers a different question. So keep it, pool it, report its uncertainty, restrict the solver to where it was observed, and check whether decisions flip across draws. Without Prevent the game value moves by less than 1 pp; with it, Prevent becomes the defense's favourite in 3 of 4 states.
+
+### Why can Prevent win the game when defense adds so little to log score?
+
+Log score averages across held-out snaps. A one-play game compares a few specific payoffs, where small gaps decide the strategy. Prevent's cells are the widest, so in many draws they land on the defense-friendly side by chance, and an optimiser picks the best-looking option. With wide intervals, the best-looking option is often the least-known one (the optimiser's curse). Solving per draw makes that visible.
 
 ### Does the imputer's held-out score prove calibration?
 
 It shows the defense imputer predicts charted calls better than the base rate. The mixing calculation still assumes calibrated weights. The offensive imputer was overconfident by 4–9 points in the 0.6–0.9 confidence bins.
 
-### Why can Prevent win the game when defense adds so little to log score?
+### Why game-clustered bootstrap? Why NUTS rather than variational inference?
 
-Log score averages across held-out snaps. A one-play game compares a few specific payoffs, where small gaps can decide the strategy. Prevent's sparse and uncertain payoffs make it especially important to solve across draws and check where that call has support.
+Plays within a game share teams, weather and game script, so resampling whole games gives honest intervals. After weighting, the model is small enough that NUTS is affordable and gives convergence diagnostics (R̂, ESS, divergences).
 
 ### How does this differ from a win-probability or expected-points model?
 
@@ -205,6 +250,16 @@ The continuous ranked probability score compares a predicted distribution with w
 | Between-play clock | CRPS 2.9 s versus 6.0 s for a flat 30 s prediction, and 4.5 s in the final 3:00. |
 
 **If asked what's next:** Test a clock-aware out-of-bounds model, carry label uncertainty through the fit and validate Prevent on more charted plays. The current scope omits overtime, penalties on kicks and tries, and blocked-kick returns.
+
+## Weak spots, said first
+
+- Defense effects are weak, and soft labels attenuate them in simulation; the real bias is not identified.
+- Prevent cells are the least certain and are confounded with the end-of-half situation.
+- The offense-call labels partly use the outcome.
+- Credible intervals omit misspecification and most label uncertainty. Multiple imputation never moves a snap into or out of Prevent.
+- The between-possession clock runs fast, and the benchmark's play-calling policy ignores clock and score.
+
+Framing that works: "Each of these is quantified on the poster, and the Conclusions block tells the solver how to use the model safely: plan with posterior draws and restrict Prevent to where it was observed."
 
 ## Sources
 
