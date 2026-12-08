@@ -52,6 +52,10 @@ def load(path: str) -> dict:
 
 def save(fig: plt.Figure, name: str) -> None:
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
+    # PNG copies are embedded in the README, where GitHub cannot render PDFs.
+    (OUT / "png").mkdir(exist_ok=True)
+    fig.savefig(OUT / "png" / f"{name}.png", bbox_inches="tight", dpi=150, facecolor="white",
+                metadata={"Software": None})
     plt.close(fig)
 
 

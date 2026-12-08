@@ -1,4 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0d9488"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">TF</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="football-mdp logo">
+  <title>football-mdp</title>
+  <defs>
+    <clipPath id="tile"><rect width="128" height="128" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <!-- mown turf stripes -->
+    <rect width="128" height="128" fill="#2F7A33"/>
+    <rect x="0" width="32" height="128" fill="#3A8A3D"/>
+    <rect x="64" width="32" height="128" fill="#3A8A3D"/>
+    <!-- yard lines -->
+    <g stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.5">
+      <line x1="32" y1="0" x2="32" y2="128"/>
+      <line x1="64" y1="0" x2="64" y2="128"/>
+      <line x1="96" y1="0" x2="96" y2="128"/>
+    </g>
+  </g>
+  <!-- transition arc: state s_t to state s_t+1 -->
+  <path d="M35 33 C 48 14, 80 14, 90 30" fill="none" stroke="#F2B134" stroke-width="5" stroke-linecap="round"/>
+  <path d="M92.6 23.7 L93.2 35.1 L83.2 29.5 z" fill="#F2B134" stroke="#F2B134" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="30" cy="40" r="7" fill="#FFFFFF"/>
+  <circle cx="98" cy="40" r="7" fill="#FFFFFF"/>
+  <!-- football -->
+  <g transform="translate(64 82) rotate(-28)">
+    <ellipse rx="40" ry="23" fill="#7A3E1D" stroke="#4E2610" stroke-width="3"/>
+    <path d="M-30 -14 Q -36 0 -30 14" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M30 -14 Q 36 0 30 14" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="-14" y1="0" x2="14" y2="0" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+    <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
+      <line x1="-9" y1="-5" x2="-9" y2="5"/>
+      <line x1="-3" y1="-5" x2="-3" y2="5"/>
+      <line x1="3" y1="-5" x2="3" y2="5"/>
+      <line x1="9" y1="-5" x2="9" y2="5"/>
+    </g>
+  </g>
 </svg>
