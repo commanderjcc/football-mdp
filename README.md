@@ -25,17 +25,15 @@ and the defense's play call, it returns a probability distribution over the next
 runs off the clock. That is the transition function of a Markov decision process (MDP). A separate
 game-theory project uses it to solve for the best play calls at the end of the second and fourth quarters.
 
-[![Poster preview](poster/poster.png)](poster/poster.pdf)
-
 ## Contents
 
 - [The problem](#the-problem)
 - [How the model works](#how-the-model-works)
-- [Data](#data)
-- [Results](#results)
 - [Quick start](#quick-start)
 - [Reproduce the results](#reproduce-the-results)
 - [Use the model in code](#use-the-model-in-code)
+- [Data](#data)
+- [Results](#results)
 - [Repository layout](#repository-layout)
 - [Working in this repository](#working-in-this-repository)
 - [Data and licensing](#data-and-licensing)
@@ -54,30 +52,16 @@ where $s_t$ is the game state, $o$ is the offense call and $d$ is the defense ca
 | Defense $d$ | Prevent, aggressive, balanced man, balanced zone |
 
 Most of this is easy. Downs, distance, scoring, penalties and the clock are fixed by the rulebook or
-well predicted by simple fitted models. **The hard part is the yardage**: how far a play goes given two
-play calls that are never recorded in public data.
+well predicted by simple fitted models. **The hard part is the yardage.**
 
-The model sees only the two calls and field position. Down, distance, score and clock change *which* calls
-the solver picks, not what a given call produces.
+The model is conditioned only the two calls and field position which leaves the strategic decisions created by down, distance, and time remaining to the game-theoretic solver.
 
 ## How the model works
 
 One snap passes through five steps. The blue steps are rules or simple fitted models. The orange step, the
-scrimmage kernel, is the Bayesian model this project is about.
+scrimmage kernel, is the Bayesian model.
 
-```mermaid
-flowchart LR
-    S["Game state s_t<br/>+ calls (o, d)"] --> P["Pre-snap foul?"]
-    P --> K["Scrimmage kernel<br/>mechanism, yards, time"]
-    K --> L["Live-ball foul?"]
-    L --> R["Penalty enforcement<br/>and NFL rules engine"]
-    R --> C["Between-play<br/>clock runoff"]
-    C --> N["Next state s_t+1"]
-    classDef easy fill:#e3f0fb,stroke:#2b6cb0,color:#1a202c
-    classDef hard fill:#fdebd8,stroke:#c05621,color:#1a202c
-    class P,L,R,C easy
-    class K hard
-```
+![Given state and calls, then pre-snap foul, scrimmage kernel, live foul, penalty administration, between-play clock runoff, next state](poster/figures/png/pipeline.png)
 
 Kickoffs, punts, field goals, extra points and two-point tries, kneels and spikes are separate branches.
 
@@ -119,7 +103,7 @@ A softmax turns the scores into probabilities that sum to 1.
 - **Hierarchical.** Each block of terms has a half-normal prior on its spread, and the spread is learned.
   If defense calls barely matter, every $B_d$ is pulled toward zero. Sparse cells, such as Prevent near
   the goal line, borrow strength from the main effects instead of producing wild estimates.
-- **Soft labels.** A snap's call is a probability, not a fact. A snap that is 60% zone and 40% man adds
+- **Soft labels.** A snap's call is a probability. A snap that is 60% zone and 40% man adds
   0.6 of its outcome to the zone cell and 0.4 to the man cell.
 - **Goal-line censoring.** Touchdowns are not a separate outcome. A play scores when its gain reaches the
   goal line, which cuts off the yardage distribution near the end zone (right panel below).
@@ -133,18 +117,72 @@ small conjugate models
 ([`kernel/conjugate.py`](src/football_transition/kernel/conjugate.py)). The full model is documented in
 [docs/kernel.md](docs/kernel.md) and [`kernel/model.py`](src/football_transition/kernel/model.py).
 
-<details>
-<summary><b>The same idea in plain words</b></summary>
 
-Picture a shelf of jars, one for every combination of offense call, defense call and spot on the field.
-Every old play drops a marble in its jar, colored by what happened: normal play, incompletion, sack,
-interception or lost fumble. When we are only 60% sure the defense played zone, 60% of the marble goes in
-the zone jar and 40% in the man jar. Nearly empty jars, like Prevent near the goal line, are pulled toward
-what Prevent does everywhere and what usually happens near the goal line. Instead of one answer per jar,
-the model keeps 4,000 slightly different guesses that all fit the data. Where they disagree, we know we
-are unsure.
+## Quick start
 
-</details>
+Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/). Compiling the poster also needs
+[Tectonic](https://tectonic-typesetting.github.io/) or another XeLaTeX distribution.
+
+```sh
+git clone https://github.com/commanderjcc/football-mdp.git
+cd football-mdp
+uv sync --locked                 # core package and command-line tools
+uv sync --locked --group bayes   # adds NumPyro and matplotlib for the kernel and figures
+uv run pytest                    # 446 tests
+uv run ruff check .              # lint
+```
+
+CI runs the same `ruff` and `pytest` commands on every pull request
+([`.github/workflows/checks.yml`](.github/workflows/checks.yml)).
+
+## Reproduce the results
+
+Raw data and fitted models are Git-ignored, so a fresh clone rebuilds them. Run everything from the
+repository root.
+
+```sh
+# 1. Download nflverse play-by-play and participation files into data/raw
+uv run --no-project python scripts/download_data.py --seasons 2021 2022 2023 2024 2025
+
+# 2. Build the snap-level dataset with soft call labels
+#    FTN charting and Big Data Bowl files come from their providers; see docs/data.md and docs/core.md
+uv run --locked python scripts/mdp_optimized/build_core_dataset.py \
+  --pbp-root data/raw --ftn-root data/ftn --bdb-root data/bdb2025 \
+  --schedules data/weather/nflverse_games.csv --weather-cache data/weather
+
+# 3. Fit, evaluate and validate the Bayesian kernel (about 1 hour on 4 cores), written to data/kernel
+bash scripts/kernel/pipeline.sh
+
+# 4. Redraw the figures and compile the poster
+uv run python poster/figures/make_figures.py
+(cd poster && tectonic poster.tex)
+```
+
+Step 3 runs `fit.py`, `build.py`, `evaluate.py` on 2024 and 2025, `identifiability.py` and a drive
+simulation, logging each to `data/kernel/*.log`. The other studies have their own scripts in
+[`scripts/kernel/`](scripts/kernel/) and [`scripts/mdp_optimized/`](scripts/mdp_optimized/), and each
+report's README gives its exact command.
+
+## Use the model in code
+
+```python
+import numpy as np
+from football_transition.kernel.sampler import ScrimmageKernel, rules_action
+from football_transition.core.rules import apply_outcome
+
+kernel = ScrimmageKernel.load("data/kernel")
+rng = np.random.default_rng(0)
+
+# state is a football_transition.core.rules.GameState
+outcome, seconds = kernel.sample(state, "short", "prevent", rng)
+next_state = apply_outcome(state, rules_action("short", outcome), outcome, elapsed_seconds=seconds)
+
+# Fix every parameter at one joint posterior draw, to check a decision against parameter uncertainty
+one_draw = kernel.draw(17, rng)
+```
+
+The full one-snap step, including penalties and the between-play clock, is
+[`transition/step.py`](src/football_transition/transition/step.py).
 
 ## Data
 
@@ -253,72 +291,6 @@ Every study has a folder in [`reports/`](reports/) with its method, numbers and 
 | [penalty](reports/penalty/), [kickoff](reports/kickoff/), [between-play-clock](reports/between-play-clock/) | The simple components |
 | [playcall-imputation](reports/playcall-imputation/), [prevent-detection](reports/prevent-detection/) | How the unobserved calls are labelled |
 | [field-position](reports/field-position/), [team-strength](reports/team-strength/), [weather](reports/weather/), [stadium](reports/stadium/) | Feature studies (only field position was kept) |
-
-## Quick start
-
-Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/). Compiling the poster also needs
-[Tectonic](https://tectonic-typesetting.github.io/) or another XeLaTeX distribution.
-
-```sh
-git clone https://github.com/commanderjcc/football-mdp.git
-cd football-mdp
-uv sync --locked                 # core package and command-line tools
-uv sync --locked --group bayes   # adds NumPyro and matplotlib for the kernel and figures
-uv run pytest                    # 446 tests
-uv run ruff check .              # lint
-```
-
-CI runs the same `ruff` and `pytest` commands on every pull request
-([`.github/workflows/checks.yml`](.github/workflows/checks.yml)).
-
-## Reproduce the results
-
-Raw data and fitted models are Git-ignored, so a fresh clone rebuilds them. Run everything from the
-repository root.
-
-```sh
-# 1. Download nflverse play-by-play and participation files into data/raw
-uv run --no-project python scripts/download_data.py --seasons 2021 2022 2023 2024 2025
-
-# 2. Build the snap-level dataset with soft call labels
-#    FTN charting and Big Data Bowl files come from their providers; see docs/data.md and docs/core.md
-uv run --locked python scripts/mdp_optimized/build_core_dataset.py \
-  --pbp-root data/raw --ftn-root data/ftn --bdb-root data/bdb2025 \
-  --schedules data/weather/nflverse_games.csv --weather-cache data/weather
-
-# 3. Fit, evaluate and validate the Bayesian kernel (about 1 hour on 4 cores), written to data/kernel
-bash scripts/kernel/pipeline.sh
-
-# 4. Redraw the figures and compile the poster
-uv run python poster/figures/make_figures.py
-(cd poster && tectonic poster.tex)
-```
-
-Step 3 runs `fit.py`, `build.py`, `evaluate.py` on 2024 and 2025, `identifiability.py` and a drive
-simulation, logging each to `data/kernel/*.log`. The other studies have their own scripts in
-[`scripts/kernel/`](scripts/kernel/) and [`scripts/mdp_optimized/`](scripts/mdp_optimized/), and each
-report's README gives its exact command.
-
-## Use the model in code
-
-```python
-import numpy as np
-from football_transition.kernel.sampler import ScrimmageKernel, rules_action
-from football_transition.core.rules import apply_outcome
-
-kernel = ScrimmageKernel.load("data/kernel")
-rng = np.random.default_rng(0)
-
-# state is a football_transition.core.rules.GameState
-outcome, seconds = kernel.sample(state, "short", "prevent", rng)
-next_state = apply_outcome(state, rules_action("short", outcome), outcome, elapsed_seconds=seconds)
-
-# Fix every parameter at one joint posterior draw, to check a decision against parameter uncertainty
-one_draw = kernel.draw(17, rng)
-```
-
-The full one-snap step, including penalties and the between-play clock, is
-[`transition/step.py`](src/football_transition/transition/step.py).
 
 ## Repository layout
 

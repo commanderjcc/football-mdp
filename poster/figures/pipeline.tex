@@ -1,0 +1,28 @@
+% The poster's five-step transition diagram, laid out in one row for the README.
+% Build: cd poster/figures && tectonic pipeline.tex   (then render pipeline.pdf to png/pipeline.png)
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\definecolor{ink}{HTML}{1B1F24}
+\definecolor{endzone}{HTML}{1C4A1E}
+\definecolor{easy}{HTML}{0072B2}
+\definecolor{hard}{HTML}{D55E00}
+\begin{document}
+\begin{tikzpicture}[font=\normalsize, node distance=5mm,
+  box/.style={rounded corners=4pt, draw=#1, line width=1.2pt, fill=#1!9, align=center,
+              text width=24mm, inner sep=3pt, minimum height=13mm},
+  arr/.style={-{Latex[length=3mm]}, line width=1.2pt, draw=ink!70}]
+  \node[box=endzone] (s) {\textbf{Given state} $s_t$\\ and calls $(o,d)$};
+  \node[box=easy, right=of s] (pre) {pre-snap\\foul?};
+  \node[box=hard, right=of pre] (k) {\textbf{scrimmage}\\\textbf{kernel}};
+  \node[box=easy, right=of k] (live) {live foul?};
+  \node[box=easy, right=of live] (rules) {penalty\\administration};
+  \node[box=easy, right=of rules] (clk) {between-play\\clock runoff};
+  \node[box=endzone, right=of clk] (n) {\textbf{Next state}\\ $s_{t+1}$};
+  \draw[arr] (s) -- (pre); \draw[arr] (pre) -- (k); \draw[arr] (k) -- (live);
+  \draw[arr] (live) -- (rules); \draw[arr] (rules) -- (clk); \draw[arr] (clk) -- (n);
+\end{tikzpicture}
+\end{document}
