@@ -1,6 +1,6 @@
 # Transition model poster study guide
 
-[Poster (PDF)](poster.pdf) · [Model and data](#model-and-data) · [Evidence and limits](#evidence-and-limits) · [Practice questions](#practice-questions) · [Sources](#sources)
+[Poster (PDF)](poster.pdf) · [Model and data](#model-and-data) · [Evidence and limits](#evidence-and-limits) · [Conjecture and criticism](#conjecture-and-criticism) · [Practice questions](#practice-questions) · [Sources](#sources)
 
 ## Rehearsal
 
@@ -138,15 +138,41 @@ The sensitivity study used 14 alternative fits. It varied priors and labels sepa
 
 The main posterior conditions on fixed labels and model structure. Multiple imputation leaves the Prevent flags fixed. Neither refitting priors nor changing the labels supplies direct evidence for the empty Prevent cells or separates censored goal-line bins.
 
-## Practice questions
+## Conjecture and criticism
 
-### Why use Bayes?
+### If knowledge grows by conjecture and criticism, where does Bayes fit?
 
-The football rules and the goal-line cutoff are explicit modelling choices I can test. The prior controls how much sparse cells borrow from better-supported cells. Posterior draws let me ask how much uncertainty in the fitted outcomes changes a strategy.
+> I conjecture the structure from football rules and how the game is played. Bayes estimates uncertain quantities inside that structure, like the chance of an incompletion for a given pair of calls. The posterior is conditional on the model, priors and labels. I criticise those choices with film, held-out predictions and alternative fits. When a check exposes a problem, I can revise the explanation, the measurement or the claim I make from it.
+
+### What makes the explanation hard to vary?
+
+The goal line gives me a constraint. An ordinary gain from five yards out scores when it reaches five yards. The same yardage distribution has to account for short gains and touchdowns, so I cannot freely adjust a touchdown rate to rescue the fit. The seven field bands are easier to vary. The jump in touchdown probability at a band edge comes from that modelling choice.
+
+### Aren't the priors arbitrary? Isn't shrinkage just putting your assumptions back in?
+
+Any estimate for an empty cell relies on assumptions. My prior sets a starting distribution for how much effects can vary, and the data help estimate each block's scale. Before fitting, 7.7% of midfield draw–cell combinations implied over 90% interceptions, so the prior failed as a realistic football simulator. As a regulariser, it held up when I varied the scales and checked the fitted results. Sparse Prevent cells still depend on pooling, and the individual ANOVA effects can depend on the prior even when cell predictions barely move. [Prior and label refits](#which-conclusions-survive-the-refits)
+
+### Does imputation invent evidence?
+
+The outcomes are observed. The inferred calls are conjectures about what produced those outcomes. I tested the defense imputer against held-out charting, then checked how hard assignments, the smaller charted cohort and repeated imputations changed the findings. The offense depth labels use realized air yards, and repeated imputation leaves Prevent flags fixed. Those checks leave both issues open.
+
+### What do the intervals tell you if the model and prior are conjectures?
+
+A posterior credible interval answers how uncertain a fitted quantity is under the model, priors and labels. A game-bootstrap interval answers how much a held-out result would vary across resampled games with the fitted models fixed. Both inherit the fitted model's assumptions. A narrow interval for a Prevent cell with zero direct training support can reflect strong pooling.
+
+### Can good predictions establish an explanation?
+
+A successful prediction tells me the model survived a particular check. The causal claim about Prevent is stronger. Offenses change their behavior late in a half even against other defenses, and the detector uses that situation to define Prevent. Matching out-of-bounds rates would still leave open how much the coverage itself causes.
 
 ### What would count as a failed check?
 
-The prior predictive check already produced implausible interception rates. Held-out late-half snaps showed too few clock stops, and the three-possession benchmark exposed a clock gap larger than posterior variation. Use game-bootstrap confidence intervals for variation across held-out games and posterior credible intervals for uncertainty under the fitted model.
+If the calls and field band captured all the outcome differences the solver needs, the model should predict clock-stopping outcomes in the final two minutes. It systematically predicts too few incompletions there. That failure narrows the claim I can make for a kernel that omits the clock. It gives me a concrete comparison for a revised model on held-out snaps.
+
+### Where did criticism create knowledge in this project?
+
+Film showed that a four-man rush can still be Prevent when the secondary is deep and the box is light. I revised the definition so the detector could recognise those alignments. The refits narrowed what I could claim about running on 3rd & 5. The apparent edge against Prevent over zone did not clear zero under any tested fit. I could report the estimated edge and its uncertainty, so I dropped the claim that running against Prevent converts more often.
+
+## Practice questions
 
 ### Does the imputer's held-out score prove calibration?
 
