@@ -169,8 +169,9 @@ data the offense call raises it by **0.29** and the defense call by only **0.004
 
 ### The simple components work
 
-The transition function matches the next snap's down, distance, yard line and score **99.5%** of the time.
-The between-play clock has a CRPS of **2.9 s**.
+Given the observed play outcome, the rules engine's down, distance, yard line and score match the
+following snap on **99.5%** of 101,855 adjacent complete snaps with no change of possession. The
+between-play clock has a CRPS of **2.9 s**.
 
 ![Predicted and observed held-out rates for kicks, penalties and kernel outcomes](poster/figures/png/easy_scorecard.png)
 
@@ -182,8 +183,9 @@ The model was refit under other priors and other ways of labelling the calls. Do
 
 ![Two claims refit under every prior and label alternative](poster/figures/png/prior_sensitivity.png)
 
-- **Right:** how much more often a deep pass than a short pass gains 10+ yards against Prevent at
-  midfield. Every interval is well above zero, so *deep beats short* regardless of these choices.
+- **Right:** given an ordinary play (run, completion or scramble), how much more often a deep pass than
+  a short pass gains 10+ yards against Prevent at midfield. Every interval is well above zero, so
+  *deep beats short* regardless of these choices.
 - **Left:** the apparent edge for runs against Prevent over zone on 3rd & 5. Every interval includes zero,
   so it is not claimed.
 
@@ -217,8 +219,10 @@ worst. Each point is observed minus predicted, with a 95% interval.
 
 ![Observed minus predicted incompletion and out-of-bounds rates in the last two minutes and the rest of the game](poster/figures/png/end_of_half.png)
 
-In the final two minutes the kernel predicts 2–4 points too few incompletions and out-of-bounds plays, so
-the simulated clock stops less often than the real one.
+In the final two minutes of both halves the kernel predicts about 2–4 points too few incompletions. In the
+last two minutes of Q2 it also predicts too few out-of-bounds plays among ordinary plays, by 3.0 points in
+2024 and 1.6 in 2025, while Q4 is close overall. Both errors mean the simulated clock stops less often
+than the real one ([report](reports/end-of-half-calibration/)).
 
 ### Why Prevent is hard
 
