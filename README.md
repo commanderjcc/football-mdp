@@ -121,6 +121,15 @@ small conjugate models
 Requirements: Python 3.12 and [uv](https://docs.astral.sh/uv/). Compiling the poster also needs
 [Tectonic](https://tectonic-typesetting.github.io/) or another XeLaTeX distribution.
 
+## Literature
+
+The [football modeling literature review](docs/literature-review.md) compares
+transition modeling with research on yardage distributions, end-zone boundaries,
+penalties, and kicking, and lists open studies and evidence gaps. It was written
+against the parked explainable and predictive families from PR #9.
+
+## Development
+
 ```sh
 git clone https://github.com/commanderjcc/football-mdp.git
 cd football-mdp
