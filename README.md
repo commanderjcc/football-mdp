@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="120" height="120" alt="football-mdp logo: a football under an arrow from one state to the next">
+  <img src="assets/logo.svg" width="120" height="120" alt="football-mdp logo: a football drawn as a posterior density contour with sampled draws, over P(s'|s,o,d)">
 </p>
 
 <h1 align="center">football-mdp</h1>
