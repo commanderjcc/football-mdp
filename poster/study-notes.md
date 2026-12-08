@@ -1,6 +1,6 @@
 # Transition model poster study guide
 
-[Poster (PDF)](poster.pdf) · [Model and data](#model-and-data) · [Evidence and limits](#evidence-and-limits) · [Conjecture and criticism](#conjecture-and-criticism) · [Practice questions](#practice-questions) · [Sources](#sources)
+[Poster (PDF)](poster.pdf) · [Model and data](#model-and-data) · [Evidence and limits](#evidence-and-limits) · [Deutsch critic](#defending-the-bayesian-choices-to-a-popper--deutsch-critic) · [Weak spots](#weak-spots-said-first) · [Practice questions](#practice-questions) · [Sources](#sources)
 
 ## Rehearsal
 
