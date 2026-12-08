@@ -1,0 +1,291 @@
+% Academic poster: the transition-function modeling behind an end-of-half NFL game-theory study.
+%
+% Build from this directory:
+%   tectonic poster.tex            (or: latexmk -xelatex poster.tex)
+% Poster figures:  uv sync --locked --group bayes && uv run python poster/figures/make_figures.py
+% Analysis figures come straight from reports/, so the poster cannot drift from the reports.
+% study-notes.md maps every number to its source.
+\documentclass[25pt, a0paper, landscape, margin=0mm, innermargin=16mm,
+  blockverticalspace=9mm, colspace=15mm, subcolspace=8mm]{tikzposter}
+\geometry{paperwidth=36in, paperheight=48in}  % course template size (36 x 48 in, landscape)
+
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, array, tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{qrcode}
+\usepackage[document]{ragged2e}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\setlist{leftmargin=1.05em, itemsep=0.25em, topsep=0.3em, parsep=0pt}
+\setlist[itemize]{label=\textcolor{turf}{\large$\blacktriangleright$}}
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+\graphicspath{{figures/}{../reports/end-of-half-calibration/figures/}{../reports/end-of-half-calibration/}%
+  {../reports/prevent-difficulty/figures/}{../reports/prevent-difficulty/}%
+  {../reports/decision-uncertainty/figures/}{../reports/decision-uncertainty/}{../reports/kernel/figures/}}
+
+% ---------------- football-field palette ----------------
+\definecolor{ink}{HTML}{1B1F24}
+\definecolor{grassA}{HTML}{3F8A3A}   % mown stripe, light
+\definecolor{grassB}{HTML}{357A31}   % mown stripe, dark
+\definecolor{endzone}{HTML}{1C4A1E}  % title bar, block headers
+\definecolor{turf}{HTML}{2E6B30}
+\definecolor{chalk}{HTML}{FFFFFF}
+\definecolor{leather}{HTML}{7A4A2A}  % football brown, for call-outs
+\definecolor{lace}{HTML}{F4EDE4}
+\definecolor{easy}{HTML}{0072B2}
+\definecolor{hard}{HTML}{D55E00}
+\definecolor{prev}{HTML}{CC79A7}
+\definecolor{good}{HTML}{009E73}
+
+\definecolor{grassEZ}{HTML}{2C6629}  % end zones
+% Regulation field geometry: the sheet is 120 yards wide (two 10-yard end zones and 100 yards of field),
+% so every stripe is 5 yards. The near sideline runs along the bottom edge; the yard numbers sit in a
+% sideline band kept clear of the blocks, split by their yard line, with arrows toward the nearer goal.
+\newcommand{\yardnumber}[2]{% #1 = yard line (0-100 from the left goal line), #2 = number shown
+  \pgfmathtruncatemacro{\tens}{#2/10}
+  \node[anchor=base east, inner sep=0pt, text=chalk, opacity=0.8, font=\fieldnum] at (#1+10-0.25, \numbase) {\tens};
+  \node[anchor=base west, inner sep=0pt, text=chalk, opacity=0.8, font=\fieldnum] at (#1+10+0.25, \numbase) {0};
+}
+\newcommand{\fieldnum}{\fontsize{150}{150}\selectfont\bfseries}
+\definebackgroundstyle{Field}{
+  \begin{scope}[shift={(bottomleft)}, x=\paperwidth/120, y=1mm]
+    \pgfmathsetmacro{\top}{\paperheight/1mm}
+    \def\numbase{24}   % baseline of the yard numbers, mm above the bottom sideline
+    % turf: end zones, then 5-yard mown stripes
+    \fill[grassEZ] (0,0) rectangle (10,\top);
+    \fill[grassEZ] (110,0) rectangle (120,\top);
+    \foreach \i in {0,...,19} {
+      \ifodd\i \def\stripe{grassB}\else\def\stripe{grassA}\fi
+      \fill[\stripe] (10+5*\i,0) rectangle (15+5*\i,\top);
+    }
+    % yard lines every 5 yards; goal lines heavier
+    \foreach \yd in {15,20,...,105} \draw[chalk, opacity=0.45, line width=2.2mm] (\yd,0) -- (\yd,\top);
+    \foreach \yd in {10,110} \draw[chalk, opacity=0.75, line width=4mm] (\yd,0) -- (\yd,\top);
+    % near sideline, 1-yard ticks along it, and the two rows of inbound hash marks
+    \draw[chalk, opacity=0.75, line width=4mm] (0,2) -- (120,2);
+    \foreach \yd in {11,...,109} {
+      \pgfmathtruncatemacro{\r}{mod(\yd,5)}
+      \ifnum\r=0\else
+        \draw[chalk, opacity=0.45, line width=1.2mm] (\yd,4) -- (\yd,10);
+        \draw[chalk, opacity=0.45, line width=1.2mm] (\yd,0.442*\top-3) -- (\yd,0.442*\top+3);
+        \draw[chalk, opacity=0.45, line width=1.2mm] (\yd,0.558*\top-3) -- (\yd,0.558*\top+3);
+      \fi
+    }
+    % yard numbers 10 ... 50 ... 10 with direction arrows toward the nearer goal line
+    \foreach \yl/\n in {10/10, 20/20, 30/30, 40/40, 50/50, 60/40, 70/30, 80/20, 90/10} {
+      \yardnumber{\yl}{\n}
+      \ifnum\yl<50
+        \fill[chalk, opacity=0.8] (\yl+10-4.8, \numbase+19) -- ++(1.3,6.5) -- ++(0,-13) -- cycle;
+      \fi
+      \ifnum\yl>50
+        \fill[chalk, opacity=0.8] (\yl+10+4.8, \numbase+19) -- ++(-1.3,6.5) -- ++(0,-13) -- cycle;
+      \fi
+    }
+  \end{scope}
+}
+\definecolorstyle{Field}{
+  \colorlet{colorOne}{endzone}\colorlet{colorTwo}{white}\colorlet{colorThree}{leather}
+}{
+  \colorlet{backgroundcolor}{grassA}\colorlet{framecolor}{endzone}
+  \colorlet{titlefgcolor}{white}\colorlet{titlebgcolor}{endzone}
+  \colorlet{blocktitlebgcolor}{endzone}\colorlet{blocktitlefgcolor}{white}
+  \colorlet{blockbodybgcolor}{white}\colorlet{blockbodyfgcolor}{ink}
+  \colorlet{innerblocktitlebgcolor}{white}\colorlet{innerblocktitlefgcolor}{endzone}
+  \colorlet{innerblockbodybgcolor}{white}\colorlet{innerblockbodyfgcolor}{ink}
+  \colorlet{notefgcolor}{ink}\colorlet{notebgcolor}{white}\colorlet{noteframecolor}{leather}
+}
+\usetheme{Simple}
+\usecolorstyle{Field}
+\usebackgroundstyle{Field}
+\useblockstyle[titleleft, roundedcorners=6, linewidth=0pt, titleinnersep=9mm, bodyinnersep=10mm,
+  bodyverticalshift=3mm]{Default}
+\usetitlestyle[roundedcorners=0, linewidth=0pt, titletotopverticalspace=0mm,
+  titletoblockverticalspace=13mm, innersep=10mm]{Filled}
+
+% ---------------- helpers ----------------
+\newcommand{\hl}[1]{\textcolor{hard}{\textbf{#1}}}
+\newcommand{\ez}[1]{\textcolor{easy}{\textbf{#1}}}
+\newcommand{\pv}[1]{\textcolor{prev}{\textbf{#1}}}
+\newcommand{\gd}[1]{\textcolor{good}{\textbf{#1}}}
+\newcommand{\TBD}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\placeholder}[2]{\par\noindent\fcolorbox{red}{red!5}{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering\color{red}\textbf{#2}}}\par}
+\newcommand{\fig}[2][1]{\par\smallskip\noindent\includegraphics[width=#1\linewidth]{#2}\par\smallskip}
+\newcommand{\callout}[1]{\par\medskip\noindent\colorbox{lace}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+  \vspace{2mm}\setlength{\RaggedRightRightskip}{2mm plus 2em}\RaggedRight\leftskip=2mm #1\vspace{2mm}}}\par\medskip}
+\newcommand{\bignum}[2]{\begin{minipage}[t]{0.32\linewidth}\centering
+  {\fontsize{64}{64}\selectfont\bfseries\color{hard}#1}\\[2mm]{\small #2\par}\end{minipage}}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\repourl}{github.com/commanderjcc/football-mdp}
+
+% ---------------- title ----------------
+\title{\parbox{0.96\paperwidth}{\centering\fontsize{80}{92}\selectfont\bfseries
+  Learning the Play-by-Play Transition Function for End-of-Half NFL Decisions}}
+\author{Josh Christensen \quad CS 580 \quad \repourl}
+\institute{}
+\makeatletter
+\settitle{\centering\vbox{\vspace{5mm}{\color{white}\@title}\par\vspace{6mm}
+  {\LARGE\color{white!80!endzone}\@author}\par\vspace{4mm}
+  \par\vspace{3mm}}}
+\makeatother
+
+\tikzposterlatexaffectionproofoff
+\begin{document}
+\maketitle[width=\paperwidth, linewidth=0pt]
+% code link: QR code in the title bar's top-right corner
+\node[anchor=north east, inner sep=0pt] at ($(topright)+(-14mm,-6mm)$) {%
+  \setlength{\fboxsep}{2.5mm}\colorbox{white}{\qrcode[height=54mm]{https://\repourl}}};
+\node[anchor=north, inner sep=0pt, text=lace, font=\normalsize\bfseries] at ($(topright)+(-43.5mm,-67mm)$) {CODE};
+
+\begin{columns}
+% ================================ Introduction ================================
+\column{0.2}
+\block{Problem Statement}{
+I'm working on a class project in game-theory where I solve for the best play calls at the \textbf{end of Q2 and Q4}. It needs the transition
+function of the game's Markov decision process:
+\[
+  P\bigl(s_{t+1},\Delta t \,\big|\, s_t,\underbrace{o}_{\text{offense}},\underbrace{d}_{\text{defense}}\bigr)
+\]
+The offense picks one of four calls (run, screen, short or deep pass) and the defense one of four
+(prevent, aggressive, balanced man, or balanced zone).
+
+\medskip\textbf{Transition model uses 5 steps:}\par\medskip
+\centering
+\begin{tikzpicture}[font=\normalsize, node distance=9mm and 6mm,
+  box/.style={rounded corners=5pt, draw=#1, line width=2pt, fill=#1!9, align=center,
+              text width=0.40\linewidth, inner sep=4pt, minimum height=22mm},
+  arr/.style={-{Latex[length=5mm]}, line width=2pt, draw=ink!70}]
+  \node[box=endzone] (s) {\textbf{Given state} $s_t$\\ and calls $(o,d)$};
+  \node[box=easy, right=of s] (pre) {pre-snap\\foul?};
+  \node[box=hard, below=of pre] (k) {\textbf{scrimmage}\\\textbf{kernel}};
+  \node[box=easy, left=of k] (live) {live foul?};
+  \node[box=easy, below=of live] (rules) {Penalty \\ administration};
+  \node[box=easy, right=of rules] (clk) {between-play\\clock runoff};
+  \draw[arr] (s) -- (pre); \draw[arr] (pre) -- (k); \draw[arr] (k) -- (live);
+  \draw[arr] (live) -- (rules); \draw[arr] (rules) -- (clk);
+\end{tikzpicture}
+\par\raggedright\smallskip
+The \ez{blue} steps are rules or simple fitted models. The \hl{orange} kernel, the yardage given two
+unobserved calls, is the hard part.
+The model sees \emph{only} the calls and field position.
+Down, distance, score and clock will affect \emph{which} calls are chosen in the game-theory solver.
+}
+
+\block{Data}{
+nflverse play-by-play gives \textbf{172{,}696} snaps from 1{,}424 games (2021--25). 
+I used playcall labels from FTN charting, Big Data Bowl tracking with PFF coverage, Next Gen Stats and
+40 plays of my own film review. The share of each label source by season:
+\fig{label_sources}
+In order to infer playcall labels for unobserved snaps, I fit simple classifiers on the observed labels.
+I fit on 2022--23, validated on 2024 and tested on 2025.
+
+\medskip
+\textbf{Offense calls} are easy to detect, but \textbf{defense calls} are not. The defensive coverage model produces much softer labels which causes issues later on.
+}
+
+% ================================ Methods ================================
+\column{0.2}
+\block{Features}{
+Each candidate feature was tested on the 2024 holdout.
+\fig{feature_forest}
+Only features that improved the log score by at least 0.02 nats per snap were kept.
+}
+
+\block{Yardage Model}{
+A \textbf{hierarchical Bayesian ANOVA} predicts each snap in two stages. First comes the \emph{mechanism}:
+an ordinary play (run, completion or scramble), an incompletion, a sack, an interception or a lost fumble.
+Ordinary plays then gain yards in one of 17 bins. Both stages share one log-odds model:
+\[
+\eta_{odf}=\beta+A_o+B_d+(AB)_{od}+(AF)_{of}+C_f
+\]
+Where $o$ and $d$ are the playcalls and $f$ one of seven distance bands. 
+$\beta$ is the league
+baseline, $A_o$ and $B_d$ are each call's main effect, $(AB)_{od}$ is the call-pair interaction, $(AF)_{of}$
+lets an offense call change with field position, and $C_f$ is the field-position effect.
+
+\medskip
+Each block's spread has a half-normal prior and is learned, so sparse cells
+shrink toward the main effects. 
+
+\medskip
+Touchdowns are not modeled as a separate outcome. A play scores when its gain
+reaches the goal line, which cuts off the yardage distribution (right panel). Snaps are weighted by their label
+probabilities with 4{,}000 posterior draws.
+\fig{goal_line_censoring}
+The \emph{log score} is the average log-probability of what actually happened, in nats per snap. Held out,
+the offense call raises it by \textbf{0.29} and the defense call by only \textbf{0.004}.
+}
+
+% ================================ Results ================================
+\column{0.2}
+\block{Model Priors}{
+Before fitting, I made two kinds of choices: the \textbf{priors} and how
+the \textbf{unrecorded play calls} are filled in. I refit the model with other priors and other ways of labelling the calls.
+\fig{prior_sensitivity}
+The dot is the median and the bar is the 90\% interval. On the right, how much more often a deep pass than a
+short pass gains 10+ yards against Prevent at midfield stays well above zero, so deep beats short regardless of assumptions. On the left, the apparent edge for runs against Prevent over zone on 3rd \& 5
+always includes zero, which indicates that the data doesn't inform it and the priors don't create an overwhelming bias.
+}
+
+\block{Identifiability}{
+Each snap has a probability distribution for each defensive call. A snap that is 60\% zone and 40\%
+man counts toward both. The mixing matrix $M$ measures how much evidence stays in its own cell. I simulated
+known defense effects and refit with the true calls and with my soft labels.
+\fig{recovery_slopes}
+Soft labels keep only 53 to 76\% of the effects, as $M$ predicts ($\kappa(M) = 9.4$). The Fisher information of $M$ has rank 779 of 800. The missing directions are long gains near the
+goal line, where every such gain is a touchdown.
+}
+
+\column{0.2}
+\block{Downstream Application}{
+Each snap is a zero-sum simultaneous game. I tested various situations to see what playcalls are used in an equilibrium strategy. A cell
+is the share of the 4{,}000 posterior draws in which that call has a non-zero probability, given my model.
+\fig{decision_support}
+The offense's strategy throws short on 3rd \& 5 and 2nd \& goal and deep otherwise. That plan is
+robust, costing at most 1.6 points of success probability in 95\% of draws. 
+
+\medskip
+The defense's plan is not. Prevent, the rarest defense in training, is favored in 3 of 4 situations. However, dropping Prevent moves the
+game's value by under 1 point. This informed the decision to limit the use of Prevent in the solver to where it was observed in the data.
+}
+
+\block{Calibration}{
+The kernel isn't conditioned on the remaining clock, so the last two minutes of each half are where it diverges the most. 
+That is where offenses run hurry-up, throw to the sideline to stop the clock, and the effect of playcalls is highest.
+I predicted forwards for each held-out snap and compared to the observed outcome with a 95\% confidence interval. 
+\fig{end_of_half}
+The kernel predicts 2 to 4 points too few incompletions and out-of-bounds plays under 2 minutes, while
+it slightly over-predicts them in the rest of the game. Both errors mean the
+simulated clock stops less often.
+}
+
+\column{0.2}
+\block{Prevent Coverage}{
+\textbf{Prevent is rare.} Only 579 weighted training snaps use it.
+\fig{prevent_support}
+\textbf{It is subjective.} When my detector flags Prevent, film agrees 82\% of the time and NGS agrees 23\% of the time.
+
+\medskip
+\textbf{It is confounded} with late-half offense. The last two minutes shift outcomes even
+without Prevent, so the coverage's effect cannot be easily separated from the offense facing it.
+\fig{prevent_confounding}
+}
+
+\block{Components}{
+Predicted and observed held-out rates for the simple components (blue and green) and the kernel (orange):
+\fig{easy_scorecard}
+The between-play clock has a CRPS of \textbf{2.9\,s}.
+}
+
+\block{Conclusions}{
+Rules and simple fitted models handle most of the transition. Yardage is calibrated overall, but defense
+effects are \hl{weak} and Prevent is barely identified. A solver should plan over \textbf{posterior
+draws} and only call Prevent where it was observed.
+}
+
+\end{columns}
+\end{document}
